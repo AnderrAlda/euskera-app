@@ -12,6 +12,7 @@ ENV PIP_CONSTRAINT=/constraints.txt PIP_ROOT_USER_ACTION=ignore PIP_DISABLE_PIP_
 RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.5.1 torchaudio==2.5.1 \
  && pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu \
       soundfile munch pyyaml librosa nltk einops einops-exts "transformers<5" accelerate huggingface_hub scipy \
+      matplotlib pandas tqdm typing-extensions \
       git+https://github.com/resemble-ai/monotonic_align.git \
  && python -c "import torch; assert torch.__version__.startswith('2.5.1'), torch.__version__; print('torch', torch.__version__)"
 WORKDIR /app
