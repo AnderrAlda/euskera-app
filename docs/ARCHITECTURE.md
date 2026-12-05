@@ -9,7 +9,7 @@ estado y la prueba que la respalda. Las pruebas están en `docs/adr/evidencia/`.
 | [0001](adr/0001-stack.md) | Expo (React Native) y TypeScript, monorepo con npm workspaces | provisional, se cierra con el proyecto Expo real |
 | [0002](adr/0002-backend.md) | Supabase en región UE | provisional, se cierra con el proyecto Supabase real |
 | [0003](adr/0003-formato-contenido.md) | Contenido en YAML compilado a paquetes JSON validados con un esquema compartido | aceptado, comprobado |
-| [0004](adr/0004-voz.md) | Audio pregenerado con StyleTTS2-eu, filtro automático por clip, proveedor detrás de un adaptador | provisional: pasa el filtro, falta la escucha |
+| [0004](adr/0004-voz.md) | StyleTTS2-eu (Antton y Maider), audio pregenerado, filtro automático con dos jueces ASR | aceptado; calibrar el predictor de calidad bloquea la primera publicación (#2) |
 | [0005](adr/0005-estado-offline.md) | Progreso como registro de eventos en el dispositivo y estado derivado puro | aceptado, comprobado |
 
 ## Visión general
@@ -147,7 +147,7 @@ Los puntos clave son estos:
 3. **Reglas pedagógicas.** Como máximo 7 palabras nuevas por lección, duración estimada entre 3 y 5 minutos y repaso de palabras anteriores en cada lección.
 4. **Reglas lingüísticas.** Ortografía batua con un corrector morfológico de euskera, coherencia entre token y frase, texto con audio sin cifras ni siglas sin forma hablada, y reglas del validador escritas a partir de reportes de usuarios.
 5. **Corrector.** Cada respuesta aceptada se corrige como `correct` y cada respuesta prevista como incorrecta da `wrong` con su explicación.
-6. **Audio.** Se genera el audio que falte. Cada clip pasa el filtro automático del ADR 0004: round-trip con Whisper, comprobaciones de señal y predictor de calidad. Un clip que no pasa se regenera, y si sigue fallando la compilación se detiene. Nadie escucha ni corrige clips a mano.
+6. **Audio.** Se genera el audio que falte. Se genera en una máquina virtual Linux desechable de la UE, con la síntesis y los jueces en contenedores sin red. Cada clip pasa el filtro automático del ADR 0004: comprobaciones de señal, dos jueces ASR independientes y predictor de calidad. Un clip que no pasa se regenera, y si sigue fallando la compilación se detiene. Nadie escucha ni corrige clips a mano.
 7. **Compilación.** Se escribe el paquete JSON con su manifiesto de audio y su versión.
 
 ## Flujo de datos
@@ -198,7 +198,7 @@ El módulo `ui` es dueño de la accesibilidad, para que ninguna pantalla tenga q
 | Riesgo | Prueba | Resultado |
 |---|---|---|
 | El formato no cubre algún ejercicio o contenido de PRODUCT.md | Esquema, paquete de muestra y script que recorre cada fila de PRODUCT.md (ADR 0003) | 50 de 50 filas cubiertas. 9 de 9 casos del corrector correctos tras corregir un fallo de transposición |
-| El TTS en euskera no se entiende o no suena natural | StyleTTS2-eu sobre un corpus de 30 frases, juzgado con un Whisper ajustado a euskera (ADR 0004) | Antton pasa 28 de 30 y Maider 29 de 30. El filtro rechaza 3 de 3 clips defectuosos. Pendiente de la escucha del responsable |
+| El TTS en euskera no se entiende o no suena natural | StyleTTS2-eu juzgado por dos jueces ASR que no son de HiTZ (ADR 0004) | Antton y Maider pasan 29 de 30. El filtro rechaza 9 de 9 clips o referencias erróneos. Elegido tras la escucha del responsable |
 | El progreso offline diverge entre dispositivos | Prototipo del registro de eventos con 1000 órdenes aleatorios y duplicados (ADR 0005) | Converge. Encontró saldo negativo con gastos simultáneos sin red. Resuelto con anulación canónica |
 | El reconocimiento de voz en euskera no sirve para ejercicios de habla | Sin probar (ADR 0004) | Pendiente |
 | Expo no cubre audio, grabación, SQLite o widgets con la calidad necesaria | Sin probar (ADR 0001) | Pendiente |
