@@ -6,7 +6,7 @@ estado y la prueba que la respalda. Las pruebas están en `docs/adr/evidencia/`.
 
 | ADR | Decisión | Estado |
 |---|---|---|
-| [0001](adr/0001-stack.md) | Expo (React Native) y TypeScript, monorepo con npm workspaces | provisional, se cierra con el proyecto Expo real |
+| [0001](adr/0001-stack.md) | Expo SDK 58 y TypeScript, monorepo con npm workspaces, verificación en el simulador de iOS | aceptado; audio, grabación, SQLite y VoiceOver se comprueban con su funcionalidad (#5) |
 | [0002](adr/0002-backend.md) | Supabase en región UE | provisional, se cierra con el proyecto Supabase real |
 | [0003](adr/0003-formato-contenido.md) | Contenido en YAML compilado a paquetes JSON validados con un esquema compartido | aceptado, comprobado |
 | [0004](adr/0004-voz.md) | Audio pregenerado, filtro automático por clip, proveedor de TTS detrás de un adaptador | provisional: filtro comprobado, proveedor pendiente |
@@ -50,7 +50,9 @@ pipeline/        Validador, generador de audio, compilador de paquetes. Lee cont
 content/         Curso en YAML: una carpeta por unidad, más historias, episodios, escenas.
 apps/mobile/     App Expo. Pantallas, componentes, adaptadores de plataforma.
 supabase/        Migraciones SQL, políticas RLS, funciones edge (ligas, sync, webhooks).
-e2e/             Flujos de Maestro para `npm run verify` en iOS y Android.
+e2e/             Flujos de Maestro para `npm run verify` (simulador de iOS) y de Playwright
+                 para `npm run verify:fast` (web). Android solo se compila en CI.
+scripts/         verify-ios.sh, verify-web.sh y pr-guard.mjs (hooks de git y de Claude Code).
 ```
 
 ### Módulos de la app
@@ -201,4 +203,4 @@ El módulo `ui` es dueño de la accesibilidad, para que ninguna pantalla tenga q
 | El TTS en euskera no se entiende o no suena natural | Fonetizador de Aholab, filtro automático sobre muestras reales y clips defectuosos (ADR 0004) | Fonetización correcta en 30 de 30. El filtro acepta 2 de 2 muestras buenas y rechaza 3 de 3 defectuosas. La síntesis del corpus está preparada en un contenedor aislado. Pendiente de elegir proveedor |
 | El progreso offline diverge entre dispositivos | Prototipo del registro de eventos con 1000 órdenes aleatorios y duplicados (ADR 0005) | Converge. Encontró saldo negativo con gastos simultáneos sin red. Resuelto con anulación canónica |
 | El reconocimiento de voz en euskera no sirve para ejercicios de habla | Sin probar (ADR 0004) | Pendiente |
-| Expo no cubre audio, grabación, SQLite o widgets con la calidad necesaria | Sin probar (ADR 0001) | Pendiente |
+| Expo no cubre audio, grabación, SQLite o widgets con la calidad necesaria | La app compila en iOS y Android y pasa `verify` en el simulador (ADR 0001) | Las capacidades se comprueban con su funcionalidad (#5) |
