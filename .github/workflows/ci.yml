@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: 17, cache: gradle }
+        with: { distribution: temurin, java-version: 17 }  # sin caché de gradle: android/ no existe hasta prebuild
       - run: npm ci
       - run: npx expo prebuild --platform android
         working-directory: apps/mobile

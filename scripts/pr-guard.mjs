@@ -17,7 +17,6 @@ function prsOfBranch(branch) {
   return gh(["pr", "list", "--head", branch, "--state", "all", "--json", "number,state,url"]);
 }
 
-// Devuelve el motivo del bloqueo o null.
 export function closedReason(branch, prs) {
   if (prs.length === 0 || prs.some((p) => p.state === "OPEN")) return null;
   const last = prs.toSorted((a, b) => b.number - a.number)[0];
