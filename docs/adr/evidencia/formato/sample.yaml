@@ -1,0 +1,170 @@
+# Paquete de muestra: una instancia de cada construcción del formato.
+version: "0.0.1-proto"
+characters:
+  - { id: ane, name: Ane, bio: "Enfermera en Donostia, sube al monte cada domingo.", voice: "eu-female-1" }
+  - { id: mikel, name: Mikel, bio: "Trabaja en una cooperativa de Arrasate; organiza la cena de la koadrila.", voice: "eu-male-1" }
+words:
+  - { id: etxe, lemma: etxe, gloss: casa, pos: noun, forms: { abs: etxea, ines: etxean, alla: etxera, abl: etxetik }, image: img_etxe }
+  - { id: mendi, lemma: mendi, gloss: monte, pos: noun, forms: { abs: mendia, alla: mendira }, image: img_mendi }
+  - { id: kafe, lemma: kafe, gloss: café, pos: noun, image: img_kafe }
+  - { id: ogi, lemma: ogi, gloss: pan, pos: noun, image: img_ogi }
+  - { id: koadrila, lemma: koadrila, gloss: cuadrilla, pos: noun }
+  - { id: gaur, lemma: gaur, gloss: hoy, pos: adv }
+sentences:
+  - id: s_gaur_mendira
+    eu: "Gaur mendira noa."
+    tokens:
+      - { t: Gaur, lemma: gaur, gloss: hoy }
+      - { t: mendira, lemma: mendi, gloss: "al monte", stem: 5, tags: [allative] }
+      - { t: noa, lemma: joan, gloss: voy }
+    es: ["hoy voy al monte", "hoy me voy al monte", "voy al monte hoy"]
+    euAccepted: ["{gaur / mendira noa}"]
+    explanations:
+      - { wrong: "gaur mendian noa", tag: allative, why: "Con un verbo de movimiento se usa -ra (a dónde vas): mendira. -n (mendian) indica dónde estás." }
+  - id: s_nik_kafea
+    eu: "Nik kafe bat nahi dut."
+    tokens:
+      - { t: Nik, lemma: ni, gloss: yo, stem: 2, tags: [ergative] }
+      - { t: kafe, lemma: kafe, gloss: café }
+      - { t: bat, lemma: bat, gloss: un }
+      - { t: nahi, lemma: nahi, gloss: querer }
+      - { t: dut, lemma: edun, gloss: "(lo) tengo / aux.", tags: [aux_nor_nork] }
+    es: ["[yo|] quiero un café"]
+    euAccepted: ["[nik|] kafe bat nahi dut"]
+    explanations:
+      - { wrong: "ni kafe bat nahi dut", tag: ergative, why: "Con 'nahi dut' hay alguien que quiere algo, así que el sujeto lleva -k (ergativo): nik, no ni." }
+  - id: s_etxean
+    eu: "Etxean nago."
+    tokens:
+      - { t: Etxean, lemma: etxe, gloss: "en casa", stem: 4, tags: [inessive] }
+      - { t: nago, lemma: egon, gloss: estoy }
+    es: ["estoy en casa"]
+    explanations:
+      - { wrong: "etxera nago", tag: inessive, why: "'Nago' es estar en un sitio: se usa -n (etxean). -ra (etxera) es para ir hacia la casa." }
+      - { wrong: "etxea nago", tag: inessive, why: "Falta el caso de lugar: 'etxea' es 'la casa'; 'en casa' es etxean." }
+  - id: s_koadrila
+    eu: "Ostiraletan koadrilarekin afaltzen dut."
+    tokens:
+      - { t: Ostiraletan, lemma: ostiral, gloss: "los viernes", stem: 7 }
+      - { t: koadrilarekin, lemma: koadrila, gloss: "con la cuadrilla", stem: 8 }
+      - { t: afaltzen, lemma: afaldu, gloss: cenar }
+      - { t: dut, lemma: edun, gloss: "aux.", tags: [aux_nor_nork] }
+    es: ["los viernes ceno con la cuadrilla", "ceno con la cuadrilla los viernes"]
+    euAccepted: ["{ostiraletan / koadrilarekin afaltzen dut}"]
+    note: "La koadrila es el grupo de amigos de toda la vida; mucha vida social vasca gira en torno a ella."
+  - { id: s_zer_hartu, eu: "Zer hartuko duzu?", speaker: mikel, tokens: [{ t: Zer, lemma: zer, gloss: qué }, { t: hartuko, lemma: hartu, gloss: tomarás }, { t: duzu, lemma: edun, gloss: aux. }], es: ["¿qué vas a tomar?", "¿qué tomarás?"] }
+  - { id: s_zurito, eu: "Zurito bat, mesedez.", speaker: ane, tokens: [{ t: Zurito, lemma: zurito, gloss: zurito }, { t: bat, lemma: bat, gloss: un }, { t: mesedez, lemma: mesedez, gloss: "por favor" }], es: ["un zurito, por favor"], note: "Un zurito es un vaso pequeño de cerveza." }
+  - { id: s_kafe_mesedez, eu: "Kafe bat, mesedez.", speaker: ane, tokens: [{ t: Kafe, lemma: kafe, gloss: café }, { t: bat, lemma: bat, gloss: un }, { t: mesedez, lemma: mesedez, gloss: "por favor" }], es: ["un café, por favor"] }
+  - { id: s_hotz, eu: "Gaur hotz egiten du.", tokens: [{ t: Gaur, lemma: gaur, gloss: hoy }, { t: hotz, lemma: hotz, gloss: frío }, { t: egiten, lemma: egin, gloss: hace }, { t: du, lemma: edun, gloss: aux. }], es: ["hoy hace frío"] }
+  - { id: s_mendira_goaz, eu: "Aupa! Bihar mendira goaz?", speaker: mikel, tokens: [{ t: Aupa, lemma: aupa, gloss: "¡hola!" }, { t: Bihar, lemma: bihar, gloss: mañana }, { t: mendira, lemma: mendi, gloss: "al monte", stem: 5 }, { t: goaz, lemma: joan, gloss: vamos }], es: ["¡hola! ¿mañana vamos al monte?"] }
+  - { id: s_goizean, eu: "Bai, goizean goiz.", speaker: ane, tokens: [{ t: Bai, lemma: bai, gloss: sí }, { t: goizean, lemma: goiz, gloss: "por la mañana" }, { t: goiz, lemma: goiz, gloss: temprano }], es: ["sí, temprano por la mañana", "sí, a primera hora"] }
+  - { id: s_egun_on, eu: "Egun on, entzule maiteok.", tokens: [{ t: Egun, lemma: egun, gloss: día }, { t: on, lemma: on, gloss: bueno }, { t: entzule, lemma: entzule, gloss: oyente }, { t: maiteok, lemma: maite, gloss: queridos }], es: ["buenos días, queridos oyentes"] }
+  - { id: s_merkatuan, eu: "Gaur Bilboko merkatuan gaude.", tokens: [{ t: Gaur, lemma: gaur, gloss: hoy }, { t: Bilboko, lemma: Bilbo, gloss: "de Bilbao" }, { t: merkatuan, lemma: merkatu, gloss: "en el mercado", stem: 7 }, { t: gaude, lemma: egon, gloss: estamos }], es: ["hoy estamos en el mercado de bilbao"] }
+  - { id: s_zer_behar, eu: "Zer behar duzu?", speaker: mikel, tokens: [{ t: Zer, lemma: zer, gloss: qué }, { t: behar, lemma: behar, gloss: necesitar }, { t: duzu, lemma: edun, gloss: aux. }], es: ["¿qué necesitas?"] }
+  - { id: s_ogi_bat, eu: "Ogi bat, mesedez.", tokens: [{ t: Ogi, lemma: ogi, gloss: pan }, { t: bat, lemma: bat, gloss: un }, { t: mesedez, lemma: mesedez, gloss: "por favor" }], es: ["un pan, por favor", "una barra de pan, por favor"] }
+  - { id: s_hemen, eu: "Hemen duzu.", speaker: mikel, tokens: [{ t: Hemen, lemma: hemen, gloss: aquí }, { t: duzu, lemma: edun, gloss: "(lo) tienes" }], es: ["aquí tienes"] }
+units:
+  - id: u_a1_01
+    cefr: A1
+    situation: "El bar del pueblo"
+    title: "Lo de siempre"
+    guide:
+      body: "En euskera el verbo suele ir al final y la palabra importante va justo antes del verbo."
+      keySentences: [s_zurito, s_zer_hartu]
+      grammar: [word_order_focus, ergative]
+    notes:
+      - { id: n_zurito, title: "El zurito", body: "Vaso pequeño de cerveza, pensado para ir de bar en bar sin acabar mal." }
+    lessons:
+      - id: l1
+        kind: lesson
+        newWords: [kafe, ogi, gaur]
+        exercises:
+          - { kind: translate, sentence: s_nik_kafea, to: eu, input: bank, extraTiles: [ni, duzu] }
+          - { kind: translate, sentence: s_gaur_mendira, to: es, input: type }
+          - kind: choose_translation
+            sentence: s_nik_kafea
+            to: eu
+            options:
+              - { text: "Nik kafe bat nahi dut.", correct: true }
+              - { text: "Ni kafe bat nahi dut.", why: "Falta la -k del ergativo." }
+              - { text: "Nik kafe bat nahi duzu.", why: "'duzu' es tú, no yo." }
+          - { kind: choose_image, word: kafe, options: [kafe, ogi, etxe] }
+          - { kind: match_pairs, words: [etxe, mendi, kafe, ogi] }
+          - kind: fill_blank
+            sentence: s_etxean
+            blank: 0
+            options:
+              - { text: Etxean, correct: true }
+              - { text: Etxera, why: "-ra es movimiento hacia; 'nago' es estar." }
+              - { text: Etxea, why: "Falta el caso de lugar -n." }
+          - kind: complete_dialogue
+            turns: [s_zer_hartu, s_zurito]
+            blankTurn: 1
+            options:
+              - { text: "Zurito bat, mesedez.", correct: true }
+              - { text: "Etxean nago.", why: "No responde a la pregunta." }
+          - { kind: listen_type, sentence: s_zurito }
+          - kind: listen_choose
+            sentence: s_hotz
+            options:
+              - { text: "Gaur hotz egiten du.", correct: true }
+              - { text: "Gaur hots egiten du.", why: "tz (hotz, frío) suena más cortado que ts (hots)." }
+          - { kind: speak, sentence: s_kafe_mesedez }
+          - { kind: say_image, word: ogi }
+          - kind: read_answer
+            text: { genre: sign, eu: "ITXITA. Astelehenetan atsedena." }
+            question: "¿Cuándo cierra este bar?"
+            options:
+              - { text: "Los lunes", correct: true }
+              - { text: "Los martes", why: "Asteartea es martes; astelehena es lunes." }
+      - { id: l_mastery, kind: mastery, newWords: [], exercises: [{ kind: translate, sentence: s_koadrila, to: eu, input: type }] }
+      - { id: l_check, kind: checkpoint, newWords: [], exercises: [{ kind: translate, sentence: s_etxean, to: eu, input: type }] }
+      - { id: l_review, kind: unit_review, newWords: [], exercises: [{ kind: speak, sentence: s_zurito }] }
+      - { id: l_jump, kind: jump_test, newWords: [], exercises: [{ kind: translate, sentence: s_nik_kafea, to: eu, input: type }] }
+stories:
+  - id: st_mendira
+    cefr: A1
+    cast: [mikel, ane]
+    beats:
+      - { line: s_mendira_goaz }
+      - { line: s_goizean }
+      - ask:
+          kind: choose_translation
+          sentence: s_goizean
+          to: es
+          options:
+            - { text: "Sí, temprano por la mañana.", correct: true }
+            - { text: "No, mañana no.", why: "Bai es sí." }
+episodes:
+  - id: ep_merkatua
+    cefr: A2
+    segments: [s_egun_on, s_merkatuan]
+    questions:
+      - kind: listen_choose
+        sentence: s_merkatuan
+        options:
+          - { text: "Gaur Bilboko merkatuan gaude.", correct: true }
+          - { text: "Gaur Bilboko merkatura goaz.", why: "Dicen que ya están (gaude), no que van." }
+conversations:
+  - id: c_okindegia
+    cefr: A1
+    character: mikel
+    start: n1
+    nodes:
+      - { id: n1, says: s_zer_behar, replies: [{ sentence: s_ogi_bat, next: n2 }, { sentence: s_kafe_mesedez, next: n1, feedback: "Estás en la panadería: pide pan." }] }
+      - { id: n2, says: s_hemen, replies: [] }
+calls:
+  - { id: call_ane_mendia, character: ane, scenario: "Ane te propone una ruta al Aiako Harria el domingo.", maxCefr: A2, goals: ["Quedar a una hora", "Decir qué llevas de comida"], vocabularyFrom: [u_a1_01] }
+scenes:
+  - id: sc_azoka
+    place: "Mercado de un pueblo de Gipuzkoa"
+    background: bg_azoka
+    hotspots: [{ id: h_okina, character: mikel, conversation: c_okindegia }]
+    mission: [{ goal: "Compra pan", doneAt: "c_okindegia#n2" }]
+grammar:
+  - { tag: ergative, cefr: A1, explain: "El sujeto que hace algo a algo lleva -k: nik, zuk, Anek.", exercises: [{ kind: fill_blank, sentence: s_nik_kafea, blank: 0 }] }
+placement:
+  - { cefr: A1, difficulty: 0.1, exercise: { kind: translate, sentence: s_zurito, to: es, input: type } }
+  - { cefr: A2, difficulty: 0.4, exercise: { kind: translate, sentence: s_koadrila, to: eu, input: type } }
+exams:
+  - { id: ex_a2_1, target: A2, exercises: [{ kind: listen_type, sentence: s_merkatuan }] }
