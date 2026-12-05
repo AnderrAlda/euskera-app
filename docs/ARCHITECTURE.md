@@ -9,7 +9,7 @@ estado y la prueba que la respalda. Las pruebas están en `docs/adr/evidencia/`.
 | [0001](adr/0001-stack.md) | Expo (React Native) y TypeScript, monorepo con npm workspaces | provisional, se cierra con el proyecto Expo real |
 | [0002](adr/0002-backend.md) | Supabase en región UE | provisional, se cierra con el proyecto Supabase real |
 | [0003](adr/0003-formato-contenido.md) | Contenido en YAML compilado a paquetes JSON validados con un esquema compartido | aceptado, comprobado |
-| [0004](adr/0004-voz.md) | Audio pregenerado, filtro automático por clip, proveedor de TTS detrás de un adaptador | provisional: filtro comprobado, proveedor pendiente |
+| [0004](adr/0004-voz.md) | Audio pregenerado con StyleTTS2-eu, filtro automático por clip, proveedor detrás de un adaptador | provisional: pasa el filtro, falta la escucha |
 | [0005](adr/0005-estado-offline.md) | Progreso como registro de eventos en el dispositivo y estado derivado puro | aceptado, comprobado |
 
 ## Visión general
@@ -198,7 +198,7 @@ El módulo `ui` es dueño de la accesibilidad, para que ninguna pantalla tenga q
 | Riesgo | Prueba | Resultado |
 |---|---|---|
 | El formato no cubre algún ejercicio o contenido de PRODUCT.md | Esquema, paquete de muestra y script que recorre cada fila de PRODUCT.md (ADR 0003) | 50 de 50 filas cubiertas. 9 de 9 casos del corrector correctos tras corregir un fallo de transposición |
-| El TTS en euskera no se entiende o no suena natural | Fonetizador de Aholab, filtro automático sobre muestras reales y clips defectuosos (ADR 0004) | Fonetización correcta en 30 de 30. El filtro acepta 2 de 2 muestras buenas y rechaza 3 de 3 defectuosas. La síntesis del corpus está preparada en un contenedor aislado. Pendiente de elegir proveedor |
+| El TTS en euskera no se entiende o no suena natural | StyleTTS2-eu sobre un corpus de 30 frases, juzgado con un Whisper ajustado a euskera (ADR 0004) | Antton pasa 28 de 30 y Maider 29 de 30. El filtro rechaza 3 de 3 clips defectuosos. Pendiente de la escucha del responsable |
 | El progreso offline diverge entre dispositivos | Prototipo del registro de eventos con 1000 órdenes aleatorios y duplicados (ADR 0005) | Converge. Encontró saldo negativo con gastos simultáneos sin red. Resuelto con anulación canónica |
 | El reconocimiento de voz en euskera no sirve para ejercicios de habla | Sin probar (ADR 0004) | Pendiente |
 | Expo no cubre audio, grabación, SQLite o widgets con la calidad necesaria | Sin probar (ADR 0001) | Pendiente |

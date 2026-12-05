@@ -80,18 +80,20 @@ La clave solo se lee de la variable de entorno. El script no la escribe en ning�
 
 ### 3. Filtro automático
 
-Necesita `whisper-cli` (`brew install whisper-cpp`), `ffmpeg` y el modelo `ggml-large-v3-turbo.bin`:
+El juez es un Whisper ajustado a euskera, en formato CTranslate2 int8. Cabe en un Mac de 8 GB y tarda unos 6 s por clip. Necesita `ffmpeg` y un entorno con `faster-whisper`:
 
 ```sh
-curl -L -o ggml-large-v3-turbo.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin
-python3 roundtrip.py out/styletts2-antton ggml-large-v3-turbo.bin
-python3 roundtrip.py out/styletts2-maider ggml-large-v3-turbo.bin
-python3 roundtrip.py out/google-eu-ES-Standard-B ggml-large-v3-turbo.bin
+python3 -m venv /tmp/asr && /tmp/asr/bin/pip install faster-whisper
+J=ct2:itzune/faster-whisper-large-v3-turbo-eu-cv22.0-int8@515327f4f03e7d5b36156259a9d6911def6a84ac
+/tmp/asr/bin/python roundtrip.py out/styletts2-antton $J
+/tmp/asr/bin/python roundtrip.py out/styletts2-maider $J
 ```
 
-Cada ejecución imprime una línea por clip y un resumen JSON. Además escribe `roundtrip.json` en la carpeta de los clips. Un clip pasa si cumple todo esto:
+`roundtrip.py` también acepta un archivo ggml de whisper.cpp (Whisper genérico) o `hf:HiTZ/whisper-large-v3-eu`, que necesita unos 6 GB de RAM libres. El Whisper genérico confunde s y z, así que no sirve como juez (ver ADR 0004).
 
-- CER plegada de 0,05 o menos;
+Cada ejecución imprime una línea por clip y un resumen JSON. Además escribe `roundtrip-<modelo>.json` en la carpeta de los clips. Un clip pasa si cumple todo esto:
+
+- CER plegada de 0,05 o menos: sin espacios, b/v unificadas y sin h;
 - sin saturación;
 - sin silencio inicial de más de 0,8 s ni final de más de 1,2 s;
 - volumen RMS por encima de -35 dB;
@@ -99,10 +101,12 @@ Cada ejecución imprime una línea por clip y un resumen JSON. Además escribe `
 
 Las referencias deben estar en forma hablada. `corpus.txt` ya lo está, porque no tiene cifras ni siglas.
 
+Resultado con StyleTTS2-eu: Antton pasa 28 de 30 y Maider 29 de 30.
+
 ### 4. Escucha a ciegas para elegir proveedor
 
 ```sh
-python3 blind.py out/styletts2-antton out/styletts2-maider out/google-eu-ES-Standard-B
+python3 blind.py out/styletts2-antton out/styletts2-maider
 ```
 
 El script copia las mismas 10 frases de cada opción a `escucha/` con una letra anónima. La correspondencia entre letra y opción queda en `escucha_clave.json`, que no se abre hasta decidir.
