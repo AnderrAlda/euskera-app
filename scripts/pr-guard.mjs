@@ -9,10 +9,9 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 
-const STAMP = ".verify/ios.json"; // lo escribe scripts/verify-ios.sh solo si el simulador pasa
-
 const gh = (args) => JSON.parse(execFileSync("gh", args, { encoding: "utf8" }));
 const git = (args) => execFileSync("git", args, { encoding: "utf8" }).trim();
+const STAMP = `${git(["rev-parse", "--show-toplevel"])}/.verify/ios.json`; // lo escribe scripts/verify-ios.sh si el simulador pasa
 
 function prsOfBranch(branch) {
   return gh(["pr", "list", "--head", branch, "--state", "all", "--json", "number,state,url"]);
