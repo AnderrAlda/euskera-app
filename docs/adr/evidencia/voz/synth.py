@@ -17,7 +17,7 @@ def to_model_input(raw: str) -> str:
 
 ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); a = ap.parse_args()
 raw = json.load(open("phonemes_raw.json", encoding="utf-8"))
-synth = Synthesizer(config="Models/eu/config.yml", checkpoint="Models/eu/epoch_2nd_00030.pth", default_ref="ref/antton.wav")
+synth = Synthesizer(config="Models/eu/config.yml", checkpoint="Models/eu/epoch_2nd_00030.pth", ref="ref/antton.wav")
 synth._phonemize = lambda text: to_model_input(raw[text])  # fonemas precalculados: sin red ni binario externo
 for voice in ("antton", "maider"):
     os.makedirs(f"{a.out}/styletts2-{voice}", exist_ok=True)
