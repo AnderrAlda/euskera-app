@@ -27,6 +27,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+node scripts/check-lockfile.mjs
 npm run --silent typecheck
 npm test --silent
 

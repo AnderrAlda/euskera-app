@@ -5,6 +5,7 @@ set -eu
 ROOT=$(git rev-parse --show-toplevel); cd "$ROOT"
 OUT="$ROOT/.verify/web/$(date +%Y%m%d-%H%M%S)"; DIST="$ROOT/.verify/web-dist"
 mkdir -p "$OUT"
+node scripts/check-lockfile.mjs
 npm run --silent typecheck
 npm test --silent
 rm -rf "$DIST"

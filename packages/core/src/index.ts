@@ -1,1 +1,1 @@
-export { grade, type Verdict } from "./grade";
+export { accepted, expand, grade, norm, type Verdict } from "./grade";
