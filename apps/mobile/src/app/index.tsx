@@ -1,10 +1,18 @@
 // Pantalla de prueba de la verificación: elegir una opción y comprobarla con @euskera/core.
 // La recorren e2e/smoke.yaml (simulador de iOS) y e2e/web/smoke.spec.ts (Expo web).
 import { grade, type Verdict } from "@euskera/core";
+import { Sentence } from "@euskera/schema";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 const OPTIONS = ["Agur", "Kaixo", "Eskerrik asko"] as const;
+
+const KAIXO = Sentence.parse({
+  id: "s_kaixo",
+  eu: "Kaixo",
+  tokens: [{ t: "Kaixo", lemma: "kaixo", gloss: "hola" }],
+  es: ["hola"],
+});
 
 export default function Proba() {
   const [choice, setChoice] = useState<string | null>(null);
@@ -32,7 +40,7 @@ export default function Proba() {
         accessibilityRole="button"
         accessibilityState={{ disabled: choice === null }}
         disabled={choice === null}
-        onPress={() => choice && setVerdict(grade(choice, ["Kaixo"]))}
+        onPress={() => choice && setVerdict(grade(KAIXO, "eu", choice))}
         style={[styles.check, choice === null && styles.disabled]}
       >
         <Text style={styles.checkText}>Egiaztatu</Text>
