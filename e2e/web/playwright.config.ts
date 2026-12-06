@@ -7,7 +7,7 @@ export default defineConfig({
   reporter: "line",
   use: { baseURL: `http://127.0.0.1:${port}`, ...devices["iPhone 15"], browserName: "chromium" },
   webServer: {
-    command: `python3 -m http.server ${port} --bind 127.0.0.1 --directory ${process.env.DIST}`,
+    command: `node serve.mjs ${port}`,
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: false,
     stdout: "ignore",
