@@ -1,6 +1,4 @@
-// Registro de progreso del ADR 0005: eventos con id único y día local, que solo crece.
-
-// "YYYY-MM-DD" en la zona local del dispositivo donde ocurrió el evento.
+/** "YYYY-MM-DD" en la zona local del dispositivo donde ocurrió el evento. */
 export type LocalDay = string & { readonly __brand: "LocalDay" };
 export type EventId = string & { readonly __brand: "EventId" };
 
@@ -15,6 +13,5 @@ export function parseLocalDay(s: string): LocalDay {
   return s as LocalDay;
 }
 
-// Aritmética en UTC sobre los componentes de la fecha: no depende de la zona del host ni del horario de verano.
 export const addDays = (day: LocalDay, n: number) =>
   new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10) as LocalDay;

@@ -20,14 +20,13 @@ function mulberry32(seed: number) {
   };
 }
 
-// Escenario del ADR 0005: móvil, tablet y dos días en el monte sin red subidos el 5 de diciembre.
 const phone = [lesson("a", "2026-12-01"), lesson("b", "2026-12-02")];
 const mountain = [lesson("c", "2026-12-03"), lesson("d", "2026-12-04")];
 const tablet = [lesson("b", "2026-12-02"), lesson("e", "2026-12-05")];
 const dec5 = day("2026-12-05");
 
 describe("derive", () => {
-  it("da el mismo estado en 1000 órdenes aleatorios con duplicados", () => {
+  it("da el mismo estado en 1000 órdenes aleatorios con duplicados (móvil, tablet y monte sin red del ADR 0005)", () => {
     const all = [...phone, ...mountain, ...tablet];
     const random = mulberry32(2026);
     for (let i = 0; i < 1000; i++) {
