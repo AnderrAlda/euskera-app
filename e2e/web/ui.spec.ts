@@ -44,11 +44,13 @@ test("con movimiento reducido la barra llega al final sin esperar", async ({ bro
   const barra = page.getByRole("progressbar");
   await page.getByTestId("avanzar").click();
   await expect(barra).toHaveAttribute("aria-valuenow", "50");
-  const { fill, track } = await page.evaluate(() => {
-    const f = document.querySelector('[data-testid="progress-fill"]')!.getBoundingClientRect().width;
-    const t = document.querySelector('[role="progressbar"]')!.getBoundingClientRect().width;
-    return { fill: f, track: t };
-  });
-  expect(fill / track).toBeCloseTo(0.5, 1);
+  const proporcion = () =>
+    page.evaluate(() => {
+      const f = document.querySelector('[data-testid="progress-fill"]')!.getBoundingClientRect().width;
+      const t = document.querySelector('[role="progressbar"]')!.getBoundingClientRect().width;
+      return f / t;
+    });
+  // La animación normal dura 300 ms: a los 150 ms estaría lejos de 0.5.
+  await expect.poll(proporcion, { timeout: 150, intervals: [16] }).toBeCloseTo(0.5, 1);
   await context.close();
 });

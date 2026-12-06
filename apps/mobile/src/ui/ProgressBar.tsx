@@ -13,7 +13,8 @@ export function ProgressBar({ value, accessibilityLabel }: Props) {
   const [anim] = useState(() => new Animated.Value(clamped));
 
   useEffect(() => {
-    Animated.timing(anim, { toValue: clamped, duration: reduced ? 0 : 300, useNativeDriver: false }).start();
+    if (reduced) anim.setValue(clamped);
+    else Animated.timing(anim, { toValue: clamped, duration: 300, useNativeDriver: false }).start();
   }, [anim, clamped, reduced]);
 
   const width = anim.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] });
