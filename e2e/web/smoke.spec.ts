@@ -1,4 +1,4 @@
-// Mismo recorrido que e2e/smoke.yaml, sobre la exportación web. Para iterar rápido; no sustituye a verify en iOS.
+// Mismo recorrido que e2e/smoke.yaml, sobre la exportación web. Es la verificación de las máquinas sin simulador de iOS.
 import { expect, test } from "@playwright/test";
 
 test("elegir y comprobar una respuesta", async ({ page }, info) => {

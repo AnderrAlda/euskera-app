@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Bloquea pushes y ediciones sobre PRs que ya no están abiertos, y "listo para revisar" sin verify en iOS.
+// Bloquea pushes y ediciones sobre PRs que ya no están abiertos, y "listo para revisar" sin verificar HEAD.
+// En macOS el sello es el de npm run verify (simulador de iOS). En una máquina sin simulador, como el servidor
+// Linux, es el de npm run verify:fast (Expo web), y el PR tiene que decir que se verificó en web.
 //
 //   node scripts/pr-guard.mjs pre-push      hook de git: lee las refs que se empujan por stdin
 //   node scripts/pr-guard.mjs claude-hook   hook PreToolUse de Claude Code: lee la llamada a Bash por stdin
@@ -11,7 +13,8 @@ import { existsSync, readFileSync } from "node:fs";
 
 const gh = (args) => JSON.parse(execFileSync("gh", args, { encoding: "utf8" }));
 const git = (args) => execFileSync("git", args, { encoding: "utf8" }).trim();
-const STAMP = `${git(["rev-parse", "--show-toplevel"])}/.verify/ios.json`; // lo escribe scripts/verify-ios.sh si el simulador pasa
+const [STAMP_NAME, VERIFY_CMD] = process.platform === "darwin" ? ["ios.json", "npm run verify"] : ["web.json", "npm run verify:fast"];
+const STAMP = `${git(["rev-parse", "--show-toplevel"])}/.verify/${STAMP_NAME}`; // lo escribe el script de verify si pasa
 
 function prsOfBranch(branch) {
   return gh(["pr", "list", "--head", branch, "--state", "all", "--json", "number,state,url"]);
@@ -26,11 +29,11 @@ Crea una rama nueva desde main actualizado y abre un PR nuevo:
 }
 
 function verifiedHead() {
-  if (!existsSync(STAMP)) return `No hay ${STAMP}: ejecuta npm run verify (simulador de iOS) antes de marcar el PR como listo.`;
+  if (!existsSync(STAMP)) return `No hay ${STAMP}: ejecuta ${VERIFY_CMD} antes de marcar el PR como listo.`;
   const { sha } = JSON.parse(readFileSync(STAMP, "utf8"));
   const head = git(["rev-parse", "HEAD"]);
-  if (sha !== head) return `${STAMP} es de ${sha.slice(0, 7)}, pero HEAD es ${head.slice(0, 7)}: vuelve a ejecutar npm run verify.`;
-  if (git(["status", "--porcelain", "--untracked-files=no"]) !== "") return "Hay cambios sin commit: haz commit y vuelve a ejecutar npm run verify.";
+  if (sha !== head) return `${STAMP} es de ${sha.slice(0, 7)}, pero HEAD es ${head.slice(0, 7)}: vuelve a ejecutar ${VERIFY_CMD}.`;
+  if (git(["status", "--porcelain", "--untracked-files=no"]) !== "") return `Hay cambios sin commit: haz commit y vuelve a ejecutar ${VERIFY_CMD}.`;
   return null;
 }
 

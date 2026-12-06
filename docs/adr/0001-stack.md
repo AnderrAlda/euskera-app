@@ -22,8 +22,8 @@ El Mac de desarrollo tiene 8 GB de RAM. Un simulador de iOS, Metro y un emulador
 - **Builds de tienda:** EAS Build y EAS Submit.
 - **Pruebas:**
   - Vitest para `packages/*`.
-  - `npm run verify:fast`: exportación web estática y Playwright, con capturas. Sirve para iterar y no cuenta como verificación de un PR.
-  - `npm run verify`: compilación Release en el simulador de iOS y flujos de Maestro (`e2e/*.yaml`), con capturas y vídeo. Es la única verificación que marca un PR como listo: `scripts/pr-guard.mjs` exige su sello en el commit del PR. Los PRs que tocan audio, voz, notificaciones, compras, gestos o teclado solo se pueden verificar así, porque la web no tiene esas APIs.
+  - `npm run verify:fast`: exportación web estática y Playwright, con capturas. En macOS sirve para iterar. En una máquina sin simulador de iOS, como el servidor Linux de los turnos autónomos, es la verificación que marca un PR como listo, y el PR lo dice.
+  - `npm run verify`: compilación Release en el simulador de iOS y flujos de Maestro (`e2e/*.yaml`), con capturas y vídeo. En macOS es la verificación que marca un PR como listo: `scripts/pr-guard.mjs` exige su sello en el commit del PR. Los PRs que tocan audio, voz, notificaciones, compras, gestos o teclado solo quedan verificados así o en el iPhone, porque la web no tiene esas APIs. Si se fusionan verificados solo en web, el PR lo dice y el operador los comprueba después en el iPhone.
   - Android: la CI compila la app en Release en cada PR, pero no la ejecuta. La verificación en Android llega en la fase de lanzamiento (`docs/ROADMAP.md`).
 
 ## Qué cambió respecto a la versión provisional
