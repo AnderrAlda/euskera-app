@@ -288,11 +288,11 @@ Dos issues anteriores al roadmap siguen abiertas y las cierran entradas de aquí
 - Se ve: dos gastos sin red en dos dispositivos dejan el saldo en cero o más, nunca en negativo.
 - Verificación: unit de cada regla y el caso del saldo negativo del prototipo del ADR 0005.
 
-### P34 · feat(rewards): racha, hitos, calendario y club de racha larga
+### P34 · feat(rewards): meta diaria de XP, racha, hitos, calendario y club de racha larga
 - Depende de: P15, P33
 - Toca: `apps/mobile/src/rewards/`
-- Cambio: el contador de racha, las celebraciones de 7, 30, 100 y 365 días, el calendario mensual, el protector, la recuperación de una racha perdida y las ventajas del club de racha larga. Los textos no culpabilizan.
-- Se ve: la celebración de 7 días y el calendario con los días practicados.
+- Cambio: la meta diaria de XP sale de los minutos elegidos en P21, se ve en el camino con su progreso del día y se puede cambiar en los ajustes. La racha cuenta los días que cumplen la meta. Llegan también el contador de racha, las celebraciones de 7, 30, 100 y 365 días, el calendario mensual, el protector, la recuperación de una racha perdida y las ventajas del club de racha larga. Los textos no culpabilizan.
+- Se ve: la barra de la meta del día, la celebración de 7 días y el calendario con los días practicados.
 - Verificación: en vivo, con un registro de eventos sembrado de 7 días seguidos.
 
 ### P35 · feat(rewards): vidas, moneda y tienda
@@ -531,7 +531,7 @@ Dos issues anteriores al roadmap siguen abiertas y las cierran entradas de aquí
 - Depende de: P43
 - Toca: `apps/mobile/src/premium/`, `supabase/functions/`
 - Operador: RevenueCat necesita una cuenta y productos creados en App Store Connect y en Google Play Console. ¿Qué precios y qué duración de prueba?
-- Cambio: RevenueCat gestiona las compras y avisa a Supabase por webhook. La app guarda el derecho premium en caché para usarlo sin red. La explicación de errores sigue gratis. La cancelación se explica sin trucos.
+- Cambio: dos planes, premium y premium con IA. El plan con IA añade la conversación guiada hablada y la llamada con un personaje (P57 y P60). RevenueCat gestiona las compras y avisa a Supabase por webhook. La app guarda el derecho premium en caché para usarlo sin red. La explicación de errores sigue gratis. La cancelación se explica sin trucos.
 - Se ve: el paywall y la compra en el entorno de pruebas de la tienda.
 - Verificación: unit del webhook con eventos de ejemplo de RevenueCat. La compra en el entorno de pruebas la hace el operador.
 

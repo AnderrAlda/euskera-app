@@ -120,7 +120,8 @@ const ghPages = (path) => gh('api', '--paginate', '--jq', '.[]', path).split('\n
 
 // REST y no `gh issue list`, que puede no ver una issue recién creada y hacer que una segunda ejecución la duplique.
 function readIssues() {
-  const issues = ghPages(`repos/{owner}/{repo}/issues?state=all&labels=${LABEL}&per_page=100`)
+  // Sin filtrar por etiqueta: si alguien quita `roadmap` a mano, la marca sigue emparejando la issue.
+  const issues = ghPages('repos/{owner}/{repo}/issues?state=all&per_page=100')
     .filter((is) => !is.pull_request)
     .map((is) => ({
       number: is.number,
