@@ -102,13 +102,13 @@ test('updatePatch no devuelve necesita-operador que el operador quitó', () => {
   assert.equal(edited.title, p04.title);
 });
 
-test('--apply no duplica una issue que el listado aún no muestra', () => {
+function fakeGh(byNumber) {
   const dir = mkdtempSync(join(tmpdir(), 'roadmap-gh-'));
   const file = join(dir, 'roadmap.md');
   writeFileSync(file, doc(item('P01', 'base'), item('P02', 'P01')));
   const issue = (number, id) => ({ number, title: `Titulo ${id}`, state: 'open', labels: [{ name: 'roadmap' }], milestone: { number: 1 }, body: `<!-- roadmap:${id} -->` });
-  // El listado solo trae #1. #2 ya existe pero solo se ve pidiéndola por número.
-  const state = { listed: [issue(1, 'P01')], byNumber: { 2: issue(2, 'P02') } };
+  // El listado solo trae #1. Lo que haya en byNumber solo se ve pidiéndolo por número.
+  const state = { listed: [issue(1, 'P01')], byNumber: Object.fromEntries(Object.entries(byNumber).map(([n, v]) => [n, v === 502 ? 502 : issue(Number(n), v)])) };
   writeFileSync(
     join(dir, 'gh'),
     `#!/usr/bin/env node
@@ -119,13 +119,27 @@ if (a.includes('-X')) { process.stdout.write('{}'); process.exit(0); }
 if (path.includes('/labels')) console.log(JSON.stringify({ name: 'roadmap' }), '\\n', JSON.stringify({ name: 'necesita-operador' }));
 else if (path.includes('/milestones')) console.log(JSON.stringify({ title: 'Fase 1 · Base', number: 1 }));
 else if (path.includes('/issues?')) s.listed.forEach((i) => console.log(JSON.stringify(i)));
-else { const i = s.byNumber[path.split('/').pop()]; if (!i) process.exit(1); console.log(JSON.stringify(i)); }
+else {
+  const i = s.byNumber[path.split('/').pop()];
+  if (!i) { console.error('gh: Not Found (HTTP 404)'); process.exit(1); }
+  if (i === 502) { console.error('gh: Bad Gateway (HTTP 502)'); process.exit(1); }
+  console.log(JSON.stringify(i));
+}
 `,
   );
   chmodSync(join(dir, 'gh'), 0o755);
-  const out = execFileSync('node', [new URL('./roadmap-issues.mjs', import.meta.url).pathname, '--apply'], {
-    encoding: 'utf8',
-    env: { ...process.env, ROADMAP_FILE: file, PATH: `${dir}:${process.env.PATH}` },
-  });
-  assert.doesNotMatch(out, /crear/);
+  return () =>
+    execFileSync('node', [new URL('./roadmap-issues.mjs', import.meta.url).pathname, '--apply'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, ROADMAP_FILE: file, PATH: `${dir}:${process.env.PATH}` },
+    });
+}
+
+test('--apply no duplica una issue que el listado aún no muestra', () => {
+  assert.doesNotMatch(fakeGh({ 2: 'P02' })(), /crear/);
+});
+
+test('--apply para si la lectura por número falla con algo que no es 404', () => {
+  assert.throws(fakeGh({ 2: 502 }), /HTTP 502/);
 });

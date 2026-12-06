@@ -119,12 +119,14 @@ const ghWrite = (method, path, payload) =>
 const ghPages = (path) => gh('api', '--paginate', '--jq', '.[]', path).split('\n').filter(Boolean).map((l) => JSON.parse(l));
 
 // REST y no `gh issue list`, que puede no ver una issue recién creada y hacer que una segunda ejecución la duplique.
+// Solo un 404 significa que la issue no existe. Cualquier otro error para la ejecución en vez de crear un duplicado.
 const ghIssue = (n) => {
   try {
-    const out = execFileSync('gh', ['api', `repos/{owner}/{repo}/issues/${n}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const out = execFileSync('gh', ['api', `repos/{owner}/{repo}/issues/${n}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     return JSON.parse(out);
-  } catch {
-    return null;
+  } catch (err) {
+    if (String(err.stderr).includes('HTTP 404')) return null;
+    throw err;
   }
 };
 
