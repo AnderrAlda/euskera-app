@@ -9,6 +9,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@euskera/schema": "*"
+  },
   "devDependencies": {
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
