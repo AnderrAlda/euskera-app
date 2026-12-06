@@ -1,7 +1,7 @@
 // Mismo recorrido que e2e/smoke.yaml, sobre la exportación web. Es la verificación de las máquinas sin simulador de iOS.
 import { expect, test } from "@playwright/test";
 
-test("elegir y comprobar una respuesta", async ({ page }, info) => {
+test("elegir y comprobar una respuesta", async ({ page }) => {
   const shot = (name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png` });
   await page.goto("/");
   await expect(page.getByText("Nola esaten da «hola» euskaraz?")).toBeVisible();
