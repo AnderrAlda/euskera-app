@@ -18,8 +18,11 @@ const units = () => readdirSync(join(ROOT, "content"), { recursive: true, encodi
 
 async function runBuild(path: string, fix: boolean) {
   const r = await build(path, { fix, audio: process.env.PIPELINE_AUDIO !== "0" });
-  writeFileSync(join(dirname(path), "report.md"), markdown(r));
-  console.log(`${r.ok ? "OK" : "FALLA"} ${r.unit}: ${r.approved.words} palabras, ${r.approved.sentences} frases; informe en ${join(dirname(path), "report.md")}`);
+  // El informe de build se versiona junto a la unidad. El de verify va a .verify/: verify no cambia content/.
+  const dir = fix ? dirname(path) : join(ROOT, ".verify/content", r.unit);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "report.md"), markdown(r));
+  console.log(`${r.ok ? "OK" : "FALLA"} ${r.unit}: ${r.approved.words} palabras, ${r.approved.sentences} frases; informe en ${join(dir, "report.md")}`);
   return r.ok;
 }
 
