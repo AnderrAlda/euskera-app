@@ -19,21 +19,51 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
-  # Android no se verifica en local (solo iOS). Este job comprueba en cada PR que la app de Android compila,
-  # con el JS empaquetado en Release. La verificación funcional en Android llega en la fase de lanzamiento.
+  # Decide si el PR toca algo que cambie la app nativa de Android.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      native: ${{ steps.filter.outputs.native }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            native:
+              - 'package.json'
+              - 'package-lock.json'
+              - 'apps/mobile/package.json'
+              - 'apps/mobile/app.json'
+              - 'apps/mobile/app.config.*'
+              - 'apps/mobile/plugins/**'
+              - 'apps/mobile/assets/**'
+              - 'patches/**'
+              - '.github/workflows/ci.yml'
+
+  # Android no se verifica en local (solo iOS). Este job comprueba que la app de Android compila,
+  # con el JS empaquetado en Release. Solo corre en main y en los PR que tocan dependencias o config nativa:
+  # un cambio de TypeScript o de docs no puede romper la compilación de Gradle (el JS ya lo cubren
+  # typecheck y tests en `core`). Compila una sola ABI y guarda ~/.gradle en caché para bajar de ~24 min.
+  # La verificación funcional en Android llega en la fase de lanzamiento.
   android-build:
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.native == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: 17 }  # sin caché de gradle: android/ no existe hasta prebuild
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4  # caché de ~/.gradle (dependencias y build cache), aunque android/ salga de prebuild
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
       - run: npm ci
       - run: npx expo prebuild --platform android
         working-directory: apps/mobile
         env: { CI: 1 }
-      - run: ./gradlew assembleRelease --no-daemon
+      - run: ./gradlew assembleRelease --build-cache -PreactNativeArchitectures=arm64-v8a
         working-directory: apps/mobile/android
       - uses: actions/upload-artifact@v4
         with:
