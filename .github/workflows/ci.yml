@@ -18,6 +18,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: node scripts/roadmap-issues.mjs --check
 
   # Android no se verifica en local (solo iOS). Este job comprueba en cada PR que la app de Android compila,
   # con el JS empaquetado en Release. La verificación funcional en Android llega en la fase de lanzamiento.
