@@ -105,6 +105,17 @@ describe("grade", () => {
   it("trata como errata un fallo en castellano sin información de token", () => {
     expect(grade(gaurMendira, "es", "hoy boy al monte")).toEqual({ kind: "typo", expected: "voy", got: "boy" });
   });
+  it("trata una respuesta incorrecta prevista como error aunque quede a distancia de errata", () => {
+    const conA = Sentence.parse({
+      ...gaurMendira,
+      explanations: [{ wrong: "hoy voy a monte", why: "En castellano 'a' + 'el' se contrae: al monte." }],
+    });
+    expect(grade(conA, "es", "Hoy voy a monte")).toEqual({
+      kind: "wrong",
+      why: "En castellano 'a' + 'el' se contrae: al monte.",
+      best: "hoy voy al monte",
+    });
+  });
   it("acepta cualquier orden de varios trozos", () => {
     expect(grade(koadrila, "eu", "koadrilarekin afaltzen dut ostiraletan")).toEqual({ kind: "correct" });
   });

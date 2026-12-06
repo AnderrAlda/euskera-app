@@ -43,6 +43,10 @@ export function grade(sentence: Sentence, to: "eu" | "es", answer: string): Verd
   const got = normalize(answer);
   const accepted = to === "eu" ? [sentence.eu, ...sentence.euAccepted].flatMap(expand) : sentence.es.flatMap(expand);
   if (accepted.includes(got)) return { kind: "correct" };
+  const best = to === "eu" ? sentence.eu : expand(sentence.es[0])[0];
+  // Una respuesta incorrecta prevista por el autor es un error aunque quede a distancia de errata.
+  const why = sentence.explanations.find((e) => expand(e.wrong).includes(got))?.why;
+  if (why) return { kind: "wrong", why, best };
 
   const tokenByForm = new Map(sentence.tokens.map((t) => [normalize(t.t), t]));
   const gotWords = got.split(" ");
@@ -60,6 +64,5 @@ export function grade(sentence: Sentence, to: "eu" | "es", answer: string): Verd
     return { kind: "typo", expected: want, got: have };
   }
 
-  const why = sentence.explanations.find((e) => expand(e.wrong).includes(got))?.why;
-  return { kind: "wrong", why, best: to === "eu" ? sentence.eu : expand(sentence.es[0])[0] };
+  return { kind: "wrong", best };
 }
