@@ -1,6 +1,6 @@
 // Pantalla de muestra del sistema de diseño: usa cada componente y cada rol de color.
 import { useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { nombres } from "../ui/nombres";
@@ -25,11 +25,11 @@ export default function Muestra() {
       <Text eu variant="label">Eskerrik asko!</Text>
 
       <Text variant="heading">Tarjetas</Text>
-      <Card selected={elegida === "kaixo"} onPress={() => setElegida("kaixo")} testID="tarjeta-kaixo" accessibilityLabel="Kaixo">
+      <Card selected={elegida === "kaixo"} onPress={() => setElegida("kaixo")} testID="tarjeta-kaixo">
         <Text eu>Kaixo</Text>
         <Text variant="caption" color="textMuted">hola</Text>
       </Card>
-      <Card selected={elegida === "agur"} onPress={() => setElegida("agur")} testID="tarjeta-agur" accessibilityLabel="Agur">
+      <Card selected={elegida === "agur"} onPress={() => setElegida("agur")} testID="tarjeta-agur">
         <Text eu>Agur</Text>
         <Text variant="caption" color="textMuted">adiós</Text>
       </Card>
@@ -58,11 +58,10 @@ export default function Muestra() {
           <Text key={n}>{n}</Text>
         ))}
       </Card>
-      <View style={{ height: space.xl }} />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: space.xl, gap: space.md },
+  content: { padding: space.xl, paddingBottom: space.xxl * 2, gap: space.md },
 });

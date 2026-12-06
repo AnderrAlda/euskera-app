@@ -4,7 +4,7 @@ export const nombres = {
   racha: "Racha",
   protectorDeRacha: "Protector de racha",
   vidas: "Vidas",
-  moneda: "Txanpon",
-  cofre: "Kutxa",
+  moneda: "Monedas",
+  cofre: "Cofre",
   liga: "Liga",
 } as const;

@@ -31,7 +31,6 @@ export default function Proba() {
         <Card
           key={o}
           testID={`option-${o}`}
-          accessibilityLabel={o}
           selected={choice === o}
           onPress={() => { setChoice(o); setVerdict(null); }}
         >

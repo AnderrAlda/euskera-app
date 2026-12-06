@@ -9,6 +9,7 @@ test("muestra en claro, en oscuro y con letra grande", async ({ page }) => {
   await shot(page, "ui-01-claro");
 
   await expect(page.locator('[lang="eu"]').first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Jarraitu" }).locator('[lang="eu"]')).toHaveText("Jarraitu");
   await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "25");
   await page.getByTestId("avanzar").click();
   await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "50");

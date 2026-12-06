@@ -15,7 +15,7 @@ export type ColorToken =
 
 export type Palette = Record<ColorToken, string>;
 
-// Paleta provisional (P10 la sustituye). Azul "itsaso", éxito verdeazulado, nada de verde vivo.
+// Paleta provisional (P11 la sustituye). Azul "itsaso", éxito verdeazulado, nada de verde vivo.
 export const colors: Record<Scheme, Palette> = {
   light: {
     bg: "#faf6ef",

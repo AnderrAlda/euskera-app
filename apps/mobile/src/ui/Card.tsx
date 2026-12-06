@@ -8,15 +8,15 @@ type Props = {
   onPress?: () => void;
   selected?: boolean;
   testID?: string;
-  accessibilityLabel?: string;
 };
 
-export function Card({ children, onPress, selected = false, testID, accessibilityLabel }: Props) {
+export function Card({ children, onPress, selected = false, testID }: Props) {
   const { colors } = useTheme();
   const base = {
     backgroundColor: colors.surface,
     borderColor: selected ? colors.primary : colors.border,
     borderWidth: selected ? 3 : 2,
+    padding: selected ? space.lg - 1 : space.lg,
   };
   if (!onPress) {
     return (
@@ -29,7 +29,6 @@ export function Card({ children, onPress, selected = false, testID, accessibilit
     <Pressable
       testID={testID}
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected }}
       onPress={onPress}
       style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => [
@@ -45,5 +44,5 @@ export function Card({ children, onPress, selected = false, testID, accessibilit
 }
 
 const styles = StyleSheet.create({
-  card: { minHeight: 48, borderRadius: radius.md, padding: space.lg },
+  card: { minHeight: 48, borderRadius: radius.md },
 });
