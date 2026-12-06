@@ -289,7 +289,7 @@ Dos issues anteriores al roadmap siguen abiertas y las cierran entradas de aquí
 - Verificación: unit de cada regla y el caso del saldo negativo del prototipo del ADR 0005.
 
 ### P34 · feat(rewards): meta diaria de XP, racha, hitos, calendario y club de racha larga
-- Depende de: P15, P33
+- Depende de: P15, P20, P21, P33
 - Toca: `apps/mobile/src/rewards/`
 - Cambio: la meta diaria de XP sale de los minutos elegidos en P21, se ve en el camino con su progreso del día y se puede cambiar en los ajustes. La racha cuenta los días que cumplen la meta. Llegan también el contador de racha, las celebraciones de 7, 30, 100 y 365 días, el calendario mensual, el protector, la recuperación de una racha perdida y las ventajas del club de racha larga. Los textos no culpabilizan.
 - Se ve: la barra de la meta del día, la celebración de 7 días y el calendario con los días practicados.
