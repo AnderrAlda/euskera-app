@@ -29,8 +29,8 @@ export function Card({ children, onPress, selected = false, eu, testID }: Props)
   return (
     <Pressable
       testID={testID}
-      accessibilityRole="radio"
-      accessibilityState={{ checked: selected }}
+      role="radio"
+      aria-checked={selected}
       accessibilityLanguage={eu ? "eu" : undefined}
       onPress={onPress}
       style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => [

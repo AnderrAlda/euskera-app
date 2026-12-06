@@ -20,7 +20,7 @@ export function Button({ label, onPress, variant = "primary", disabled = false, 
       testID={testID}
       accessibilityRole="button"
       accessibilityLanguage={eu ? "eu" : undefined}
-      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => [

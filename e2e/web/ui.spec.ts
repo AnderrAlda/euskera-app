@@ -10,6 +10,7 @@ test("muestra en claro, en oscuro y con letra grande", async ({ page }) => {
   await page.getByTestId("tarjeta-agur").click();
   await expect(page.getByTestId("tarjeta-agur")).toHaveAttribute("aria-checked", "true");
   await expect(page.getByTestId("tarjeta-kaixo")).toHaveAttribute("aria-checked", "false");
+  await expect(page.getByRole("button", { name: "No disponible" })).toBeDisabled();
   await shot(page, "ui-01-claro");
   await page.getByText("Mecánicas").scrollIntoViewIfNeeded();
   await shot(page, "ui-01b-claro-final");
