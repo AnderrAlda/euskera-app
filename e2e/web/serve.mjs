@@ -4,10 +4,17 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 
 const [dist, port] = [process.env.DIST, Number(process.argv[2])];
+if (!dist) throw new Error("falta DIST");
 const tipos = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".ico": "image/x-icon", ".png": "image/png", ".ttf": "font/ttf" };
 
 createServer(async (req, res) => {
-  const ruta = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
+  let ruta;
+  try {
+    ruta = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
+  } catch {
+    res.writeHead(400).end();
+    return;
+  }
   const candidatos = ruta.endsWith("/") ? [join(ruta, "index.html")] : extname(ruta) ? [ruta] : [`${ruta}.html`, join(ruta, "index.html")];
   for (const c of candidatos) {
     try {

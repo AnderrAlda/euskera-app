@@ -25,11 +25,11 @@ export default function Muestra() {
       <Text eu variant="label">Eskerrik asko!</Text>
 
       <Text variant="heading">Tarjetas</Text>
-      <Card selected={elegida === "kaixo"} onPress={() => setElegida("kaixo")} testID="tarjeta-kaixo">
+      <Card selected={elegida === "kaixo"} onPress={() => setElegida("kaixo")} eu testID="tarjeta-kaixo">
         <Text eu>Kaixo</Text>
         <Text variant="caption" color="textMuted">hola</Text>
       </Card>
-      <Card selected={elegida === "agur"} onPress={() => setElegida("agur")} testID="tarjeta-agur">
+      <Card selected={elegida === "agur"} onPress={() => setElegida("agur")} eu testID="tarjeta-agur">
         <Text eu>Agur</Text>
         <Text variant="caption" color="textMuted">adiós</Text>
       </Card>

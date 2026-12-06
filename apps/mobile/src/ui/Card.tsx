@@ -7,10 +7,11 @@ type Props = {
   children: ReactNode;
   onPress?: () => void;
   selected?: boolean;
+  eu?: boolean;
   testID?: string;
 };
 
-export function Card({ children, onPress, selected = false, testID }: Props) {
+export function Card({ children, onPress, selected = false, eu, testID }: Props) {
   const { colors } = useTheme();
   const base = {
     backgroundColor: colors.surface,
@@ -28,8 +29,9 @@ export function Card({ children, onPress, selected = false, testID }: Props) {
   return (
     <Pressable
       testID={testID}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
+      accessibilityRole="radio"
+      accessibilityState={{ checked: selected }}
+      accessibilityLanguage={eu ? "eu" : undefined}
       onPress={onPress}
       style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => [
         styles.card,

@@ -19,6 +19,7 @@ export function Button({ label, onPress, variant = "primary", disabled = false, 
     <Pressable
       testID={testID}
       accessibilityRole="button"
+      accessibilityLanguage={eu ? "eu" : undefined}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}

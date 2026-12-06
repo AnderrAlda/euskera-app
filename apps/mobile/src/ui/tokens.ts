@@ -55,7 +55,7 @@ export const contrastPairs: readonly { fg: ColorToken; bg: ColorToken; min: 4.5 
   { fg: "success", bg: "surface", min: 4.5 },
   { fg: "danger", bg: "bg", min: 4.5 },
   { fg: "danger", bg: "surface", min: 4.5 },
-  { fg: "primary", bg: "bg", min: 3 },
+  { fg: "primary", bg: "bg", min: 4.5 },
   { fg: "primary", bg: "surface", min: 3 },
   { fg: "border", bg: "bg", min: 3 },
   { fg: "border", bg: "surface", min: 3 },

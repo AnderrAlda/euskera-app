@@ -4,9 +4,15 @@ import { expect, test, type Page } from "@playwright/test";
 const shot = (page: Page, name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png`, fullPage: true });
 
 test("muestra en claro, en oscuro y con letra grande", async ({ page }) => {
-  await page.goto("/muestra");
+  await page.goto("/muestra", { waitUntil: "networkidle" });
   await expect(page.getByText("Sistema de diseño")).toBeVisible();
+  await expect(page.getByTestId("tarjeta-kaixo")).toHaveAttribute("aria-checked", "true");
+  await page.getByTestId("tarjeta-agur").click();
+  await expect(page.getByTestId("tarjeta-agur")).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByTestId("tarjeta-kaixo")).toHaveAttribute("aria-checked", "false");
   await shot(page, "ui-01-claro");
+  await page.getByText("Mecánicas").scrollIntoViewIfNeeded();
+  await shot(page, "ui-01b-claro-final");
 
   await expect(page.locator('[lang="eu"]').first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Jarraitu" }).locator('[lang="eu"]')).toHaveText("Jarraitu");
@@ -19,7 +25,10 @@ test("muestra en claro, en oscuro y con letra grande", async ({ page }) => {
   await shot(page, "ui-02-oscuro");
 
   await page.evaluate(() => { document.documentElement.style.zoom = "2"; });
+  await page.getByText("Sistema de diseño").scrollIntoViewIfNeeded();
   await shot(page, "ui-03-letra-200");
+  await page.getByRole("progressbar").scrollIntoViewIfNeeded();
+  await shot(page, "ui-03b-letra-200-progreso");
   const desborde = await page.evaluate(() => ({
     scroll: document.documentElement.scrollWidth,
     client: document.documentElement.clientWidth,
@@ -30,7 +39,7 @@ test("muestra en claro, en oscuro y con letra grande", async ({ page }) => {
 test("con movimiento reducido la barra llega al final sin esperar", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 390, height: 844 }, baseURL: "http://127.0.0.1:8765" });
   const page = await context.newPage();
-  await page.goto("/muestra");
+  await page.goto("/muestra", { waitUntil: "networkidle" });
   const barra = page.getByRole("progressbar");
   await page.getByTestId("avanzar").click();
   await expect(barra).toHaveAttribute("aria-valuenow", "50");

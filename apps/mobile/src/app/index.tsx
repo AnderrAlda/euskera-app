@@ -32,6 +32,7 @@ export default function Proba() {
           key={o}
           testID={`option-${o}`}
           selected={choice === o}
+          eu
           onPress={() => { setChoice(o); setVerdict(null); }}
         >
           <Text eu>{o}</Text>
