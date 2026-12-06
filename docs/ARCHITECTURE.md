@@ -11,6 +11,7 @@ estado y la prueba que la respalda. Las pruebas están en `docs/adr/evidencia/`.
 | [0003](adr/0003-formato-contenido.md) | Contenido en YAML compilado a paquetes JSON validados con un esquema compartido | aceptado, comprobado |
 | [0004](adr/0004-voz.md) | StyleTTS2-eu (Antton y Maider), audio pregenerado, filtro automático con dos jueces ASR | aceptado; calibrar el predictor de calidad bloquea la primera publicación (#2) |
 | [0005](adr/0005-estado-offline.md) | Progreso como registro de eventos en el dispositivo y estado derivado puro | aceptado, comprobado |
+| [0006](adr/0006-reconocimiento-voz.md) | Reconocimiento de voz con wav2vec2 CTC en int8 en el dispositivo y veredicto contrastivo con los errores típicos | aceptado; la voz real, la latencia y la memoria en el iPhone se comprueban con P32 |
 
 ## Visión general
 
@@ -202,5 +203,5 @@ El módulo `ui` es dueño de la accesibilidad, para que ninguna pantalla tenga q
 | El formato no cubre algún ejercicio o contenido de PRODUCT.md | Esquema, paquete de muestra y script que recorre cada fila de PRODUCT.md (ADR 0003) | 50 de 50 filas cubiertas. 9 de 9 casos del corrector correctos tras corregir un fallo de transposición |
 | El TTS en euskera no se entiende o no suena natural | StyleTTS2-eu juzgado por dos jueces ASR que no son de HiTZ (ADR 0004) | Antton y Maider pasan 29 de 30. El filtro rechaza 9 de 9 clips o referencias erróneos. Elegido tras la escucha del responsable |
 | El progreso offline diverge entre dispositivos | Prototipo del registro de eventos con 1000 órdenes aleatorios y duplicados (ADR 0005) | Converge. Encontró saldo negativo con gastos simultáneos sin red. Resuelto con anulación canónica |
-| El reconocimiento de voz en euskera no sirve para ejercicios de habla | Sin probar (ADR 0004) | Pendiente |
+| El reconocimiento de voz en euskera no sirve para ejercicios de habla | Cinco candidatos sobre 168 lecturas sintéticas con acento castellano (ADR 0006) | El elegido acepta 112 de 120 lecturas correctas y rechaza 44 de 44 errores audibles. Falta la voz real en el iPhone (P32) |
 | Expo no cubre audio, grabación, SQLite o widgets con la calidad necesaria | La app compila en iOS y Android y pasa `verify` en el simulador (ADR 0001) | Las capacidades se comprueban con su funcionalidad (#5) |

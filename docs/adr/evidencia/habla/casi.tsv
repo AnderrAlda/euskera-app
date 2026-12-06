@@ -1,0 +1,13 @@
+# frase de voz/corpus.txt (índice desde 0)	lo que se lee, con un solo error de aprendiz	el error
+15	Nire alaba euskaraz ikasten du eskolan.	falta el ergativo -k
+21	Amona euskaraz hitz egiten zidan txikitan.	falta el ergativo -k
+2	Ni kafe bat nahi dut.	falta el ergativo -k
+1	Gaur mendian noa.	inesivo en lugar de adlativo
+3	Etxera nago.	adlativo en lugar de inesivo
+22	Lanerako euskara agiria behar dut udaberrian.	inesivo en lugar de destinativo
+16	Txokoan afaria prestatu dugu lagunarekin.	singular en lugar de plural
+26	Tolosako azokan babarrunak eta gazta erosi dugu.	auxiliar sin pluralizar el objeto
+24	Atzo ez naiz lanera joan, gaixorik nengoelako.	auxiliar en presente
+12	Zer behar dut?	auxiliar de otra persona
+29	Gustatuko litzaidake zurekin mendira joan.	falta el nominalizador -tea
+7	Gaur bero egiten du.	otra palabra

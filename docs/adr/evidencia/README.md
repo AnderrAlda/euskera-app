@@ -114,3 +114,30 @@ python3 blind.py out/styletts2-antton out/styletts2-maider
 ```
 
 El script copia las mismas 10 frases de cada opción a `escucha/` con una letra anónima. La correspondencia entre letra y opción queda en `escucha_clave.json`, que no se abre hasta decidir.
+
+## habla/ (ADR 0006)
+
+Mide los candidatos de reconocimiento de voz para los ejercicios de habla sobre las 30 frases de `voz/corpus.txt` leídas con acento castellano. No hay grabaciones de personas: dos voces de Piper en español (davefx, hombre, y sharvard, mujer) leen el euskera con dos grados de acento.
+
+- **fuerte:** el fonetizador de español lee la ortografía vasca (z como θ, j como jota).
+- **suave:** el fonetizador de euskera da los fonemas, sin distinguir la s apical de la laminal.
+
+Cada voz y cada acento leen además las 12 frases de `casi.tsv`, cada una con un error de aprendiz (falta el ergativo, otro caso, otro auxiliar). El ejercicio debe aceptar las lecturas correctas y rechazar estas.
+
+| Archivo | Qué hace |
+|---|---|
+| `casi.tsv` | Las 12 lecturas con un error, con la frase del corpus a la que corresponden. |
+| `sintetiza.py` | Genera las 168 lecturas en `out/` y su lista en `out/clips.json`. |
+| `mide.py` | Transcribe todas las lecturas con un candidato y anota el tiempo de cada una. |
+| `tabla.py` | Calcula la CER de habla, cuántas correctas acepta y cuántas casi rechaza cada candidato con cada umbral, y la latencia. |
+| `run.sh` | Ejecuta todo lo anterior. |
+
+```sh
+cd docs/adr/evidencia/habla
+./run.sh                       # todos los candidatos
+./run.sh whisper_small_ggml    # solo uno
+```
+
+`run.sh` necesita `uv` y red la primera vez. Crea el entorno de Python y descarga las voces en `/tmp/euskera-app-habla` (se cambia con `ENTORNO=`). Los modelos van a la caché de Hugging Face, unos 3 GB. Ninguno carga pickle. No repite lo que ya está en `out/`: para medir de nuevo, borra `out/`.
+
+En una máquina de 2 núcleos, el juez 1 tarda casi una hora en las 168 lecturas. Los otros tres tardan minutos.
