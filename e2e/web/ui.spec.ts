@@ -1,0 +1,43 @@
+// Sistema de diseño (P09) sobre la exportación web: claro, oscuro, letra al 200 % y movimiento reducido.
+import { expect, test, type Page } from "@playwright/test";
+
+const shot = (page: Page, name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png`, fullPage: true });
+
+test("muestra en claro, en oscuro y con letra grande", async ({ page }) => {
+  await page.goto("/muestra");
+  await expect(page.getByText("Sistema de diseño")).toBeVisible();
+  await shot(page, "ui-01-claro");
+
+  await expect(page.locator('[lang="eu"]').first()).toBeVisible();
+  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "25");
+  await page.getByTestId("avanzar").click();
+  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "50");
+
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.getByText("Sistema de diseño")).toBeVisible();
+  await shot(page, "ui-02-oscuro");
+
+  await page.evaluate(() => { document.documentElement.style.zoom = "2"; });
+  await shot(page, "ui-03-letra-200");
+  const desborde = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth,
+  }));
+  expect(desborde.scroll).toBeLessThanOrEqual(desborde.client);
+});
+
+test("con movimiento reducido la barra llega al final sin esperar", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 390, height: 844 }, baseURL: "http://127.0.0.1:8765" });
+  const page = await context.newPage();
+  await page.goto("/muestra");
+  const barra = page.getByRole("progressbar");
+  await page.getByTestId("avanzar").click();
+  await expect(barra).toHaveAttribute("aria-valuenow", "50");
+  const { fill, track } = await page.evaluate(() => {
+    const f = document.querySelector('[data-testid="progress-fill"]')!.getBoundingClientRect().width;
+    const t = document.querySelector('[role="progressbar"]')!.getBoundingClientRect().width;
+    return { fill: f, track: t };
+  });
+  expect(fill / track).toBeCloseTo(0.5, 1);
+  await context.close();
+});

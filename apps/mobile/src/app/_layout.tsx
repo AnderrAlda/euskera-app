@@ -1,5 +1,13 @@
 import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { useTheme } from "../ui/theme";
 
 export default function RootLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  const { scheme, colors } = useTheme();
+  return (
+    <>
+      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+    </>
+  );
 }

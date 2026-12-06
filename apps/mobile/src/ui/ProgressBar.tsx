@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 import { useReducedMotion, useTheme } from "./theme";
 import { radius } from "./tokens";
@@ -10,7 +10,7 @@ export function ProgressBar({ value, accessibilityLabel }: Props) {
   const reduced = useReducedMotion();
   const clamped = Math.min(1, Math.max(0, value));
   const now = Math.round(clamped * 100);
-  const anim = useRef(new Animated.Value(clamped)).current;
+  const [anim] = useState(() => new Animated.Value(clamped));
 
   useEffect(() => {
     Animated.timing(anim, { toValue: clamped, duration: reduced ? 0 : 300, useNativeDriver: false }).start();

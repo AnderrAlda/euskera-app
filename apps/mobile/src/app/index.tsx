@@ -3,7 +3,11 @@
 import { grade, type Verdict } from "@euskera/core";
 import { Sentence } from "@euskera/schema";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Button } from "../ui/Button";
+import { Card } from "../ui/Card";
+import { Text } from "../ui/Text";
+import { space } from "../ui/tokens";
 
 const OPTIONS = ["Agur", "Kaixo", "Eskerrik asko"] as const;
 
@@ -20,33 +24,35 @@ export default function Proba() {
 
   return (
     <View style={styles.screen}>
-      <Text style={styles.prompt} accessibilityRole="header">
+      <Text variant="title" eu accessibilityRole="header">
         Nola esaten da «hola» euskaraz?
       </Text>
       {OPTIONS.map((o) => (
-        <Pressable
+        <Card
           key={o}
           testID={`option-${o}`}
-          accessibilityRole="button"
-          accessibilityState={{ selected: choice === o }}
+          accessibilityLabel={o}
+          selected={choice === o}
           onPress={() => { setChoice(o); setVerdict(null); }}
-          style={[styles.option, choice === o && styles.selected]}
         >
-          <Text style={styles.optionText} accessibilityLanguage="eu">{o}</Text>
-        </Pressable>
+          <Text eu>{o}</Text>
+        </Card>
       ))}
-      <Pressable
+      <Button
         testID="check"
-        accessibilityRole="button"
-        accessibilityState={{ disabled: choice === null }}
+        label="Egiaztatu"
+        eu
         disabled={choice === null}
         onPress={() => choice && setVerdict(grade(KAIXO, "eu", choice))}
-        style={[styles.check, choice === null && styles.disabled]}
-      >
-        <Text style={styles.checkText}>Egiaztatu</Text>
-      </Pressable>
+      />
       {verdict && (
-        <Text testID="verdict" accessibilityLiveRegion="polite" style={styles.verdict}>
+        <Text
+          testID="verdict"
+          eu
+          variant="heading"
+          color={verdict.kind === "correct" ? "success" : "danger"}
+          accessibilityLiveRegion="polite"
+        >
           {verdict.kind === "correct" ? "Zuzena!" : `Ez. Erantzun zuzena: ${verdict.kind === "wrong" ? verdict.best : verdict.expected}`}
         </Text>
       )}
@@ -55,13 +61,5 @@ export default function Proba() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, justifyContent: "center", padding: 24, gap: 12, backgroundColor: "#fff" },
-  prompt: { fontSize: 22, fontWeight: "600", marginBottom: 12, color: "#111" },
-  option: { borderWidth: 2, borderColor: "#ccc", borderRadius: 12, padding: 16 },
-  selected: { borderColor: "#1a7f37", backgroundColor: "#e8f5ec" },
-  optionText: { fontSize: 18, color: "#111" },
-  check: { marginTop: 12, backgroundColor: "#1a7f37", borderRadius: 12, padding: 16, alignItems: "center" },
-  disabled: { opacity: 0.4 },
-  checkText: { color: "#fff", fontSize: 18, fontWeight: "600" },
-  verdict: { marginTop: 12, fontSize: 20, fontWeight: "600", color: "#111" },
+  screen: { flex: 1, justifyContent: "center", padding: space.xl, gap: space.md },
 });
