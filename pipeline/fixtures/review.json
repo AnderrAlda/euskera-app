@@ -1,0 +1,398 @@
+{
+ "version": 3,
+ "items": {
+  "bfa7667f36022f26": {
+   "backtranslation": "Yo me tomo un bocadillo.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "eu",
+       "motivo": "«Hartu» es transitivo (aux. «dut», nor-nork): el sujeto debe ir en ergativo. Debe ser «Nik ogitarteko bat hartuko dut», no «Ni ...». Tal como está, enseña un error de caso básico."
+      },
+      {
+       "campo": "tokens[0]",
+       "motivo": "El token debe ser «Nik» (lema «ni», glosa «yo») con la etiqueta de ergativo (p. ej. «ergative») y stem 2."
+      }
+     ],
+     "sugerencias": [
+      "Se podría aceptar también «[Yo|] me tomo un bocadillo» en «es», porque en castellano de bar el presente es igual de natural al pedir. La nota podría matizar que el euskera usa futuro donde el castellano suele usar presente, en vez de decir que no es 'tomo'.",
+      "El pronombre es opcional: «Ogitarteko bat hartuko dut» es lo más habitual. «Nik» sirve para contrastar con lo que piden otros. Se podría añadir la versión sin «Nik» a euAccepted."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "eu / tokens[0] («Ni»)",
+       "motivo": "Error de caso. «hartuko dut» es un verbo transitivo con auxiliar nor-nork, así que el sujeto va en ergativo: «nik», no «ni» (absolutivo). La frase correcta es «Nik ogitarteko bat hartuko dut». «Ni» solo es válido como sujeto de verbos intransitivos (p. ej. «Ni etorriko naiz»). Un alumno aprendería una regla de casos falsa."
+      },
+      {
+       "campo": "retrotraducción ciega («Yo me tomo un bocadillo»)",
+       "motivo": "No significa lo mismo que la traducción del ítem. «Hartuko» es futuro («tomaré»), y la retrotraducción lo lee como presente («me tomo»). Esto coincide con la advertencia de la nota de que no debe leerse como «tomo», así que el ítem no transmite bien el tiempo verbal."
+      }
+     ],
+     "sugerencias": [
+      "Cambiar el token «Ni» por «Nik» con etiqueta de ergativo (por ejemplo, tags: [ergative]) y actualizar el eu a «Nik ogitarteko bat hartuko dut.».",
+      "Añadir en euAccepted la variante sin pronombre «Ogitarteko bat hartuko dut.», que es muy natural en la barra y ayuda a que el alumno vea que el sujeto puede omitirse.",
+      "Como la nota ya explica el futuro, valorar añadir un explanation para la confusión con el presente «tomo», con un ejemplo contrastivo («Ogitarteko bat hartzen dut» = «me tomo un bocadillo» habitual), si esa forma se quiere enseñar en la misma lección.",
+      "Los tokens «Ni» y «dut» podrían llevar etiquetas de caso (ergative / absolutive) para que la app muestre la estructura nor-nork de forma explícita."
+     ]
+    }
+   ]
+  },
+  "6f792e76c0731de6": {
+   "backtranslation": "¿Cuánto es, por favor?",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "eu",
+       "motivo": "'Zenbat du, mesedez?' no es la forma normal en batua de preguntar cuánto es en un bar. Lo habitual y lo que se enseña es 'Zenbat da, mesedez?' (o 'Zenbat dira?' si son varias cosas). 'Du' (ukan, 'tener') sin otro elemento queda incompleto: se diría 'Zenbat balio du?' ('¿Cuánto vale?'). Así, el alumno aprendería una fórmula poco natural que además lleva el auxiliar equivocado para este uso."
+      },
+      {
+       "campo": "tokens[1]",
+       "motivo": "La glosa no corresponde: se pone el lema 'ukan' ('tener/haber') con la glosa 'es'. 'Es' corresponde a 'da' (izan). Lema y glosa no coinciden, y eso confunde al alumno sobre la diferencia entre izan y ukan."
+      },
+      {
+       "campo": "tokens[1].tags",
+       "motivo": "Al token del verbo le falta el campo 'tags', que sí tienen los demás tokens. Debería indicar que es una forma conjugada (presente, 3.ª persona del singular)."
+      }
+     ],
+     "sugerencias": [
+      "Corregir a 'Zenbat da, mesedez?' con el token 'da' (lema: izan, glosa: es).",
+      "Añadir a euAccepted alternativas correctas como 'Zenbat da?', 'Zenbat dira, mesedez?', 'Zenbat balio du, mesedez?' y 'Zenbat ordaindu behar dut?'.",
+      "Añadir en explanations un error previsible, como 'Zenbat du?', explicando que para preguntar el precio se usa 'da' (izan) o 'balio du'."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "eu",
+       "motivo": "«Zenbat du?» no es natural para preguntar cuánto es la cuenta. «Du» es la forma transitiva (ukan), que exigiría un sujeto que «tiene». Para «¿cuánto es?» se usa el verbo intransitivo izan: «Zenbat da?». Otra opción natural en un bar es «Zenbat zor dizut?»."
+      },
+      {
+       "campo": "tokens[1]",
+       "motivo": "El lema «ukan» con la glosa «es» enseña algo falso. «Ukan» significa «tener/haber», no «ser». Con «da» el lema sería «izan» y la glosa «es»."
+      }
+     ],
+     "sugerencias": [
+      "Corrige a «Zenbat da, mesedez?». Si quieres un registro cercano de bar, también sirve «Zenbat zor dizut?»."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "eu",
+       "motivo": "\"Zenbat du, mesedez?\" es incorrecto. Para preguntar el precio se usa el auxiliar \"izan\" en 3.ª persona del singular: \"Zenbat da?\" (\"¿cuánto es?\"). \"Zenbat du?\" significa \"¿cuánto tiene?\" (ukan, posesión), así que enseña una forma falsa para esta situación."
+      },
+      {
+       "campo": "tokens[1] (du)",
+       "motivo": "El lema \"ukan\" es incorrecto para esta frase. La forma correcta sería \"da\", con lema \"izan\" y glosa \"es\". La glosa \"es\" sí es válida, pero asociada a \"du\" induce a error."
+      },
+      {
+       "campo": "es / retrotraducción",
+       "motivo": "La traducción al castellano (\"¿Cuánto es, por favor?\") es fiel al sentido que el alumno debe aprender, pero no coincide con el euskera del ítem: la retrotraducción ciega de \"Zenbat du\" daría \"¿cuánto tiene?\" o similar, no \"¿cuánto es?\". La discrepancia se resuelve al corregir el verbo."
+      }
+     ],
+     "sugerencias": [
+      "Corregir la frase a \"Zenbat da, mesedez?\" y el token a t: \"da\", lemma: \"izan\", gloss: \"es\".",
+      "Añadir en euAccepted alternativas naturales como \"Zenbat da?\" (sin \"mesedez\") o \"Zenbat balio du?\" (\"¿cuánto vale?\", más literal al precio).",
+      "Si se quiere reflejar el plural de precios, incluir una nota o variante con \"Zenbat dira?\" para cuando el alumno pregunte por varios artículos."
+     ]
+    }
+   ]
+  },
+  "ba79047904336524": {
+   "backtranslation": "Un café, por favor.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "es",
+       "motivo": "La traducción «Dos cervezas, por favor» no corresponde al euskera «Kafe bat, mesedez», que significa «Un café, por favor» (así lo confirma la retrotraducción ciega). «Dos cervezas» sería «Bi garagardo, mesedez». Hay que corregirla a «Un café, por favor»."
+      }
+     ],
+     "sugerencias": [
+      "Una vez corregida la traducción, se podría aceptar «[Un|] café, por favor» en «es», porque en el bar también se pide simplemente «Un café».",
+      "En «euAccepted» se podría añadir una variante natural como «Kafe bat, mesedez» sin coma o «Kafe bat nahi dut, mesedez», si la lección quiere admitir formulaciones más largas."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "es",
+       "motivo": "La traducción «Dos cervezas, por favor» no corresponde al euskera «Kafe bat, mesedez.», que significa «Un café, por favor». Enseñaría un significado falso (café ≠ cerveza, un ≠ dos)."
+      }
+     ],
+     "sugerencias": [
+      "Cambiar es a «Un café, por favor».",
+      "Como alternativas aceptadas se podría añadir «Kafe bat, mesedez» con variantes como «Kafe bat nahi dut, mesedez», pero no es necesario."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "es",
+       "motivo": "La traducción al castellano es «Dos cervezas, por favor», pero el euskera (\"Kafe bat, mesedez.\") y los tokens (kafe = café, bat = un, mesedez = por favor) significan «Un café, por favor». No es una traducción fiel: enseñaría al alumno que la frase pide cervezas cuando en realidad pide un café."
+      },
+      {
+       "campo": "retrotraducción ciega",
+       "motivo": "«Un café, por favor» no significa lo mismo que la traducción del ítem («Dos cervezas, por favor»). La discrepancia confirma el error de la línea «es»."
+      }
+     ],
+     "sugerencias": [
+      "Corregir la línea es a «Un café, por favor.» (o «Un café, por favor»), que es lo que dice el euskera.",
+      "El euskera «Kafe bat, mesedez.» es correcto y natural: el numeral «bat» va detrás del nombre, como en «kafe bat». Se puede mantener tal cual.",
+      "La explicación de la respuesta incorrecta «Bat kafe, mesedez.» es correcta y clara; podría matizarse diciendo «en la mayoría de casos» en lugar de «siempre», pero no es un error.",
+      "Considerar añadir «Kafe bat, mesedez» o una variante con «kafe bat, mesedez» en euAccepted si se quiere aceptar la forma con o sin coma, aunque no es obligatorio."
+     ]
+    }
+   ]
+  },
+  "f753ce33523283e7": {
+   "backtranslation": "café",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "gloss",
+       "motivo": "«kafe» significa 'café', no 'té'. La retrotraducción ciega ('café') es correcta y el fallo está en la glosa. 'Té' en euskera es «te»."
+      }
+     ],
+     "sugerencias": [
+      "Cambiar la glosa a «café».",
+      "Opcionalmente, añadir formas útiles en el bar: «kafea» (el café), «kafesnea» (café con leche), «ebakia» (cortado)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "gloss",
+       "motivo": "«kafe» significa «café», no «té». La glosa «té» es incorrecta (té sería «te»). Enseñaría un significado falso; la retrotraducción «café» es la correcta."
+      }
+     ],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "gloss",
+       "motivo": "La glosa 'té' es incorrecta. El lema 'kafe' significa 'café' en euskera batua, y 'té' es 'tea'. La retrotraducción ciega ('café') coincide con el significado real de la palabra, así que el fallo está en la glosa, no en el traductor. Un alumno aprendería que 'kafe' es 'té'."
+      }
+     ],
+     "sugerencias": [
+      "Cambiar la glosa a 'café'. El lema 'kafe' y la categoría 'noun' son correctos.",
+      "Si se quiere mostrar el artículo, la forma 'kafea' (con artículo determinado) es la habitual en el uso cotidiano, aunque 'kafe' es válido como lema."
+     ]
+    }
+   ]
+  },
+  "3399dbed28bd3a49": {
+   "backtranslation": "¡Buenos días! ¿Qué vas a tomar?",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "tokens[3].lemma",
+       "motivo": "El lema de «hartuko» es «hartu» (tomar), no «nahi» (querer). «Hartuko» = hartu + -ko (futuro). Con «nahi» se enseñaría una relación léxica falsa."
+      }
+     ],
+     "sugerencias": [
+      "En el token «hartuko» podría añadirse una etiqueta de futuro (sufijo -ko) para hacerlo más explícito.",
+      "La alternativa «quieres tomar» corresponde en sentido estricto a «Zer hartu nahi duzu?»; es aceptable como equivalente natural en un bar, pero conviene tener presente el matiz."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "tokens[3].lemma",
+       "motivo": "El token «hartuko» tiene lemma «nahi», que es incorrecto. El lemma debe ser «hartu» (tomar). Con stem 5 («hartu» + «-ko») el lema y la glosa no coinciden, y el alumno aprendería un verbo equivocado."
+      },
+      {
+       "campo": "es[0]",
+       "motivo": "La alternativa «quieres tomar» no traduce «hartuko duzu». Esa forma sería «hartu nahi duzu», con el verbo «nahi». Aquí se enseña el futuro de «hartu», así que debería quitarse. «Tomas» es presente y también se aleja del futuro."
+      }
+     ],
+     "sugerencias": [
+      "Se podría añadir una nota breve de que «-ko» marca el futuro, pero no es obligatorio."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "tokens[3].lemma (hartuko)",
+       "motivo": "El lema es «nahi» (querer), pero la glosa es «tomar (futuro)» y la forma «hartuko» es futuro de «hartu» (tomar). El lema correcto es «hartu». Un alumno que busque el lema aprendería que «hartuko» viene de «querer», lo que es falso."
+      }
+     ],
+     "sugerencias": [
+      "Añadir una etiqueta de tiempo (p. ej. futuro) en tokens[3].tags, ya que la glosa lo indica pero las etiquetas están vacías.",
+      "El resto del ítem es correcto: «Egun on! Zer hartuko duzu?» es euskera batua natural; «duzu» (ukan, 2.ª persona de confianza con objeto) es correcto y la explicación del error con «zara» es clara. La traducción «vas a tomar / tomarás / quieres tomar / tomas» es fiel y la retrotraducción coincide en significado."
+     ]
+    }
+   ]
+  },
+  "b39197df98a96822": {
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "body",
+       "motivo": "Dato falso: el zurito no es un licor de manzana. Es un vaso pequeño de cerveza (unos 10 cl). Se pide sobre todo en Bizkaia y Gipuzkoa, y no es algo exclusivo de Navarra. La bebida de manzana típica es la sidra (sagardoa), que tampoco es un licor."
+      },
+      {
+       "campo": "body",
+       "motivo": "Dato falso: el pintxo no es un postre de chocolate. Es una porción pequeña de comida, muchas veces sobre una rebanada de pan y a menudo sujeta con un palillo, que se toma en la barra. Es lo típico para 'picar' en la situación de la unidad y se toma a cualquier hora, sobre todo al mediodía y a la hora del poteo/txikiteo, no solo por la noche."
+      },
+      {
+       "campo": "body",
+       "motivo": "La nota no conecta con la situación de la unidad, que es pedir algo de beber y de picar en el bar por la mañana. Tal como está escrita, el alumno pediría mal en un bar real."
+      }
+     ],
+     "sugerencias": [
+      "Redacción posible: «El zurito (zuritoa) es un vaso pequeño de cerveza, muy habitual en los bares de Euskal Herria. El pintxo es una pequeña porción de comida, a menudo sobre pan, que se toma en la barra a cualquier hora, sobre todo antes de comer (hamaiketakoa, poteoa). Para pedir: 'Zurito bat, mesedez' / 'Pintxo bat hartuko dut'.»",
+      "El título 'Zuritoa eta pintxoak' es correcto en euskera. Se puede mantener."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "body",
+       "motivo": "Dato falso: el zurito no es un licor de manzana. En el País Vasco es una caña pequeña de cerveza (zuri = blanco, zurito = cerveza pequeña), no una bebida de manzana."
+      },
+      {
+       "campo": "body",
+       "motivo": "Dato falso: el zurito no se bebe solo en Navarra. Es típico del País Vasco (sobre todo Bizkaia y Gipuzkoa) y se pide en los bares de toda la zona, en especial a media mañana o en el poteo."
+      },
+      {
+       "campo": "body",
+       "motivo": "Dato falso: el pintxo no es un postre de chocolate ni se toma por la noche. Es un aperitivo pequeño, normalmente salado, sobre pan o con un palillo, que se toma en el bar a cualquier hora, sobre todo a media mañana y antes de comer."
+      }
+     ],
+     "sugerencias": [
+      "Reescribir, por ejemplo: «El zurito es una caña pequeña de cerveza y el pintxo, un aperitivo pequeño que se toma en la barra. Es habitual pedir un zurito y un pintxo a media mañana.»",
+      "Si se quiere más contexto cultural, mencionar el poteo (ir de bar en bar con un zurito o un vino y un pintxo en cada uno)."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "body (zurito)",
+       "motivo": "Dato falso: el zurito no es un licor de manzana. Es un vaso pequeño (de cerveza, y a veces de vino u otra bebida). El licor de manzana vasco es el sagardo/sidra, que se sirve en txotx y no tiene nada que ver con el zurito."
+      },
+      {
+       "campo": "body (zurito)",
+       "motivo": "Dato falso: 'solo se bebe en Navarra' es incorrecto. El zurito es habitual en bares del País Vasco (sobre todo en Gipuzkoa) y también en Navarra; no es exclusivo de una comunidad."
+      },
+      {
+       "campo": "body (pintxo)",
+       "motivo": "Dato falso: el pintxo no es un postre de chocolate. Es un bocado o tapa pequeña, normalmente sobre pan, que se come a cualquier hora (sobre todo al mediodía y al atardecer), y puede ser salado o dulce. Asociarlo solo a 'un postre de chocolate por la noche' contradice la unidad, que sitúa la escena en la mañana en el bar."
+      },
+      {
+       "campo": "body (conjunto)",
+       "motivo": "La nota transmite dos definiciones falsas en una frase cada una. Un alumno que la lea aprendería una idea errónea de ambas palabras, que son básicas para la escena (pedir de beber y de picar)."
+      }
+     ],
+     "sugerencias": [
+      "Reescribir la nota: el zurito es un vaso pequeño de cerveza (u otra bebida) muy habitual en los bares vascos y navarros, y el pintxo es un bocado o tapa pequeña sobre pan que se come en la barra a cualquier hora.",
+      "Relacionar la nota con la escena de la mañana: por ejemplo, que en el bar se suele pedir un zurito o un café con un pintxo para desayunar o tomar el aperitivo.",
+      "Si se quiere mencionar el sagardo o la sidra, presentarlo como una bebida aparte (que se sirve en txotx), para no confundirlo con el zurito."
+     ]
+    }
+   ]
+  },
+  "83cf87e8e6e64e51": {
+   "backtranslation": "Quiero un café.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "explanations[0].why",
+       "motivo": "Es falso: «nik» no es el plural de «ni». Es «ni» + la marca de ergativo -k, en singular, y se usa porque es el sujeto de un verbo transitivo con auxiliar ukan («nahi dut»). El plural es «gu», y en ergativo «guk». Tampoco es cierto que al pedir algo se hable en plural. Propuesta: «Con 'nahi dut' el sujeto va en ergativo: 'ni' + -k = 'nik'. 'Ni' sin -k se usa con verbos sin objeto, como 'ni naiz'»."
+      }
+     ],
+     "sugerencias": [
+      "La nota podría añadir que en el bar, entre gente que se conoce, también es muy natural «Kafe bat, mesedez» o «Kafe bat hartuko dut».",
+      "El token «bat» podría llevar una etiqueta de determinante o numeral, y quizá una aclaración: en «kafe bat», «bat» es el que lleva el caso absolutivo del sintagma."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "explanations[0].why",
+       "motivo": "Explicación falsa: «nik» no es el plural de «ni» (el plural es «gu»). «Nik» es el caso ergativo de «ni», necesario porque el sujeto de un verbo transitivo (nor-nork) va en ergativo. Además, pedir algo no implica hablar en plural. Enseña algo erróneo."
+      }
+     ],
+     "sugerencias": [
+      "Reescribir el porqué: «Con verbos transitivos como 'nahi dut' el sujeto va en ergativo: ni → nik. «Ni kafe bat nahi dut» es incorrecto por no marcar el ergativo».",
+      "Glosa de «nahi»: «querer» o «deseo/querido» es más claro que «deseo (nahi dut = quiero)».",
+      "En un bar, una opción más natural y cortés sería «Kafe bat, mesedez» o «Kafe bat nahi nuke», aunque la frase actual es correcta."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": false,
+     "problemas": [
+      {
+       "campo": "explanations[0].why (wrong: 'Ni kafe bat nahi dut.')",
+       "motivo": "La explicación es falsa. 'Nik' no es el plural de 'ni'; es el caso ergativo de 'ni' (yo). 'Ni' es incorrecto aquí porque 'nahi dut' es un verbo transitivo (nork-nor) y el sujeto va en ergativo. La regla 'siempre que se pide algo se habla en plural' no es cierta y enseñaría una idea equivocada."
+      },
+      {
+       "campo": "explanations[1].why (wrong: 'Nik kafe bat nahi.')",
+       "motivo": "La explicación restringe la necesidad del auxiliar a 'una afirmación', lo que es inexacto: 'nahi' necesita 'dut' (u otra forma auxiliar) en cualquier oración, también en negativa ('ez dut nahi'). Debe explicarse que 'nahi' por sí solo no forma la predicación verbal."
+      }
+     ],
+     "sugerencias": [
+      "La frase 'Nik kafe bat nahi dut.' es correcta y natural para 'quiero un café'; la retrotraducción coincide con la traducción del ítem.",
+      "Para pedir en un bar, 'Kafe bat nahi nuke' (querría un café) o 'Kafe bat, mesedez' suenan más corteses y naturales en la situación; podrían añadirse como alternativas o como frase de ampliación.",
+      "Revisar la nota: decir que 'Nik' sirve para contrastar es razonable, pero conviene mencionar que en el uso cotidiano el sujeto se omite casi siempre, y que 'Nik' no es obligatorio.",
+      "Aclarar en la gloss de 'nahi' que 'nahi dut' significa literalmente 'lo deseo/tengo deseo de él' para que el alumno entienda la estructura."
+     ]
+    }
+   ]
+  }
+ }
+}

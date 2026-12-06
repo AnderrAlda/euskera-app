@@ -1,0 +1,4 @@
+# juez	oye (inicio de palabra)	dice (inicio de palabra)	medida
+# Se aplican en orden. Solo se corrige si la referencia tiene una palabra que empieza por «dice»; entonces el otro juez tiene que dar 0.
+wav2vec2	ezker ikasko	eskerrik asko	CTC con sesgo_ctc.py sobre «Eskerrik asko!» aislado. Clips con /s/ y rr: prefiere «ezker ikasko» a «ezkerrik asko» por 30,0 (maider) y 12,5 (antton); controles con /z/ y rr: por 24,3 y 10,9. Pierde la rr igual en los controles, y con las mismas voces sí la oye en «Agur, eskerrik asko!» («agur ezkerrikasko»): es su segmentación léxica (ezker + ikasko). 2026-12-06.
+wav2vec2	ezker	esker	CTC con sesgo_ctc.py sobre «Eskerrik asko!» de StyleTTS2-eu, semilla 1. Clips con /s/: prefiere «ezker» por 10,2 (maider) y 10,9 (antton). Controles sintetizados con /z/: por 14,7 y 15,0. El audio acerca la /s/ unos 4,4, pero el sesgo léxico del juez («ezker», izquierda) pesa más. 2026-12-06.

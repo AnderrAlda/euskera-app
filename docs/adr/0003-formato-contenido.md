@@ -15,7 +15,7 @@ Cambiar el formato cuando ya existe el curso obliga a migrar todo el contenido. 
 
 ## Decisión
 
-- **Fuente:** YAML en `content/`, una carpeta por unidad, escrito por personas y revisado en PR.
+- **Fuente:** YAML en `content/`, una carpeta por unidad. Lo genera Opus a partir de un encargo (`pipeline/units/`) y lo aprueba el pipeline sin revisión humana. Ver "Cambio del 2026-12-06".
 - **Esquema:** zod en `packages/schema`. Los tipos de TypeScript se derivan del esquema. La app, el pipeline y el servidor importan el mismo paquete.
 - **Salida:** un paquete JSON inmutable por nivel MCER, con manifiesto de audio y versión.
 - **Modelo:**
@@ -55,5 +55,20 @@ La prueba encontró dos problemas, y los dos cambian el diseño:
 
 ## Consecuencias
 
-- Los autores escriben tokens con `stem`. El pipeline puede proponerlos con un analizador morfológico de euskera, y el autor los revisa.
+- Los tokens llevan `stem`. Los escribe el generador y los revisa el panel de modelos; nadie los corrige a mano.
 - Los patrones `{...}` crecen de forma factorial. El pipeline limita cada frase a 4 trozos permutables.
+
+## Cambio del 2026-12-06: el contenido lo generan y lo aprueban modelos
+
+La versión anterior decía que el YAML lo escriben personas y que un autor revisa los `stem`. Eso choca con la regla del proyecto: nadie corrige euskera a mano. Ahora el pipeline (`pipeline/`) hace esto:
+
+1. **Generación.** Opus escribe la unidad a partir de un encargo: situación, lecciones y foco de cada una. Solo escribe palabras, frases, explicaciones, guía y notas. Los ejercicios se derivan con código de las frases y palabras de cada lección.
+2. **Comprobaciones deterministas por ítem:** esquema, ids, cifras (el texto con audio se escribe como se dice), grafías no batua (`grafias_equivalentes.tsv`), coherencia entre tokens y frase, vocabulario presentado en esa lección o antes, y corrector (cada respuesta incorrecta prevista se corrige como `wrong` con su explicación).
+3. **Panel.** Cada ítem que pasa lo revisan Opus, Sonnet y Haiku por separado, en sesiones nuevas que no vieron la generación. Antes, Sonnet hace una retrotracción ciega al castellano, sin ver la traducción del ítem. Se aprueba solo con consenso: los tres aprueban y nadie señala un error. Las sugerencias no bloquean. Fable no se usa, por coste.
+4. **Regeneración y descarte.** Lo rechazado se regenera con sus motivos hasta 2 veces. Lo que sigue fallando se descarta, en cascada: si cae una palabra, caen las frases que la usan.
+5. **Reglas de lección** con los ítems aprobados: entre 3 y 4 frases, entre 1 y 7 palabras nuevas que aparecen en sus frases, repaso de lecciones anteriores y entre 3 y 5 minutos estimados.
+6. **Audio** según el ADR 0004 y **compilación** del paquete en `dist/`.
+
+`npm run verify` ejecuta el pipeline sin cambiar `content/`: cualquier ítem rechazado hace fallar la verificación. También pasa un lote de 20 ítems con errores puestos a propósito (`pipeline/src/adversarial.ts`), y cada uno tiene que quedar rechazado por la comprobación que corresponde a su error.
+
+El panel es de una sola familia de modelos (Claude) por decisión del responsable. Pueden compartir errores en euskera. Lo compensan las comprobaciones deterministas, la retrotraducción ciega y el filtro de audio con dos jueces ASR que no son de Anthropic.

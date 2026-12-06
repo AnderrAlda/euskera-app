@@ -1,0 +1,340 @@
+{
+ "s_l1_1": {
+  "text": "Kaixo, egun on!",
+  "hash": "e870216a6832c0af",
+  "voice": "antton",
+  "seed": 3,
+  "attempts": [
+   {
+    "voice": "antton",
+    "seed": 1,
+    "fallos": [
+     "jueces discrepan"
+    ],
+    "juez1": "Kaitxo, egun on.",
+    "cer1": 0.091,
+    "juez2": "kaixo egun on",
+    "cer2": 0
+   },
+   {
+    "voice": "antton",
+    "seed": 2,
+    "fallos": [
+     "jueces discrepan"
+    ],
+    "juez1": "Kaitxo, egun on.",
+    "cer1": 0.091,
+    "juez2": "kaixo egunon",
+    "cer2": 0
+   },
+   {
+    "voice": "antton",
+    "seed": 3,
+    "fallos": [],
+    "juez1": "Kaixo, egun on.",
+    "cer1": 0,
+    "juez2": "kaixo egun on",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l2_1": {
+  "text": "Kafe bat, mesedez.",
+  "hash": "71966b97268adba0",
+  "voice": "maider",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "maider",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Kafe bat, mesedez.",
+    "cer1": 0,
+    "juez2": "kafe bat mesedez",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l2_2": {
+  "text": "Nik kafe bat nahi dut.",
+  "hash": "26ced989f5e869fa",
+  "voice": "antton",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "antton",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Nik kafe bat nahi dut.",
+    "cer1": 0,
+    "juez2": "nik kafe bat nahi dut",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l2_3": {
+  "text": "Zurito bat nahi dut, mesedez.",
+  "hash": "920132618696de14",
+  "voice": "maider",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "maider",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Zurito bat nahi dut, mesedez.",
+    "cer1": 0,
+    "juez2": "zurito bat nahi dut mesedez",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l2_4": {
+  "text": "Kaixo, egun on! Zurito bat, mesedez.",
+  "hash": "2bba2a32fc2024e1",
+  "voice": "antton",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "antton",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Kaixo egunon zuritu bat, mesedez.",
+    "cer1": 0.037,
+    "juez2": "kaixo egunon zurito bat mesedez",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l3_1": {
+  "text": "Egun on! Zer hartuko duzu?",
+  "hash": "88a603ea90eb46ab",
+  "voice": "maider",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "maider",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Egunon, zer hartuko duzu?",
+    "cer1": 0,
+    "juez2": "egun on zer hartuko duzu",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l3_2": {
+  "text": "Kafe bat eta pintxo bat, mesedez.",
+  "hash": "b823f52fe9fc6658",
+  "voice": "antton",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "antton",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Kafe bat eta pintxo bat, mesedez.",
+    "cer1": 0,
+    "juez2": "kafe bat eta pintxo bat mesedez",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l3_3": {
+  "text": "Nik ogitarteko bat hartuko dut.",
+  "hash": "950aa6c7ed5e6891",
+  "voice": "maider",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "maider",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Nik hogi tarteko bat hartuko dut.",
+    "cer1": 0,
+    "juez2": "nik hogitarteko bat hartuko dut",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l3_4": {
+  "text": "Eta ura, mesedez.",
+  "hash": "e76073b5a8525510",
+  "voice": "antton",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "antton",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Eta hura, mesedez.",
+    "cer1": 0,
+    "juez2": "eta hura mesedez",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l4_1": {
+  "text": "Zenbat da, mesedez?",
+  "hash": "34312d92c9fe1255",
+  "voice": "maider",
+  "seed": 3,
+  "attempts": [
+   {
+    "voice": "maider",
+    "seed": 1,
+    "fallos": [
+     "jueces discrepan"
+    ],
+    "juez1": "Zenbata, mesedez?",
+    "cer1": 0.067,
+    "juez2": "zenbat da mesedez",
+    "cer2": 0
+   },
+   {
+    "voice": "maider",
+    "seed": 2,
+    "fallos": [
+     "jueces discrepan"
+    ],
+    "juez1": "Zenbata, mesedez?",
+    "cer1": 0.067,
+    "juez2": "zenbat da mesedez",
+    "cer2": 0
+   },
+   {
+    "voice": "maider",
+    "seed": 3,
+    "fallos": [],
+    "juez1": "Zenbat da mesedez?",
+    "cer1": 0,
+    "juez2": "zenbat da mesedez",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l4_2": {
+  "text": "Kafea eta pintxoa, hiru euro.",
+  "hash": "2d1d787bfad6af56",
+  "voice": "antton",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "antton",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Kafea eta pintxoa, hiru euro.",
+    "cer1": 0,
+    "juez2": "kafea eta pintsoa hiru euro",
+    "cer2": 0.045
+   }
+  ]
+ },
+ "s_l4_3": {
+  "text": "Bi kafe eta ogitarteko bat, bost euro.",
+  "hash": "3e57abd4b39b7b1f",
+  "voice": "maider",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "maider",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Bi kafe eta ogitarteko bat, bost euro.",
+    "cer1": 0,
+    "juez2": "bi kafe eta hogitarteko bat bost euro",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l4_4": {
+  "text": "Lau euro dira? Eskerrik asko, agur!",
+  "hash": "dff3fb47d45079b7",
+  "voice": "antton",
+  "seed": 2,
+  "attempts": [
+   {
+    "voice": "antton",
+    "seed": 1,
+    "fallos": [
+     "jueces discrepan"
+    ],
+    "juez1": "Lau euro dira testkerrik asko, agur.",
+    "cer1": 0.074,
+    "juez2": "lau euro dira eskerrik asko agur",
+    "cer2": 0
+   },
+   {
+    "voice": "antton",
+    "seed": 2,
+    "fallos": [],
+    "juez1": "Lau euro dira eskerrik asko agur.",
+    "cer1": 0,
+    "juez2": "lau euro dira ezkerrikaskoagur",
+    "cer2": 0.037
+   }
+  ]
+ },
+ "s_l1_2": {
+  "text": "Bai, eskerrik asko.",
+  "hash": "42af2164ccda47d9",
+  "voice": "maider",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "maider",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Bai, eskerrik asko.",
+    "cer1": 0,
+    "juez2": "bai ezker ikasko",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l1_4": {
+  "text": "Agur, agur! Eskerrik asko!",
+  "hash": "ab7b571349d7b3c9",
+  "voice": "maider",
+  "seed": 1,
+  "attempts": [
+   {
+    "voice": "maider",
+    "seed": 1,
+    "fallos": [],
+    "juez1": "Agur, agur, eskerrik asko.",
+    "cer1": 0,
+    "juez2": "agur agur ezker ikasko",
+    "cer2": 0
+   }
+  ]
+ },
+ "s_l1_3": {
+  "text": "Eskerrik asko, agur!",
+  "hash": "bfbf62e6eda70329",
+  "voice": "antton",
+  "seed": 2,
+  "attempts": [
+   {
+    "voice": "antton",
+    "seed": 1,
+    "fallos": [
+     "jueces discrepan"
+    ],
+    "juez1": "Eskerrik asko, agur!",
+    "cer1": 0,
+    "juez2": "ezker ik asko agur",
+    "cer2": 0.062
+   },
+   {
+    "voice": "antton",
+    "seed": 2,
+    "fallos": [],
+    "juez1": "Eskerrik asko agur!",
+    "cer1": 0,
+    "juez2": "ezkerri kasko agur",
+    "cer2": 0
+   }
+  ]
+ }
+}

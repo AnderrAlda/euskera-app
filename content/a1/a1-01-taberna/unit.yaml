@@ -1,0 +1,745 @@
+id: a1-01-taberna
+cefr: A1
+situation: En el bar del pueblo, una mañana cualquiera. El alumno saluda, pide algo de beber y de picar, pregunta cuánto es, paga y se despide. Camareros y clientes se conocen; el trato es cercano.
+title: Herriko tabernan
+guide:
+  body: |-
+    Primeros pasos en euskera, en la barra del bar.
+
+    Los números. «Bat» va DETRÁS del nombre: «kafe bat» (un café), «pintxo bat» (un pincho). Los demás números van DELANTE: «bi kafe», «hiru euro», «bost euro». Con un número, el nombre va sin artículo ni plural: «bi kafe» (dos cafés), «hiru euro» (tres euros). «Hiru euroak» también existe, pero significa 'los tres euros', unos que ya se han mencionado.
+
+    El artículo es un sufijo: «kafe» → «kafea» (el café), «ur» → «ura» (el agua). «Bat» y el artículo -a no van juntos: se dice «kafe bat» o «kafea», nunca «kafea bat». Ojo: el euskera usa la forma con -a en muchos casos en los que el castellano no pone artículo. Por ejemplo, al pedir en la barra «Eta ura, mesedez» se traduce como 'y agua, por favor'. Esto no quiere decir que el artículo sea obligatorio: con los números el nombre va sin nada («bi kafe»). En esta unidad fíjate sobre todo en estas dos formas: «kafe bat» (un café) y «kafea» (el café).
+
+    El ergativo -k. En euskera el sujeto no siempre tiene la misma forma: a veces es «ni» y a veces «nik». Lo más fiable es fijarse en el auxiliar. Si el auxiliar es «dut» o «duzu» (de ukan), el sujeto lleva -k: «nik», «zuk». Por ejemplo, «Nik kafe bat nahi dut» (yo quiero un café) o «Nik ogitarteko bat hartuko dut» (yo tomaré un bocadillo). Si el auxiliar es «naiz» o «zara» (de izan), el sujeto va sin -k: «ni», «zu». La -k no depende de que el sujeto «haga algo». Un error muy típico es decir «ni» en lugar de «nik» con «dut». Como el auxiliar ya indica la persona, el sujeto se puede omitir: «Kafe bat nahi dut». Pero si lo dices con «dut», siempre es «nik».
+
+    El verbo auxiliar. «Nahi dut» (quiero) y «hartuko dut / duzu» (tomaré / tomarás) llevan el auxiliar «dut / duzu» (de ukan, 'tener/haber'). «Hartuko» por sí sola no indica la persona: la marca el auxiliar. Para decir 'es / son' se usa «da / dira» (de izan): «Zenbat da?» (¿cuánto es?). Los dos auxiliares no se mezclan: «nahi naiz» es incorrecto.
+
+    El orden. En frases afirmativas como estas, lo normal es terminar con el verbo y el auxiliar: «Kafe bat nahi dut». No te olvides del auxiliar: es «nahi dut», no solo «nahi». En las preguntas también va: «Zer hartuko duzu?». En las frases negativas el auxiliar va delante: «Ez dut nahi».
+  keySentences:
+    - s_l2_2
+    - s_l3_1
+    - s_l3_3
+    - s_l4_1
+    - s_l4_3
+  grammar:
+    - ergative
+    - absolutive
+    - aux_nor_nork
+    - aux_nor
+words:
+  - id: kaixo
+    lemma: kaixo
+    gloss: hola
+    pos: interj
+    forms: {}
+  - id: egun
+    lemma: egun
+    gloss: día
+    pos: noun
+    forms: {}
+  - id: on
+    lemma: on
+    gloss: bueno
+    pos: adj
+    forms: {}
+  - id: agur
+    lemma: agur
+    gloss: adiós
+    pos: interj
+    forms: {}
+  - id: esker
+    lemma: esker
+    gloss: agradecimiento; en la fórmula «eskerrik asko» = muchas gracias
+    pos: noun
+    forms:
+      eskerrik: forma con -rik que se usa en «eskerrik asko» (muchas gracias)
+  - id: asko
+    lemma: asko
+    gloss: "mucho/a/os/as (invariable; va detrás del nombre: eskerrik asko)"
+    pos: other
+    forms: {}
+  - id: kafe
+    lemma: kafe
+    gloss: café
+    pos: noun
+    forms: {}
+  - id: zurito
+    lemma: zurito
+    gloss: zurito (vaso pequeño de cerveza; palabra coloquial, sobre todo de Bizkaia)
+    pos: noun
+    forms:
+      zuritoa: el zurito
+  - id: bat
+    lemma: bat
+    gloss: un, uno, una
+    pos: num
+    forms: {}
+  - id: mesedez
+    lemma: mesedez
+    gloss: por favor
+    pos: interj
+    forms: {}
+  - id: nahi
+    lemma: nahi
+    gloss: "deseo; con el auxiliar forma 'querer' (nahi izan): nahi dut = quiero"
+    pos: noun
+    forms:
+      nahi dut: (yo) quiero
+      nahi duzu: "(zu) quieres / quiere: «zu» es el trato habitual, vale como 'tú' y como 'usted'"
+      nahi du: (él/ella) quiere
+      nahi dugu: (nosotros) queremos
+  - id: ni
+    lemma: ni
+    gloss: yo
+    pos: pron
+    forms:
+      nik: yo, como sujeto de un verbo con objeto (Nik kafe bat nahi dut)
+      niri: a mí
+      nire: "mi (va delante del nombre: nire kafea = mi café); 'mío' es «nirea» (Kafe hau nirea da)"
+  - id: ukan
+    lemma: ukan
+    gloss: "tener; haber (auxiliar cuando hay un objeto: nahi dut, hartuko duzu)"
+    pos: verb
+    forms:
+      dut: "(yo) lo tengo; auxiliar de 'yo' con objeto: nahi dut (quiero)"
+      duzu: "(tú/usted) lo tienes; auxiliar de 'tú' con objeto: hartuko duzu (tomarás)"
+  - id: zer
+    lemma: zer
+    gloss: qué
+    pos: pron
+    forms: {}
+  - id: hartu
+    lemma: hartu
+    gloss: tomar
+    pos: verb
+    forms:
+      hartuko: "forma de futuro; va con auxiliar: hartuko dut (tomaré), hartuko duzu (tomarás)"
+  - id: eta
+    lemma: eta
+    gloss: y (conjunción)
+    pos: other
+    forms: {}
+  - id: pintxo
+    lemma: pintxo
+    gloss: pincho
+    pos: noun
+    forms:
+      pintxoa: el pincho
+      pintxoak: los pinchos
+  - id: ogitarteko
+    lemma: ogitarteko
+    gloss: bocadillo
+    pos: noun
+    forms:
+      ogitartekoa: el bocadillo
+  - id: ur
+    lemma: ur
+    gloss: "agua (ura: el agua)"
+    pos: noun
+    forms: {}
+  - id: zenbat
+    lemma: zenbat
+    gloss: cuánto/a/os/as
+    pos: pron
+    forms: {}
+  - id: izan
+    lemma: izan
+    gloss: ser, estar
+    pos: verb
+    forms:
+      naiz: soy, estoy
+      zara: eres, estás (tú/usted)
+      da: es, está
+      dira: son, están
+  - id: euro
+    lemma: euro
+    gloss: euro (moneda)
+    pos: noun
+    forms:
+      euroa: el euro
+      euroak: los euros
+  - id: bi
+    lemma: bi
+    gloss: dos
+    pos: num
+    forms: {}
+  - id: hiru
+    lemma: hiru
+    gloss: tres
+    pos: num
+    forms: {}
+  - id: lau
+    lemma: lau
+    gloss: cuatro
+    pos: num
+    forms: {}
+  - id: bost
+    lemma: bost
+    gloss: cinco
+    pos: num
+    forms: {}
+  - id: bai
+    lemma: bai
+    gloss: sí
+    pos: other
+    forms: {}
+sentences:
+  - id: s_l1_1
+    eu: Kaixo, egun on!
+    tokens:
+      - t: Kaixo
+        lemma: kaixo
+        gloss: hola
+        tags: []
+      - t: egun
+        lemma: egun
+        gloss: día
+        tags: []
+      - t: on
+        lemma: on
+        gloss: bueno
+        tags: []
+    es:
+      - Hola, buenos días
+    euAccepted: []
+    explanations:
+      - wrong: Kaixo, on egun!
+        why: "En euskera el adjetivo va detrás del nombre: «egun on» (literalmente 'día bueno'), al revés que en «buenos días»."
+    speaker: bezeroa
+  - id: s_l2_1
+    eu: Kafe bat, mesedez.
+    tokens:
+      - t: Kafe
+        lemma: kafe
+        gloss: café
+        tags: []
+      - t: bat
+        lemma: bat
+        gloss: un
+        tags: []
+      - t: mesedez
+        lemma: mesedez
+        gloss: por favor
+        tags: []
+    es:
+      - Un café, por favor
+    euAccepted: []
+    explanations:
+      - wrong: Bat kafe, mesedez.
+        why: "«Bat» (un) va siempre detrás del nombre: «kafe bat»."
+    speaker: bezeroa
+  - id: s_l2_2
+    eu: Nik kafe bat nahi dut.
+    tokens:
+      - t: Nik
+        lemma: ni
+        gloss: yo
+        stem: 2
+        tags:
+          - ergative
+      - t: kafe
+        lemma: kafe
+        gloss: café
+        tags:
+          - absolutive
+      - t: bat
+        lemma: bat
+        gloss: un
+        tags: []
+      - t: nahi
+        lemma: nahi
+        gloss: deseo (nahi dut = quiero)
+        tags: []
+      - t: dut
+        lemma: ukan
+        gloss: aux. (yo, con objeto)
+        tags:
+          - aux_nor_nork
+    es:
+      - "[Yo|] quiero un café"
+    euAccepted:
+      - "[Nik|] kafe bat nahi dut."
+    explanations:
+      - wrong: Ni kafe bat nahi dut.
+        tag: ergative
+        why: "Con «nahi dut» hay un objeto (el café), así que el sujeto va en ergativo: «nik», no «ni»."
+      - wrong: Nik kafe bat nahi.
+        tag: aux_nor_nork
+        why: "Falta el auxiliar: en una afirmación, «nahi» necesita «dut» detrás para decir 'quiero'."
+    speaker: bezeroa
+    note: «Nik» se pone para contrastar, por ejemplo cuando cada uno pide algo distinto. Sin contraste basta con «Kafe bat nahi dut».
+  - id: s_l2_3
+    eu: Zurito bat nahi dut, mesedez.
+    tokens:
+      - t: Zurito
+        lemma: zurito
+        gloss: zurito
+        tags:
+          - absolutive
+      - t: bat
+        lemma: bat
+        gloss: un
+        tags: []
+      - t: nahi
+        lemma: nahi
+        gloss: deseo (nahi dut = quiero)
+        tags: []
+      - t: dut
+        lemma: ukan
+        gloss: aux. (yo, con objeto)
+        tags:
+          - aux_nor_nork
+      - t: mesedez
+        lemma: mesedez
+        gloss: por favor
+        tags: []
+    es:
+      - Quiero un zurito, por favor
+    euAccepted:
+      - "[Nik|] zurito bat nahi dut, mesedez."
+    explanations:
+      - wrong: Zurito bat nahi naiz, mesedez.
+        tag: aux_nor_nork
+        why: «Nahi» va con el auxiliar de ukan («dut») porque hay algo que se quiere; «naiz» significa 'soy'.
+    speaker: bezeroa
+  - id: s_l2_4
+    eu: Kaixo, egun on! Zurito bat, mesedez.
+    tokens:
+      - t: Kaixo
+        lemma: kaixo
+        gloss: hola
+        tags: []
+      - t: egun
+        lemma: egun
+        gloss: día
+        tags: []
+      - t: on
+        lemma: on
+        gloss: bueno
+        tags: []
+      - t: Zurito
+        lemma: zurito
+        gloss: zurito
+        tags: []
+      - t: bat
+        lemma: bat
+        gloss: un
+        tags: []
+      - t: mesedez
+        lemma: mesedez
+        gloss: por favor
+        tags: []
+    es:
+      - Hola, buenos días, un zurito, por favor
+      - Hola, buenos días. Un zurito, por favor
+    euAccepted: []
+    explanations:
+      - wrong: Kaixo, egun on! Bat zurito, mesedez.
+        why: "«Bat» va detrás del nombre: «zurito bat»."
+    speaker: bezeroa
+  - id: s_l3_1
+    eu: Egun on! Zer hartuko duzu?
+    tokens:
+      - t: Egun
+        lemma: egun
+        gloss: día
+        tags: []
+      - t: on
+        lemma: on
+        gloss: bueno
+        tags: []
+      - t: Zer
+        lemma: zer
+        gloss: qué
+        tags:
+          - absolutive
+      - t: hartuko
+        lemma: hartu
+        gloss: tomar (futuro)
+        stem: 5
+        tags: []
+      - t: duzu
+        lemma: ukan
+        gloss: aux. (tú, con objeto)
+        tags:
+          - aux_nor_nork
+    es:
+      - Buenos días[,|.] ¿qué [vas a tomar|tomarás|quieres tomar|tomas]?
+    euAccepted: []
+    explanations:
+      - wrong: Egun on! Zer hartuko zara?
+        tag: aux_nor_nork
+        why: "«Hartu» (tomar) lleva objeto, así que usa el auxiliar de ukan: «duzu», no «zara»."
+    speaker: zerbitzaria
+  - id: s_l3_2
+    eu: Kafe bat eta pintxo bat, mesedez.
+    tokens:
+      - t: Kafe
+        lemma: kafe
+        gloss: café
+        tags: []
+      - t: bat
+        lemma: bat
+        gloss: un
+        tags: []
+      - t: eta
+        lemma: eta
+        gloss: y
+        tags: []
+      - t: pintxo
+        lemma: pintxo
+        gloss: pincho
+        tags: []
+      - t: bat
+        lemma: bat
+        gloss: un
+        tags: []
+      - t: mesedez
+        lemma: mesedez
+        gloss: por favor
+        tags: []
+    es:
+      - "[Un café y un pincho|Un pincho y un café], por favor"
+    euAccepted:
+      - Pintxo bat eta kafe bat, mesedez.
+    explanations:
+      - wrong: Kafe bat eta bat pintxo, mesedez.
+        why: "Cada «bat» va detrás de su nombre: «pintxo bat»."
+    speaker: bezeroa
+  - id: s_l3_3
+    eu: Nik ogitarteko bat hartuko dut.
+    tokens:
+      - t: Nik
+        lemma: ni
+        gloss: yo
+        stem: 2
+        tags:
+          - ergative
+      - t: ogitarteko
+        lemma: ogitarteko
+        gloss: bocadillo
+        tags:
+          - absolutive
+      - t: bat
+        lemma: bat
+        gloss: un
+        tags: []
+      - t: hartuko
+        lemma: hartu
+        gloss: "tomar (futuro: tomaré)"
+        stem: 5
+        tags: []
+      - t: dut
+        lemma: ukan
+        gloss: aux. (yo, con objeto)
+        tags:
+          - aux_nor_nork
+    es:
+      - "[Yo|] [tomaré|voy a tomar|me tomaré|me voy a tomar] un bocadillo"
+    euAccepted:
+      - "[Nik|] ogitarteko bat hartuko dut."
+    explanations:
+      - wrong: Ni ogitarteko bat hartuko dut.
+        tag: ergative
+        why: "«Hartu» tiene objeto (el bocadillo) y el auxiliar es «dut», así que el sujeto va en ergativo: «nik», no «ni»."
+      - wrong: Nik ogitarteko bat hartuko duzu.
+        tag: aux_nor_nork
+        why: «Duzu» es para 'tú'; para 'yo' el auxiliar es «dut».
+    speaker: bezeroa
+    note: "«Hartuko dut» es futuro: 'tomaré' o 'voy a tomar', no 'tomo'. Es la forma habitual de pedir en la barra, igual que en «Zer hartuko duzu?»."
+  - id: s_l3_4
+    eu: Eta ura, mesedez.
+    tokens:
+      - t: Eta
+        lemma: eta
+        gloss: y
+        tags: []
+      - t: ura
+        lemma: ur
+        gloss: agua (ur + artículo -a)
+        stem: 2
+        tags:
+          - absolutive
+      - t: mesedez
+        lemma: mesedez
+        gloss: por favor
+        tags: []
+    es:
+      - Y agua, por favor
+    euAccepted: []
+    explanations:
+      - wrong: Eta ura bat, mesedez.
+        why: El artículo -a y «bat» no van juntos. Para pedir agua en la barra lo natural es «ura», con artículo y sin «bat».
+    speaker: bezeroa
+  - id: s_l4_1
+    eu: Zenbat da, mesedez?
+    tokens:
+      - t: Zenbat
+        lemma: zenbat
+        gloss: cuánto
+        tags: []
+      - t: da
+        lemma: izan
+        gloss: es
+        tags:
+          - aux_nor
+      - t: mesedez
+        lemma: mesedez
+        gloss: por favor
+        tags: []
+    es:
+      - ¿Cuánto es, por favor?
+    euAccepted: []
+    explanations:
+      - wrong: Zenbat naiz, mesedez?
+        tag: aux_nor
+        why: "«Naiz» significa 'soy'. Para preguntar el precio se usa la forma de tercera persona: «zenbat da?» ('¿cuánto es?')."
+    speaker: bezeroa
+  - id: s_l4_2
+    eu: Kafea eta pintxoa, hiru euro.
+    tokens:
+      - t: Kafea
+        lemma: kafe
+        gloss: el café
+        stem: 4
+        tags:
+          - absolutive
+      - t: eta
+        lemma: eta
+        gloss: y
+        tags: []
+      - t: pintxoa
+        lemma: pintxo
+        gloss: el pincho
+        stem: 6
+        tags:
+          - absolutive
+      - t: hiru
+        lemma: hiru
+        gloss: tres
+        tags: []
+      - t: euro
+        lemma: euro
+        gloss: euro
+        tags: []
+    es:
+      - "[El café y el pincho|Un café y un pincho|Café y pincho], tres euros"
+    euAccepted: []
+    explanations:
+      - wrong: Kafea eta pintxoa, euro hiru.
+        why: "Los números, salvo «bat», van delante del nombre: «hiru euro»."
+    speaker: zerbitzaria
+  - id: s_l4_3
+    eu: Bi kafe eta ogitarteko bat, bost euro.
+    tokens:
+      - t: Bi
+        lemma: bi
+        gloss: dos
+        tags: []
+      - t: kafe
+        lemma: kafe
+        gloss: café
+        tags: []
+      - t: eta
+        lemma: eta
+        gloss: y
+        tags: []
+      - t: ogitarteko
+        lemma: ogitarteko
+        gloss: bocadillo
+        tags: []
+      - t: bat
+        lemma: bat
+        gloss: un
+        tags: []
+      - t: bost
+        lemma: bost
+        gloss: cinco
+        tags: []
+      - t: euro
+        lemma: euro
+        gloss: euro
+        tags: []
+    es:
+      - Dos cafés y un bocadillo, cinco euros
+    euAccepted: []
+    explanations:
+      - wrong: Bi kafe eta ogitarteko bat, euro bost.
+        why: "Números como «bi», «hiru» o «bost» van delante del nombre: «bost euro», igual que «bi kafe». Solo «bat» va detrás cuando significa 'un/una': «ogitarteko bat»."
+      - wrong: Bi kafe eta bat ogitarteko, bost euro.
+        why: "«Bat» es la excepción: no va delante como «bi» o «bost», sino detrás del nombre: «ogitarteko bat» (un bocadillo)."
+    speaker: zerbitzaria
+  - id: s_l4_4
+    eu: Lau euro dira? Eskerrik asko, agur!
+    tokens:
+      - t: Lau
+        lemma: lau
+        gloss: cuatro
+        tags: []
+      - t: euro
+        lemma: euro
+        gloss: euro
+        tags:
+          - absolutive
+      - t: dira
+        lemma: izan
+        gloss: son (verbo izan)
+        tags: []
+      - t: Eskerrik
+        lemma: esker
+        gloss: gracias (esker + -rik)
+        stem: 5
+        tags: []
+      - t: asko
+        lemma: asko
+        gloss: muchas
+        tags: []
+      - t: agur
+        lemma: agur
+        gloss: adiós
+        tags: []
+    es:
+      - ¿Son cuatro euros? [Muchas|] gracias, adiós
+    euAccepted: []
+    explanations:
+      - wrong: Lau euroak dira? Eskerrik asko, agur!
+        why: "Para decir un precio, después del número «euro» va sin artículo ni plural: «lau euro». «Lau euroak» significaría 'los cuatro euros', unos que ya se han mencionado."
+    speaker: bezeroa
+  - id: s_l1_2
+    eu: Bai, eskerrik asko.
+    tokens:
+      - t: Bai
+        lemma: bai
+        gloss: sí
+        tags: []
+      - t: eskerrik
+        lemma: esker
+        gloss: gracias (esker + -rik)
+        stem: 5
+        tags: []
+      - t: asko
+        lemma: asko
+        gloss: muchas
+        tags: []
+    es:
+      - Sí, [muchas|] gracias
+    euAccepted: []
+    explanations:
+      - wrong: Bai, asko eskerrik.
+        why: "«Asko» (mucho) va detrás del nombre, al revés que en castellano: «eskerrik asko», literalmente 'gracias muchas'."
+    speaker: bezeroa
+  - id: s_l1_3
+    eu: Eskerrik asko, agur!
+    tokens:
+      - t: Eskerrik
+        lemma: esker
+        gloss: gracias (esker + -rik)
+        stem: 5
+        tags: []
+      - t: asko
+        lemma: asko
+        gloss: muchas
+        tags: []
+      - t: agur
+        lemma: agur
+        gloss: adiós
+        tags: []
+    es:
+      - "[Muchas|] gracias, adiós"
+    euAccepted: []
+    explanations:
+      - wrong: Asko eskerrik, agur!
+        why: "En la fórmula de agradecimiento «asko» va detrás: «eskerrik asko», no «asko eskerrik»."
+    speaker: bezeroa
+  - id: s_l1_4
+    eu: Agur, agur! Eskerrik asko!
+    tokens:
+      - t: Agur
+        lemma: agur
+        gloss: adiós
+        tags: []
+      - t: agur
+        lemma: agur
+        gloss: adiós
+        tags: []
+      - t: Eskerrik
+        lemma: esker
+        gloss: gracias (esker + -rik)
+        stem: 5
+        tags: []
+      - t: asko
+        lemma: asko
+        gloss: muchas
+        tags: []
+    es:
+      - Adiós, adiós[,|.] [muchas|] gracias
+    euAccepted: []
+    explanations:
+      - wrong: Agur, agur! Esker asko!
+        why: La fórmula fija es «eskerrik asko», con la terminación -rik en «esker».
+    speaker: zerbitzaria
+    note: Repetir «agur, agur» al despedirse es muy habitual y suena cercano.
+notes:
+  - id: n_zurito_pintxo
+    title: Zuritoa eta pintxoak
+    body: El zurito es un vaso pequeño de cerveza y es su nombre normal en los bares de Bizkaia, Gipuzkoa y Araba; en Navarra se suele pedir un «corto». Los pintxos suelen estar a la vista en la barra. Según el bar, se paga en cada ronda o todo al final; si pagas al final, conviene decir lo que has tomado.
+lessons:
+  - id: a1-01-l1
+    title: Kaixo!
+    newWords:
+      - kaixo
+      - egun
+      - on
+      - agur
+      - esker
+      - asko
+      - bai
+    sentences:
+      - s_l1_1
+      - s_l1_2
+      - s_l1_3
+      - s_l1_4
+  - id: a1-01-l2
+    title: Kafe bat, mesedez
+    newWords:
+      - kafe
+      - zurito
+      - bat
+      - mesedez
+      - nahi
+      - ni
+      - ukan
+    sentences:
+      - s_l2_1
+      - s_l2_2
+      - s_l2_3
+      - s_l2_4
+  - id: a1-01-l3
+    title: Zer hartuko duzu?
+    newWords:
+      - zer
+      - hartu
+      - eta
+      - pintxo
+      - ogitarteko
+      - ur
+    sentences:
+      - s_l3_1
+      - s_l3_2
+      - s_l3_3
+      - s_l3_4
+  - id: a1-01-l4
+    title: Zenbat da?
+    newWords:
+      - zenbat
+      - izan
+      - euro
+      - bi
+      - hiru
+      - lau
+      - bost
+    sentences:
+      - s_l4_1
+      - s_l4_2
+      - s_l4_3
+      - s_l4_4

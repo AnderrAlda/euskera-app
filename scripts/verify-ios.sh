@@ -1,5 +1,5 @@
 #!/bin/sh
-# npm run verify: compila la app en Release (JS embebido, sin Metro), la instala en un simulador de iOS limpio,
+# npm run verify: pasa el pipeline de contenido (sin cambiar content/), compila la app en Release (JS embebido, sin Metro), la instala en un simulador de iOS limpio,
 # recorre e2e/*.yaml con Maestro y graba vídeo. Deja capturas, vídeo e informe en .verify/ios/<fecha>.
 # Si pasa con el árbol sin cambios, escribe .verify/ios.json con el sha de HEAD; scripts/pr-guard.mjs lo exige
 # para marcar un PR como listo. Al terminar, pase o falle, apaga el simulador y para Metro y la grabación.
@@ -30,6 +30,9 @@ trap cleanup EXIT INT TERM
 node scripts/check-lockfile.mjs
 npm run --silent typecheck
 npm test --silent
+
+echo "== Contenido (pipeline: unidades de content/ y lote adversario)"
+npm run --silent content -- verify
 
 echo "== Compilando (Release, simulador)"
 (cd apps/mobile && CI=1 npx expo prebuild --platform ios >"$OUT/prebuild.log" 2>&1) || { tail -30 "$OUT/prebuild.log"; exit 1; }

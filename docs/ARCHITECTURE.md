@@ -140,17 +140,32 @@ Los puntos clave son estos:
 - **Paquetes inmutables y versionados.** Un paquete publicado no cambia nunca. Una corrección publica una versión nueva. Los eventos de progreso guardan la versión del paquete con la que se respondió.
 - **Audio direccionado por contenido.** Cada clip se nombra con el hash de `texto + voz + versión del motor`. Regenerar es idempotente y cambiar de proveedor solo regenera lo que cambia.
 
-### Pipeline de verificación
+### Pipeline de contenido
 
-`npm run content:build` ejecuta estas fases en orden y se detiene en el primer fallo:
+El pipeline vive en `pipeline/` y se ejecuta con `npm run content`. El ADR 0003 explica por qué el contenido lo generan y lo aprueban modelos, y el ADR 0004 cómo se hace el audio.
 
-1. **Esquema.** Cada archivo YAML pasa el esquema zod.
-2. **Integridad referencial.** Todo `SentenceId`, `WordId`, `CharacterId` y nodo de conversación referenciado existe. El esquema solo no lo garantiza, y la prueba del ADR 0003 lo confirmó.
-3. **Reglas pedagógicas.** Como máximo 7 palabras nuevas por lección, duración estimada entre 3 y 5 minutos y repaso de palabras anteriores en cada lección.
-4. **Reglas lingüísticas.** Ortografía batua con un corrector morfológico de euskera, coherencia entre token y frase, texto con audio sin cifras ni siglas sin forma hablada, y reglas del validador escritas a partir de reportes de usuarios.
-5. **Corrector.** Cada respuesta aceptada se corrige como `correct` y cada respuesta prevista como incorrecta da `wrong` con su explicación.
-6. **Audio.** Se genera el audio que falte. Se genera en una máquina virtual Linux desechable de la UE, con la síntesis y los jueces en contenedores sin red. Cada clip pasa el filtro automático del ADR 0004: comprobaciones de señal, dos jueces ASR independientes y predictor de calidad. Un clip que no pasa se regenera, y si sigue fallando la compilación se detiene. Nadie escucha ni corrige clips a mano.
-7. **Compilación.** Se escribe el paquete JSON con su manifiesto de audio y su versión.
+- `npm run content -- generate <encargo>`: Opus escribe la unidad a partir de un encargo de `pipeline/units/` y después hace `build`.
+- `npm run content -- build <unit.yaml>`: evalúa, regenera lo rechazado hasta 2 veces, descarta lo que no se arregla, genera el audio y compila `dist/<nivel>/<unidad>.json` con su audio. Escribe `report.md` junto a la unidad.
+- `npm run content -- verify`: lo mismo sin cambiar `content/`, más el lote adversario. Lo llama `npm run verify`.
+
+Cada palabra, frase, guía y nota es un ítem, y pasa por estas fases:
+
+1. **Esquema**, validado por ítem para que un ítem roto no impida revisar los demás.
+2. **Ids:** sin repetidos, y cada frase y palabra está en una sola lección.
+3. **Cifras:** el texto con audio se escribe como se dice, sin cifras, símbolos ni siglas.
+4. **Grafías:** forma batua según `pipeline/audio/grafias_equivalentes.tsv`.
+5. **Tokens:** coinciden con la frase, y el `stem` cae dentro de la palabra.
+6. **Vocabulario:** cada lema se presenta en esa lección o en una anterior.
+7. **Corrector:** cada respuesta incorrecta prevista se corrige como `wrong` con su explicación.
+8. **Panel:** retrotraducción ciega y revisión de Opus, Sonnet y Haiku. Se aprueba solo por consenso.
+
+Después vienen las reglas de lección, el audio y la compilación. `content/<nivel>/<unidad>/` guarda `unit.yaml` y tres archivos más:
+
+- `review.json`: el veredicto del panel por hash de ítem.
+- `audio.json`: qué clip pasó y con qué voz y semilla.
+- `phonemes.json`: los fonemas de Aholab por texto.
+
+Los tres son cachés versionadas: `verify` solo revisa o sintetiza lo que cambió. Los WAV se guardan en `.cache/audio`, que no se versiona.
 
 ## Flujo de datos
 

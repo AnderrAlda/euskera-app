@@ -1,0 +1,12 @@
+# Encargo de la unidad 1 para el generador. El contenido sale de aquí; nadie lo escribe a mano.
+id: a1-01-taberna
+cefr: A1
+title: Herriko tabernan
+situation: >-
+  En el bar del pueblo, una mañana cualquiera. El alumno saluda, pide algo de beber y de picar,
+  pregunta cuánto es, paga y se despide. Camareros y clientes se conocen; el trato es cercano.
+lessons:
+  - { id: a1-01-l1, title: "Kaixo!", focus: "Saludar y despedirse en la barra: kaixo, egun on, agur, mesedez, eskerrik asko." }
+  - { id: a1-01-l2, title: "Kafe bat, mesedez", focus: "Pedir una bebida: kafe, ura, zurito; bat; 'nahi dut' con el ergativo nik." }
+  - { id: a1-01-l3, title: "Zer hartuko duzu?", focus: "El camarero pregunta y el alumno responde: zer, hartu, eta; pedir también algo de comer (pintxo, ogitarteko)." }
+  - { id: a1-01-l4, title: "Zenbat da?", focus: "Preguntar el precio y pagar, con los números del uno al cinco escritos en letra y euro." }

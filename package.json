@@ -3,14 +3,16 @@
   "private": true,
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "pipeline"
   ],
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "verify:fast": "sh scripts/verify-web.sh",
-    "verify": "sh scripts/verify-ios.sh"
+    "verify": "sh scripts/verify-ios.sh",
+    "content": "npm run --silent content -w @euskera/pipeline --"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2"

@@ -1,0 +1,1374 @@
+{
+ "version": 3,
+ "items": {
+  "83225acd29f4110d": {
+   "backtranslation": "Hola",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Se podría añadir en otro lugar de la unidad la variante informal 'aupa', muy usada en el bar entre conocidos, aunque es más coloquial."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse una nota de registro: \"kaixo\" es informal y encaja bien en el trato cercano del bar. Para un saludo más formal o de mañana, el alumno puede aprender \"egun on\" en otro ítem.",
+      "La retrotraducción ciega coincide con la glosa (\"Hola\"), así que no hay discrepancia que revisar."
+     ]
+    }
+   ]
+  },
+  "10e03a27cf28ebba": {
+   "backtranslation": "Buenos días",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Añadir como forma o ejemplo 'egun on' (buenos días), el saludo habitual al entrar al bar por la mañana; esto también explica la retrotraducción.",
+      "Recordar que 'egun' también se usa como adverbio con el sentido de 'hoy', sobre todo en el País Vasco francés. En batua la forma corriente es 'gaur', pero 'egun' también se acepta. Para un A1 basta con la glosa 'día'."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La retrotraducción 'Buenos días' viene de que el traductor interpretó 'egun' como saludo (egun on). La glosa 'día' es correcta para el lema; no hace falta cambiarla.",
+      "Opcional: añadir en forms 'egun on' (buenos días), útil en la situación del bar."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La retrotraducción 'Buenos días' sale de la fórmula de saludo 'egun on', no de la palabra sola. La glosa 'día' es correcta; el desajuste viene del traductor, que vio la escena del bar y completó el saludo. Si se quiere evitar esa confusión, se puede mostrar 'egun on' como ejemplo de uso en la unidad.",
+      "Opcional: 'egun' también aparece en el sentido de 'hoy en día / actualmente' (p. ej. 'egun' en 'gaur egun'). Puede añadirse como matiz si la app trabaja con más acepciones, aunque para A1 con 'día' basta."
+     ]
+    }
+   ]
+  },
+  "3e54e29a71da3cea": {
+   "backtranslation": "Buenos días",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Indicar que el adjetivo va pospuesto al nombre (egun on, arratsalde on, gau on), a diferencia del castellano 'buen día'.",
+      "Añadir expresiones útiles en el bar: 'on egin!' (¡que aproveche!), 'oso ona' (muy bueno).",
+      "Mencionar la forma con artículo 'ona' (kafea ona da = el café es bueno), muy frecuente como predicado."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: añadir una nota o forma como «egun on» (buenos días) para conectar «on» con el saludo de la unidad. La retrotraducción «Buenos días» viene de ahí y no indica error en la glosa."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La retrotraducción ciega ('Buenos días') no revela un fallo de la glosa: el traductor probablemente asoció 'on' con el saludo 'egun on'. 'On' suelto significa 'bueno', así que la glosa 'bueno' es correcta.",
+      "Como mejora opcional, se podría indicar en otro lugar de la unidad que 'on' aparece en el saludo 'egun on' (buenos días), ya que es la forma en la que el alumno lo oirá en el bar por la mañana."
+     ]
+    }
+   ]
+  },
+  "b5a04ab5d72f807a": {
+   "backtranslation": "¡Adiós!",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Se podría señalar que 'agur' también se usa a veces como saludo al encontrarse con alguien (sobre todo de forma algo formal o al cruzarse por la calle) y que como sustantivo significa 'saludo' (p. ej. 'agur esan' = 'saludar / despedirse'). Así el alumno no se sorprende si lo oye al llegar.",
+      "Para la despedida en el bar se podrían añadir como vocabulario relacionado expresiones habituales como 'Agur, gero arte' (hasta luego), 'Bihar arte' (hasta mañana) o 'Ondo izan' (que te vaya bien)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "'agur' también significa 'hola' en euskera, y en el bar sirve como saludo. Si la app quiere reflejarlo, la glosa podría ser 'adiós / hola', aunque 'adiós' es correcta para la fase de despedida de la situación.",
+      "Podría añadirse una nota de registro: 'agur' es informal y cercano, adecuado al trato entre clientes y camareros del pueblo. Para despedidas más formales o de larga duración se usan otras fórmulas."
+     ]
+    }
+   ]
+  },
+  "fd7f013609d6dad1": {
+   "backtranslation": "gracias",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la glosa de 'eskerrik' podría decirse que -rik es el partitivo, sin necesidad de explicarlo a fondo en A1.",
+      "Se podría añadir la forma 'eskerrak' (p. ej. 'eskerrak eman' = dar las gracias; 'mila esker' = mil gracias), útil para despedirse en el bar."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: indicar que «eskerrik» es el partitivo (-rik), que se usa en frases negativas, interrogativas o con cuantificadores como «asko». Es un matiz gramatical que podría ser demasiado para A1.",
+      "Opcional: añadir «eskerrak» (plural, p. ej. «eskerrak eman» = dar las gracias)."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La glosa principal «agradecimiento» es correcta, pero en la unidad del bar el alumno lo usará casi siempre dentro de «eskerrik asko». Podría añadirse un ejemplo de uso al pagar o despedirse, p. ej. «Eskerrik asko, agur» = «Gracias, adiós», para que el valor práctico quede claro.",
+      "La forma «eskerrik» podría indicar en su glosa que es la forma con -rik que aparece en fórmulas fijas (no se usa suelta como sustantivo con artículo), para que el alumno no intente declinarla por su cuenta."
+     ]
+    }
+   ]
+  },
+  "acfdb4d6c14f7996": {
+   "backtranslation": "mucho",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Precisar el sentido de «invariable»: no tiene género ni plural (*etxe asko*, no *etxe askoak*), pero sí recibe las marcas de caso del sintagma (*lagun askorekin* 'con muchos amigos', *jende askok* 'mucha gente', con ergativo). Por ejemplo: «no cambia de género ni de número, pero las terminaciones de caso se le añaden a él».",
+      "Se podría añadir que también funciona como adverbio, 'mucho': *asko gustatzen zait* 'me gusta mucho'. Es útil en el bar."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: añadir en la glosa que también funciona como adverbio tras el verbo (asko gustatzen zait = me gusta mucho)."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Considerar una categoría más precisa que \"other\", por ejemplo determinante o cuantificador, si el esquema de la app lo permite.",
+      "La glosa podría mencionar también el uso de \"asko\" en \"jende asko\" (mucha gente) para ampliar el ejemplo más allá de \"eskerrik asko\"."
+     ]
+    }
+   ]
+  },
+  "ff8f18b2174d7da1": {
+   "backtranslation": "café",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Se podría añadir en forms la forma con artículo «kafea» (el café / un café al pedir: «Kafe bat, mesedez» o «Kafea, mesedez»), que es la que más va a oír el alumno en el bar.",
+      "Como vocabulario relacionado de la unidad, conviene incluir variantes habituales en el bar: «kafesnea» (café con leche), «kafe hutsa» (café solo) y «ebakia» (cortado)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La glosa \"café\" es ambigua en castellano: puede ser la bebida o el local. Para la unidad del bar, conviene aclarar \"café (bebida)\", porque en euskera \"kafe\" también se usa para la bebida y el local es \"kafetegi\".",
+      "Si se quiere mostrar la forma de artículo, la forma determinada \"kafea\" (el café) es la que más se oye en el uso cotidiano. Como es un sustantivo suelto, no es obligatorio añadirla."
+     ]
+    }
+   ]
+  },
+  "a18de2bdfcd00ce8": {
+   "backtranslation": "una caña (un vaso pequeño de cerveza de barril)",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Matizar la nota de uso: 'zurito' nació en Bilbao, pero hoy se usa en todo Euskadi y Navarra, en euskera y en castellano. Podría decir 'propio del País Vasco, de origen bilbaíno' en lugar de 'coloquial, sobre todo de Bizkaia', porque en los bares es la palabra normal y no tiene un registro marcado.",
+      "Para que el alumno no lo confunda con 'una caña', la glosa podría precisar que es más pequeño que una caña (unos 10 cl de cerveza de barril)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La glosa podría mencionar el equivalente 'caña', que es como lo traduce el castellano general, para que el alumno lo relacione al instante.",
+      "Se podría añadir la forma plural zuritoak (los zuritos), aunque no es imprescindible."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La retrotraducción ciega ('caña') es un sinónimo regional correcto, no un error: 'zurito' y 'caña' designan ambos un vaso pequeño de cerveza de barril. El fallo es del traductor, no de la glosa, así que no hace falta cambiar nada por ello.",
+      "Podría añadirse a la glosa la equivalencia 'caña' (usada en otras zonas de España) para que el alumno reconozca el término si lo oye en otro lugar.",
+      "Si se quiere, añadir la forma indefinida 'zurito bat' (un zurito) como ejemplo de uso con el artículo indefinido, ya que en A1 es útil para pedir algo en el bar."
+     ]
+    }
+   ]
+  },
+  "924392f26de4d998": {
+   "backtranslation": "uno",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Si la app lo permite en otro tipo de ítem, se podría destacar que 'bat' va detrás del sustantivo y sirve también de artículo indeterminado: 'kafe bat' (un café), 'garagardo bat' (una cerveza). Es justo lo que el alumno usará para pedir en el bar."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría indicarse en la glosa o en una nota que «bat» también funciona como artículo indefinido («kafe bat» = un café), que es el uso más probable en el bar.",
+      "La retrotraducción ciega («uno») coincide con la glosa; no hay discrepancia que corregir."
+     ]
+    }
+   ]
+  },
+  "fecfd98fe56bc90a": {
+   "backtranslation": "por favor",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "El diccionario de Euskaltzaindia clasifica 'mesedez' como adverbio (adb.); si la app sigue ese criterio en otros ítems, conviene unificar la categoría, aunque 'interj' es aceptable para este uso.",
+      "Opcional: añadir una nota de uso que diga que 'mesedez' suele ir al final de la petición ('Kafe bat, mesedez'), igual que en castellano."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "No se incluye la retrotraducción ciega en el ítem, así que no he podido compararla. Si otro modelo la tradujo como 'por favor' o 'please', no hay problema; si la tradujo como 'gracias' u otra cosa, el fallo sería del traductor, no de la glosa.",
+      "Es útil para la escena del bar: 'Mesedez, bi kafe bat' o 'Mesedez, ogia' ilustran su uso al pedir. Podría añadirse un ejemplo de uso en la unidad, aunque la palabra suelta no lo necesita."
+     ]
+    }
+   ]
+  },
+  "c22a0bcddc482e17": {
+   "backtranslation": "quiero",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Añadir la forma 'nahi nuke' = (yo) querría, la fórmula educada más habitual para pedir en el bar (p. ej. 'Kafe bat nahi nuke').",
+      "Podría mencionarse la pregunta típica del camarero 'Zer nahi duzu?' = ¿Qué quieres/quiere?, muy útil para reconocerla en la situación.",
+      "Opcionalmente, indicar en la glosa que el objeto va en absolutivo sin marca (kafe bat nahi dut)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La glosa podría redactarse más claro: «deseo; con izan forma el verbo 'querer' (nahi izan): nahi dut = quiero».",
+      "Opcionalmente, añadir «nahi dute» (ellos/ellas quieren) para completar el paradigma.",
+      "Se podría añadir «nahi nuke» (quisiera) como fórmula cortés para pedir en el bar."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Para la escena del bar, considera añadir la forma de cortesía habitual del camarero: «zer nahi duzu?» (¿qué quieres/quiere?), que el alumno oirá justo al pedir.",
+      "La glosa principal «deseo» es correcta, pero como noun en un ítem de vocabulario de bar podría aclararse con un ejemplo de uso práctico, p. ej. «kafea nahi dut» (quiero un café)."
+     ]
+    }
+   ]
+  },
+  "3838be73bbebd490": {
+   "backtranslation": "yo",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la glosa de 'nik' se podría matizar que es la forma ergativa: es el sujeto de los verbos transitivos (los que usan el auxiliar *ukan*: dut, nuen…). Algunos verbos sin objeto explícito también la llevan, por ejemplo «Nik ordainduko dut». La explicación actual sirve para un nivel A1.",
+      "Podría añadirse 'niretzat' (para mí), muy útil en el bar: «Niretzat kafesnea, mesedez».",
+      "En la nota de 'nire' se podría aclarar que 'nirea' significa tanto 'mío' como 'el mío' («Hau nirea da» = esto es mío / este es el mío)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: indicar que «ni» sin marca también es sujeto de verbos sin objeto (Ni Donostiakoa naiz), en contraste con «nik»."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse la forma genitiva «nire» ya está; como opcional, considerar «neure» (\"de mí\", \"mi propio\") si la unidad trabaja el posesivo o el genitivo.",
+      "Conviene que la unidad aclare que «nik», «niri» y «nire» son formas de declinación de «ni» y no palabras independientes, para que el alumno no las memorice como lemas separados.",
+      "La glosa de «niri» podría ser \"a mí / para mí\", ya que en el uso cotidiano del bar (p. ej. «niri kafea» = \"para mí, el café\") el valor de destinatario es frecuente."
+     ]
+    }
+   ]
+  },
+  "df427fdfdfe91005": {
+   "backtranslation": "tener (verbo auxiliar transitivo \"ukan\": haber/tener)",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría aclararse que 'dut' y 'duzu' corresponden a un objeto singular ('lo') y que con objeto plural se usan 'ditut' y 'dituzu' (p. ej., 'bi kafe nahi ditut' no se usa así, pero sí 'bi pintxo hartuko ditut').",
+      "Podría matizarse que 'duzu' es hoy la forma corriente de 'tú' y no solo de 'usted', para que el alumno no la entienda como un trato formal en un bar donde el trato es cercano.",
+      "Como nota opcional, se puede mencionar que en el sentido de 'tener' también se usa 'eduki' en batua."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: añadir otras formas útiles en el bar, como 'dugu' (nosotros lo tenemos) o 'du' (él/ella lo tiene).",
+      "Opcional: indicar que 'ukan' es la forma de cita del verbo y que en la práctica se ve casi siempre como auxiliar (dut, duzu...)."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la glosa de 'duzu', 'zu' funciona como 'usted' en el uso estándar y como 'tú' en muchas zonas; '(tú/usted)' es correcto, pero podría indicarse que es la forma de cortesía o de confianza según el uso.",
+      "Para 'ukan', podría añadirse la nota de que se usa con verbos transitivos y que los intransitivos usan 'izan' (p. ej. 'etorri naiz'), para que el alumno no lo confunda con el 'haber' existencial."
+     ]
+    }
+   ]
+  },
+  "c93417f65b3a1561": {
+   "backtranslation": "¿Qué?",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse alguna forma declinada muy útil en el bar, como «zertarako» o la combinación habitual «zer nahi duzu?» / «zer hartuko duzu?» como ejemplo de uso, si el tipo de ítem lo permite.",
+      "«Zer» también funciona como determinante interrogativo («zer ardo?», «zer ordutan?»). Se podría indicar en algún momento de la unidad, aunque la categoría «pron» es correcta para el uso básico."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría indicarse en la glosa o en una nota que «zer» es pronombre interrogativo (¿qué?), y que en la unidad aparece en frases como «Zer nahi duzu?» (¿Qué quieres?), muy útil para pedir en el bar.",
+      "Como «zer» también se usa como relativo («zer dena», lo que es), si el vocabulario se amplía convendría distinguir ese uso del interrogativo."
+     ]
+    }
+   ]
+  },
+  "b982227d89e52dec": {
+   "backtranslation": "toma",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la glosa de 'hartuko' se puede añadir que en el bar 'Zer hartuko duzu?' equivale en la práctica a '¿Qué vas a tomar?' / '¿Qué te pongo?', y 'Kafe bat hartuko dut' a 'Voy a tomar / Tomaré un café'. Así el alumno ve el uso típico de la unidad.",
+      "Se podría añadir la forma 'hartu' en imperativo o en presente compuesto ('hartu dut' = he tomado), pero no es necesario."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Considerar 'tomar/coger' como glosa, porque hartu cubre también 'coger' y 'recibir'. Para la unidad del bar, 'tomar' es correcto.",
+      "En la glosa de forms, 'hartuko' es técnicamente el partizipio de futuro. La etiqueta 'forma de futuro' es comprensible para el alumno, así que puede mantenerse; también podría decirse 'partizipio de futuro, con auxiliar: hartuko dut (tomaré)...'."
+     ]
+    }
+   ]
+  },
+  "3cc0d0d51524a613": {
+   "backtranslation": "y",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Si el esquema de pos tiene una categoría 'conjunción' (conj), usarla en lugar de 'other'.",
+      "Se podría añadir una nota de uso que ya sirve en el bar: 'eta' también introduce preguntas de vuelta («Eta zu?» = ¿Y tú?), y aparece en pedidos como «kafe bat eta pintxo bat»."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Si el campo pos admite una categoría para conjunciones, considerar cambiar 'other' por esa categoría para que el alumno agrupe mejor el vocabulario gramatical.",
+      "Opcionalmente, añadir una nota de que en batua la forma sufijada '-ta' (p. ej., 'kafea ta bokadilloa' en uso coloquial, o 'kafe-ta') también une elementos, por si el alumno la encuentra en el bar."
+     ]
+    }
+   ]
+  },
+  "68cef281c1cbe84e": {
+   "backtranslation": "pintxo (o pincho): tapa, aperitivo pequeño que se toma en el bar, normalmente sobre una rebanada de pan y a veces sujeto con un palillo",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Se podría añadir la forma partitiva o de petición habitual en el bar, por ejemplo 'pintxo bat' (un pincho), que es como lo pedirá el alumno.",
+      "Se podría añadir en la glosa el matiz 'pincho (tapa)' para los hispanohablantes de zonas donde se dice 'tapa'."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: ampliar la glosa a «pincho (tapa)» para que el alumno entienda que es la tapa típica del bar."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse \"tapa\" como glosa alternativa en castellano, ya que en muchos bares se usa esa palabra para lo mismo; no es un error, pero ayuda al alumno a reconocerla.",
+      "Si la unidad usa también \"pintxo\" en contextos de barra, puede ser útil una nota de que en otras zonas se dice \"tapa\" o \"pincho\" según el lugar."
+     ]
+    }
+   ]
+  },
+  "585f4158a50a2dd8": {
+   "backtranslation": "bocadillo",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse la forma indefinida 'ogitarteko bat' (un bocadillo), muy útil para pedir en el bar: 'Ogitarteko bat, mesedez'.",
+      "Podría mencionarse que en el habla coloquial también se oye 'bokata', aunque 'ogitarteko' es la forma estándar en batua."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: en el bar también se oye 'entrepana' o 'bokadilloa' en algunos contextos, aunque 'ogitarteko' es la forma batua habitual para 'bocadillo'."
+     ]
+    }
+   ]
+  },
+  "0d3a8de685857aa6": {
+   "backtranslation": "agua",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La forma determinada 'ura' (el agua) va dentro de la glosa. Encajaría mejor en 'forms', por ejemplo {\"ura\": \"el agua\"}, para que sea coherente con otros ítems.",
+      "Podría añadirse una forma muy útil en el bar, como 'ur botila bat' (una botella de agua) o 'ur bat' (un agua), o la distinción 'ur gasduna' / 'gasik gabeko ura' (agua con gas / sin gas)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Considera añadir una nota de uso para la escena del bar, por ejemplo «ur bat, mesedez» (un agua, por favor), ya que en la práctica el alumno suele pedir agua así.",
+      "La glosa «agua (ura: el agua)» es correcta. Si se quiere más claridad, se podría indicar que «ura» es la forma determinada (con artículo), pero no es un error."
+     ]
+    }
+   ]
+  },
+  "c7043ecc5a3857a2": {
+   "backtranslation": "¿cuánto?",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Si se quiere más precisión en la categoría, se podría indicar 'interrogativo (pron./det.)', porque zenbat también funciona como determinante delante de un nombre: zenbat kafe? 'cuántos cafés?'.",
+      "Conviene avisar al alumno de que, a diferencia del castellano, el nombre que sigue a zenbat suele ir sin marca de plural: zenbat kafe? (no *zenbat kafeak?). En la situación de la unidad, la expresión clave es Zenbat da? 'cuánto es?'."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Como pos, 'pron' es aceptable, pero 'zenbat' también funciona como determinante interrogativo ('zenbat lagun?', 'zenbat euro?'). Si la app distingue categorías, se podría anotar.",
+      "La glosa 'cuánto/a/os/as' cubre bien los usos de la unidad. Para el bar, podría ayudar una nota de uso con 'Zenbat da?' (¿cuánto es?) o 'Zenbat balio du?', que es lo que el alumno necesitará al pagar."
+     ]
+    }
+   ]
+  },
+  "a0c727fb9fb8cb36": {
+   "backtranslation": "ser / estar (también: \"fue\", \"estuvo\", o \"sido\" / \"estado\", según el contexto)",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Añadir una nota breve que distinga izan de egon: en euskera, 'estar' para lugar y estado se dice muchas veces con egon (tabernan nago, 'estoy en el bar'). Si la glosa dice solo 'ser, estar', el alumno puede creer que izan sirve siempre para 'estar'.",
+      "Podrían añadirse gara (somos, estamos) y zarete (sois, estáis; ustedes son/están), útiles cuando se paga o se pide en grupo.",
+      "Si interesa, indicar entre paréntesis que da corresponde a 'él/ella/eso' (hura).",
+      "Como ejemplo de uso en la unidad, asociar da a la frase 'Zenbat da?' ('¿Cuánto es?')."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse una nota de que para ubicación (estar en un lugar) se usa «egon», no «izan»; así «estar» no confunde al alumno.",
+      "Podrían añadirse las formas «gara» (somos) y «zarete» (sois/ustedes) para completar el paradigma."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse a las formas la primera del plural (gara: somos/estamos) y la segunda del plural (zarete: sois/estáis), aunque no es imprescindible para la escena del bar.",
+      "La glosa de 'zara' podría indicar que también sirve para 'zu' (usted), por ejemplo 'eres, estás (tú/usted)', ya que así aparece en el ítem; es correcto tal como está.",
+      "En el bar, una forma muy útil sería 'zenbat da?' (¿cuánto es?), que enlaza con la escena de pagar; podría reforzarse en otra palabra o frase de la unidad."
+     ]
+    }
+   ]
+  },
+  "8f73407a71825146": {
+   "backtranslation": "euro",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Para pagar en el bar, el alumno usará sobre todo el número con la forma sin artículo: «bi euro», «hiru euro eta erdi». Convendría añadir una forma como «bi euro: dos euros» o una nota de que, tras un número, se dice «euro» y no «euroak».",
+      "Se podría añadir «zentimo» («céntimo») como palabra relacionada, para precios como «euro bat eta berrogeita hamar zentimo»."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse la forma indefinida de plural, \"euro\" (por ejemplo, \"bi euro\", \"dos euros\"), que es la que se usa al contar o con cantidades, ya que las formas con artículo no se emplean ahí.",
+      "La glosa \"euro (moneda)\" es clara. Si se quiere, puede añadirse un ejemplo de precio en la unidad (\"bi euro\", \"hiru euro\") para que el alumno vea la forma que usará al preguntar cuánto es."
+     ]
+    }
+   ]
+  },
+  "cf8c2a22db861c53": {
+   "backtranslation": "dos",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Se podría añadir en 'forms' alguna combinación útil en el bar, como 'bi kafe' (dos cafés) o 'biak' (los dos). También convendría indicar que 'bi' va detrás del sustantivo cuando este lleva determinante ('kafe bi' también es posible en algunas zonas), aunque en batua lo habitual es 'bi kafe'."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría indicarse en una nota de uso que \"bi\" se usa delante de sustantivo sin artículo (\"bi kafe\", \"bi ogi\"), que es lo que el alumno necesitará al pedir en el bar.",
+      "Si en el futuro se añaden ítems de cantidad, \"bi\" encaja bien junto a \"bat\" (uno) para practicar la serie numérica en contexto de pedido."
+     ]
+    }
+   ]
+  },
+  "6a54ca2e32625ad7": {
+   "backtranslation": "tres",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Se podría indicar que en euskera el número va normalmente delante del sustantivo (hiru kafe, hiru garagardo), al revés que «bat», que va detrás (kafe bat). Así el alumno lo usa bien al pedir en el bar."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    }
+   ]
+  },
+  "2aab88a0a261923f": {
+   "backtranslation": "cuatro",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    }
+   ]
+  },
+  "1830b5890d8c2b89": {
+   "backtranslation": "cinco",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse una nota de uso con precios, por ejemplo 'bost euro' (el número va delante del sustantivo y este no lleva plural)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: si la unidad trabaja los precios, podría reforzarse con ejemplos de números compuestos (p. ej. 'bost euro'), aunque el lema en sí es correcto."
+     ]
+    }
+   ]
+  },
+  "2b6ef5dcb9dbb71e": {
+   "backtranslation": "sí",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría indicarse que, en las respuestas, lo natural en euskera suele ser repetir el verbo con 'bai' (p. ej., 'Bai, nahi dut' / 'Badaukat'), aunque eso tiene más cabida en ítems de frase.",
+      "Si el sistema lo permite, se podría usar una categoría más precisa que 'other' (p. ej., adverbio o interjección afirmativa)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Si el tipo de categoría lo permite, valorar una categoría más específica que \"other\" (p. ej. adverbio o interjección), ya que \"bai\" es una partícula de afirmación; no es un error, solo una clasificación más precisa.",
+      "Opcionalmente, en la unidad de la bar se podría añadir \"ez\" (no) como contraste, para que el alumno vea la pareja afirmación/negación al pedir y responder."
+     ]
+    }
+   ]
+  },
+  "7fc0fa1ef203e74c": {
+   "backtranslation": "¡Hola, buenos días!",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La explicación del error podría añadir que «egun on» es una fórmula fija de saludo que se usa por la mañana, hasta el mediodía más o menos. Así el alumno sabría cuándo usarla y cuándo pasar a «arratsalde on».",
+      "Se podría plantear una glosa conjunta para «egun on» ('buenos días'), además de las glosas palabra por palabra. Así se ve que funciona como una unidad, igual que «buenos días» en castellano."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podrías añadir como alternativa aceptada «Egun on!» solo, ya que es un saludo muy habitual en el bar.",
+      "La explicación del error podría matizar que «on» es un adjetivo que sigue al nombre (egun on), sin la variante plural de «buenos días»."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse «Egun on» (sin «kaixo») como alternativa en euAccepted, porque también es un saludo de la mañana natural.",
+      "Podría añadirse «Kaixo» o «Egun on» como alternativas aceptadas en la traducción al castellano («Hola» / «Buenos días»), para que el alumno vea que cada parte puede usarse por separado."
+     ]
+    }
+   ]
+  },
+  "8760616502713217": {
+   "backtranslation": "Un café, por favor.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría aceptarse también la variante con el «mesedez» delante («Mesedez, kafe bat»), que es igual de natural, si el ejercicio admite reordenar.",
+      "En la explicación del error se podría añadir que el resto de numerales (bi, hiru…) van delante del nombre y que «bat» es la excepción. Así el alumno no generaliza mal: «bi kafe» pero «kafe bat»."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la explicación de la respuesta incorrecta, «va siempre detrás del nombre» podría suavizarse a «va normalmente detrás del nombre» para no sugerir una excepción absoluta.",
+      "Si el esquema admite etiquetas gramaticales, «bat» podría llevar una etiqueta de determinante o numeral, ya que ahora todos los tokens tienen tags vacíos.",
+      "euAccepted está vacío; podría añadirse una variante natural como «Kafea, mesedez» solo si se quiere aceptar también la forma con artículo determinado, aunque no es obligatorio."
+     ]
+    }
+   ]
+  },
+  "0280734fa7dfa904": {
+   "backtranslation": "Quiero un café.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En un bar real lo más habitual al pedir es «Kafe bat, mesedez», «Kafe bat hartuko dut» o «Kafe bat emango didazu?». Se podría mencionar en una nota que «nahi dut» es correcto, pero algo seco para pedir.",
+      "En la explicación de «Nik kafe bat nahi», podría añadirse que en negativa el auxiliar va delante («Ez dut nahi»), para que se entienda el «en una afirmación… detrás».",
+      "Opcionalmente, aceptar también la forma cortés «Kafe bat nahi nuke»."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Para la situación del bar, podría añadirse más adelante «Kafe bat, mesedez» como fórmula muy habitual al pedir.",
+      "La glosa de «nahi» podría ser simplemente «querer/deseo» y dejar «quiero» para la unión con «dut»."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la explicación de la segunda incorrecta, «en una afirmación» sugiere que en las negativas no hace falta el auxiliar. No es así: «nahi» necesita «dut» también en «ez dut nahi». Sería más exacto decir: «nahi» es un sustantivo («deseo») y no puede funcionar como verbo conjugado sin el auxiliar «dut».",
+      "La glosa de «nahi» («deseo (nahi dut = quiero)») podría ser más clara, por ejemplo: «deseo; con «dut» = quiero».",
+      "Para la situación del bar, «Kafe bat nahi nuke» (condicional, «querría un café») suena más cortés y es muy habitual con camareros. Podría añadirse como variante o como nota de registro, sin cambiar la frase actual."
+     ]
+    }
+   ]
+  },
+  "556f0d448938ecae": {
+   "backtranslation": "Quiero un zurito, por favor.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podrían aceptarse también variantes igual de naturales en el bar, como «Zurito bat, mesedez.» (sin verbo) o la forma más cortés «Zurito bat nahi nuke, mesedez.», si la lección las contempla.",
+      "En la explicación del error, «naiz» podría glosarse como 'soy/estoy' para no dar la impresión de que solo equivale a 'ser'.",
+      "Se podría añadir al token «bat» una etiqueta de numeral o determinante, si el sistema la tiene, para que el alumno vea que va detrás del sustantivo."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La glosa de «nahi» es «deseo (nahi dut = quiero)». «Deseo» es un sustantivo en castellano y puede confundir; una glosa más clara sería «querer / querido» o «deseo, querer» como forma verbal.",
+      "«Zurito bat, mesedez» es todavía más natural en el bar, ya que «nahi dut» es algo más formal. Podría añadirse como alternativa aceptada o como variante de la lección.",
+      "La retrotraducción ciega («Quiero un zurito, por favor») coincide con la traducción del ítem; podría ser útil añadir «Un zurito, por favor» como traducción aceptada, ya que es lo que se dice normalmente en el bar."
+     ]
+    }
+   ]
+  },
+  "41f258c4d83cb514": {
+   "backtranslation": "¡Hola, buenos días! Un zurito, por favor.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La glosa de «zurito» podría aclarar que es un vaso pequeño de cerveza («zurito (caña pequeña)»). Así lo entiende también un alumno de fuera del País Vasco o Navarra.",
+      "Se podría añadir a euAccepted la variante sin «Kaixo» («Egun on! Zurito bat, mesedez»). Pero solo si la lección acepta respuestas parciales, porque «Kaixo» forma parte del enunciado.",
+      "Las glosas de «egun» y «on» son correctas. Aun así, se podría añadir una nota que explique que «egun on» es una expresión fija (= buenos días) y que el adjetivo va detrás del nombre. Esto refuerza el mismo orden que en «zurito bat»."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse una variante aceptada en euskeraAccepted, por ejemplo «Egun on, zurito bat, mesedez», para que el alumno vea que el saludo puede ir delante o dentro de la frase.",
+      "En la explicación del error, podría indicarse que «bat» funciona como artículo indefinido y va después del nombre (zurito bat, como en etxe bat), lo que ayuda a generalizar la regla a otras palabras."
+     ]
+    }
+   ]
+  },
+  "912866d0238524af": {
+   "backtranslation": "¡Buenos días! ¿Qué vas a tomar?",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La glosa de «hartuko» podría precisar mejor la forma: «tomar (participio futuro, -ko)» o «tomarás/vas a tomar», para que el alumno identifique el sufijo -ko.",
+      "Para el euskera también podría aceptarse la variante «Zer nahi duzu?» como alternativa natural en el bar, si la lección contempla euAccepted.",
+      "Se podría añadir otra explicación de error frecuente, por ejemplo «Zer hartu duzu?» (aspecto perfectivo: '¿qué has tomado?'), para diferenciarla del futuro."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: añadir en la explicación que «Zer hartuko duzu?» es la fórmula habitual del camarero al pedir una consumición.",
+      "Opcional: como alternativa informal entre conocidos, se podría mencionar «Zer nahi duzu?»."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podría añadirse «Egun on. Zer hartuko duzu?» en euAccepted, ya que el signo de puntuación inicial varía en la práctica.",
+      "Como alternativa natural en el bar, «Zer nahi duzu?» (¿qué quieres?) podría aparecer como variante o como ítem aparte para enriquecer el léxico de la unidad.",
+      "Las explicaciones de error podrían incluir también la forma «Zer hartuko duzu?» frente a «Zer hartuko zara?» con una breve nota sobre que «zara» es la forma de “eres/estás” del auxiliar izan, para que el alumno entienda de dónde sale el error."
+     ]
+    }
+   ]
+  },
+  "9b8cdbd3d25416c6": {
+   "backtranslation": "Un café y un pincho, por favor.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Podrían aceptarse también variantes muy frecuentes en el bar, como «Kafe bat eta pintxo bat, mesedez» sin coma o con «faborez» (coloquial), si la app quiere ser tolerante con el registro oral.",
+      "En la explicación del error podría añadirse el ejemplo completo corregido: «Kafe bat eta pintxo bat» (no «bat pintxo»), para reforzar que la regla vale para ambos sustantivos."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La explicación de la respuesta incorrecta podría señalar también que, en «eta bat pintxo», el «bat» numeral no puede ir delante del nombre. Así el alumno ve la regla general, no solo el caso concreto.",
+      "Si se quiere ampliar euAccepted, puede añadirse «Pintxo bat eta kafe bat, mesedez» (ya está) o una variante con «kafe bat eta pintxo bat, please» no procede: basta con mantener la lista actual."
+     ]
+    }
+   ]
+  },
+  "1ed24b9674997436": {
+   "backtranslation": "Yo voy a tomar un bocadillo.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Añadir una etiqueta de futuro (p. ej. 'future') al token «hartuko», que ahora no tiene ninguna.",
+      "En la nota podría mencionarse que «Nik» es opcional o enfático: en el verbo, «dut» ya indica 'yo'. Se suele usar cuando hay contraste (cada uno pide lo suyo).",
+      "La glosa de «dut» podría ser «aux. (yo → lo)» para que se vea mejor que lleva sujeto y objeto."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En el token «hartuko», la glosa «tomar (futuro: tomaré)» es correcta, pero podría añadirse una etiqueta de futuro en «tags» para que el token sea más explícito sobre su función.",
+      "En la explicación de «Nik ogitarteko bat hartuko duzu.», podría añadirse que el error está en la concordancia: «nik» (yo) no puede ir con «duzu» (tú). Así el alumno ve el conflicto con el sujeto, no solo la forma del auxiliar.",
+      "Las alternativas «me tomaré» y «me voy a tomar» son aceptables, pero «Yo tomaré un bocadillo» y «Voy a tomar un bocadillo» son más directas y frecuentes como traducción de «Nik ogitarteko bat hartuko dut». Podrían ponerse primero en la lista.",
+      "Como ayuda al alumno, la nota podría indicar que el futuro «hartuko dut» se usa en la barra aunque en castellano se diga «voy a tomar» o «me tomo», para que no lo confunda con el presente."
+     ]
+    }
+   ]
+  },
+  "ed6f2ac9fd730217": {
+   "backtranslation": "Y agua, por favor.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la explicación de «Eta ura bat» se podría indicar la forma correcta con numeral: «ur bat» (sin artículo), que también es muy habitual en el bar para pedir un agua. Así el alumno no pensaría que «ur bat» es incorrecto. Por ejemplo: «Se dice «ura» o «ur bat», pero no «ura bat».»",
+      "Se podría añadir a euAccepted «Eta ur bat, mesedez», si la app acepta esa respuesta para «Y agua, por favor» (aunque, en sentido estricto, significa «y un agua»)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "«Eta» (\"y\") al inicio de una frase suelta necesita contexto previo: el alumno lo entenderá como continuación de un pedido anterior (p. ej. «Kafe bat, mesedez. Eta ura, mesedez»). Podría indicarse en una nota de la lección.",
+      "La explicación de la respuesta incorrecta podría añadir que «ur bat, mesedez» es otra forma natural para pedir un agua (sin artículo, con «bat» = «un/una»), porque así se contrasta con «ura» (el agua).",
+      "La glosa del token «ura» («agua (ur + artículo -a)») podría aclarar que en este uso equivale a «agua» sin valor de «el agua», para evitar que el alumno lo lea como «el agua» literal."
+     ]
+    }
+   ]
+  },
+  "86c94d7ece36bdcb": {
+   "backtranslation": "¿Cuánto es, por favor?",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Aceptar también el orden «Mesedez, zenbat da?», igual de natural (patrón de orden libre o añadirlo a euAccepted).",
+      "Aceptar «Zenbat da?» sin «mesedez», muy frecuente en un bar del pueblo con trato cercano.",
+      "En «Zenbat da», «da» es el verbo principal (izan como cópula), no un auxiliar. Si la etiqueta aux_nor solo indica que es una forma del paradigma NOR, vale; si en la app se presenta como auxiliar, convendría aclararlo para no confundir al alumno."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: añadir como alternativa aceptada «Zenbat da dena, mesedez?» o «Zenbat zor dizut?», más propias de pagar en un bar."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Considerar añadir «Zenbat da?» (sin «mesedez») como variante aceptada en euAccepted, ya que es igualmente natural en el bar y el alumno puede omitir la cortesía.",
+      "Podría añadirse una respuesta incorrecta de concordancia más habitual, como «Zenbat dira?» (plural), explicando que «zenbat» se trata como singular aquí y por eso va «da».",
+      "La explicación de «naiz» podría aclarar que es la forma de «yo» (ni yo ni el dinero), para que el alumno vea por qué no encaja con el precio."
+     ]
+    }
+   ]
+  },
+  "26fc7d6b5aa09cd5": {
+   "backtranslation": "Un café y un pincho, tres euros.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En el token «euro» podría añadirse una etiqueta de forma indeterminada (mugagabea) para explicar por qué no lleva «-a» tras el numeral, y matizar la glosa como «euro(s)».",
+      "En la explicación del error podría añadirse un ejemplo de contraste con «bat» detrás, p. ej. «kafe bat» frente a «hiru kafe»."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "La explicación de la respuesta incorrecta podría precisar que «bat» es la excepción que va detrás del nombre («euro bat»), para que el alumno no lo generalice a «hiru» o a otros números."
+     ]
+    }
+   ]
+  },
+  "7fe53c14d5a09420": {
+   "backtranslation": "Dos cafés y un bocadillo, cinco euros.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Se podría aceptar también la variante con verbo explícito «Bi kafe eta ogitarteko bat, bost euro dira», igual de natural en boca del camarero.",
+      "En la primera explicación se podría matizar que «bi» detrás del nombre (p. ej. «kafe bi») se oye en zonas occidentales, aunque en batua lo estándar es «bi kafe»."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Considerar añadir «Bi kafe eta bokata bat, bost euro» a euAccepted: «bokata» es muy habitual en el habla de bar y el alumno puede oírlo a menudo.",
+      "Las dos explicaciones de los errores se solapan bastante; se podría reducir la primera a la colocación de «bost euro» y dejar la segunda centrada solo en el orden de «bat» (ogitarteko bat)."
+     ]
+    }
+   ]
+  },
+  "493169ad80fa9432": {
+   "backtranslation": "¿Son cuatro euros? ¡Muchas gracias, adiós!",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Para que la traducción coincida con la puntuación del euskera, se podrían poner los signos de exclamación: «¿Son cuatro euros? ¡[Muchas|] gracias, adiós!».",
+      "En la glosa de «Eskerrik» se podría indicar que -rik es el partitivo (esker + -rik, partitivo). Así el alumno ve que no es un plural.",
+      "Se podría añadir a euAccepted la variante «Lau euro da?», que también se oye en el habla cuando se pregunta un precio total.",
+      "En la explicación del error se podría precisar que con los números el sustantivo va sin artículo, sea cual sea el contexto. Esta norma no se limita a los precios: «lau euro», «bi kafe», «hiru lagun»."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la traducción «es» podría añadirse la puntuación de cierre y la exclamación (¿Son cuatro euros? [Muchas|] gracias, ¡adiós!) para reflejar el original.",
+      "Como alternativa natural para preguntar el precio se podría enseñar también «Zenbat da?», pero la frase actual es correcta."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la explicación del incorrecto, «después del número «euro»» es confuso: el nombre va detrás del numeral, no después de la palabra «euro». Podría decir: «Tras un numeral, el nombre va en singular y sin artículo: «lau euro»».",
+      "«Lau euroak» se explica como «los cuatro euros ya mencionados», lo que es correcto. Podría aclararse que la forma con -ak cambia el sentido (se refiere a unos euros concretos ya identificados), no que sea una forma errónea del euskera.",
+      "Como matiz de vocabulario, para preguntar el precio también es muy habitual «Zenbat da?» («¿Cuánto es?»). Podría añadirse como alternativa en otra frase de la lección."
+     ]
+    }
+   ]
+  },
+  "bc1cf13c0fb43599": {
+   "backtranslation": "Sí, muchas gracias.",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Se podría añadir una etiqueta de partitivo (-rik) al token «eskerrik», para que el alumno sepa qué es ese sufijo, aunque la glosa ya lo explica.",
+      "Se podría valorar aceptar en euAccepted variantes igual de naturales con el mismo sentido, como «Bai, mila esker».",
+      "Para que el «Bai» tenga sentido, convendría que en la lección esta frase vaya detrás de una pregunta del camarero (p. ej., «Kafea nahi duzu?»)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En el token «asko», la glosa «muchas» es correcta en este contexto, pero «asko» es invariable (sirve para nombres en singular y plural y para cualquier género). Podría glosarse como «mucho/a/os/as» o indicarse que es invariable, para que el alumno no lo asocie solo al femenino plural.",
+      "En el token «eskerrik», la glosa «gracias (esker + -rik)» es correcta. Si la app tiene etiquetas gramaticales, podría añadirse una etiqueta de partitivo o de forma indeterminada para «-rik», ya que explica por qué aparece en «eskerrik asko» y no en «esker asko»."
+     ]
+    }
+   ]
+  },
+  "4fe316cacfe94a3e": {
+   "backtranslation": "¡Muchas gracias, adiós!",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: se podría aceptar en euAccepted la variante igualmente natural «Mila esker, agur!».",
+      "Opcional: en la glosa de «Eskerrik» se podría aclarar que -rik es el partitivo, sin entrar en detalles para A1 (p. ej., «gracias (esker + -rik, partitivo)»)."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": []
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Considerar «Eskerrik asko, agur» como euAccepted sin signo de exclamación o con «Gero arte» como despedida alternativa, para reflejar otras formas naturales en el bar.",
+      "En el token «Eskerrik», la glosa «gracias (esker + -rik)» es correcta; si se quiere más precisión didáctica, se puede indicar que «-rik» es un sufijo partitivo/indefinido que aparece fijado en esta fórmula, sin que el alumno deba analizarlo como flexión productiva."
+     ]
+    }
+   ]
+  },
+  "f01039efb5565804": {
+   "backtranslation": "¡Adiós, adiós! ¡Muchas gracias!",
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la explicación de «Esker asko» se podría matizar que es una forma que se oye en el habla coloquial o en algunos dialectos (en Iparralde también se dice «esker anitz»), pero que la fórmula estándar es «eskerrik asko». Así el alumno no pensará que quien la usa comete un error grave.",
+      "En la glosa de «Eskerrik» se podría indicar que -rik es el sufijo partitivo, por ejemplo: «gracias (esker + partitivo -rik)»."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En la explicación de «Esker asko», podrías matizar que no es la fórmula estándar. Así no parece agramatical del todo, porque «esker asko» aparece en algunos usos.",
+      "La glosa de «asko» podría ser «mucho/muchas», para que quede claro que no concuerda en género."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En el token «Eskerrik», considerar añadir una etiqueta gramatical para el sufijo -rik (por ejemplo, la forma de partitivo/fija de «eskerra»), ya que el token lleva sufijo y ahora tiene tags vacíos. No es un error, pero da más información al alumno.",
+      "Opcionalmente, en la explicación de «Esker asko!», indicar que esa forma no se considera correcta en batua, para que el alumno no la asocie con una variante aceptada."
+     ]
+    }
+   ]
+  },
+  "514189ebade57f08": {
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En el apartado del ergativo, la frase «La -k no depende de que el sujeto \"haga algo\"» es cierta, pero queda algo abstracta. Se entendería mejor con un contraejemplo de la unidad o cercano a ella: «Ni etxera noa / Ni etorri naiz» (el sujeto hace algo, pero va sin -k porque el auxiliar es de izan).",
+      "En «Eta ura, mesedez» se podría añadir que en la barra también es muy habitual «ur bat, mesedez» o «botila bat ur». Así el alumno ve que las dos formas que se trabajan en la unidad sirven para pedir.",
+      "En «hartuko dut / duzu (tomaré / tomarás)» se podría aclarar que «zu» corresponde tanto a 'tú' como a 'usted'. En el bar, con trato cercano, se traduce por 'tú', pero el hispanohablante suele preguntárselo.",
+      "Al hablar de «Hiru euroak» ('los tres euros') se podría mencionar que -ak es el artículo plural («kafeak», 'los cafés'). Así se relaciona con el apartado del artículo -a."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: añadir que con «hura/zuk» etc. la regla del ergativo es la misma para todas las personas de ukan (hark dauka, guk dugu…), aunque para A1 no es necesario.",
+      "Opcional: aclarar que «Zenbat da?» se usa para el total de la cuenta y «Zenbat dira?» cuando se preguntan varios elementos."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "En el apartado del ergativo, «La -k no depende de que el sujeto «haga algo»» puede confundir: la -k depende de que el verbo sea transitivo (ukan) o intransitivo (izan), no de la intención o la acción del sujeto. Conviene decirlo así, por ejemplo: «La -k depende del tipo de verbo, no de que el sujeto actúe o no».",
+      "En el apartado de los números, podría aclararse que «hiru euroak» va con -ak porque se refiere a unos euros concretos ya mencionados, para que el alumno no lo tome por una variante libre de «hiru euro».",
+      "En la explicación del artículo, la frase «muchos casos» sobre el uso de -a donde el castellano no pone artículo podría acompañarse de un segundo ejemplo, como «ura edan nahi dut» (quiero beber agua), para que se vea el patrón con un verbo."
+     ]
+    }
+   ]
+  },
+  "b2266fe703973ad3": {
+   "reviews": [
+    {
+     "model": "opus",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Añadir una frase modelo en euskera para pedir, p. ej. «Zurito bat, mesedez» o «Zurito bat eta pintxo bat, mesedez», y explicar que la -a de «zuritoa» es el artículo.",
+      "Matizar que en Araba (sobre todo en Vitoria-Gasteiz) también se oye «corto», para que la división geográfica no parezca tan tajante.",
+      "Ya que se aconseja decir lo que has tomado, se podría dar la frase para hacerlo, p. ej. «Zurito bat eta bi pintxo hartu ditut»."
+     ]
+    },
+    {
+     "model": "sonnet",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Opcional: añadir que «zurito» se usa también en euskera (zuritoa) al pedir, p. ej. «Zurito bat, mesedez», para conectar la nota con la frase del diálogo.",
+      "Opcional: matizar que el uso de «zurito» o de otros nombres varía algo según la localidad."
+     ]
+    },
+    {
+     "model": "haiku",
+     "aprobado": true,
+     "problemas": [],
+     "sugerencias": [
+      "Matizar que «zurito» es el término habitual en gran parte de Euskal Herria, pero no en todas partes: en otras zonas se dice «caña» o «tubo» para la misma idea, lo que ayuda al alumno a no generalizar.",
+      "Sustituir «su nombre normal» por algo más preciso, por ejemplo «el nombre más habitual», porque «normal» puede sonar ambiguo para un alumno.",
+      "Si se quiere, añadir la forma en euskera para pedirlo en el bar (por ejemplo, «zurito bat, mesedez»), ya que el ítem habla de pedir bebida y no da ninguna fórmula.",
+      "Aclarar que «corto» en Navarra es el término del castellano local, para que el alumno no lo confunda con un término vasco."
+     ]
+    }
+   ]
+  }
+ }
+}
