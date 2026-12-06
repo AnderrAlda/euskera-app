@@ -116,12 +116,19 @@ describe("grade", () => {
       best: "hoy voy al monte",
     });
   });
+  it("trata una respuesta vacía como error aunque la respuesta tenga una sola letra", () => {
+    const y = Sentence.parse({ ...gaurMendira, es: ["y"] });
+    expect(grade(y, "es", " ¿? ")).toEqual({ kind: "wrong", best: "y" });
+  });
   it("acepta cualquier orden de varios trozos", () => {
     expect(grade(koadrila, "eu", "koadrilarekin afaltzen dut ostiraletan")).toEqual({ kind: "correct" });
   });
 });
 
 describe("expand", () => {
+  it("copia literal el texto de una alternativa con $", () => {
+    expect(expand("[$& 5|5 $]")).toEqual(["$& 5", "5 $"]);
+  });
   it("genera una variante por orden en {a / b}", () => {
     expect(expand("{ostiraletan / koadrilarekin afaltzen dut}")).toHaveLength(2);
   });

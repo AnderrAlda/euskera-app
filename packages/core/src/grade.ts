@@ -17,11 +17,11 @@ const permutations = <T>(xs: T[]): T[][] =>
 // [a|b] alternativas ([a|] opcional), {x / y} cualquier orden. Devuelve todas las cadenas normalizadas.
 export function expand(pattern: string): string[] {
   const alternatives = pattern.match(/\[([^[\]]*)\]/);
-  if (alternatives) return alternatives[1].split("|").flatMap((a) => expand(pattern.replace(alternatives[0], a)));
+  if (alternatives) return alternatives[1].split("|").flatMap((a) => expand(pattern.replace(alternatives[0], () => a)));
   const unordered = pattern.match(/\{([^{}]*)\}/);
   if (unordered) {
     const chunks = unordered[1].split("/").map((c) => c.trim());
-    return permutations(chunks).flatMap((p) => expand(pattern.replace(unordered[0], p.join(" "))));
+    return permutations(chunks).flatMap((p) => expand(pattern.replace(unordered[0], () => p.join(" "))));
   }
   return [normalize(pattern)];
 }
@@ -47,6 +47,7 @@ export function grade(sentence: Sentence, to: "eu" | "es", answer: string): Verd
   // Una respuesta incorrecta prevista por el autor es un error aunque quede a distancia de errata.
   const why = sentence.explanations.find((e) => expand(e.wrong).includes(got))?.why;
   if (why) return { kind: "wrong", why, best };
+  if (got === "") return { kind: "wrong", best };
 
   const tokenByForm = new Map(sentence.tokens.map((t) => [normalize(t.t), t]));
   const gotWords = got.split(" ");
