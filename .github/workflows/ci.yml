@@ -20,6 +20,32 @@ jobs:
       - run: npm test
       - run: node scripts/roadmap-issues.mjs --check
 
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+
+  # Misma verificación que en local sin simulador de iOS: exporta la app a web y la recorre con Chromium.
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify:fast
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-screenshots
+          path: .verify/web/
+          retention-days: 7
+
   # Decide si el PR toca algo que cambie la app nativa de Android.
   changes:
     runs-on: ubuntu-latest
