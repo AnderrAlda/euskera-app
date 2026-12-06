@@ -119,22 +119,35 @@ const ghWrite = (method, path, payload) =>
 const ghPages = (path) => gh('api', '--paginate', '--jq', '.[]', path).split('\n').filter(Boolean).map((l) => JSON.parse(l));
 
 // REST y no `gh issue list`, que puede no ver una issue recién creada y hacer que una segunda ejecución la duplique.
+// Solo un 404 significa que la issue no existe. Cualquier otro error para la ejecución en vez de crear un duplicado.
+const ghIssue = (n) => {
+  try {
+    const out = execFileSync('gh', ['api', `repos/{owner}/{repo}/issues/${n}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    return JSON.parse(out);
+  } catch (err) {
+    if (String(err.stderr).includes('HTTP 404')) return null;
+    throw err;
+  }
+};
+
 function readIssues() {
   // Sin filtrar por etiqueta: si alguien quita `roadmap` a mano, la marca sigue emparejando la issue.
-  const issues = ghPages('repos/{owner}/{repo}/issues?state=all&per_page=100')
-    .filter((is) => !is.pull_request)
-    .map((is) => ({
+  const listed = ghPages('repos/{owner}/{repo}/issues?state=all&per_page=100');
+  // El listado tarda en mostrar lo recién creado y una segunda ejecución lo duplicaba (#91).
+  // La lectura por número no tiene ese retraso: se piden las siguientes hasta la primera que no existe.
+  for (let n = Math.max(0, ...listed.map((is) => is.number)) + 1, is; (is = ghIssue(n)); n++) listed.push(is);
+  const byId = new Map();
+  for (const is of listed) {
+    const m = !is.pull_request && (is.body ?? '').match(/<!-- roadmap:(P\d{2}) -->/);
+    if (!m || byId.get(m[1])?.number < is.number) continue;
+    byId.set(m[1], {
       number: is.number,
       title: is.title,
       body: is.body ?? '',
       state: is.state,
       labels: is.labels.map((l) => l.name),
       milestone: is.milestone?.number ?? null,
-    }));
-  const byId = new Map();
-  for (const is of issues) {
-    const m = is.body.match(/<!-- roadmap:(P\d{2}) -->/);
-    if (m) byId.set(m[1], is);
+    });
   }
   return byId;
 }
