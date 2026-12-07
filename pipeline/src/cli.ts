@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 function fail(phase: Phase, issues: Issue[]): never {
   console.error(`content:build: falla la fase ${phase}`);
-  for (const i of issues) console.error(`${i.file} ${i.path.join(".")}: ${i.message}`);
+  for (const i of issues) console.error(`${[i.file, ...(i.path.length ? [i.path.join(".")] : [])].join(" ")}: ${i.message}`);
   process.exit(1);
 }
 
