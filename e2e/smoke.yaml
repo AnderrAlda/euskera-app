@@ -20,4 +20,7 @@ appId: eus.euskera.app
 - assertVisible:
     id: "verdict"
     text: "Zuzena!"
+- assertVisible:
+    id: "progress"
+    text: "10 XP · racha de 1 día"
 - takeScreenshot: 03-correcta
