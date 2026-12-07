@@ -1,0 +1,27 @@
+// Formas de datos del pipeline: lo que entra (archivos), lo que circula (corpus por nivel) y lo que sale.
+import type { Cefr, Pack } from "@euskera/schema";
+
+export type Path = (string | number)[];
+export type Issue = { file: string; path: Path; message: string };
+export type Phase = "esquema" | "integridad" | "corrector" | "compilacion";
+
+/** Un YAML ya leído. `level` es el nombre de la carpeta de nivel tal como está escrito. */
+export type SourceFile = { file: string; level: string; data: unknown };
+
+export const COLLECTIONS = [
+  "characters", "words", "sentences", "units", "stories", "episodes",
+  "conversations", "calls", "scenes", "grammar", "placement", "exams",
+] as const;
+export type Collection = (typeof COLLECTIONS)[number];
+
+/** Un elemento con el archivo y la ruta donde vive, para señalarlo en los errores. */
+export type Located<T> = { value: T; file: string; path: Path };
+
+export type Corpus = { level: Cefr } & { [K in Collection]: Located<Pack[K][number]>[] };
+
+export type BuildResult =
+  | { ok: true; packs: { level: Cefr; version: string; pack: Pack }[] }
+  | { ok: false; phase: Phase; issues: Issue[] };
+
+/** Resultado de una fase: su salida o todos sus errores. */
+export type PhaseResult<T> = { ok: true; value: T } | { ok: false; issues: Issue[] };

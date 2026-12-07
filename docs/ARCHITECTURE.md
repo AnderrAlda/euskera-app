@@ -149,7 +149,7 @@ Los puntos clave son estos:
 2. **Integridad referencial.** Todo `SentenceId`, `WordId`, `CharacterId` y nodo de conversación referenciado existe. El esquema solo no lo garantiza, y la prueba del ADR 0003 lo confirmó.
 3. **Reglas pedagógicas.** Como máximo 7 palabras nuevas por lección, duración estimada entre 3 y 5 minutos y repaso de palabras anteriores en cada lección.
 4. **Reglas lingüísticas.** Ortografía batua con un corrector morfológico de euskera, coherencia entre token y frase, texto con audio sin cifras ni siglas sin forma hablada, y reglas del validador escritas a partir de reportes de usuarios.
-5. **Corrector.** Cada respuesta aceptada se corrige como `correct` y cada respuesta prevista como incorrecta da `wrong` con su explicación.
+5. **Corrector.** Cada respuesta prevista como incorrecta da `wrong` con su explicación. Las respuestas aceptadas son `correct` por construcción, porque el corrector usa la misma expansión de patrones.
 6. **Audio.** Se genera el audio que falte. Se genera en una máquina virtual Linux desechable de la UE, con la síntesis y los jueces en contenedores sin red. Cada clip pasa el filtro automático del ADR 0004: comprobaciones de señal, dos jueces ASR independientes y predictor de calidad. Un clip que no pasa se regenera, y si sigue fallando la compilación se detiene. Nadie escucha ni corrige clips a mano.
 7. **Compilación.** Se escribe el paquete JSON con su manifiesto de audio y su versión.
 

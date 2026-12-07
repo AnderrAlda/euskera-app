@@ -1,0 +1,137 @@
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Pack } from "@euskera/schema";
+import { describe, expect, it } from "vitest";
+import { build } from "./build";
+import { parseSource, readContent } from "./read";
+import type { SourceFile } from "./types";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const real = readContent(root).files;
+
+type Data = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+
+/** Copia profunda del contenido real con una mutación sobre los datos de un archivo. */
+function mutate(fileName: string, change: (data: Data) => void): SourceFile[] {
+  const files = structuredClone(real);
+  const target = files.find((f) => f.file.endsWith(fileName));
+  if (!target) throw new Error(`no hay ${fileName} en el contenido de muestra`);
+  change(target.data as Data);
+  return files;
+}
+
+function failure(files: SourceFile[]) {
+  const r = build(files);
+  if (r.ok) throw new Error("se esperaba un fallo y el contenido compiló");
+  return r;
+}
+
+const lexico = "content/A1/u01-bar/lexico.yaml";
+const unidad = "content/A1/u01-bar/unidad.yaml";
+
+describe("contenido real", () => {
+  it("compila a un paquete A1 que pasa el esquema", () => {
+    const r = build(real);
+    if (!r.ok) throw new Error(JSON.stringify(r.issues));
+    expect(r.packs.map((p) => p.level)).toEqual(["A1"]);
+    expect(Pack.safeParse(r.packs[0].pack).success).toBe(true);
+    expect(r.packs[0].pack.units.map((u) => u.id)).toEqual(["u_a1_01"]);
+  });
+
+  it("la versión es estable y cambia con el contenido", () => {
+    const version = (files: SourceFile[]) => {
+      const r = build(files);
+      if (!r.ok) throw new Error(JSON.stringify(r.issues));
+      return r.packs[0].version;
+    };
+    expect(version(real)).toBe(version(structuredClone(real)));
+    expect(version(mutate("lexico.yaml", (d) => (d.words[0].gloss = "hogar")))).not.toBe(version(real));
+  });
+});
+
+describe("fase esquema", () => {
+  it("un YAML mal formado señala su archivo", () => {
+    const parsed = parseSource("content/A1/x/roto.yaml", "A1", "words: [\n  - {");
+    expect(parsed).toMatchObject({ file: "content/A1/x/roto.yaml", path: [] });
+    expect("message" in parsed && parsed.message).toContain("YAML mal formado");
+  });
+
+  it("una clave desconocida señala archivo y clave", () => {
+    const r = failure(mutate("lexico.yaml", (d) => (d.palabras = [])));
+    expect(r.phase).toBe("esquema");
+    expect(r.issues).toEqual([expect.objectContaining({ file: lexico, path: [] })]);
+  });
+
+  it("un campo inválido señala su ruta", () => {
+    const r = failure(mutate("lexico.yaml", (d) => (d.words[1].pos = "cosa")));
+    expect(r.phase).toBe("esquema");
+    expect(r.issues[0]).toMatchObject({ file: lexico, path: ["words", 1, "pos"] });
+  });
+
+  it("una carpeta que no es un nivel MCER falla", () => {
+    const files = real.map((f) => ({ ...f, level: "C1" }));
+    const r = failure(files);
+    expect(r.phase).toBe("esquema");
+    expect(r.issues[0]).toMatchObject({ file: lexico, path: [] });
+    expect(r.issues[0].message).toContain("C1");
+  });
+});
+
+describe("fase integridad", () => {
+  it("una frase inexistente en un ejercicio señala el ejercicio", () => {
+    const r = failure(mutate("unidad.yaml", (d) => (d.units[0].lessons[0].exercises[0].sentence = "s_no_existe")));
+    expect(r.phase).toBe("integridad");
+    expect(r.issues).toEqual([
+      expect.objectContaining({ file: unidad, path: ["units", 0, "lessons", 0, "exercises", 0, "sentence"] }),
+    ]);
+  });
+
+  it("un hueco fuera de la frase falla", () => {
+    const r = failure(mutate("unidad.yaml", (d) => (d.units[0].lessons[0].exercises[5].blank = 9)));
+    expect(r.issues[0]).toMatchObject({ file: unidad, path: ["units", 0, "lessons", 0, "exercises", 5, "blank"] });
+  });
+
+  it("un next de conversación que no existe señala la respuesta", () => {
+    const files = mutate("lexico.yaml", (d) => {
+      d.sentences.push(structuredClone(d.sentences[4]), structuredClone(d.sentences[5]));
+      d.sentences[8].id = "s_a";
+      d.sentences[9].id = "s_b";
+    });
+    files.push({
+      file: "content/A1/u01-bar/charla.yaml", level: "A1",
+      data: { conversations: [{ id: "c1", cefr: "A1", character: "mikel", start: "n1", nodes: [{ id: "n1", says: "s_a", replies: [{ sentence: "s_b", next: "n9" }] }] }] },
+    });
+    const r = failure(files);
+    expect(r.phase).toBe("integridad");
+    expect(r.issues).toEqual([
+      { file: "content/A1/u01-bar/charla.yaml", path: ["conversations", 0, "nodes", 0, "replies", 0, "next"], message: expect.stringContaining("n9") },
+    ]);
+  });
+
+  it("una palabra repetida señala la segunda aparición", () => {
+    const r = failure(mutate("lexico.yaml", (d) => d.words.push({ ...d.words[0] })));
+    expect(r.phase).toBe("integridad");
+    expect(r.issues[0]).toMatchObject({ file: lexico, path: ["words", 6, "id"] });
+  });
+
+  it("una unidad con nivel distinto de su carpeta falla", () => {
+    const r = failure(mutate("unidad.yaml", (d) => (d.units[0].cefr = "A2")));
+    expect(r.phase).toBe("integridad");
+    expect(r.issues[0]).toMatchObject({ file: unidad, path: ["units", 0, "cefr"] });
+  });
+});
+
+describe("fase corrector", () => {
+  it("una explicación cuyo error en realidad se acepta falla", () => {
+    const r = failure(mutate("lexico.yaml", (d) => (d.sentences[0].explanations[0].wrong = "gaur mendira noa")));
+    expect(r.phase).toBe("corrector");
+    expect(r.issues[0]).toMatchObject({ file: lexico, path: ["sentences", 0, "explanations", 0, "wrong"] });
+  });
+
+  it("dos explicaciones con el mismo error dejan una sin poder dispararse", () => {
+    const r = failure(mutate("lexico.yaml", (d) => d.sentences[2].explanations.push({ ...d.sentences[2].explanations[0], why: "Otra explicación distinta de la primera." })));
+    expect(r.phase).toBe("corrector");
+    expect(r.issues[0]).toMatchObject({ file: lexico, path: ["sentences", 2, "explanations", 2, "wrong"] });
+    expect(r.issues[0].message).toContain("etxera nago");
+  });
+});
