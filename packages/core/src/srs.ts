@@ -19,8 +19,7 @@ function review(card: SrsCard | undefined, day: LocalDay, passed: boolean): SrsC
 }
 
 export function srs(log: readonly ProgressEvent[]): Map<ItemKey, SrsCard> {
-  // Varias respuestas del mismo día a la misma tarjeta son un solo repaso, fallido si alguna falló.
-  // Así el resultado no depende del orden en que llegan los eventos de un mismo día.
+  // Varias respuestas del mismo día a la misma tarjeta son un repaso, fallido si alguna falló: así no importa su orden.
   const reviews = new Map<LocalDay, Map<ItemKey, boolean>>();
   for (const e of log) {
     if (e.type !== "answer") continue;
