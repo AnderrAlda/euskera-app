@@ -109,11 +109,10 @@ type Lesson = { id: LessonId; kind: "lesson" | "checkpoint" | "unit_review" | "m
                 newWords: WordId[] /* máx. 7 */; exercises: Exercise[] };
 
 // packages/core: progreso
-type ProgressEvent = { id: EventId /* uuid v7 */; deviceId: DeviceId; at: Instant; day: LocalDay } & (
+type ProgressEvent = { id: EventId /* uuid v4 */; deviceId: DeviceId; at: Instant; day: LocalDay } & (
   | { type: "answer"; verdict: Verdict["kind"]; words: string[] /* lemas */; tags: GrammarTag[] }
-  | { type: "lesson_done"; lesson: LessonId; xp: number; coins: number; perfect: boolean }
-  | { type: "spend"; coins: number; item: ShopItem }
-  | { type: "shield_used" }
+  | { type: "lesson_done"; lesson: LessonId; xp: number /* base */; perfect: boolean; combo: number }
+  | { type: "spend"; coins: number; item: ShopItem } // los protectores se aplican solos al derivar
   | { type: "quest_claimed"; quest: QuestId }
   | { type: "report"; exercise: ExerciseRef; text: string }
 );
@@ -121,11 +120,11 @@ type Verdict =
   | { kind: "correct" }
   | { kind: "typo"; expected: string; got: string }
   | { kind: "wrong"; why?: string; best: string };
-type DerivedState = { xp: number; streak: number; coins: number; inventory: ShopItem[];
-                      voided: ShopItem[]; lives: number; srs: Map<ItemKey, SrsCard>; quests: QuestState[] };
+type DerivedState = { xp: number; streak: number; coins: number; shields: number; voided: EventId[] /* gastos anulados en orden (day, at, id) */;
+                      lives: number; nextLifeAt: Instant | null; boostUntil: Instant | null; srs: Map<ItemKey, SrsCard>; quests: QuestState[] };
 
 // derivar es una función pura: mismo registro y mismo "ahora" producen el mismo estado
-declare function derive(events: ProgressEvent[], now: Instant, rules: Rules): DerivedState;
+declare function derive(events: ProgressEvent[], today: LocalDay, now: Instant): DerivedState; // números en RULES (rewards.ts)
 ```
 
 Los únicos datos externos sin tipo son el YAML del contenido, el paquete descargado, las filas de Supabase y las respuestas de los proveedores de voz. Cada uno pasa por un parser en su frontera y dentro solo circulan tipos validados.

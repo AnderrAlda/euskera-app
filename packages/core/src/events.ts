@@ -4,16 +4,24 @@ import type { Verdict } from "./grade";
 /** "YYYY-MM-DD" en la zona local del dispositivo donde ocurrió el evento. */
 export type LocalDay = string & { readonly __brand: "LocalDay" };
 export type EventId = string & { readonly __brand: "EventId" };
+/** Milisegundos desde la época Unix. */
+export type Instant = number & { readonly __brand: "Instant" };
 
-/** Lo que el dispositivo registra; `id` y `day` los pone el registro al guardarlo. */
+export type ShopItem = "shield" | "streak_repair" | "xp_boost" | "lives_refill";
+
+/** Lo que el dispositivo registra; `id`, `day` y `at` los pone el registro al guardarlo. */
 export type EventBody =
-  | { type: "lesson_done"; lesson: string; xp: number }
+  // `xp` es el XP base; `combo` es la racha de aciertos seguidos más larga de la lección.
+  | { type: "lesson_done"; lesson: string; xp: number; perfect: boolean; combo: number }
   // Las palabras (por lema) y las etiquetas que practicó la respuesta; el veredicto vale para todas.
-  | { type: "answer"; verdict: Verdict["kind"]; words: string[]; tags: GrammarTag[] };
+  | { type: "answer"; verdict: Verdict["kind"]; words: string[]; tags: GrammarTag[] }
+  // `coins` es el precio que vio el usuario, congelado en el evento.
+  | { type: "spend"; item: ShopItem; coins: number };
 
-export type ProgressEvent = { id: EventId; day: LocalDay } & EventBody;
+export type ProgressEvent = { id: EventId; day: LocalDay; at: Instant } & EventBody;
 
 export const eventId = (s: string) => s as EventId;
+export const instant = (ms: number) => ms as Instant;
 
 export function parseLocalDay(s: string): LocalDay {
   const ms = Date.parse(`${s}T00:00:00Z`);

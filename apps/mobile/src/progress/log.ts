@@ -4,7 +4,17 @@ import type { SQLiteDatabase } from "expo-sqlite";
 
 export type Db = Pick<SQLiteDatabase, "execAsync" | "runAsync" | "getAllAsync" | "getFirstAsync" | "withTransactionAsync">;
 
-const VERSION = 1;
+// Cada paso lleva el registro de la versión i a la i + 1.
+const STEPS = [
+  "CREATE TABLE events (id TEXT PRIMARY KEY NOT NULL, day TEXT NOT NULL, body TEXT NOT NULL) WITHOUT ROWID",
+  // v2: los eventos llevan el instante `at`, y las lecciones `perfect` y `combo`. Los de v1 toman la medianoche
+  // UTC de su día y una lección sin bonificaciones.
+  `UPDATE events SET body = json_set(body, '$.at', CAST((julianday(day) - 2440587.5) * 86400000 AS INTEGER))
+     WHERE json_extract(body, '$.at') IS NULL;
+   UPDATE events SET body = json_set(body, '$.perfect', json('false'), '$.combo', 0)
+     WHERE json_extract(body, '$.type') = 'lesson_done' AND json_extract(body, '$.perfect') IS NULL`,
+];
+const VERSION = STEPS.length;
 
 export async function migrate(db: Db): Promise<void> {
   const row = await db.getFirstAsync<{ user_version: number }>("PRAGMA user_version");
@@ -12,9 +22,7 @@ export async function migrate(db: Db): Promise<void> {
   if (version > VERSION) throw new Error(`registro de progreso v${version}, esta app entiende hasta v${VERSION}`);
   if (version === VERSION) return;
   await db.withTransactionAsync(async () => {
-    await db.execAsync(
-      "CREATE TABLE events (id TEXT PRIMARY KEY NOT NULL, day TEXT NOT NULL, body TEXT NOT NULL) WITHOUT ROWID",
-    );
+    for (const step of STEPS.slice(version)) await db.execAsync(step);
     await db.execAsync(`PRAGMA user_version = ${VERSION}`);
   });
 }
