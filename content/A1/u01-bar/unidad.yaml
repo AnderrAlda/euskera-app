@@ -1,0 +1,59 @@
+# La unidad u_a1_01; sus ejercicios se apoyan en lexico.yaml.
+units:
+  - id: u_a1_01
+    cefr: A1
+    situation: "El bar del pueblo"
+    title: "Lo de siempre"
+    guide:
+      body: "En euskera el verbo suele ir al final y la palabra importante va justo antes del verbo."
+      keySentences: [s_zurito, s_zer_hartu]
+      grammar: [word_order_focus, ergative]
+    notes:
+      - { id: n_zurito, title: "El zurito", body: "Vaso pequeño de cerveza, pensado para ir de bar en bar sin acabar mal." }
+    lessons:
+      - id: l1
+        kind: lesson
+        newWords: [kafe, ogi, gaur]
+        exercises:
+          - { kind: translate, sentence: s_nik_kafea, to: eu, input: bank, extraTiles: [ni, duzu] }
+          - { kind: translate, sentence: s_gaur_mendira, to: es, input: type }
+          - kind: choose_translation
+            sentence: s_nik_kafea
+            to: eu
+            options:
+              - { text: "Nik kafe bat nahi dut.", correct: true }
+              - { text: "Ni kafe bat nahi dut.", why: "Falta la -k del ergativo." }
+              - { text: "Nik kafe bat nahi duzu.", why: "'duzu' es tú, no yo." }
+          - { kind: choose_image, word: kafe, options: [kafe, ogi, etxe] }
+          - { kind: match_pairs, words: [etxe, mendi, kafe, ogi] }
+          - kind: fill_blank
+            sentence: s_etxean
+            blank: 0
+            options:
+              - { text: Etxean, correct: true }
+              - { text: Etxera, why: "-ra es movimiento hacia; 'nago' es estar." }
+              - { text: Etxea, why: "Falta el caso de lugar -n." }
+          - kind: complete_dialogue
+            turns: [s_zer_hartu, s_zurito]
+            blankTurn: 1
+            options:
+              - { text: "Zurito bat, mesedez.", correct: true }
+              - { text: "Etxean nago.", why: "No responde a la pregunta." }
+          - { kind: listen_type, sentence: s_zurito }
+          - kind: listen_choose
+            sentence: s_hotz
+            options:
+              - { text: "Gaur hotz egiten du.", correct: true }
+              - { text: "Gaur hots egiten du.", why: "tz (hotz, frío) suena más cortado que ts (hots)." }
+          - { kind: speak, sentence: s_kafe_mesedez }
+          - { kind: say_image, word: ogi }
+          - kind: read_answer
+            text: { genre: sign, eu: "ITXITA. Astelehenetan atsedena." }
+            question: "¿Cuándo cierra este bar?"
+            options:
+              - { text: "Los lunes", correct: true }
+              - { text: "Los martes", why: "Asteartea es martes; astelehena es lunes." }
+      - { id: l_mastery, kind: mastery, newWords: [], exercises: [{ kind: translate, sentence: s_koadrila, to: eu, input: type }] }
+      - { id: l_check, kind: checkpoint, newWords: [], exercises: [{ kind: translate, sentence: s_etxean, to: eu, input: type }] }
+      - { id: l_review, kind: unit_review, newWords: [], exercises: [{ kind: speak, sentence: s_zurito }] }
+      - { id: l_jump, kind: jump_test, newWords: [], exercises: [{ kind: translate, sentence: s_nik_kafea, to: eu, input: type }] }

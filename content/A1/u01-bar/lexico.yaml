@@ -1,0 +1,57 @@
+# Léxico de la unidad: personajes, palabras y las frases que usan sus ejercicios.
+characters:
+  - { id: ane, name: Ane, bio: "Enfermera en Donostia, sube al monte cada domingo.", voice: "eu-female-1" }
+  - { id: mikel, name: Mikel, bio: "Trabaja en una cooperativa de Arrasate; organiza la cena de la koadrila.", voice: "eu-male-1" }
+words:
+  - { id: etxe, lemma: etxe, gloss: casa, pos: noun, forms: { abs: etxea, ines: etxean, alla: etxera, abl: etxetik }, image: img_etxe }
+  - { id: mendi, lemma: mendi, gloss: monte, pos: noun, forms: { abs: mendia, alla: mendira }, image: img_mendi }
+  - { id: kafe, lemma: kafe, gloss: café, pos: noun, image: img_kafe }
+  - { id: ogi, lemma: ogi, gloss: pan, pos: noun, image: img_ogi }
+  - { id: koadrila, lemma: koadrila, gloss: cuadrilla, pos: noun }
+  - { id: gaur, lemma: gaur, gloss: hoy, pos: adv }
+sentences:
+  - id: s_gaur_mendira
+    eu: "Gaur mendira noa."
+    tokens:
+      - { t: Gaur, lemma: gaur, gloss: hoy }
+      - { t: mendira, lemma: mendi, gloss: "al monte", stem: 5, tags: [allative] }
+      - { t: noa, lemma: joan, gloss: voy }
+    es: ["hoy voy al monte", "hoy me voy al monte", "voy al monte hoy"]
+    euAccepted: ["{gaur / mendira noa}"]
+    explanations:
+      - { wrong: "gaur mendian noa", tag: allative, why: "Con un verbo de movimiento se usa -ra (a dónde vas): mendira. -n (mendian) indica dónde estás." }
+  - id: s_nik_kafea
+    eu: "Nik kafe bat nahi dut."
+    tokens:
+      - { t: Nik, lemma: ni, gloss: yo, stem: 2, tags: [ergative] }
+      - { t: kafe, lemma: kafe, gloss: café }
+      - { t: bat, lemma: bat, gloss: un }
+      - { t: nahi, lemma: nahi, gloss: querer }
+      - { t: dut, lemma: edun, gloss: "(lo) tengo / aux.", tags: [aux_nor_nork] }
+    es: ["[yo|] quiero un café"]
+    euAccepted: ["[nik|] kafe bat nahi dut"]
+    explanations:
+      - { wrong: "ni kafe bat nahi dut", tag: ergative, why: "Con 'nahi dut' hay alguien que quiere algo, así que el sujeto lleva -k (ergativo): nik, no ni." }
+  - id: s_etxean
+    eu: "Etxean nago."
+    tokens:
+      - { t: Etxean, lemma: etxe, gloss: "en casa", stem: 4, tags: [inessive] }
+      - { t: nago, lemma: egon, gloss: estoy }
+    es: ["estoy en casa"]
+    explanations:
+      - { wrong: "etxera nago", tag: inessive, why: "'Nago' es estar en un sitio: se usa -n (etxean). -ra (etxera) es para ir hacia la casa." }
+      - { wrong: "etxea nago", tag: inessive, why: "Falta el caso de lugar: 'etxea' es 'la casa'; 'en casa' es etxean." }
+  - id: s_koadrila
+    eu: "Ostiraletan koadrilarekin afaltzen dut."
+    tokens:
+      - { t: Ostiraletan, lemma: ostiral, gloss: "los viernes", stem: 7 }
+      - { t: koadrilarekin, lemma: koadrila, gloss: "con la cuadrilla", stem: 8 }
+      - { t: afaltzen, lemma: afaldu, gloss: cenar }
+      - { t: dut, lemma: edun, gloss: "aux.", tags: [aux_nor_nork] }
+    es: ["los viernes ceno con la cuadrilla", "ceno con la cuadrilla los viernes"]
+    euAccepted: ["{ostiraletan / koadrilarekin afaltzen dut}"]
+    note: "La koadrila es el grupo de amigos de toda la vida; mucha vida social vasca gira en torno a ella."
+  - { id: s_zer_hartu, eu: "Zer hartuko duzu?", speaker: mikel, tokens: [{ t: Zer, lemma: zer, gloss: qué }, { t: hartuko, lemma: hartu, gloss: tomarás }, { t: duzu, lemma: edun, gloss: aux. }], es: ["¿qué vas a tomar?", "¿qué tomarás?"] }
+  - { id: s_zurito, eu: "Zurito bat, mesedez.", speaker: ane, tokens: [{ t: Zurito, lemma: zurito, gloss: zurito }, { t: bat, lemma: bat, gloss: un }, { t: mesedez, lemma: mesedez, gloss: "por favor" }], es: ["un zurito, por favor"], note: "Un zurito es un vaso pequeño de cerveza." }
+  - { id: s_kafe_mesedez, eu: "Kafe bat, mesedez.", speaker: ane, tokens: [{ t: Kafe, lemma: kafe, gloss: café }, { t: bat, lemma: bat, gloss: un }, { t: mesedez, lemma: mesedez, gloss: "por favor" }], es: ["un café, por favor"] }
+  - { id: s_hotz, eu: "Gaur hotz egiten du.", tokens: [{ t: Gaur, lemma: gaur, gloss: hoy }, { t: hotz, lemma: hotz, gloss: frío }, { t: egiten, lemma: egin, gloss: hace }, { t: du, lemma: edun, gloss: aux. }], es: ["hoy hace frío"] }
