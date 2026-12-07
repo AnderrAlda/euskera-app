@@ -1,13 +1,18 @@
-import { addDays, type LocalDay, type ProgressEvent } from "./events";
+import type { Instant, LocalDay, ProgressEvent } from "./events";
+import { lessonXp, lives, settleCoins, streak } from "./rewards";
 import { srs } from "./srs";
 
-export function derive(log: readonly ProgressEvent[], today: LocalDay) {
+export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Instant) {
   const events = [...new Map(log.map((e) => [e.id, e])).values()];
   const lessons = events.filter((e) => e.type === "lesson_done");
-  const xp = lessons.reduce((sum, e) => sum + e.xp, 0);
-  const lessonDays = new Set(lessons.map((e) => e.day));
-  const streakEnd = lessonDays.has(today) ? today : addDays(today, -1);
-  let streak = 0;
-  for (let d = streakEnd; lessonDays.has(d); d = addDays(d, -1)) streak++;
-  return { xp, streak, srs: srs(events) };
+  const { coins, voided, items } = settleCoins(events);
+  const wrongs = events.filter((e) => e.type === "answer").filter((e) => e.verdict === "wrong");
+  return {
+    ...lessonXp(lessons, items("xp_boost"), now),
+    ...streak(lessons, items("shield"), items("streak_repair"), today),
+    coins,
+    voided,
+    ...lives(wrongs, items("lives_refill"), now),
+    srs: srs(events),
+  };
 }

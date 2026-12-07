@@ -1,7 +1,7 @@
 import type { GrammarTag } from "@euskera/schema";
 import { describe, expect, it } from "vitest";
 import { derive } from "./derive";
-import { addDays, eventId, parseLocalDay, type LocalDay, type ProgressEvent } from "./events";
+import { addDays, eventId, instant, parseLocalDay, type LocalDay, type ProgressEvent } from "./events";
 import type { Verdict } from "./grade";
 import type { ItemKey } from "./srs";
 
@@ -9,13 +9,14 @@ let n = 0;
 const answer = (d: string, verdict: Verdict["kind"], words: string[], tags: GrammarTag[] = []): ProgressEvent => ({
   id: eventId(`e${n++}`),
   day: parseLocalDay(d),
+  at: instant(Date.parse(`${d}T12:00:00Z`)),
   type: "answer",
   verdict,
   words,
   tags,
 });
 const day = parseLocalDay;
-const cards = (log: ProgressEvent[], today = "2027-06-01") => derive(log, day(today)).srs;
+const cards = (log: ProgressEvent[], today = "2027-06-01") => derive(log, day(today), instant(0)).srs;
 const isDue = (log: ProgressEvent[], key: ItemKey, today: string) => cards(log, today).get(key)!.due <= day(today);
 const gaps = (log: ProgressEvent[]) =>
   log.slice(1).map((e, i) => (Date.parse(e.day) - Date.parse(log[i].day)) / 86_400_000);
@@ -109,6 +110,6 @@ describe("repetición espaciada", () => {
   });
 
   it("no cuenta las respuestas para el XP ni la racha", () => {
-    expect(derive([answer("2027-01-04", "correct", ["etxe"])], day("2027-01-04"))).toMatchObject({ xp: 0, streak: 0 });
+    expect(derive([answer("2027-01-04", "correct", ["etxe"])], day("2027-01-04"), instant(0))).toMatchObject({ xp: 0, streak: 0 });
   });
 });

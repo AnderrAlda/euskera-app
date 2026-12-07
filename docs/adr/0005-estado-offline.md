@@ -14,7 +14,7 @@ Guardar contadores (XP total, racha, monedas) en cada dispositivo y fusionarlos 
 - **Registro:** el progreso es un registro de eventos que solo crece. Cada evento tiene un id único generado en el dispositivo y el día local (`day`) en que ocurrió. Nunca se modifica ni se borra, salvo al borrar la cuenta.
 - **Estado derivado:** XP, racha, monedas, inventario, vidas, misiones y repetición espaciada son funciones puras de `packages/core` sobre el registro completo y el instante actual. La caché de la derivación es desechable.
 - **Fusión:** fusionar dos dispositivos es la unión de eventos por id. Es conmutativa, asociativa e idempotente.
-- **Gastos:** los gastos de monedas son el único invariante entre escritores (saldo mayor o igual que 0). Se procesan en un orden canónico, `(day, id)`. Un gasto que dejaría el saldo negativo se anula: no concede el objeto y no descuenta. Todos los dispositivos y el servidor llegan al mismo resultado sin arbitraje.
+- **Gastos:** los gastos de monedas son el único invariante entre escritores (saldo mayor o igual que 0). Se procesan en un orden canónico, `(day, at, id)`: los ids son UUID v4 aleatorios, así que el instante `at` ordena dentro del día. Un gasto que dejaría el saldo negativo se anula: no concede el objeto y no descuenta. Todos los dispositivos y el servidor llegan al mismo resultado sin arbitraje.
 - **Racha:** se calcula con los días locales de los eventos `lesson_done`, más los días cubiertos por un protector.
 - **Cuenta de la racha:** el servidor no guarda una racha propia. Si la necesita (ligas, notificaciones), la deriva con el mismo código.
 

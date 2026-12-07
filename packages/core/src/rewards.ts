@@ -1,0 +1,115 @@
+// Recompensas del registro (roadmap P33): monedas, XP, vidas y racha. Todos los números están en RULES.
+import { addDays, instant, type EventId, type Instant, type LocalDay, type ProgressEvent, type ShopItem } from "./events";
+
+export const RULES = {
+  MAX_LIVES: 5,
+  LIFE_REGEN_MS: 5 * 3_600_000,
+  LESSON_COINS: 10,
+  PERFECT_XP: 5,
+  PERFECT_COINS: 5,
+  // De mayor a menor: cuenta el primer umbral que alcanza la combo.
+  COMBO_XP: [
+    { combo: 10, xp: 5 },
+    { combo: 5, xp: 2 },
+  ],
+  BOOST_MS: 15 * 60_000,
+  BOOST_MULTIPLIER: 2,
+  REPAIR_MAX_GAP_DAYS: 3,
+} as const;
+
+type Lesson = Extract<ProgressEvent, { type: "lesson_done" }>;
+type Spend = Extract<ProgressEvent, { type: "spend" }>;
+type Answer = Extract<ProgressEvent, { type: "answer" }>;
+
+const byTime = (a: ProgressEvent, b: ProgressEvent) => a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+// Orden canónico del ADR 0005: el mismo en todos los dispositivos, sea cual sea el orden de llegada.
+const canonical = (a: ProgressEvent, b: ProgressEvent) => (a.day < b.day ? -1 : a.day > b.day ? 1 : byTime(a, b));
+
+/** Un gasto que dejaría el saldo negativo se anula: no descuenta ni concede el objeto. */
+export function settleCoins(events: readonly ProgressEvent[]) {
+  let coins = 0;
+  const granted: Spend[] = [];
+  const voided: EventId[] = [];
+  for (const e of events.filter((e) => e.type === "lesson_done" || e.type === "spend").sort(canonical)) {
+    if (e.type === "lesson_done") coins += RULES.LESSON_COINS + (e.perfect ? RULES.PERFECT_COINS : 0);
+    else if (e.coins > coins) voided.push(e.id);
+    else {
+      coins -= e.coins;
+      granted.push(e);
+    }
+  }
+  const items = (item: ShopItem) => granted.filter((s) => s.item === item);
+  return { coins, voided, items };
+}
+
+const comboXp = (combo: number) => RULES.COMBO_XP.find((t) => combo >= t.combo)?.xp ?? 0;
+
+/** Los potenciadores no se acumulan: dentro de una o varias ventanas, el XP se multiplica una vez. */
+export function lessonXp(lessons: readonly Lesson[], boosts: readonly Spend[], now: Instant) {
+  const boosted = (at: Instant) => boosts.some((b) => b.at <= at && at < b.at + RULES.BOOST_MS);
+  const xp = lessons.reduce(
+    (sum, l) =>
+      sum +
+      (l.xp + (l.perfect ? RULES.PERFECT_XP : 0) + comboXp(l.combo)) * (boosted(l.at) ? RULES.BOOST_MULTIPLIER : 1),
+    0,
+  );
+  const end = Math.max(...boosts.map((b) => b.at + RULES.BOOST_MS));
+  return { xp, boostUntil: end > now ? instant(end) : null };
+}
+
+/** Cada fallo cuesta una vida; se recupera una por cada LIFE_REGEN_MS completo y una recarga las llena. */
+export function lives(wrongs: readonly Answer[], refills: readonly Spend[], now: Instant) {
+  let lives: number = RULES.MAX_LIVES;
+  let since = 0;
+  const regenerate = (at: number) => {
+    if (lives < RULES.MAX_LIVES) {
+      const periods = Math.max(0, Math.floor((at - since) / RULES.LIFE_REGEN_MS));
+      lives = Math.min(RULES.MAX_LIVES, lives + periods);
+      since += periods * RULES.LIFE_REGEN_MS;
+    }
+    if (lives === RULES.MAX_LIVES) since = at;
+  };
+  for (const e of [...wrongs, ...refills].sort(byTime)) {
+    regenerate(e.at);
+    lives = e.type === "spend" ? RULES.MAX_LIVES : Math.max(0, lives - 1);
+  }
+  regenerate(now);
+  return { lives, nextLifeAt: lives < RULES.MAX_LIVES ? instant(since + RULES.LIFE_REGEN_MS) : null };
+}
+
+/**
+ * Cuentan los días con lección. Un día cubierto (por un arreglo o un protector) mantiene la racha sin sumar.
+ * Hoy nunca necesita cubrirse porque aún no ha terminado.
+ */
+export function streak(lessons: readonly Lesson[], shields: readonly Spend[], repairs: readonly Spend[], today: LocalDay) {
+  const lessonDays = new Set(lessons.map((l) => l.day).filter((d) => d <= today));
+  const covered = new Set<LocalDay>();
+
+  // Un arreglo el día R cubre el hueco justo antes de R si es corto y lo precede un día con lección.
+  for (const { day } of repairs) {
+    const gap: LocalDay[] = [];
+    let d = addDays(day, -1);
+    for (; !lessonDays.has(d) && gap.length <= RULES.REPAIR_MAX_GAP_DAYS; d = addDays(d, -1)) gap.push(d);
+    if (lessonDays.has(d) && gap.length <= RULES.REPAIR_MAX_GAP_DAYS) for (const g of gap) covered.add(g);
+  }
+
+  // Un protector se gasta solo en un día sin lección mientras la racha sigue viva, si ya se tenía ese día.
+  let used = 0;
+  const first = [...lessonDays].sort()[0];
+  if (first) {
+    let alive = false;
+    for (let d = first; d < today; d = addDays(d, 1)) {
+      if (lessonDays.has(d)) alive = true;
+      else if (!alive || covered.has(d)) continue;
+      else if (shields.filter((s) => s.day <= d).length > used) {
+        used++;
+        covered.add(d);
+      } else alive = false;
+    }
+  }
+
+  let count = 0;
+  for (let d = lessonDays.has(today) ? today : addDays(today, -1); lessonDays.has(d) || covered.has(d); d = addDays(d, -1))
+    if (lessonDays.has(d)) count++;
+  return { streak: count, shields: shields.length - used };
+}

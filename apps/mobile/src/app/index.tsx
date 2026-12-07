@@ -26,7 +26,7 @@ export default function Proba() {
 
   async function check(answer: string) {
     const v = grade(KAIXO, "eu", answer);
-    if (v.kind === "correct") await record({ type: "lesson_done", lesson: "proba", xp: 10 });
+    if (v.kind === "correct") await record({ type: "lesson_done", lesson: "proba", xp: 10, perfect: false, combo: 1 });
     setVerdict(v);
   }
 
