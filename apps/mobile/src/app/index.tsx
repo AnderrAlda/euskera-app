@@ -1,5 +1,4 @@
 // Pantalla de prueba de la verificación: elegir una opción y comprobarla con @euskera/core.
-// Acertar registra un lesson_done; el XP y la racha salen del registro de progreso.
 // La recorren e2e/smoke.yaml (simulador de iOS) y e2e/web/smoke.spec.ts (Expo web).
 import { grade, type Verdict } from "@euskera/core";
 import { Sentence } from "@euskera/schema";
