@@ -47,37 +47,36 @@ jobs:
           path: .verify/web/
           retention-days: 7
 
-  # Decide si el PR toca algo que cambie la app nativa de Android.
+  # Decide si el PR toca algo que cambie la app: código, dependencias, config nativa o flujos de Maestro.
   changes:
     runs-on: ubuntu-latest
     outputs:
-      native: ${{ steps.filter.outputs.native }}
+      app: ${{ steps.filter.outputs.app }}
     steps:
       - uses: actions/checkout@v5
       - uses: dorny/paths-filter@v3
         id: filter
         with:
           filters: |
-            native:
+            app:
               - 'package.json'
               - 'package-lock.json'
-              - 'apps/mobile/package.json'
-              - 'apps/mobile/app.json'
-              - 'apps/mobile/app.config.*'
-              - 'apps/mobile/plugins/**'
-              - 'apps/mobile/assets/**'
+              - 'apps/mobile/**'
+              - 'packages/**'
               - 'patches/**'
+              - 'e2e/*.yaml'
+              - 'scripts/verify-android.sh'
               - '.github/workflows/ci.yml'
 
-  # Android no se verifica en local (solo iOS). Este job comprueba que la app de Android compila,
-  # con el JS empaquetado en Release. Solo corre en main y en los PR que tocan dependencias o config nativa:
-  # un cambio de TypeScript o de docs no puede romper la compilación de Gradle (el JS ya lo cubren
-  # typecheck y tests en `core`). Compila una sola ABI y guarda ~/.gradle en caché para bajar de ~24 min.
-  # La verificación funcional en Android llega en la fase de lanzamiento.
-  android-build:
+  # Android no se verifica en local (solo iOS y web). Este job compila la app en Release, con el JS empaquetado,
+  # la instala en un emulador y recorre los mismos flujos de Maestro que npm run verify (scripts/verify-android.sh).
+  # Solo corre en main y en los PR que tocan la app: un cambio de docs o del pipeline no la cambia.
+  # Compila una sola ABI, la del emulador, y guarda ~/.gradle en caché.
+  android:
     needs: changes
-    if: github.event_name == 'push' || needs.changes.outputs.native == 'true'
+    if: github.event_name == 'push' || needs.changes.outputs.app == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -91,10 +90,28 @@ jobs:
       - run: npx expo prebuild --platform android
         working-directory: apps/mobile
         env: { CI: 1 }
-      - run: ./gradlew assembleRelease --build-cache -PreactNativeArchitectures=arm64-v8a
+      - run: ./gradlew assembleRelease --build-cache -PreactNativeArchitectures=x86_64
         working-directory: apps/mobile/android
-      - uses: actions/upload-artifact@v4
+      - name: Habilitar KVM para el emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Instalar Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - uses: reactivecircus/android-emulator-runner@v2
         with:
-          name: android-release-apk
-          path: apps/mobile/android/app/build/outputs/apk/release/*.apk
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: sh scripts/verify-android.sh apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-maestro
+          path: .verify/android/
           retention-days: 7
