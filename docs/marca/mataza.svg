@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+  <title id="t">Beltxi, una oveja latxa de cara negra con una madeja de lana, boceto</title>
+  <ellipse cx="120" cy="214" rx="90" ry="9" fill="#e0dbe0"/>
+  <g stroke="#1d1a20" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="70" y="160" width="14" height="50" rx="6" fill="#1d1a20"/>
+    <rect x="96" y="164" width="14" height="46" rx="6" fill="#1d1a20"/>
+    <rect x="130" y="164" width="14" height="46" rx="6" fill="#1d1a20"/>
+    <rect x="156" y="160" width="14" height="50" rx="6" fill="#1d1a20"/>
+    <path d="M52 140 Q36 120 52 100 Q50 74 78 72 Q92 50 118 62 Q142 48 160 68 Q190 66 190 96 Q206 118 188 140 Q190 168 160 170 Q140 186 118 174 Q96 188 78 172 Q50 172 52 140 Z" fill="#f6f4f1"/>
+    <path d="M168 84 Q172 56 196 58 Q220 62 218 92 Q216 122 196 124 Q172 124 168 100 Z" fill="#2a2530"/>
+    <path d="M176 70 Q160 58 152 72 Q148 86 164 88" fill="#c9b9a6"/>
+    <path d="M214 70 Q228 66 230 80" fill="none"/>
+  </g>
+  <circle cx="204" cy="86" r="4.5" fill="#f6f4f1"/>
+  <path d="M196 108 Q204 114 212 108" stroke="#f6f4f1" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g stroke="#5e2457" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M60 120 Q100 100 140 124 Q160 136 176 126"/>
+    <path d="M176 126 Q200 150 196 190 Q194 214 220 222"/>
+  </g>
+  <circle cx="222" cy="222" r="10" fill="#5e2457"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+  <title id="t">Triku, un erizo con una castaña en las púas, boceto</title>
+  <ellipse cx="120" cy="206" rx="92" ry="10" fill="#e4d7c5"/>
+  <g stroke="#241b14" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M40 190 L30 150 L52 140 L44 108 L70 104 L72 74 L98 82 L112 54 L130 78 L152 60 L160 90 L186 86 L182 116 L206 126 L194 152 L212 172 L188 190 Z" fill="#5f4433"/>
+    <path d="M150 190 Q150 130 192 132 Q224 136 226 168 Q228 190 206 196 L160 196 Z" fill="#e8c9a4"/>
+    <path d="M62 190 Q60 200 74 200 L96 200" fill="none"/>
+    <path d="M168 196 Q168 206 180 206 L196 206" fill="none"/>
+    <path d="M100 66 Q110 40 132 52 Q140 72 118 78 Q100 80 100 66 Z" fill="#8c3b12"/>
+    <path d="M112 50 Q114 40 122 38" fill="none"/>
+  </g>
+  <circle cx="226" cy="168" r="6" fill="#241b14"/>
+  <circle cx="196" cy="156" r="5" fill="#241b14"/>
+  <circle cx="197.5" cy="154.5" r="1.6" fill="#fffaf3"/>
+  <path d="M192 178 Q204 186 214 180" stroke="#241b14" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

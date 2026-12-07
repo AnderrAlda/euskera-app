@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+  <title id="t">Pottok, una pottoka de monte, boceto</title>
+  <path d="M0 200 L60 150 L110 185 L170 130 L240 190 L240 240 L0 240 Z" fill="#ddd5c6"/>
+  <g stroke="#1c1b19" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="72" y="176" width="16" height="42" rx="6" fill="#6b4a33"/>
+    <rect x="96" y="178" width="16" height="40" rx="6" fill="#6b4a33"/>
+    <rect x="140" y="178" width="16" height="40" rx="6" fill="#6b4a33"/>
+    <rect x="162" y="176" width="16" height="42" rx="6" fill="#6b4a33"/>
+    <path d="M58 120 Q60 92 100 96 L160 98 Q196 100 190 140 Q186 186 150 188 L92 188 Q56 186 58 150 Z" fill="#8a5a3c"/>
+    <path d="M150 104 L170 46 Q174 34 188 36 L214 46 Q228 52 222 66 L212 90 Q206 100 194 96 L178 92 L168 120 Z" fill="#8a5a3c"/>
+    <path d="M206 82 Q216 92 224 72" fill="none"/>
+    <path d="M172 40 L168 22 L184 34" fill="#6b4a33"/>
+    <path d="M168 44 Q150 60 152 100 Q140 80 146 58 Q150 44 168 44 Z" fill="#2b2118"/>
+    <path d="M60 126 Q34 132 30 170 Q46 150 62 146" fill="#2b2118"/>
+  </g>
+  <circle cx="196" cy="56" r="5" fill="#1c1b19"/>
+  <circle cx="198" cy="54" r="1.6" fill="#fffdf9"/>
+  <path d="M120 120 Q150 110 166 128" stroke="#16506e" stroke-width="10" fill="none" stroke-linecap="round"/>
+</svg>
