@@ -2,6 +2,7 @@
 import { checkCorrector } from "./corrector";
 import { compile } from "./compile";
 import { checkLevel } from "./integrity";
+import { checkPedagogy } from "./rules/pedagogy";
 import { checkSchema } from "./schema";
 import type { BuildResult, Issue, Phase, SourceFile } from "./types";
 
@@ -14,6 +15,9 @@ export function build(files: SourceFile[]): BuildResult {
 
   const integrity = corpora.flatMap(checkLevel);
   if (integrity.length) return fail("integridad", integrity);
+
+  const pedagogy = corpora.flatMap(checkPedagogy);
+  if (pedagogy.length) return fail("pedagogia", pedagogy);
 
   const corrector = corpora.flatMap(checkCorrector);
   if (corrector.length) return fail("corrector", corrector);

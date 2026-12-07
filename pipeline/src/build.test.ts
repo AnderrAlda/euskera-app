@@ -135,3 +135,51 @@ describe("fase corrector", () => {
     expect(r.issues[0].message).toContain("etxera nago");
   });
 });
+
+describe("fase pedagogia", () => {
+  const l1 = (d: Data) => d.units[0].lessons[0];
+  const l1Path = ["units", 0, "lessons", 0];
+
+  it("más de 7 palabras nuevas señala la lección por su id", () => {
+    const files = mutate("lexico.yaml", (d) => d.words.push({ id: "bat", lemma: "bat", gloss: "uno", pos: "num" }, { id: "hotz", lemma: "hotz", gloss: "frío", pos: "adj" }));
+    const target = files.find((f) => f.file.endsWith("unidad.yaml"))!;
+    (target.data as Data).units[0].lessons[0].newWords.push("etxe", "mendi", "koadrila", "bat", "hotz");
+    const r = failure(files);
+    expect(r.phase).toBe("pedagogia");
+    expect(r.issues).toEqual([{ file: unidad, path: [...l1Path, "newWords"], message: expect.stringContaining("«l1»") }]);
+  });
+
+  it("una lección demasiado corta falla", () => {
+    const r = failure(mutate("unidad.yaml", (d) => (l1(d).exercises = l1(d).exercises.slice(0, 2))));
+    expect(r.phase).toBe("pedagogia");
+    expect(r.issues).toEqual([expect.objectContaining({ file: unidad, path: [...l1Path, "exercises"] })]);
+  });
+
+  it("una lección demasiado larga falla", () => {
+    const r = failure(mutate("unidad.yaml", (d) => (l1(d).exercises = [...l1(d).exercises, ...structuredClone(l1(d).exercises)])));
+    expect(r.phase).toBe("pedagogia");
+    expect(r.issues).toEqual([expect.objectContaining({ file: unidad, path: [...l1Path, "exercises"] })]);
+  });
+
+  describe("repaso", () => {
+    /** Una lección l2 tras l1 con 8 read_answer (3:03), que no usan ninguna palabra; `extra` sustituye el primero. */
+    const withL2 = (extra?: object) =>
+      mutate("unidad.yaml", (d) => {
+        const readAnswer = l1(d).exercises[11];
+        const exercises = Array.from({ length: 8 }, () => structuredClone(readAnswer));
+        if (extra) exercises[0] = extra;
+        d.units[0].lessons.splice(1, 0, { id: "l2", kind: "lesson", newWords: ["etxe"], exercises });
+      });
+
+    it("una lección que no repasa palabras anteriores falla", () => {
+      const r = failure(withL2());
+      expect(r.phase).toBe("pedagogia");
+      expect(r.issues).toEqual([{ file: unidad, path: ["units", 0, "lessons", 1], message: expect.stringContaining("«l2»") }]);
+    });
+
+    it("un solo ejercicio con una palabra anterior basta", () => {
+      const r = build(withL2({ kind: "choose_image", word: "kafe", options: ["kafe", "etxe"] }));
+      expect(r.ok).toBe(true);
+    });
+  });
+});
