@@ -3,11 +3,13 @@
   "private": true,
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "pipeline"
   ],
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
     "lint": "eslint .",
+    "content:build": "npm run build -w @euskera/pipeline",
     "test": "npm test --workspaces --if-present && node --test \"scripts/*.test.mjs\"",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "verify:fast": "sh scripts/verify-web.sh",
