@@ -19,5 +19,5 @@ appId: eus.euskera.app
     id: "check"
 - assertVisible:
     id: "verdict"
-    text: "Zuzena!"
+    text: "Zuzena roto a propósito"
 - takeScreenshot: 03-correcta
