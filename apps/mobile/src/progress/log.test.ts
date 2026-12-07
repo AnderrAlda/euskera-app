@@ -93,8 +93,26 @@ describe("registro de progreso", () => {
 
   it("no abre un registro de una versión más nueva de la app", async () => {
     const { db } = await fresh();
-    await db.execAsync("PRAGMA user_version = 2");
-    await expect(migrate(db)).rejects.toThrow(/hasta v1/);
+    await db.execAsync("PRAGMA user_version = 3");
+    await expect(migrate(db)).rejects.toThrow(/hasta v2/);
+  });
+
+  it("completa los eventos de un registro v1, sin instante ni bonificaciones", async () => {
+    const db = open(join(mkdtempSync(join(tmpdir(), "euskera-app-progress-")), "progress.db"));
+    await db.execAsync(
+      "CREATE TABLE events (id TEXT PRIMARY KEY NOT NULL, day TEXT NOT NULL, body TEXT NOT NULL) WITHOUT ROWID; PRAGMA user_version = 1",
+    );
+    const v1 = [
+      { id: "a", day: "2026-12-04", type: "lesson_done", lesson: "proba", xp: 10 },
+      { id: "b", day: "2026-12-05", type: "answer", verdict: "wrong", words: ["etxe"], tags: [] },
+    ];
+    for (const e of v1) await db.runAsync("INSERT INTO events (id, day, body) VALUES (?, ?, ?)", e.id, e.day, JSON.stringify(e));
+
+    await migrate(db);
+    const events = await readAll(db);
+    expect(events).toContainEqual({ ...v1[0], at: Date.parse("2026-12-04T00:00:00Z"), perfect: false, combo: 0 });
+    expect(events).toContainEqual({ ...v1[1], at: Date.parse("2026-12-05T00:00:00Z") });
+    expect(derive(events, dec5, now)).toMatchObject({ xp: 10, streak: 1, coins: 10, lives: 5 });
   });
 });
 
