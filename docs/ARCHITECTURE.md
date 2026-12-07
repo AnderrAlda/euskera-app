@@ -51,9 +51,10 @@ pipeline/        Validador, generador de audio, compilador de paquetes. Lee cont
 content/         Curso en YAML: una carpeta por unidad, más historias, episodios, escenas.
 apps/mobile/     App Expo. Pantallas, componentes, adaptadores de plataforma.
 supabase/        Migraciones SQL, políticas RLS, funciones edge (ligas, sync, webhooks).
-e2e/             Flujos de Maestro para `npm run verify` (simulador de iOS) y de Playwright
-                 para `npm run verify:fast` (web). Android solo se compila en CI.
-scripts/         verify-ios.sh, verify-web.sh y pr-guard.mjs (hooks de git y de Claude Code).
+e2e/             Flujos de Maestro para `npm run verify` (simulador de iOS) y para el emulador
+                 de Android en CI, y de Playwright para `npm run verify:fast` (web).
+scripts/         verify-ios.sh, verify-android.sh, verify-web.sh y pr-guard.mjs (hooks de git
+                 y de Claude Code).
 ```
 
 ### Módulos de la app
