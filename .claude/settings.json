@@ -1,13 +1,17 @@
 {
   "enabledPlugins": {
-    "pstack@pstack-claude": true
+    "agent-skills@addy-agent-skills": true,
+    "pstack@pstack-claude": false
   },
   "hooks": {
     "PreToolUse": [
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/pr-guard.mjs\" claude-hook" }
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/pr-guard.mjs\" claude-hook"
+          }
         ]
       }
     ]
