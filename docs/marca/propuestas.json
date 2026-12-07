@@ -1,0 +1,38 @@
+[
+  {
+    "id": "urrats",
+    "nombre": "Urrats",
+    "significa": "paso",
+    "mascota": { "nombre": "Pottok", "animal": "pottoka, el poni de monte vasco", "svg": "urrats.svg" },
+    "tipografia": { "familia": "Atkinson Hyperlegible Next", "licencia": "SIL Open Font License 1.1" },
+    "colors": {
+      "light": { "bg": "#f4efe6", "surface": "#fffdf9", "border": "#7b7366", "text": "#1c1b19", "textMuted": "#59544b", "primary": "#16506e", "onPrimary": "#ffffff", "success": "#1e6b57", "danger": "#a63a20", "track": "#ddd5c6", "focus": "#16506e" },
+      "dark": { "bg": "#11161a", "surface": "#1b2227", "border": "#7d8a93", "text": "#eef2f4", "textMuted": "#aab6bd", "primary": "#7cc0e0", "onPrimary": "#08202c", "success": "#6fcfb4", "danger": "#ff9b85", "track": "#2f3a41", "focus": "#9ad0ea" }
+    },
+    "nombres": { "xp": "Urratsak", "racha": "Bidea", "protectorDeRacha": "Aterkia", "vidas": "Arnasak", "moneda": "Txanponak", "cofre": "Motxila", "liga": "Gailurra" }
+  },
+  {
+    "id": "trikua",
+    "nombre": "Trikua",
+    "significa": "el erizo",
+    "mascota": { "nombre": "Triku", "animal": "erizo", "svg": "trikua.svg" },
+    "tipografia": { "familia": "Bricolage Grotesque", "licencia": "SIL Open Font License 1.1" },
+    "colors": {
+      "light": { "bg": "#f7f0e6", "surface": "#fffaf3", "border": "#80705f", "text": "#241b14", "textMuted": "#5f5246", "primary": "#8c3b12", "onPrimary": "#ffffff", "success": "#2b5f4a", "danger": "#9b1c3c", "track": "#e4d7c5", "focus": "#8c3b12" },
+      "dark": { "bg": "#17120e", "surface": "#231c16", "border": "#8f7f6d", "text": "#f5ece1", "textMuted": "#c2b3a1", "primary": "#f0a070", "onPrimary": "#2a1206", "success": "#8fd0ae", "danger": "#ff8fa8", "track": "#3e3229", "focus": "#f5b48a" }
+    },
+    "nombres": { "xp": "Ezkurrak", "racha": "Katea", "protectorDeRacha": "Arantzak", "vidas": "Sagarrak", "moneda": "Gaztainak", "cofre": "Saskia", "liga": "Auzoa" }
+  },
+  {
+    "id": "mataza",
+    "nombre": "Mataza",
+    "significa": "madeja",
+    "mascota": { "nombre": "Beltxi", "animal": "oveja latxa", "svg": "mataza.svg" },
+    "tipografia": { "familia": "Lexend", "licencia": "SIL Open Font License 1.1" },
+    "colors": {
+      "light": { "bg": "#f6f4f1", "surface": "#ffffff", "border": "#77707a", "text": "#1d1a20", "textMuted": "#5a5460", "primary": "#5e2457", "onPrimary": "#ffffff", "success": "#1f6660", "danger": "#a12a1b", "track": "#e0dbe0", "focus": "#5e2457" },
+      "dark": { "bg": "#141216", "surface": "#201d23", "border": "#8a8390", "text": "#f2eff4", "textMuted": "#b9b2bf", "primary": "#d59ad0", "onPrimary": "#2b0f28", "success": "#78cfc4", "danger": "#ff9a8a", "track": "#38333d", "focus": "#e3b4df" }
+    },
+    "nombres": { "xp": "Artilea", "racha": "Haria", "protectorDeRacha": "Adabakia", "vidas": "Orratzak", "moneda": "Zintzarriak", "cofre": "Zakua", "liga": "Larrea" }
+  }
+]
