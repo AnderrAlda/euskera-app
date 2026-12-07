@@ -19,11 +19,20 @@ export async function migrate(db: Db): Promise<void> {
   });
 }
 
-export async function append(db: Db, events: readonly ProgressEvent[]): Promise<void> {
-  await db.withTransactionAsync(async () => {
-    for (const e of events)
-      await db.runAsync("INSERT OR IGNORE INTO events (id, day, body) VALUES (?, ?, ?)", e.id, e.day, JSON.stringify(e));
-  });
+// withTransactionAsync no es exclusiva: dos BEGIN solapados en la misma conexión se deshacen entre sí.
+const writes = new WeakMap<Db, Promise<void>>();
+
+export function append(db: Db, events: readonly ProgressEvent[]): Promise<void> {
+  const write = (writes.get(db) ?? Promise.resolve())
+    .catch(() => {})
+    .then(() =>
+      db.withTransactionAsync(async () => {
+        for (const e of events)
+          await db.runAsync("INSERT OR IGNORE INTO events (id, day, body) VALUES (?, ?, ?)", e.id, e.day, JSON.stringify(e));
+      }),
+    );
+  writes.set(db, write);
+  return write;
 }
 
 export async function readAll(db: Db): Promise<ProgressEvent[]> {

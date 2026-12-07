@@ -19,13 +19,16 @@ function open(path: string): Db & { close(): void } {
     }) as Db["runAsync"],
     getAllAsync: (async (sql: string) => db.prepare(sql).all()) as Db["getAllAsync"],
     getFirstAsync: (async (sql: string) => db.prepare(sql).get() ?? null) as Db["getFirstAsync"],
+    // Igual que SQLiteDatabase.withTransactionAsync de expo-sqlite: no es exclusiva.
     withTransactionAsync: async (task: () => Promise<void>) => {
-      db.exec("BEGIN");
       try {
+        db.exec("BEGIN");
         await task();
         db.exec("COMMIT");
       } catch (e) {
-        db.exec("ROLLBACK");
+        try {
+          db.exec("ROLLBACK");
+        } catch { /* ya no había transacción */ }
         throw e;
       }
     },
@@ -65,6 +68,12 @@ describe("registro de progreso", () => {
     await append(db, events);
     await append(db, [...events, events[0]!]);
     expect(await readAll(db)).toHaveLength(2);
+    expect(derive(await readAll(db), dec5)).toEqual({ xp: 20, streak: 2 });
+  });
+
+  it("guarda las dos tandas cuando dos escrituras se solapan", async () => {
+    const { db } = await fresh();
+    await Promise.all([append(db, [lesson("a", "2026-12-04")]), append(db, [lesson("b", "2026-12-05")])]);
     expect(derive(await readAll(db), dec5)).toEqual({ xp: 20, streak: 2 });
   });
 
