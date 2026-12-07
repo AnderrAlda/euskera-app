@@ -110,7 +110,7 @@ type Lesson = { id: LessonId; kind: "lesson" | "checkpoint" | "unit_review" | "m
 
 // packages/core: progreso
 type ProgressEvent = { id: EventId /* uuid v7 */; deviceId: DeviceId; at: Instant; day: LocalDay } & (
-  | { type: "answer"; exercise: ExerciseRef; verdict: Verdict["kind"]; tag?: GrammarTag }
+  | { type: "answer"; verdict: Verdict["kind"]; words: string[] /* lemas */; tags: GrammarTag[] }
   | { type: "lesson_done"; lesson: LessonId; xp: number; coins: number; perfect: boolean }
   | { type: "spend"; coins: number; item: ShopItem }
   | { type: "shield_used" }
@@ -173,7 +173,7 @@ cargando ─► preguntando ─► respondido ─► (correcto | errata | error 
                 └─► sin vidas ─► (recuperar | salir)            última pregunta ─► resumen ─► fin
 ```
 
-Cada respuesta se corrige en el dispositivo con `core.grade` y emite un evento `answer`. Al terminar, la lección emite `lesson_done`. La pantalla de resumen lee el estado derivado, nunca un contador propio.
+Cada respuesta se corrige en el dispositivo con `core.grade` y emite un evento `answer` con los lemas y las etiquetas gramaticales que practicó. De esos eventos sale una tarjeta de repetición espaciada por palabra y por etiqueta (`core/srs.ts`). Al terminar, la lección emite `lesson_done`. La pantalla de resumen lee el estado derivado, nunca un contador propio.
 
 ### Progreso y sincronización
 
