@@ -70,7 +70,7 @@ export const Exercise = z.discriminatedUnion("kind", [
 export const Lesson = z.object({
   id: z.string(),
   kind: z.enum(["lesson", "checkpoint", "unit_review", "mastery", "jump_test"]),
-  newWords: z.array(WordId).max(7),
+  newWords: z.array(WordId),
   exercises: z.array(Exercise).min(1),
 });
 

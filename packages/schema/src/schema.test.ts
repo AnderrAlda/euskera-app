@@ -24,12 +24,6 @@ describe("Pack", () => {
 
   const lesson = ["units", 0, "lessons", 0];
 
-  it("rechaza 8 palabras nuevas", () => {
-    const p = base();
-    p.units[0].lessons[0].newWords = ["a", "b", "c", "d", "e", "f", "g", "h"];
-    rechazaEn(p, [...lesson, "newWords"]);
-  });
-
   it("rechaza dos opciones correctas", () => {
     const p = base();
     p.units[0].lessons[0].exercises[2].options[1].correct = true;
