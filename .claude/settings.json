@@ -1,7 +1,6 @@
 {
   "enabledPlugins": {
-    "agent-skills@addy-agent-skills": true,
-    "pstack@pstack-claude": false
+    "agent-skills@addy-agent-skills": true
   },
   "hooks": {
     "PreToolUse": [
