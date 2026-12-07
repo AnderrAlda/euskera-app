@@ -35,7 +35,7 @@ describe("derive", () => {
         const k = Math.floor(random() * (j + 1));
         [log[j], log[k]] = [log[k], log[j]];
       }
-      expect(derive(log, dec5)).toEqual({ xp: 50, streak: 5 });
+      expect(derive(log, dec5)).toMatchObject({ xp: 50, streak: 5 });
     }
   });
 
@@ -53,8 +53,8 @@ describe("derive", () => {
   });
 
   it("suma el XP de eventos con fecha futura pero no los cuenta para la racha", () => {
-    expect(derive([lesson("a", "2026-12-05"), lesson("b", "2026-12-06", 7)], dec5)).toEqual({ xp: 17, streak: 1 });
-    expect(derive([lesson("a", "2026-12-07")], dec5)).toEqual({ xp: 10, streak: 0 });
+    expect(derive([lesson("a", "2026-12-05"), lesson("b", "2026-12-06", 7)], dec5)).toMatchObject({ xp: 17, streak: 1 });
+    expect(derive([lesson("a", "2026-12-07")], dec5)).toMatchObject({ xp: 10, streak: 0 });
   });
 
   it("cruza cambios de mes, de año y el 29 de febrero", () => {

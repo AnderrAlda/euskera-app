@@ -54,12 +54,15 @@ async function fresh() {
 describe("registro de progreso", () => {
   it("conserva los eventos al cerrar y volver a abrir la base", async () => {
     const { db, path } = await fresh();
-    await append(db, [lesson("a", "2026-12-04"), lesson("b", "2026-12-05")]);
+    const answer: ProgressEvent = { id: eventId("r"), day: dec5, type: "answer", verdict: "wrong", words: ["etxe"], tags: [] };
+    await append(db, [lesson("a", "2026-12-04"), lesson("b", "2026-12-05"), answer]);
     db.close();
 
     const reopened = open(path);
     await migrate(reopened);
-    expect(derive(await readAll(reopened), dec5)).toEqual({ xp: 20, streak: 2 });
+    const state = derive(await readAll(reopened), dec5);
+    expect(state).toMatchObject({ xp: 20, streak: 2 });
+    expect(state.srs.get("word:etxe")).toMatchObject({ due: dec5, lapses: 1 });
   });
 
   it("guarda una sola vez un evento que llega repetido", async () => {
@@ -68,13 +71,13 @@ describe("registro de progreso", () => {
     await append(db, events);
     await append(db, [...events, events[0]!]);
     expect(await readAll(db)).toHaveLength(2);
-    expect(derive(await readAll(db), dec5)).toEqual({ xp: 20, streak: 2 });
+    expect(derive(await readAll(db), dec5)).toMatchObject({ xp: 20, streak: 2 });
   });
 
   it("guarda las dos tandas cuando dos escrituras se solapan", async () => {
     const { db } = await fresh();
     await Promise.all([append(db, [lesson("a", "2026-12-04")]), append(db, [lesson("b", "2026-12-05")])]);
-    expect(derive(await readAll(db), dec5)).toEqual({ xp: 20, streak: 2 });
+    expect(derive(await readAll(db), dec5)).toMatchObject({ xp: 20, streak: 2 });
   });
 
   it("devuelve cada evento tal como se escribió", async () => {
