@@ -8,4 +8,9 @@ export default defineConfig([
   tseslint.configs.recommended,
   { files: ["apps/mobile/**"], extends: [expo] },
   { files: ["scripts/**/*.mjs", "e2e/**"], languageOptions: { globals: globals.node } },
+  {
+    files: ["apps/mobile/metro.config.js"],
+    languageOptions: { sourceType: "commonjs", globals: globals.node },
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 ]);

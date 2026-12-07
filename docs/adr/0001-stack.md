@@ -43,6 +43,7 @@ El Mac de desarrollo tiene 8 GB de RAM. Un simulador de iOS, Metro y un emulador
 | Compilación de Android en CI | `assembleRelease` pasa en GitHub Actions en 19 min 31 s (PR #4). |
 | Maestro en el emulador de Android en CI | Con la caché de Gradle, `assembleRelease` para x86_64 tarda 4 min 48 s y el job entero 8 min. El flujo pasa en 18 s, con 3 capturas (PR #101). |
 | Flujo de Maestro roto a propósito en CI | El check `android` falla con `Assertion is false: "Zuzena roto a propósito", id: verdict is visible` (PR #101). |
+| Registro de progreso con `expo-sqlite` en web (Chromium headless, servidor de 2 núcleos) | La ruta `/medir` lee y deriva 10 000 eventos en 47 ms. Escribirlos en una transacción, con un `INSERT` por evento, tarda 3,2 s; una lección escribe uno. Falta medirlo en el iPhone (#5). |
 
 ## Alternativas
 
