@@ -1,0 +1,55 @@
+// Ejecutor de lecciones (roadmap P15): la lección 1 de la unidad de muestra desde el camino, con un fallo,
+// dos aciertos y el resumen. El XP del resumen es el que da `derive` sobre los eventos de esa lección.
+import { derive, eventId, instant, parseLocalDay, RULES, type EventBody } from "@euskera/core";
+import { expect, test } from "@playwright/test";
+
+test("una lección de principio a fin con un fallo y un acierto", async ({ page }) => {
+  const shot = (name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png`, fullPage: true });
+  await page.goto("/");
+  await page.getByTestId("lesson-u_a1_01/l1").click();
+
+  // 1. Traducir al euskera, con el error previsto del ergativo.
+  await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café");
+  await expect(page.getByTestId("lives")).toHaveText("♥ 5");
+  await page.getByTestId("answer-input").fill("Ni kafe bat nahi dut");
+  await page.getByTestId("check").click();
+  await expect(page.getByTestId("verdict")).toHaveText("No es correcto");
+  await expect(page.getByTestId("best")).toHaveText("Nik kafe bat nahi dut.");
+  await expect(page.getByTestId("why")).toContainText("ergativo");
+  await expect(page.getByTestId("lives")).toHaveText("♥ 4");
+  await shot("07-leccion-fallo");
+  await page.getByTestId("continue").click();
+
+  // 2. Traducir al castellano: un acierto.
+  await expect(page.getByTestId("prompt")).toHaveText("Gaur mendira noa.");
+  await page.getByTestId("answer-input").fill("Hoy voy al monte");
+  await page.getByTestId("check").click();
+  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  await shot("08-leccion-acierto");
+  await page.getByTestId("continue").click();
+
+  // 3. Elegir la traducción: otro acierto.
+  await expect(page.getByText("Elige la traducción")).toBeVisible();
+  await page.getByTestId("option-0").click();
+  await page.getByTestId("check").click();
+  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  // Doble toque en el último «Continuar»: la lección se registra una sola vez.
+  await page.getByTestId("continue").dblclick();
+
+  // Resumen: el XP coincide con derive sobre los mismos eventos (un error rompe la lección perfecta; combo de 2).
+  const day = parseLocalDay("2026-01-01");
+  const bodies: EventBody[] = [
+    { type: "answer", verdict: "wrong", words: [], tags: [] },
+    { type: "lesson_done", lesson: "u_a1_01/l1", xp: RULES.LESSON_XP, perfect: false, combo: 2 },
+  ];
+  const events = bodies.map((b, i) => ({ ...b, id: eventId(`e${i}`), day, at: instant(i) }));
+  const { xp } = derive(events, day, instant(1));
+  await expect(page.getByTestId("summary-xp")).toHaveText(`+${xp} XP`);
+  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 67 %");
+  await expect(page.getByTestId("summary-time")).toHaveText(/^Tiempo: \d+:\d\d$/);
+  await shot("09-leccion-resumen");
+
+  await page.getByTestId("finish").click();
+  await expect(page.getByTestId("lesson-u_a1_01/l1-status")).toHaveText("hecha");
+  await expect(page.getByTestId("lesson-u_a1_01/l_mastery-status")).toHaveText("abierta");
+});
