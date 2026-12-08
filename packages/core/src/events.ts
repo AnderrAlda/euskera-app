@@ -12,7 +12,7 @@ export type ShopItem = "shield" | "streak_repair" | "xp_boost" | "lives_refill";
 /** Lo que el dispositivo registra; `id`, `day` y `at` los pone el registro al guardarlo. */
 export type EventBody =
   // `xp` es el XP base; `combo` es la racha de aciertos seguidos más larga de la lección.
-  | { type: "lesson_done"; lesson: string; xp: number; perfect: boolean; combo: number }
+  | { type: "lesson_done"; lesson: string /* lessonKey(unidad, lección): «u_a1_01/l1» */; xp: number; perfect: boolean; combo: number }
   // Las palabras (por lema) y las etiquetas que practicó la respuesta; el veredicto vale para todas.
   | { type: "answer"; verdict: Verdict["kind"]; words: string[]; tags: GrammarTag[] }
   // `coins` es el precio que vio el usuario, congelado en el evento.

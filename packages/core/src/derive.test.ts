@@ -284,7 +284,7 @@ describe("parseLocalDay", () => {
 
 describe("lessonsDone", () => {
   it("junta las lecciones terminadas, sin duplicados", () => {
-    const log = [lesson("a", "2026-12-01"), lesson("b", "2026-12-02"), lesson("a", "2026-12-01")];
+    const log = [lesson("a", "2026-12-01"), lesson("b", "2026-12-02"), lesson("a", "2026-12-01"), { ...lesson("c", "2026-12-02"), lesson: "l_b" }];
     expect([...derive(log, day("2026-12-02"), noon("2026-12-02")).lessonsDone].sort()).toEqual(["l_a", "l_b"]);
   });
 });

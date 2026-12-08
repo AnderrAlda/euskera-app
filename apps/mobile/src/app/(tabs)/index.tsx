@@ -64,7 +64,7 @@ function LessonRow({ label, status, testID }: { label: string; status: LessonSta
       testID={testID}
       accessible
       accessibilityLabel={`${label}, ${STATUS[status]}`}
-      aria-disabled={status === "locked"}
+      accessibilityState={{ disabled: status === "locked" }}
       style={[
         styles.lesson,
         { borderColor: open ? colors.primary : colors.border, backgroundColor: open ? colors.primary : colors.surface },

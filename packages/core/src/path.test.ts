@@ -40,6 +40,11 @@ describe("coursePath", () => {
     expect(statuses(coursePath(units, new Set(["u2/l1"])))).toEqual(["u1/l1:open", "u1/l2:locked", "u2/l1:done", "u3/l1:locked"]);
   });
 
+  it("el desbloqueo sigue el orden de las secciones, no el del paquete", () => {
+    const desordenadas = [unit("u3", "A2", ["l1"]), unit("u1", "A1", ["l1"])];
+    expect(statuses(coursePath(desordenadas, new Set()))).toEqual(["u1/l1:open", "u3/l1:locked"]);
+  });
+
   it("todo hecho: no queda ninguna abierta ni bloqueada", () => {
     const all = new Set(["u1/l1", "u1/l2", "u2/l1", "u3/l1"]);
     expect(statuses(coursePath(units, all)).every((s) => s.endsWith(":done"))).toBe(true);
