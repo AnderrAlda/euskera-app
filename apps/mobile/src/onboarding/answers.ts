@@ -15,7 +15,16 @@ export type Answers = {
 type KeyValue = Pick<Storage, "getItem" | "setItem">;
 
 const KEY = "euskera.onboarding.v1";
-const device = (): KeyValue | undefined => globalThis.localStorage;
+// El navegador puede negar el acceso (lanza SecurityError) o no dejar escribir (cuota, modo privado).
+function device(): KeyValue | undefined {
+  try {
+    return globalThis.localStorage;
+  } catch {
+    return undefined;
+  }
+}
+// Si no se pudo guardar, lo respondido vale para esta sesión: el usuario llega al camino y no entra en bucle.
+let session: Answers | null = null;
 const listeners = new Set<() => void>();
 
 const oneOf = <T>(list: readonly T[], v: unknown): v is T => list.includes(v as T);
@@ -32,14 +41,34 @@ export function parseAnswers(raw: string | null): Answers | null {
   return oneOf(REASONS, reason) && oneOf(MINUTES, minutes) && oneOf(LEVELS, level) ? { reason, minutes, level } : null;
 }
 
-export const loadAnswers = (storage = device()) => parseAnswers(storage?.getItem(KEY) ?? null);
+export function loadAnswers(storage = device()): Answers | null {
+  try {
+    return parseAnswers(storage?.getItem(KEY) ?? null) ?? session;
+  } catch {
+    return session;
+  }
+}
 
 export const hasOnboarded = (storage = device()) => loadAnswers(storage) !== null;
 
-export function saveAnswers(answers: Answers, storage = device()): void {
-  storage?.setItem(KEY, JSON.stringify(answers));
+/** Devuelve si quedó guardado en el dispositivo; si no, las respuestas valen solo para esta sesión. */
+export function saveAnswers(answers: Answers, storage = device()): boolean {
+  session = answers;
+  let saved = false;
+  try {
+    storage?.setItem(KEY, JSON.stringify(answers));
+    saved = storage !== undefined;
+  } catch {
+    // ver `session`
+  }
   for (const l of listeners) l();
+  return saved;
 }
+
+/** Solo para tests: olvida las respuestas de la sesión. */
+export const resetSession = () => {
+  session = null;
+};
 
 /** Para useSyncExternalStore: avisa cuando se guardan unas respuestas. */
 export function subscribe(listener: () => void): () => void {

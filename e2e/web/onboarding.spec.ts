@@ -21,6 +21,7 @@ test("un usuario nuevo recorre las cuatro pantallas, llega al camino y no las re
 
   await expect(page.getByTestId("onboarding-minutes")).toBeVisible();
   for (const m of ["5", "10", "15"]) await expect(page.getByTestId(`option-${m}`)).toBeVisible();
+  await expect(page.getByTestId("next")).toHaveAttribute("aria-disabled", "true");
   await page.getByTestId("option-10").click();
   // Atrás conserva lo elegido.
   await page.getByTestId("back").click();
@@ -31,7 +32,8 @@ test("un usuario nuevo recorre las cuatro pantallas, llega al camino y no las re
   await page.getByTestId("next").click();
 
   await expect(page.getByTestId("onboarding-level")).toBeVisible();
-  await expect(page.getByText("Lo aprendí y lo he olvidado")).toBeVisible();
+  for (const l of ["Empiezo de cero", "Sé algo", "Lo aprendí y lo he olvidado"]) await expect(page.getByText(l)).toBeVisible();
+  await expect(page.getByTestId("next")).toHaveAttribute("aria-disabled", "true");
   await page.getByTestId("option-olvidado").click();
   await shot("12-onboarding-nivel");
   await page.getByTestId("next").click();

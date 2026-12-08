@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { hasOnboarded, loadAnswers, parseAnswers, saveAnswers, type Answers } from "./answers";
+import { hasOnboarded, loadAnswers, parseAnswers, resetSession, saveAnswers, type Answers } from "./answers";
 
 const ok: Answers = { reason: "familia", minutes: 10, level: "olvidado" };
 
@@ -29,6 +29,7 @@ describe("guardar en el dispositivo", () => {
   let storage: MemoryStorage;
   beforeEach(() => {
     storage = new MemoryStorage();
+    resetSession();
   });
 
   it("sin respuestas, el onboarding está por hacer", () => {
@@ -37,7 +38,8 @@ describe("guardar en el dispositivo", () => {
   });
 
   it("lo guardado se lee igual tras reiniciar", () => {
-    saveAnswers(ok, storage);
+    expect(saveAnswers(ok, storage)).toBe(true);
+    resetSession();
     expect(hasOnboarded(storage)).toBe(true);
     expect(loadAnswers(storage)).toEqual(ok);
   });
@@ -45,5 +47,21 @@ describe("guardar en el dispositivo", () => {
   it("unas respuestas corruptas cuentan como no hechas", () => {
     storage.setItem("euskera.onboarding.v1", "basura");
     expect(hasOnboarded(storage)).toBe(false);
+  });
+
+  it("si el dispositivo no deja leer ni escribir, lo respondido vale para esta sesión", () => {
+    const broken = {
+      getItem: () => {
+        throw new Error("SecurityError");
+      },
+      setItem: () => {
+        throw new Error("QuotaExceededError");
+      },
+    };
+    expect(hasOnboarded(broken)).toBe(false);
+    expect(saveAnswers(ok, broken)).toBe(false);
+    expect(hasOnboarded(broken)).toBe(true);
+    expect(saveAnswers(ok, undefined)).toBe(false);
+    expect(loadAnswers(undefined)).toEqual(ok);
   });
 });

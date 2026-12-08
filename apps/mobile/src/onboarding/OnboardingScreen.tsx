@@ -2,7 +2,7 @@
 // respuestas en el dispositivo y deja al usuario en el camino; el camino ya no vuelve a mandarlo aquí.
 import { router } from "expo-router";
 import { useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
@@ -56,8 +56,16 @@ export function OnboardingScreen() {
   const [answers, setAnswers] = useState<Partial<Answers>>({});
   const question = step > 0 ? QUESTIONS[step - 1] : null;
 
+  // Los pasos no son rutas: el cambio se anuncia con la región viva del título (web y Android) y, en iOS,
+  // que no tiene regiones vivas, con un anuncio explícito.
+  const go = (to: number) => {
+    setStep(to);
+    if (Platform.OS === "ios")
+      AccessibilityInfo.announceForAccessibility(`Paso ${to + 1} de ${STEPS}. ${to > 0 ? QUESTIONS[to - 1].title : "Kaixo!"}`);
+  };
+
   const next = () => {
-    if (step < QUESTIONS.length) return setStep(step + 1);
+    if (step < QUESTIONS.length) return go(step + 1);
     saveAnswers(answers as Answers); // el último paso solo se puede confirmar con todo respondido
     router.replace("/");
   };
@@ -68,7 +76,9 @@ export function OnboardingScreen() {
         <ProgressBar value={(step + 1) / STEPS} accessibilityLabel={`Paso ${step + 1} de ${STEPS}`} />
         {question ? (
           <View testID={`onboarding-${question.key}`} style={styles.body}>
-            <Text variant="title" accessibilityRole="header">{question.title}</Text>
+            <View aria-live="polite">
+              <Text variant="title" accessibilityRole="header">{question.title}</Text>
+            </View>
             <Text color="textMuted">{question.hint}</Text>
             <View role="radiogroup" aria-label={question.title} style={styles.options}>
               {question.options.map((o: Option<Answers[keyof Answers]>) => (
@@ -100,7 +110,7 @@ export function OnboardingScreen() {
             disabled={question !== null && answers[question.key] === undefined}
             onPress={next}
           />
-          {step > 0 && <Button testID="back" label="Atrás" variant="secondary" onPress={() => setStep(step - 1)} />}
+          {step > 0 && <Button testID="back" label="Atrás" variant="secondary" onPress={() => go(step - 1)} />}
         </View>
       </ScrollView>
     </SafeAreaView>
