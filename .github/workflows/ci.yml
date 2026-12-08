@@ -30,6 +30,18 @@ jobs:
       - run: npm ci
       - run: npm run lint
 
+  # Base de datos: arranca Supabase local, aplica las migraciones y pasa los tests pgTAP de supabase/tests
+  # (RLS, upsert idempotente de eventos y borrado de cuenta en cascada; criterios 1, 2 y 4 del ADR 0002).
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.5.0
+      - run: supabase start -x studio,edge-runtime,logflare,vector,imgproxy,mailpit,realtime,storage-api,postgres-meta,supavisor
+      - run: supabase test db
+
   # Misma verificación que en local sin simulador de iOS: exporta la app a web y la recorre con Chromium.
   web:
     runs-on: ubuntu-latest

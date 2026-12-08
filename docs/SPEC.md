@@ -32,7 +32,7 @@ sin bugs críticos, accesible, y los reportes de usuarios convertidos en reglas 
 | Contenido | `content/` → `pipeline/` → paquete JSON + audio | YAML validado y compilado a un paquete inmutable |
 | Lógica pura | `packages/schema`, `packages/core` | Esquema del contenido; corrector, repetición espaciada, derivación de estado, recompensas |
 | App | `apps/mobile` (Expo) | Pantallas y adaptadores; nunca calcula XP, racha ni corrección |
-| Servidor | `supabase/` (aún no existe; lo crea P40) | Cuentas, copia de eventos, social, suscripción |
+| Servidor | `supabase/` (migraciones, RLS y tests pgTAP; job `database` de la CI) | Cuentas, copia de eventos, social, suscripción |
 
 Decisiones difíciles de revertir, con su estado en la tabla de ARCHITECTURE.md:
 
@@ -97,8 +97,8 @@ corrigen en el documento que manda cuando un PR toque esa parte.
    Android, pero el script solo ejecuta `scripts/verify-ios.sh`; Android se verifica con
    `scripts/verify-android.sh` dentro de la CI. El criterio se cumple con los dos, no con un
    solo comando.
-3. **`supabase/`.** ARCHITECTURE.md lo describe como módulo del repo, pero aún no existe:
-   lo crea P40.
+3. **`supabase/`.** Existe desde P40 con perfiles y eventos; las funciones edge (ligas, sync,
+   webhooks) que cita ARCHITECTURE.md llegan en issues posteriores.
 4. **Nombres de mecánicas.** PRODUCT.md usa nombres de trabajo y exige nombres propios con
    raíz vasca elegidos entre 3 propuestas; hasta que el operador elija (P11,
    `necesita-operador`), las pantallas usan nombres de trabajo provisionales.
