@@ -25,9 +25,8 @@ export const EXERCISES: Registry = {
 export const playable = (e: Exercise) => EXERCISES[e.kind] !== null;
 
 /** Pinta el ejercicio con su componente; TypeScript no relaciona `kind` y props en un acceso dinámico, de ahí el cast. */
-export function renderExercise(exercise: Exercise, props: Omit<ExerciseProps<Exercise["kind"]>, "exercise">) {
-  const View = EXERCISES[exercise.kind] as ComponentType<ExerciseProps<Exercise["kind"]>>;
-  return createElement(View, { ...props, exercise });
+export function ExerciseView(props: ExerciseProps<Exercise["kind"]>) {
+  return createElement(EXERCISES[props.exercise.kind] as ComponentType<ExerciseProps<Exercise["kind"]>>, props);
 }
 
 export type { ExerciseProps };

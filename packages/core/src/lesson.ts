@@ -36,7 +36,8 @@ export const start: LessonState = { status: "loading" };
 export function lessonReducer(state: LessonState, action: LessonAction): LessonState {
   switch (action.type) {
     case "loaded": {
-      if (state.status !== "loading") return state;
+      // Una lección sin ejercicios no tiene preguntas que hacer: se queda cargando.
+      if (state.status !== "loading" || action.total < 1) return state;
       const run = { total: action.total, index: 0, results: [], combo: 0, bestCombo: 0, startedAt: action.at };
       return { ...run, status: action.lives > 0 ? "asking" : "out_of_lives" };
     }

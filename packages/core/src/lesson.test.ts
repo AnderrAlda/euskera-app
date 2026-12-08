@@ -71,6 +71,7 @@ describe("lessonReducer: transiciones de la máquina de estados", () => {
     const invalid: [LessonState, Parameters<typeof lessonReducer>[1]][] = [
       [start, { type: "answer", verdict: correct }],
       [start, { type: "continue", lives: 5, at: t0 }],
+      [start, { type: "loaded", total: 0, lives: 5, at: t0 }],
       [asking(), { type: "loaded", total: 2, lives: 5, at: t0 }],
       [asking(), { type: "continue", lives: 5, at: t0 }],
       [asking(), { type: "finish" }],

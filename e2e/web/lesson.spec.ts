@@ -33,7 +33,8 @@ test("una lección de principio a fin con un fallo y un acierto", async ({ page 
   await page.getByTestId("option-0").click();
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
-  await page.getByTestId("continue").click();
+  // Doble toque en el último «Continuar»: la lección se registra una sola vez.
+  await page.getByTestId("continue").dblclick();
 
   // Resumen: el XP coincide con derive sobre los mismos eventos (un error rompe la lección perfecta; combo de 2).
   const day = parseLocalDay("2026-01-01");

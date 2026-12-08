@@ -13,10 +13,10 @@ import {
 } from "@euskera/core";
 import type { Lesson, Pack } from "@euskera/schema";
 import { router } from "expo-router";
-import { useEffect, useMemo, useReducer, useState } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { playable, renderExercise } from "../exercises";
+import { ExerciseView, playable } from "../exercises";
 import { useProgress } from "../progress/ProgressProvider";
 import { Button } from "../ui/Button";
 import { ProgressBar } from "../ui/ProgressBar";
@@ -35,6 +35,20 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
   );
   const [xpBefore] = useState(progress.xp);
   const [saving, setSaving] = useState(false);
+  // Cerrojo síncrono: un doble toque llega antes del re-render que deshabilita el botón,
+  // y cada respuesta y cada lección deben quedar en el registro una sola vez.
+  const busy = useRef(false);
+  async function guarded(work: () => Promise<void>) {
+    if (busy.current) return;
+    busy.current = true;
+    setSaving(true);
+    try {
+      await work();
+    } finally {
+      busy.current = false;
+      setSaving(false);
+    }
+  }
 
   useEffect(() => {
     // Vuelve al camino que abrió la lección; si se entró por el enlace, no hay a dónde volver.
@@ -43,26 +57,25 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
     else router.replace("/");
   }, [state.status]);
 
-  async function answer(verdict: Verdict) {
-    if (state.status !== "asking") return;
-    const exercise = exercises[state.index];
-    dispatch({ type: "answer", verdict });
-    setSaving(true);
-    const sentence = "sentence" in exercise ? sentences.get(exercise.sentence) : undefined;
-    await progress.record({ type: "answer", verdict: verdict.kind, ...(sentence ? practiced(sentence) : { words: [], tags: [] }) });
-    setSaving(false);
-  }
+  const answer = (verdict: Verdict) =>
+    guarded(async () => {
+      if (state.status !== "asking") return;
+      const exercise = exercises[state.index];
+      const sentence = "sentence" in exercise ? sentences.get(exercise.sentence) : undefined;
+      dispatch({ type: "answer", verdict });
+      await progress.record({ type: "answer", verdict: verdict.kind, ...(sentence ? practiced(sentence) : { words: [], tags: [] }) });
+    });
 
-  async function next() {
-    const action: LessonAction = { type: "continue", lives: progress.lives, at: instant(Date.now()) };
-    const after = lessonReducer(state, action);
-    if (after.status === "summary") {
-      setSaving(true);
-      await progress.record(lessonDone(after, lessonKey(unitId, lesson.id)));
-      setSaving(false);
-    }
-    dispatch(action);
-  }
+  const next = () =>
+    guarded(async () => {
+      const action: LessonAction = { type: "continue", lives: progress.lives, at: instant(Date.now()) };
+      const after = lessonReducer(state, action);
+      if (after === state) return;
+      if (after.status === "summary") await progress.record(lessonDone(after, lessonKey(unitId, lesson.id)));
+      dispatch(action);
+    });
+
+  const quit = () => !busy.current && dispatch({ type: "quit" });
 
   if (state.status === "summary" || state.status === "done") {
     const { accuracy, ms } = lessonSummary(state);
@@ -86,7 +99,7 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
       <SafeAreaView style={styles.center}>
         <Text testID="out-of-lives" variant="title" accessibilityRole="header">Te has quedado sin vidas</Text>
         {at && <Text color="textMuted">{`Recuperas una a las ${at}.`}</Text>}
-        <Button testID="quit" label="Salir" onPress={() => dispatch({ type: "quit" })} />
+        <Button testID="quit" label="Salir" onPress={quit} />
       </SafeAreaView>
     );
   }
@@ -94,11 +107,14 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
   if (state.status !== "asking" && state.status !== "answered" && state.status !== "explaining") return null;
 
   const verdict = "verdict" in state ? state.verdict : null;
+  const current = exercises[state.index];
+  // La respuesta esperada está en el idioma al que se traduce; así el lector de pantalla la lee con su voz.
+  const answerInEu = "to" in current && current.to === "eu";
 
   return (
     <SafeAreaView style={styles.flex}>
       <View style={styles.top}>
-        <Button testID="quit" variant="secondary" label="Salir" onPress={() => dispatch({ type: "quit" })} />
+        <Button testID="quit" variant="secondary" label="Salir" disabled={saving} onPress={quit} />
         <View style={styles.flex}>
           <ProgressBar value={state.index / state.total} accessibilityLabel={`Pregunta ${state.index + 1} de ${state.total}`} />
         </View>
@@ -106,30 +122,33 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
       </View>
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <View key={state.index} style={styles.exercise}>
-          {renderExercise(exercises[state.index], { sentences, locked: verdict !== null, onAnswer: answer })}
+          <ExerciseView exercise={current} sentences={sentences} locked={verdict !== null} onAnswer={answer} />
         </View>
-        {verdict && <Feedback verdict={verdict} />}
+        {/* La región viva existe siempre: el lector anuncia lo que entra en ella, no lo que se monta ya lleno. */}
+        <View testID="feedback" accessibilityLiveRegion="polite" aria-live="polite" style={styles.feedback}>
+          {verdict && <Feedback verdict={verdict} eu={answerInEu} />}
+        </View>
         {verdict && <Button testID="continue" label="Continuar" disabled={saving} onPress={next} />}
       </ScrollView>
     </SafeAreaView>
   );
 }
 
-function Feedback({ verdict }: { verdict: Verdict }) {
+function Feedback({ verdict, eu }: { verdict: Verdict; eu: boolean }) {
   const ok = verdict.kind !== "wrong";
   return (
-    <View testID="feedback" accessibilityLiveRegion="polite" style={styles.feedback}>
+    <>
       <Text testID="verdict" variant="heading" color={ok ? "success" : "danger"}>
         {verdict.kind === "correct" ? "¡Bien!" : verdict.kind === "typo" ? "Bien, con una errata" : "No es correcto"}
       </Text>
-      {verdict.kind === "typo" && <Text>{"Se escribe "}<Text eu variant="label">{verdict.expected}</Text></Text>}
+      {verdict.kind === "typo" && <Text>{"Se escribe "}<Text eu={eu} variant="label">{verdict.expected}</Text></Text>}
       {verdict.kind === "wrong" && (
         <>
-          <Text>{"Respuesta correcta: "}<Text testID="best" variant="label">{verdict.best}</Text></Text>
+          <Text>{"Respuesta correcta: "}<Text testID="best" eu={eu} variant="label">{verdict.best}</Text></Text>
           {verdict.why && <Text testID="why">{verdict.why}</Text>}
         </>
       )}
-    </View>
+    </>
   );
 }
 
