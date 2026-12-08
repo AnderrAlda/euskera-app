@@ -1,3 +1,5 @@
+// localStorage respaldado por SQLite en nativo (en web no hace nada): lo usan las respuestas del onboarding.
+import "expo-sqlite/localStorage/install";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { ProgressProvider } from "../progress/ProgressProvider";
