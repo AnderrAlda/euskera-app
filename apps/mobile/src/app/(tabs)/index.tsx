@@ -1,8 +1,9 @@
 // El camino: secciones A1-B2 con sus unidades y lecciones. Lo hecho, lo abierto y lo bloqueado
 // lo calcula @euskera/core a partir del registro de progreso; aquí solo se pinta.
 import { coursePath, type LessonStatus } from "@euskera/core";
+import { router } from "expo-router";
 import { useMemo } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { bundled } from "../../course/bundled";
 import { lessonLabels, STATUS } from "../../course/labels";
@@ -43,7 +44,13 @@ export default function Camino() {
                   <Text variant="heading" accessibilityRole="header">{unit.title}</Text>
                   <View style={styles.lessons}>
                     {unit.lessons.map((l, i) => (
-                      <LessonRow key={l.key} testID={`lesson-${l.key}`} label={labels[i]} status={l.status} />
+                      <LessonRow
+                        key={l.key}
+                        testID={`lesson-${l.key}`}
+                        label={labels[i]}
+                        status={l.status}
+                        onPress={() => router.push(`/leccion/${l.key}`)}
+                      />
                     ))}
                   </View>
                 </Card>
@@ -56,18 +63,25 @@ export default function Camino() {
   );
 }
 
-function LessonRow({ label, status, testID }: { label: string; status: LessonStatus; testID: string }) {
+// Solo la lección abierta se puede empezar; las hechas y las bloqueadas son informativas.
+function LessonRow({ label, status, testID, onPress }: { label: string; status: LessonStatus; testID: string; onPress: () => void }) {
   const { colors } = useTheme();
   const open = status === "open";
   return (
-    <View
+    <Pressable
       testID={testID}
       accessible
+      accessibilityRole={open ? "button" : undefined}
       accessibilityLabel={`${label}, ${STATUS[status]}`}
+      accessibilityHint={open ? "Empieza la lección" : undefined}
       accessibilityState={{ disabled: status === "locked" }}
-      style={[
+      disabled={!open}
+      onPress={onPress}
+      style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => [
         styles.lesson,
         { borderColor: open ? colors.primary : colors.border, backgroundColor: open ? colors.primary : colors.surface },
+        pressed && { opacity: 0.8 },
+        focused && { outlineColor: colors.focus, outlineWidth: 3, outlineStyle: "solid", outlineOffset: 2 },
       ]}
     >
       <Text variant="label" style={styles.lessonLabel} color={open ? "onPrimary" : status === "locked" ? "textMuted" : "text"}>
@@ -76,7 +90,7 @@ function LessonRow({ label, status, testID }: { label: string; status: LessonSta
       <Text testID={`${testID}-status`} variant="caption" color={open ? "onPrimary" : status === "done" ? "success" : "textMuted"}>
         {STATUS[status]}
       </Text>
-    </View>
+    </Pressable>
   );
 }
 
