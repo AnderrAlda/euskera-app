@@ -1,0 +1,68 @@
+# Elenco recurrente: aparece en frases, historias, conversaciones y llamadas de todos los niveles.
+# Adultos que viven hoy en Euskal Herria, con oficios y vidas corrientes. Guía en docs/contenido.md.
+# `speech` describe cómo habla cada uno dentro del batua; no autoriza dialecto en el texto de las frases.
+characters:
+  - id: ane
+    name: Ane
+    age: 34
+    job: enfermera de urgencias
+    home: Donostia
+    bio: "Hace turnos de noche y sube al monte cada domingo, duerma lo que duerma."
+    speech: "Directa y rápida. Tutea a todo el mundo y remata con una broma seca."
+    voice: eu-female-1
+  - id: mikel
+    name: Mikel
+    age: 41
+    job: técnico de calidad en una cooperativa
+    home: Arrasate
+    bio: "Organiza la cena de la cuadrilla desde hace diez años y nadie le ha pedido que lo deje."
+    speech: "Pausado. Pregunta mucho y escucha la respuesta entera."
+    voice: eu-male-1
+  - id: itziar
+    name: Itziar
+    age: 58
+    job: profesora de matemáticas en un instituto
+    home: Gasteiz
+    bio: "Aprendió euskera a los cuarenta en un euskaltegi y ahora da clase en él."
+    speech: "Clara y sin prisa. Repite lo importante con otras palabras."
+    voice: eu-female-2
+  - id: jon
+    name: Jon
+    age: 26
+    job: repartidor en bici
+    home: Bilbao
+    bio: "Reparte por la mañana, estudia Enfermería por la tarde y no cocina nunca."
+    speech: "Informal, frases cortas y mucha prisa."
+    voice: eu-male-2
+  - id: maddi
+    name: Maddi
+    age: 47
+    job: panadera
+    home: Baiona
+    bio: "Heredó la panadería de su tía y la abre a las seis, también en agosto."
+    speech: "Cálida y con refranes. Cuenta lo que pasa en el barrio sin juzgar a nadie."
+    voice: eu-female-3
+  - id: xabier
+    name: Xabier
+    age: 67
+    job: conductor de autobús jubilado
+    home: Iruñea
+    bio: "Se ha apuntado a un curso de cocina y presume de cada plato que le sale bien."
+    speech: "Cuenta historias largas y se ríe antes de llegar al final."
+    voice: eu-male-3
+  - id: nerea
+    name: Nerea
+    age: 39
+    job: abogada laboralista
+    home: Eibar
+    bio: "Tiene dos hijos en la ikastola y una agenda que no le cabe en el móvil."
+    speech: "Precisa en el trabajo y muy rápida en casa."
+    voice: eu-female-4
+  - id: karim
+    name: Karim
+    age: 31
+    job: programador
+    home: Errenteria
+    bio: "Llegó de Tánger con doce años, hizo el bachillerato en euskera y juega a pelota los jueves."
+    speech: "Batua cuidado y juegos de palabras que solo él entiende a la primera."
+    voice: eu-male-4

@@ -26,7 +26,10 @@ function walk(dir: string): string[] {
     .flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : isYaml(e.name) ? [join(dir, e.name)] : []));
 }
 
-/** Lee `<root>/content/<nivel>/**\/*.yaml` y `content/rules/**\/*.yaml` en orden de ruta. Lo que cuelga directo de content/ se ignora. */
+/**
+ * Lee `<root>/content/<nivel>/**\/*.yaml`, `content/characters/` (el elenco, con `level` = "characters")
+ * y `content/rules/**\/*.yaml` en orden de ruta. Lo que cuelga directo de content/ se ignora.
+ */
 export function readContent(root: string): ReadResult {
   const content = join(root, "content");
   const result: ReadResult = { files: [], rules: [], issues: [] };

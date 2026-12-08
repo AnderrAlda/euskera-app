@@ -14,6 +14,7 @@ necesitan para trabajo (perfiles lingüísticos), familia, vivir en Euskal Herri
 - Quién, qué y qué no puede parecer: [VISION.md](VISION.md).
 - Inventario de funcionalidades, área por área: [PRODUCT.md](PRODUCT.md) (14 áreas, más
   "Fuera de alcance").
+- Tono, elenco y lo que no se escribe en el curso: [contenido.md](contenido.md).
 
 ## Criterios de terminado
 

@@ -1,9 +1,14 @@
 // Fase 1: cada archivo es un fragmento del paquete y cada carpeta de nivel es un MCER válido.
+// El elenco (content/characters/) no es un nivel: entra en el corpus de todos los niveles.
 import { Cefr, Pack } from "@euskera/schema";
-import { COLLECTIONS, type Corpus, type Issue, type PhaseResult, type SourceFile } from "./types";
+import { CAST_DIR, COLLECTIONS, type Corpus, type Issue, type Located, type PhaseResult, type SourceFile } from "./types";
 
 // Un fragmento lleva cualquier subconjunto de colecciones; la versión la pone la compilación.
 export const Fragment = Pack.omit({ version: true }).partial().strict();
+const CastFragment = Pack.pick({ characters: true }).strict();
+
+const zodIssues = (file: string, error: { issues: { path: PropertyKey[]; message: string }[] }): Issue[] =>
+  error.issues.map((i) => ({ file, path: i.path.map((p) => (typeof p === "symbol" ? String(p) : p)), message: i.message }));
 
 const emptyCorpus = (level: Cefr): Corpus => ({
   level, characters: [], words: [], sentences: [], units: [], stories: [], episodes: [],
@@ -13,7 +18,14 @@ const emptyCorpus = (level: Cefr): Corpus => ({
 export function checkSchema(files: SourceFile[]): PhaseResult<Corpus[]> {
   const issues: Issue[] = [];
   const corpora = new Map<Cefr, Corpus>();
+  const cast: Located<Pack["characters"][number]>[] = [];
   for (const { file, level, data } of files) {
+    if (level === CAST_DIR) {
+      const parsed = CastFragment.safeParse(data);
+      if (parsed.success) cast.push(...parsed.data.characters.map((value, i) => ({ value, file, path: ["characters", i] })));
+      else issues.push(...zodIssues(file, parsed.error));
+      continue;
+    }
     const cefr = Cefr.safeParse(level);
     if (!cefr.success) {
       issues.push({ file, path: [], message: `la carpeta de nivel «${level}» no es un nivel MCER (${Cefr.options.join(", ")})` });
@@ -21,7 +33,7 @@ export function checkSchema(files: SourceFile[]): PhaseResult<Corpus[]> {
     }
     const fragment = Fragment.safeParse(data);
     if (!fragment.success) {
-      for (const i of fragment.error.issues) issues.push({ file, path: i.path.map((p) => (typeof p === "symbol" ? String(p) : p)), message: i.message });
+      issues.push(...zodIssues(file, fragment.error));
       continue;
     }
     const corpus = corpora.get(cefr.data) ?? emptyCorpus(cefr.data);
@@ -32,5 +44,8 @@ export function checkSchema(files: SourceFile[]): PhaseResult<Corpus[]> {
       (corpus[k] as unknown[]).push(...items.map((value, i) => ({ value, file, path: [k, i] })));
     }
   }
-  return issues.length ? { ok: false, issues } : { ok: true, value: [...corpora.values()] };
+  if (issues.length) return { ok: false, issues };
+  // El elenco va delante: si un nivel repite un personaje, la repetición es la del nivel.
+  for (const corpus of corpora.values()) corpus.characters.unshift(...cast);
+  return { ok: true, value: [...corpora.values()] };
 }

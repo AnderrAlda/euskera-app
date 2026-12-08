@@ -7,6 +7,13 @@ Las referencias entre ids solo se resuelven dentro del mismo nivel.
 `npm run content:build` comprueba el esquema, las referencias, las reglas pedagógicas y lingüísticas y el corrector, y escribe un paquete versionado por nivel en `dist/`.
 Se para en la primera fase que falla y muestra el archivo y la ruta de cada error.
 
+## Elenco (`content/characters/`)
+
+`content/characters/` no es un nivel: guarda los personajes recurrentes (`characters:`) y entran en el paquete de todos los niveles.
+Cada personaje es adulto (`age` ≥ 18) y lleva oficio (`job`), dónde vive (`home`), una biografía corta (`bio`), cómo habla (`speech`) y su voz (`voice`).
+Un `speaker` o `character` que no está en el elenco ni en su nivel hace fallar la compilación.
+El tono y lo que no se escribe están en [docs/contenido.md](../docs/contenido.md).
+
 ## Reglas lingüísticas (`content/rules/`)
 
 `content/rules/` no es un nivel: guarda las reglas del validador como datos.

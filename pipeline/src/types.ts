@@ -5,7 +5,10 @@ export type Path = (string | number)[];
 export type Issue = { file: string; path: Path; message: string };
 export type Phase = "esquema" | "integridad" | "pedagogia" | "linguistica" | "corrector" | "compilacion";
 
-/** Un YAML ya leído. `level` es el nombre de la carpeta de nivel tal como está escrito. */
+/** Carpeta de content/ con el elenco recurrente; no es un nivel y entra en todos. */
+export const CAST_DIR = "characters";
+
+/** Un YAML ya leído. `level` es el nombre de la carpeta de primer nivel tal como está escrito (un MCER o CAST_DIR). */
 export type SourceFile = { file: string; level: string; data: unknown };
 
 export const COLLECTIONS = [
