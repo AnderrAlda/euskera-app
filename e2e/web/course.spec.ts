@@ -1,7 +1,9 @@
 // El camino (roadmap P14): el paquete A1 incluido, sus secciones y lo desbloqueado sin progreso.
 import { expect, test } from "@playwright/test";
+import { skipOnboarding } from "./onboarded";
 
 test("el camino abre la primera lección de la unidad de muestra y bloquea el resto", async ({ page }) => {
+  await skipOnboarding(page);
   await page.goto("/");
   for (const cefr of ["A1", "A2", "B1", "B2"]) await expect(page.getByTestId(`section-${cefr}`)).toBeVisible();
   await expect(page.getByTestId("pack-error")).toHaveCount(0);

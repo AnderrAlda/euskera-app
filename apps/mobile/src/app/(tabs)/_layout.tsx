@@ -1,8 +1,15 @@
+import { Redirect } from "expo-router";
 import { Tabs } from "expo-router/js-tabs";
+import { useSyncExternalStore } from "react";
+import { hasOnboarded, subscribe } from "../../onboarding/answers";
 import { useTheme } from "../../ui/theme";
 
 export default function TabsLayout() {
   const { colors } = useTheme();
+  // En la exportación web estática el HTML se genera sin localStorage: ahí se pinta el camino y, al hidratar,
+  // el cliente decide. Sin las respuestas del onboarding, el usuario empieza por la bienvenida.
+  const onboarded = useSyncExternalStore(subscribe, () => hasOnboarded(), () => true);
+  if (!onboarded) return <Redirect href="/bienvenida" />;
   return (
     <Tabs
       screenOptions={{

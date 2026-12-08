@@ -2,9 +2,11 @@
 // dos aciertos y el resumen. El XP del resumen es el que da `derive` sobre los eventos de esa lección.
 import { derive, eventId, instant, parseLocalDay, RULES, type EventBody } from "@euskera/core";
 import { expect, test } from "@playwright/test";
+import { skipOnboarding } from "./onboarded";
 
 test("una lección de principio a fin con un fallo y un acierto", async ({ page }) => {
   const shot = (name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png`, fullPage: true });
+  await skipOnboarding(page);
   await page.goto("/");
   await page.getByTestId("lesson-u_a1_01/l1").click();
 
