@@ -1,0 +1,20 @@
+# Reglas del validador. Cada regla es una expresión regular que no puede aparecer en el texto de una frase
+# (`on: eu`) o en el que se sintetiza (`on: audio`: `spoken` si la frase lo da, si no `eu`).
+# `triggers` son casos que la regla debe detener y `passes` casos que debe dejar pasar: el pipeline los
+# comprueba antes de aplicar la regla, así que una regla sin caso que la dispare no compila.
+# Las reglas que salgan de reportes de usuarios se añaden aquí con el reporte en `why`.
+rules:
+  - id: cifras-sin-forma-hablada
+    why: "ADR 0004: el normalizador lee «12,50 euro» como «hamabi koma berrogeita hamar euro»."
+    on: audio
+    pattern: "\\p{N}"
+    message: "el texto con audio lleva cifras: escríbelas con letras o da la forma hablada en `spoken`"
+    triggers: ["12,50 euro", "10:30etan", "2 kafe"]
+    passes: ["Hamabi euro eta berrogeita hamar zentimo.", "Bi kafe, mesedez."]
+  - id: siglas-sin-forma-hablada
+    why: "ADR 0004: las siglas y los números romanos («XXI.») se leen mal sin su forma hablada."
+    on: audio
+    pattern: "\\p{Lu}{2,}"
+    message: "el texto con audio lleva siglas o números romanos: da la forma hablada en `spoken`"
+    triggers: ["EHUn ikasten dut.", "XXI. mendea", "BBK"]
+    passes: ["Ane Donostian bizi da.", "Kaixo, Mikel!"]

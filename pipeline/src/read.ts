@@ -4,7 +4,10 @@ import { join, relative } from "node:path";
 import { parse } from "yaml";
 import type { Issue, SourceFile } from "./types";
 
-export type ReadResult = { files: SourceFile[]; issues: Issue[] };
+export type ReadResult = { files: SourceFile[]; rules: SourceFile[]; issues: Issue[] };
+
+/** Carpeta de content/ con las reglas del validador; no es un nivel. */
+export const RULES_DIR = "rules";
 
 /** Parsea un YAML. Un error de sintaxis es un error de la fase de esquema. */
 export function parseSource(file: string, level: string, text: string): SourceFile | Issue {
@@ -23,18 +26,17 @@ function walk(dir: string): string[] {
     .flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : isYaml(e.name) ? [join(dir, e.name)] : []));
 }
 
-/** Lee `<root>/content/<nivel>/**\/*.yaml` en orden de ruta. Lo que cuelga directo de content/ se ignora. */
+/** Lee `<root>/content/<nivel>/**\/*.yaml` y `content/rules/**\/*.yaml` en orden de ruta. Lo que cuelga directo de content/ se ignora. */
 export function readContent(root: string): ReadResult {
   const content = join(root, "content");
-  const files: SourceFile[] = [];
-  const issues: Issue[] = [];
-  const levels = readdirSync(content, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
-  for (const level of levels) {
-    for (const path of walk(join(content, level))) {
-      const parsed = parseSource(relative(root, path), level, readFileSync(path, "utf8"));
-      if ("data" in parsed) files.push(parsed);
-      else issues.push(parsed);
+  const result: ReadResult = { files: [], rules: [], issues: [] };
+  const dirs = readdirSync(content, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
+  for (const dir of dirs) {
+    for (const path of walk(join(content, dir))) {
+      const parsed = parseSource(relative(root, path), dir, readFileSync(path, "utf8"));
+      if (!("data" in parsed)) result.issues.push(parsed);
+      else (dir === RULES_DIR ? result.rules : result.files).push(parsed);
     }
   }
-  return { files, issues };
+  return result;
 }

@@ -1,13 +1,20 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Pack } from "@euskera/schema";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { build } from "./build";
 import { parseSource, readContent } from "./read";
+import type { Language } from "./rules/language";
+import { loadSpeller } from "./speller";
 import type { SourceFile } from "./types";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const real = readContent(root).files;
+const read = readContent(root);
+const real = read.files;
+let language: Language;
+beforeAll(async () => {
+  language = { spell: await loadSpeller(), rules: read.rules };
+});
 
 type Data = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -21,7 +28,7 @@ function mutate(fileName: string, change: (data: Data) => void): SourceFile[] {
 }
 
 function failure(files: SourceFile[]) {
-  const r = build(files);
+  const r = build(files, language);
   if (r.ok) throw new Error("se esperaba un fallo y el contenido compiló");
   return r;
 }
@@ -31,7 +38,7 @@ const unidad = "content/A1/u01-bar/unidad.yaml";
 
 describe("contenido real", () => {
   it("compila a un paquete A1 que pasa el esquema", () => {
-    const r = build(real);
+    const r = build(real, language);
     if (!r.ok) throw new Error(JSON.stringify(r.issues));
     expect(r.packs.map((p) => p.level)).toEqual(["A1"]);
     expect(Pack.safeParse(r.packs[0].pack).success).toBe(true);
@@ -40,7 +47,7 @@ describe("contenido real", () => {
 
   it("la versión es estable y cambia con el contenido", () => {
     const version = (files: SourceFile[]) => {
-      const r = build(files);
+      const r = build(files, language);
       if (!r.ok) throw new Error(JSON.stringify(r.issues));
       return r.packs[0].version;
     };
@@ -178,7 +185,7 @@ describe("fase pedagogia", () => {
     });
 
     it("un solo ejercicio con una palabra anterior basta", () => {
-      const r = build(withL2({ kind: "choose_image", word: "kafe", options: ["kafe", "etxe"] }));
+      const r = build(withL2({ kind: "choose_image", word: "kafe", options: ["kafe", "etxe"] }), language);
       expect(r.ok).toBe(true);
     });
   });

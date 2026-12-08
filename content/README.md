@@ -4,5 +4,16 @@ El contenido vive en `content/<nivel>/<unidad>/*.yaml`, con el nivel MCER como c
 Cada archivo YAML lleva una parte del paquete (personajes, palabras, frases, unidades...) y todos los de un nivel se juntan en un solo paquete.
 Las referencias entre ids solo se resuelven dentro del mismo nivel.
 
-`npm run content:build` comprueba el esquema, las referencias y el corrector, y escribe un paquete versionado por nivel en `dist/`.
+`npm run content:build` comprueba el esquema, las referencias, las reglas pedagógicas y lingüísticas y el corrector, y escribe un paquete versionado por nivel en `dist/`.
 Se para en la primera fase que falla y muestra el archivo y la ruta de cada error.
+
+## Reglas lingüísticas (`content/rules/`)
+
+`content/rules/` no es un nivel: guarda las reglas del validador como datos.
+
+- `ortografia.yaml`: palabras batua correctas que el diccionario no conoce (`allow`), cada una con su motivo.
+- `validador.yaml`: expresiones que no pueden aparecer en el texto de una frase (`on: eu`) o en el que se sintetiza (`on: audio`).
+  Cada regla lleva `triggers`, casos que debe detener, y opcionalmente `passes`, casos que debe dejar pasar. Si una regla no detiene sus casos, la compilación falla.
+
+Todo el texto de las frases lleva audio. Si una frase necesita cifras o siglas, escríbelas en `eu` y da en `spoken` la forma hablada con letras.
+Los tokens de una frase repiten sus palabras en orden, sin puntuación.

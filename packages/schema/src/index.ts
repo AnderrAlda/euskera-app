@@ -35,6 +35,7 @@ export const Explanation = z.object({
 export const Sentence = z.object({
   id: SentenceId,
   eu: z.string(),
+  spoken: z.string().optional(),          // forma hablada para el audio si `eu` lleva cifras o siglas (ADR 0004)
   tokens: z.array(Token).min(1),
   es: Accepted,                           // traducciones aceptadas al castellano
   euAccepted: z.array(AnswerPattern).default([]), // variantes extra en euskera
