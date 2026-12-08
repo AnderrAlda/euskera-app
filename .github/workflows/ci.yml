@@ -34,6 +34,7 @@ jobs:
   # (RLS, upsert idempotente de eventos y borrado de cuenta en cascada; criterios 1, 2 y 4 del ADR 0002).
   database:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: supabase/setup-cli@v3
