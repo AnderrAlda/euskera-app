@@ -1,8 +1,9 @@
-# Pantalla de prueba (apps/mobile/src/app/index.tsx). La ejecuta scripts/verify-ios.sh; las capturas van a su --test-output-dir.
+# Pantalla de prueba (apps/mobile/src/app/proba.tsx, abierta por enlace). La ejecuta scripts/verify-ios.sh; las capturas van a su --test-output-dir.
 appId: eus.euskera.app
 ---
-- launchApp:
-    clearState: true
+# Arranque en frío por el enlace: si la app ya está abierta, el enlace puede llegar antes que el router y perderse.
+- clearState
+- openLink: euskera://proba
 - assertVisible: "Nola esaten da «hola» euskaraz?"
 - takeScreenshot: 01-inicio
 - tapOn:

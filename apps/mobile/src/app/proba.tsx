@@ -1,5 +1,5 @@
 // Pantalla de prueba de la verificación: elegir una opción y comprobarla con @euskera/core.
-// La recorren e2e/smoke.yaml (simulador de iOS) y e2e/web/smoke.spec.ts (Expo web).
+// La recorren e2e/smoke.yaml (simulador de iOS, por el enlace euskera://proba) y e2e/web/smoke.spec.ts (Expo web, en /proba).
 import { grade, type Verdict } from "@euskera/core";
 import { Sentence } from "@euskera/schema";
 import { useState } from "react";

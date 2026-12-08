@@ -19,6 +19,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run content:build
+      - name: El paquete incluido en la app está al día con content/
+        run: git diff --exit-code -- apps/mobile/src/course/packs
       - run: node scripts/roadmap-issues.mjs --check
 
   lint:

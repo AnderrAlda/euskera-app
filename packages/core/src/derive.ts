@@ -14,5 +14,6 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
     voided,
     ...lives(wrongs, items("lives_refill"), now),
     srs: srs(events),
+    lessonsDone: new Set(lessons.map((e) => e.lesson)) as ReadonlySet<string>,
   };
 }

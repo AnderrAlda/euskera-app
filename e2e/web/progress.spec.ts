@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test("el XP y la racha sobreviven a recargar la app", async ({ page }) => {
   const shot = (name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png` });
-  await page.goto("/");
+  await page.goto("/proba");
   await expect(page.getByTestId("progress")).toHaveText("0 XP · racha de 0 días");
   await page.getByTestId("option-Kaixo").click();
   await page.getByTestId("check").click();

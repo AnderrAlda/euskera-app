@@ -37,3 +37,12 @@ for (const { level, version, pack } of result.packs) {
   console.log(`content:build: ${level} ${version} (${pack.sentences.length} frases, ${pack.units.length} unidades) -> dist/${file}`);
 }
 writeFileSync(join(dist, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+
+// La app lleva A1 dentro del binario para que la primera lección funcione sin red (ARCHITECTURE, publicación).
+// La CI comprueba que esta copia coincide con el contenido: si cambia content/, hay que volver a compilar.
+const bundled = join(root, "apps/mobile/src/course/packs");
+for (const { level, pack } of result.packs.filter((p) => p.level === "A1")) {
+  mkdirSync(bundled, { recursive: true });
+  writeFileSync(join(bundled, `${level}.json`), JSON.stringify(pack, null, 2) + "\n");
+  console.log(`content:build: ${level} incluido en la app -> apps/mobile/src/course/packs/${level}.json`);
+}

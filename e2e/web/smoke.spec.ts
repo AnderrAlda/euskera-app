@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test("elegir y comprobar una respuesta", async ({ page }) => {
   const shot = (name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png` });
-  await page.goto("/");
+  await page.goto("/proba");
   await expect(page.getByText("Nola esaten da «hola» euskaraz?")).toBeVisible();
   await shot("01-inicio");
   await page.getByTestId("option-Agur").click();
