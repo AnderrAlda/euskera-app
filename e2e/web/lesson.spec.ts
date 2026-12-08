@@ -24,9 +24,13 @@ test("una lección de principio a fin con un fallo y un acierto", async ({ page 
 
   // 2. Traducir al castellano: un acierto.
   await expect(page.getByTestId("prompt")).toHaveText("Gaur mendira noa.");
+  await expect(page.getByTestId("cultural-note")).toHaveCount(0);
   await page.getByTestId("answer-input").fill("Hoy voy al monte");
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  // La frase lleva nota cultural: aparece tras responder (P25).
+  await expect(page.getByTestId("cultural-note")).toContainText("Nota cultural");
+  await expect(page.getByTestId("cultural-note")).toContainText("Subir al monte");
   await shot("08-leccion-acierto");
   await page.getByTestId("continue").click();
 
