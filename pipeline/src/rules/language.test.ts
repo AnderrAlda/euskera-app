@@ -66,6 +66,14 @@ describe("fase lingüística", () => {
     expect(r.ok).toBe(true);
   });
 
+  it("cifras con sufijo y siglas en `eu` las vigilan las reglas, no la ortografía", () => {
+    const r = withSentence((s) => {
+      say("Kafea 10:30etan BBKn.")(s);
+      s.spoken = "Kafea hamarrak eta erdietan Bilbo Bizkaia Kutxan.";
+    });
+    expect(r.ok).toBe(true);
+  });
+
   it("la forma hablada también pasa la ortografía y las reglas", () => {
     const r = withSentence((s) => (s.spoken = "Etsean nago 2 aldiz."));
     expect(messages(r)).toEqual([

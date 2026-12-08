@@ -61,7 +61,9 @@ export function parseRules(files: SourceFile[]): PhaseResult<Rules> {
 
 export function checkLanguage(corpus: Corpus, spell: Speller, { allow, rules }: Rules): Issue[] {
   const issues: Issue[] = [];
-  const misspelled = (w: string) => !/^\p{N}+$/u.test(w) && !allow.has(w.toLowerCase()) && !spell(w);
+  // Las palabras con cifras o siglas («10:30etan», «BBKn») no las juzga el diccionario: las vigilan las
+  // reglas de audio, y una frase que da su forma hablada puede llevarlas en `eu`.
+  const misspelled = (w: string) => !/\p{N}|\p{Lu}{2}/u.test(w) && !allow.has(w.toLowerCase()) && !spell(w);
 
   for (const { value: s, file, path } of corpus.sentences) {
     const report = (sub: string[], message: string) => issues.push({ file, path: [...path, ...sub], message });
