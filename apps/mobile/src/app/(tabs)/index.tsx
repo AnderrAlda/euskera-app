@@ -70,7 +70,9 @@ function LessonRow({ label, status, testID }: { label: string; status: LessonSta
         { borderColor: open ? colors.primary : colors.border, backgroundColor: open ? colors.primary : colors.surface },
       ]}
     >
-      <Text variant="label" color={open ? "onPrimary" : status === "locked" ? "textMuted" : "text"}>{label}</Text>
+      <Text variant="label" style={styles.lessonLabel} color={open ? "onPrimary" : status === "locked" ? "textMuted" : "text"}>
+        {label}
+      </Text>
       <Text testID={`${testID}-status`} variant="caption" color={open ? "onPrimary" : status === "done" ? "success" : "textMuted"}>
         {STATUS[status]}
       </Text>
@@ -84,10 +86,12 @@ const styles = StyleSheet.create({
   screen: { padding: space.xl, gap: space.xl },
   section: { gap: space.md },
   lessons: { gap: space.sm, marginTop: space.md },
+  lessonLabel: { flexShrink: 1 },
   lesson: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    gap: space.md,
     borderWidth: 2,
     borderRadius: radius.md,
     paddingVertical: space.md,
