@@ -4,6 +4,7 @@ import { addDays, instant, type EventId, type Instant, type LocalDay, type Progr
 export const RULES = {
   MAX_LIVES: 5,
   LIFE_REGEN_MS: 5 * 3_600_000,
+  LESSON_XP: 10, // XP base de una lección terminada (va en el evento lesson_done)
   LESSON_COINS: 10,
   PERFECT_XP: 5,
   PERFECT_COINS: 5,

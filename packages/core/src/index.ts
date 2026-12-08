@@ -11,6 +11,18 @@ export {
   type ShopItem,
 } from "./events";
 export { expand, grade, type Verdict } from "./grade";
+export {
+  gradeChoice,
+  lessonDone,
+  lessonReducer,
+  lessonSummary,
+  practiced,
+  shown,
+  start as lessonStart,
+  type FinishedLesson,
+  type LessonAction,
+  type LessonState,
+} from "./lesson";
 export { coursePath, lessonKey, type CoursePath, type LessonStatus } from "./path";
 export { RULES } from "./rewards";
 export { type ItemKey, type SrsCard } from "./srs";
