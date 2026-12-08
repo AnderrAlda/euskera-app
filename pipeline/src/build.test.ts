@@ -94,6 +94,20 @@ describe("fase esquema", () => {
     expect(r.issues[0]).toMatchObject({ file: elenco, path: ["characters", 0, "age"] });
   });
 
+  it("un personaje repetido dentro del elenco falla una sola vez, haya o no niveles", () => {
+    const files = mutate("elenco.yaml", (d) => d.characters.push({ ...d.characters[0] }));
+    for (const fs of [files, files.filter((f) => f.level === "characters")]) {
+      const r = failure(fs);
+      expect(r.phase).toBe("esquema");
+      expect(r.issues).toEqual([expect.objectContaining({ file: elenco, path: ["characters", 8, "id"] })]);
+    }
+  });
+
+  it("un personaje sin oficio falla", () => {
+    const r = failure(mutate("elenco.yaml", (d) => (d.characters[1].job = "")));
+    expect(r.issues[0]).toMatchObject({ file: elenco, path: ["characters", 1, "job"] });
+  });
+
   it("el elenco solo lleva personajes", () => {
     const r = failure(mutate("elenco.yaml", (d) => (d.words = [])));
     expect(r.phase).toBe("esquema");

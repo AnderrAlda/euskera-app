@@ -111,8 +111,8 @@ export const PlacementItem = z.object({ cefr: Cefr, difficulty: z.number().min(0
 export const ExamSet = z.object({ id: z.string(), target: Cefr, exercises: z.array(Exercise).min(1) });
 /** Personaje del elenco: adulto que vive en Euskal Herria. `speech` describe cómo habla dentro del batua. */
 export const Character = z.object({
-  id: CharacterId, name: z.string(), age: z.number().int().min(18), job: z.string(), home: z.string(),
-  bio: z.string(), speech: z.string(), voice: z.string(),
+  id: CharacterId, name: z.string().min(1), age: z.number().int().min(18), job: z.string().min(1), home: z.string().min(1),
+  bio: z.string().min(1), speech: z.string().min(1), voice: z.string().min(1),
 });
 
 export const Pack = z.object({

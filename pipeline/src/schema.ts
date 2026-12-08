@@ -44,6 +44,12 @@ export function checkSchema(files: SourceFile[]): PhaseResult<Corpus[]> {
       (corpus[k] as unknown[]).push(...items.map((value, i) => ({ value, file, path: [k, i] })));
     }
   }
+  // Un id repetido en el elenco se señala aquí, una vez, y no en cada nivel.
+  const seen = new Set<string>();
+  for (const { value, file, path } of cast) {
+    if (seen.has(value.id)) issues.push({ file, path: [...path, "id"], message: `el personaje «${value.id}» está repetido en el elenco` });
+    seen.add(value.id);
+  }
   if (issues.length) return { ok: false, issues };
   // El elenco va delante: si un nivel repite un personaje, la repetición es la del nivel.
   for (const corpus of corpora.values()) corpus.characters.unshift(...cast);

@@ -15,9 +15,9 @@ Una frase solo puede tener como `speaker` a un personaje del elenco (o de su niv
 | Mikel | 41 | técnico de calidad en una cooperativa | Arrasate | pausado, pregunta y escucha |
 | Itziar | 58 | profesora de matemáticas; aprendió euskera de adulta | Gasteiz | clara, repite con otras palabras |
 | Jon | 26 | repartidor en bici, estudia Enfermería | Bilbao | informal, frases cortas |
-| Maddi | 47 | panadera | Baiona | cálida, con refranes |
-| Xabier | 67 | conductor de autobús jubilado | Iruñea | historias largas |
-| Nerea | 39 | abogada laboralista, dos hijos | Eibar | precisa y rápida |
+| Maddi | 47 | electricista autónoma | Baiona | seca y exacta |
+| Xabier | 67 | conductor de autobús jubilado | Iruñea | curioso, pregunta el porqué |
+| Nerea | 39 | abogada laboralista | Eibar | precisa y rápida |
 | Karim | 31 | programador, llegó de Tánger con doce años | Errenteria | batua cuidado, juegos de palabras |
 
 Reglas para el elenco:
@@ -30,7 +30,7 @@ Reglas para el elenco:
 ## Tono
 
 - Para adultos: trabajo, vecinos, hijos, cuadrilla, recados, médico, ayuntamiento. Nada de frases de libro escolar ni de manual de turista.
-- Cercano y con humor. El humor sale de situaciones reconocibles (el grupo de WhatsApp de la cuadrilla, el ticket de aparcamiento, la lluvia de agosto), nunca de reírse de alguien por cómo es.
+- Cercano y con humor. El humor sale de situaciones reconocibles (el grupo de mensajes de la cuadrilla, el ticket de aparcamiento, la lluvia de agosto), nunca de reírse de alguien por cómo es.
 - Las frases suenan a algo que una persona diría de verdad en Euskal Herria. Si nadie la diría, se reescribe aunque sea gramaticalmente correcta.
 - Las traducciones y las notas van en castellano neutro, tuteando al usuario, sin diminutivos ni exclamaciones de ánimo vacías.
 

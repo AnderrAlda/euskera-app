@@ -23,7 +23,7 @@ characters:
     age: 58
     job: profesora de matemáticas en un instituto
     home: Gasteiz
-    bio: "Aprendió euskera a los cuarenta en un euskaltegi y ahora da clase en él."
+    bio: "Aprendió euskera a los cuarenta en un euskaltegi y ahora corrige los exámenes en batua."
     speech: "Clara y sin prisa. Repite lo importante con otras palabras."
     voice: eu-female-2
   - id: jon
@@ -37,10 +37,10 @@ characters:
   - id: maddi
     name: Maddi
     age: 47
-    job: panadera
+    job: electricista autónoma
     home: Baiona
-    bio: "Heredó la panadería de su tía y la abre a las seis, también en agosto."
-    speech: "Cálida y con refranes. Cuenta lo que pasa en el barrio sin juzgar a nadie."
+    bio: "Tiene furgoneta propia, tres semanas de lista de espera y opinión sobre la instalación de cualquier casa."
+    speech: "Seca y exacta. Explica las cosas una vez, bien."
     voice: eu-female-3
   - id: xabier
     name: Xabier
@@ -48,14 +48,14 @@ characters:
     job: conductor de autobús jubilado
     home: Iruñea
     bio: "Se ha apuntado a un curso de cocina y presume de cada plato que le sale bien."
-    speech: "Cuenta historias largas y se ríe antes de llegar al final."
+    speech: "Curioso. Pregunta el porqué de todo y lo apunta en una libreta."
     voice: eu-male-3
   - id: nerea
     name: Nerea
     age: 39
     job: abogada laboralista
     home: Eibar
-    bio: "Tiene dos hijos en la ikastola y una agenda que no le cabe en el móvil."
+    bio: "Lleva casos de despidos entre semana y entrena al equipo de baloncesto de su hija los sábados."
     speech: "Precisa en el trabajo y muy rápida en casa."
     voice: eu-female-4
   - id: karim
