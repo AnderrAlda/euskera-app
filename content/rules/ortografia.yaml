@@ -1,0 +1,4 @@
+# Palabras batua correctas que el diccionario Xuxen (dictionary-eu) no reconoce.
+# Cada entrada lleva su motivo; el analizador acepta la palabra y todas sus flexiones no.
+allow:
+  - { word: koadrilarekin, why: "Comitativo de koadrila (Hiztegi Batua); Xuxen no conoce el lema koadrila." }

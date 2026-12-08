@@ -4,6 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "./build";
 import { readContent } from "./read";
+import { loadSpeller } from "./speller";
 import type { Issue, Phase } from "./types";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -17,7 +18,7 @@ function fail(phase: Phase, issues: Issue[]): never {
 const read = readContent(root);
 if (read.issues.length) fail("esquema", read.issues);
 
-const result = build(read.files);
+const result = build(read.files, { spell: await loadSpeller(), rules: read.rules });
 if (!result.ok) fail(result.phase, result.issues);
 if (result.packs.length === 0) {
   console.error("content:build: no hay ningún nivel en content/ (se espera content/<A1|A2|B1|B2>/...)");
