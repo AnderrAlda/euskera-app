@@ -35,6 +35,7 @@ function failure(files: SourceFile[]) {
 
 const lexico = "content/A1/u01-bar/lexico.yaml";
 const unidad = "content/A1/u01-bar/unidad.yaml";
+const elenco = "content/characters/elenco.yaml";
 
 describe("contenido real", () => {
   it("compila a un paquete A1 que pasa el esquema", () => {
@@ -43,6 +44,18 @@ describe("contenido real", () => {
     expect(r.packs.map((p) => p.level)).toEqual(["A1"]);
     expect(Pack.safeParse(r.packs[0].pack).success).toBe(true);
     expect(r.packs[0].pack.units.map((u) => u.id)).toEqual(["u_a1_01"]);
+  });
+
+  it("el elenco de content/characters entra en el paquete de cada nivel", () => {
+    expect(real.filter((f) => f.level === "characters").map((f) => f.file)).toEqual([elenco]);
+    const files = [...real, { file: "content/A2/u01/x.yaml", level: "A2", data: { words: [] } }];
+    const r = build(files, language);
+    if (!r.ok) throw new Error(JSON.stringify(r.issues));
+    const cast = (level: string) => r.packs.find((p) => p.level === level)!.pack.characters;
+    expect(cast("A1").map((c) => c.id)).toEqual(expect.arrayContaining(["ane", "mikel"]));
+    expect(cast("A1").length).toBeGreaterThanOrEqual(6);
+    expect(cast("A2")).toEqual(cast("A1"));
+    for (const c of cast("A1")) expect(c).toMatchObject({ age: expect.any(Number), job: expect.any(String), home: expect.any(String), speech: expect.any(String) });
   });
 
   it("la versión es estable y cambia con el contenido", () => {
@@ -73,6 +86,32 @@ describe("fase esquema", () => {
     const r = failure(mutate("lexico.yaml", (d) => (d.words[1].pos = "cosa")));
     expect(r.phase).toBe("esquema");
     expect(r.issues[0]).toMatchObject({ file: lexico, path: ["words", 1, "pos"] });
+  });
+
+  it("un personaje menor de edad falla", () => {
+    const r = failure(mutate("elenco.yaml", (d) => (d.characters[0].age = 16)));
+    expect(r.phase).toBe("esquema");
+    expect(r.issues[0]).toMatchObject({ file: elenco, path: ["characters", 0, "age"] });
+  });
+
+  it("un personaje repetido dentro del elenco falla una sola vez, haya o no niveles", () => {
+    const files = mutate("elenco.yaml", (d) => d.characters.push({ ...d.characters[0] }));
+    for (const fs of [files, files.filter((f) => f.level === "characters")]) {
+      const r = failure(fs);
+      expect(r.phase).toBe("esquema");
+      expect(r.issues).toEqual([expect.objectContaining({ file: elenco, path: ["characters", 8, "id"] })]);
+    }
+  });
+
+  it("un personaje sin oficio falla", () => {
+    const r = failure(mutate("elenco.yaml", (d) => (d.characters[1].job = "")));
+    expect(r.issues[0]).toMatchObject({ file: elenco, path: ["characters", 1, "job"] });
+  });
+
+  it("el elenco solo lleva personajes", () => {
+    const r = failure(mutate("elenco.yaml", (d) => (d.words = [])));
+    expect(r.phase).toBe("esquema");
+    expect(r.issues).toEqual([expect.objectContaining({ file: elenco, path: [] })]);
   });
 
   it("una carpeta que no es un nivel MCER falla", () => {
@@ -113,6 +152,21 @@ describe("fase integridad", () => {
     expect(r.issues).toEqual([
       { file: "content/A1/u01-bar/charla.yaml", path: ["conversations", 0, "nodes", 0, "replies", 0, "next"], message: expect.stringContaining("n9") },
     ]);
+  });
+
+  it("una frase con un speaker inexistente señala la frase", () => {
+    const r = failure(mutate("lexico.yaml", (d) => (d.sentences[0].speaker = "nadie")));
+    expect(r.phase).toBe("integridad");
+    expect(r.issues).toEqual([
+      { file: lexico, path: ["sentences", 0, "speaker"], message: expect.stringContaining("nadie") },
+    ]);
+  });
+
+  it("un personaje del elenco repetido en un nivel señala la repetición", () => {
+    const files = mutate("lexico.yaml", (d) => (d.characters = [{ id: "ane", name: "Ane", age: 30, job: "x", home: "x", bio: "x", speech: "x", voice: "x" }]));
+    const r = failure(files);
+    expect(r.phase).toBe("integridad");
+    expect(r.issues[0]).toMatchObject({ file: lexico, path: ["characters", 0, "id"] });
   });
 
   it("una palabra repetida señala la segunda aparición", () => {

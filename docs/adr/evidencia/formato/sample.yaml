@@ -1,8 +1,8 @@
 # Paquete de muestra: una instancia de cada construcción del formato.
 version: "0.0.1-proto"
 characters:
-  - { id: ane, name: Ane, bio: "Enfermera en Donostia, sube al monte cada domingo.", voice: "eu-female-1" }
-  - { id: mikel, name: Mikel, bio: "Trabaja en una cooperativa de Arrasate; organiza la cena de la koadrila.", voice: "eu-male-1" }
+  - { id: ane, name: Ane, age: 34, job: enfermera, home: Donostia, speech: "Directa y rápida.", bio: "Enfermera en Donostia, sube al monte cada domingo.", voice: "eu-female-1" }
+  - { id: mikel, name: Mikel, age: 41, job: "técnico de calidad", home: Arrasate, speech: "Pausado.", bio: "Trabaja en una cooperativa de Arrasate; organiza la cena de la koadrila.", voice: "eu-male-1" }
 words:
   - { id: etxe, lemma: etxe, gloss: casa, pos: noun, forms: { abs: etxea, ines: etxean, alla: etxera, abl: etxetik }, image: img_etxe }
   - { id: mendi, lemma: mendi, gloss: monte, pos: noun, forms: { abs: mendia, alla: mendira }, image: img_mendi }

@@ -1,7 +1,4 @@
-# Léxico de la unidad: personajes, palabras y las frases que usan sus ejercicios.
-characters:
-  - { id: ane, name: Ane, bio: "Enfermera en Donostia, sube al monte cada domingo.", voice: "eu-female-1" }
-  - { id: mikel, name: Mikel, bio: "Trabaja en una cooperativa de Arrasate; organiza la cena de la koadrila.", voice: "eu-male-1" }
+# Léxico de la unidad: palabras y las frases que usan sus ejercicios.
 words:
   - { id: etxe, lemma: etxe, gloss: casa, pos: noun, forms: { abs: etxea, ines: etxean, alla: etxera, abl: etxetik }, image: img_etxe }
   - { id: mendi, lemma: mendi, gloss: monte, pos: noun, forms: { abs: mendia, alla: mendira }, image: img_mendi }

@@ -48,7 +48,7 @@ packages/
   core/          Lógica pura: corrector, repetición espaciada, derivación de estado,
                  reglas de recompensas, generación de sesiones de práctica.
 pipeline/        Validador, generador de audio, compilador de paquetes. Lee content/, escribe dist/.
-content/         Curso en YAML: una carpeta por unidad, más historias, episodios, escenas.
+content/         Curso en YAML: una carpeta por unidad, más historias, episodios, escenas; el elenco común en content/characters/.
 apps/mobile/     App Expo. Pantallas, componentes, adaptadores de plataforma.
 supabase/        Migraciones SQL, políticas RLS, funciones edge (ligas, sync, webhooks).
 e2e/             Flujos de Maestro para `npm run verify` (simulador de iOS) y para el emulador
