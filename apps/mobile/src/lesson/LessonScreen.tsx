@@ -37,7 +37,10 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (state.status === "done" || state.status === "quit") router.replace("/");
+    // Vuelve al camino que abrió la lección; si se entró por el enlace, no hay a dónde volver.
+    if (state.status !== "done" && state.status !== "quit") return;
+    if (router.canGoBack()) router.back();
+    else router.replace("/");
   }, [state.status]);
 
   async function answer(verdict: Verdict) {
