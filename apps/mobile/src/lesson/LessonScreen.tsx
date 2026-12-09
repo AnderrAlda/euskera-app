@@ -140,11 +140,13 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
     return (
       <SafeAreaView style={styles.flex}>
         <ScrollView contentContainerStyle={styles.summary}>
-          <Text testID="out-of-lives" variant="title" accessibilityRole="header">Te has quedado sin vidas</Text>
+          <Text testID="out-of-lives" variant="title" accessibilityRole="header">
+            {progress.lives === 0 ? "Te has quedado sin vidas" : "Ya tienes vidas"}
+          </Text>
           {at && progress.lives === 0 && <Text color="textMuted">{`Recuperas una a las ${at}, o recárgalas en la tienda.`}</Text>}
-          <Shop />
           <Button testID="resume" label="Seguir con la lección" disabled={progress.lives === 0} onPress={() => dispatch({ type: "recover" })} />
           <Button testID="quit" variant="secondary" label="Salir" onPress={quit} />
+          <Shop />
         </ScrollView>
       </SafeAreaView>
     );

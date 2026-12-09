@@ -66,6 +66,8 @@ test("sin vidas a mitad de lección, se recargan en la tienda y la lección sigu
   await expect(page.getByTestId("shop-lives")).toHaveText(`♥ ${RULES.MAX_LIVES}`);
   // Un doble toque es una sola compra: el saldo baja una vez.
   await expect(page.getByTestId("coins")).toHaveText("0 monedas");
+  await expect(page.getByTestId("out-of-lives")).toHaveText("Ya tienes vidas");
+  await expect(page.getByTestId("resume")).toBeEnabled();
   await shot("26-vidas-recargadas");
 
   // La lección sigue en el ejercicio siguiente con las vidas llenas.
