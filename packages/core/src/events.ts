@@ -16,7 +16,12 @@ export type EventBody =
   // Las palabras (por lema) y las etiquetas que practicó la respuesta; el veredicto vale para todas.
   | { type: "answer"; verdict: Verdict["kind"]; words: string[]; tags: GrammarTag[] }
   // `coins` es el precio que vio el usuario, congelado en el evento.
-  | { type: "spend"; item: ShopItem; coins: number };
+  | { type: "spend"; item: ShopItem; coins: number }
+  // Un ejercicio que el usuario cree incorrecto; no cambia el progreso.
+  | { type: "report"; exercise: ExerciseRef; text: string };
+
+/** Un ejercicio concreto: la versión del paquete, la lección (lessonKey) y su posición en `lesson.exercises`. */
+export type ExerciseRef = { version: string; lesson: string; index: number };
 
 export type ProgressEvent = { id: EventId; day: LocalDay; at: Instant } & EventBody;
 

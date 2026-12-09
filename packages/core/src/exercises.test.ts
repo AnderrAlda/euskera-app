@@ -66,6 +66,7 @@ describe("gradeTiles", () => {
     expect(gradeTiles(nik, "eu", ["ni", "kafe", "bat", "nahi", "dut"])).toEqual({
       kind: "wrong",
       why: "Falta la -k del ergativo: nik.",
+      tag: "ergative",
       best: "Nik kafe bat nahi dut.",
     });
   });
@@ -101,7 +102,7 @@ describe("gap y gradeBlank", () => {
   it("corrige la palabra escrita en la frase entera: acierto, errata y error previsto", () => {
     expect(gradeBlank(nik, 0, "nik")).toEqual({ kind: "correct" });
     expect(gradeBlank(nik, 1, "kafa")).toEqual({ kind: "typo", expected: "kafe", got: "kafa" });
-    expect(gradeBlank(nik, 0, "Ni")).toEqual({ kind: "wrong", why: "Falta la -k del ergativo: nik.", best: "Nik kafe bat nahi dut." });
+    expect(gradeBlank(nik, 0, "Ni")).toEqual({ kind: "wrong", why: "Falta la -k del ergativo: nik.", tag: "ergative", best: "Nik kafe bat nahi dut." });
   });
 });
 

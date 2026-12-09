@@ -2,7 +2,7 @@ import { Sentence } from "@euskera/schema";
 import { describe, expect, it } from "vitest";
 import { instant } from "./events";
 import type { Verdict } from "./grade";
-import { gradeChoice, lessonDone, lessonReducer, lessonSummary, practiced, shown, start, type LessonState } from "./lesson";
+import { gradeChoice, lessonDone, lessonReducer, lessonSummary, practiced, REPORT_MAX, reportEvent, reviewGroups, shown, start, type LessonState } from "./lesson";
 import { RULES } from "./rewards";
 
 const correct: Verdict = { kind: "correct" };
@@ -19,7 +19,7 @@ const asking = (total = 3, lives = 5) => lessonReducer(start, { type: "loaded", 
 
 describe("lessonReducer: transiciones de la máquina de estados", () => {
   it("cargando ─► preguntando la primera pregunta", () => {
-    expect(asking()).toEqual({ status: "asking", total: 3, index: 0, results: [], combo: 0, bestCombo: 0, startedAt: t0 });
+    expect(asking()).toEqual({ status: "asking", total: 3, index: 0, results: [], misses: [], combo: 0, bestCombo: 0, startedAt: t0 });
   });
 
   it("cargando sin vidas ─► sin vidas", () => {
@@ -140,5 +140,54 @@ describe("ayudas de los ejercicios", () => {
     expect(gradeChoice(options, 0)).toEqual({ kind: "correct" });
     expect(gradeChoice(options, 1)).toEqual({ kind: "wrong", why: "Falta la -k del ergativo.", best: "Nik kafe bat nahi dut." });
     expect(gradeChoice(options, 2)).toEqual({ kind: "wrong", best: "Nik kafe bat nahi dut." });
+  });
+});
+
+describe("revisión de la lección", () => {
+  const ergative: Verdict = { kind: "wrong", why: "Falta la -k del ergativo.", tag: "ergative", best: "Nik kafe bat nahi dut." };
+  const allative: Verdict = { kind: "wrong", why: "Se usa -ra.", tag: "allative", best: "Gaur mendira noa." };
+
+  it("guarda cada fallo con su pregunta; los aciertos y las erratas no", () => {
+    const s = run(
+      asking(3),
+      { type: "answer", verdict: ergative },
+      { type: "continue", lives: 5, at: t0 },
+      { type: "answer", verdict: typo },
+      { type: "continue", lives: 5, at: t0 },
+      { type: "answer", verdict: wrong },
+      { type: "continue", lives: 5, at: t0 },
+    );
+    expect(summary(s).misses).toEqual([
+      { index: 0, verdict: ergative },
+      { index: 2, verdict: wrong },
+    ]);
+  });
+
+  it("agrupa los fallos por etiqueta en orden de aparición y deja los que no la tienen al final", () => {
+    const misses = [
+      { index: 0, verdict: wrong },
+      { index: 1, verdict: ergative },
+      { index: 3, verdict: allative },
+      { index: 4, verdict: ergative },
+    ] as const;
+    expect(reviewGroups(misses)).toEqual([
+      { tag: "ergative", misses: [misses[1], misses[3]] },
+      { tag: "allative", misses: [misses[2]] },
+      { tag: null, misses: [misses[0]] },
+    ]);
+  });
+
+  it("sin fallos no hay grupos", () => {
+    expect(reviewGroups([])).toEqual([]);
+  });
+});
+
+describe("reportEvent", () => {
+  const ref = { version: "2026.12.09-1", lesson: "u_a1_01/l1", index: 2 };
+  it("registra el ejercicio y el texto sin espacios de más", () => {
+    expect(reportEvent(ref, "  La traducción no es natural \n")).toEqual({ type: "report", exercise: ref, text: "La traducción no es natural" });
+  });
+  it("recorta un texto demasiado largo", () => {
+    expect(reportEvent(ref, "a".repeat(2000)).text).toHaveLength(REPORT_MAX);
   });
 });
