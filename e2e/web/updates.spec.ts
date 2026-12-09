@@ -35,6 +35,7 @@ test("una versión publicada llega sin reinstalar y su lección se hace sin red"
   await page.goto("/leccion/u_a1_01/l1");
   await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café solo");
   await page.goto("/");
+  await expect(page.getByTestId("unit-u_a1_01")).toContainText("Lo de siempre, versión publicada");
 
   // Sin red, la lección siguiente sale del paquete descargado y se completa.
   await context.setOffline(true);
