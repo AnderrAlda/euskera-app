@@ -1,17 +1,25 @@
-// El camino del curso: secciones A1-B2 con sus unidades y lecciones, y qué está hecho, abierto o bloqueado.
-// Es lineal: la primera lección sin hacer (en el orden del paquete) es la única abierta. Los saltos (`jump_test`)
-// y los repasos opcionales llegan con su issue (roadmap P24).
+// El camino del curso: secciones A1-B2 con sus unidades y lecciones, y qué está hecho, saltado, abierto o bloqueado.
+// Es lineal: la primera lección sin hacer (en el orden de las secciones) es la única abierta. La prueba de nivel
+// (P22) coloca al usuario en una unidad: las lecciones sin hacer de las unidades anteriores quedan saltadas.
+// Los saltos dentro del camino (`jump_test`) y los repasos opcionales llegan con su issue (roadmap P24).
 import { Cefr, type Unit } from "@euskera/schema";
 
-export type LessonStatus = "done" | "open" | "locked";
+export type LessonStatus = "done" | "skipped" | "open" | "locked";
 
 /** Los ids de lección solo son únicos dentro de su unidad: el evento `lesson_done` guarda esta clave. */
 export const lessonKey = (unit: string, lesson: string) => `${unit}/${lesson}`;
 
-export function coursePath(units: readonly Unit[], done: ReadonlySet<string>) {
+/** Las unidades en el orden del camino: por sección y, dentro de cada sección, en el orden del paquete. */
+export const inPathOrder = (units: readonly Unit[]) => Cefr.options.flatMap((cefr) => units.filter((u) => u.cefr === cefr));
+
+/** `placedAt`: la unidad donde colocó la prueba de nivel (si no está en el paquete, no salta nada). */
+export function coursePath(units: readonly Unit[], done: ReadonlySet<string>, placedAt: string | null = null) {
+  const order = inPathOrder(units).map((u) => u.id);
+  const skipped = new Set(order.slice(0, Math.max(0, order.indexOf(placedAt ?? ""))));
   let opened = false;
-  const status = (key: string): LessonStatus => {
+  const status = (unit: string, key: string): LessonStatus => {
     if (done.has(key)) return "done";
+    if (skipped.has(unit)) return "skipped";
     if (opened) return "locked";
     opened = true;
     return "open";
@@ -26,7 +34,7 @@ export function coursePath(units: readonly Unit[], done: ReadonlySet<string>) {
         situation: u.situation,
         lessons: u.lessons.map((l) => {
           const key = lessonKey(u.id, l.id);
-          return { key, kind: l.kind, status: status(key) };
+          return { key, kind: l.kind, status: status(u.id, key) };
         }),
       })),
   }));

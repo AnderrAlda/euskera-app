@@ -18,5 +18,13 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
     ...questState,
     srs: srs(events),
     lessonsDone: new Set(lessons.map((e) => e.lesson)) as ReadonlySet<string>,
+    placement: latestPlacement(events),
   };
+}
+
+/** La última prueba de nivel (por instante; a igualdad, la de id mayor, para no depender del orden del registro). */
+function latestPlacement(events: readonly ProgressEvent[]) {
+  let last: Extract<ProgressEvent, { type: "placement" }> | null = null;
+  for (const e of events) if (e.type === "placement" && (!last || e.at > last.at || (e.at === last.at && e.id > last.id))) last = e;
+  return last && { cefr: last.cefr, unit: last.unit };
 }

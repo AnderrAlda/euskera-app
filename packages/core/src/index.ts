@@ -34,6 +34,7 @@ export {
 } from "./lesson";
 export { tokenHint, tokenSegments, type Hint, type Segment } from "./hint";
 export { coursePath, lessonKey, type CoursePath, type LessonStatus } from "./path";
+export { placementAnswer, placementStart, placementUnit, type PlacementState } from "./placement";
 export { badgeFor, claimQuest, dailyQuests, RULES_QUESTS, type Badge, type Quest, type QuestKind } from "./quests";
 export { RULES } from "./rewards";
 export { type ItemKey, type SrsCard } from "./srs";

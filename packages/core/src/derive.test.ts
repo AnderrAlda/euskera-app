@@ -91,6 +91,17 @@ describe("derive", () => {
     }
   });
 
+  it("la colocación de la prueba de nivel es la última, sin importar el orden del registro", () => {
+    const placement = (id: string, unit: string, at: Instant): ProgressEvent => ({
+      id: eventId(id), day: day("2026-12-09"), at, type: "placement", cefr: "A2", unit,
+    });
+    const today = day("2026-12-09");
+    expect(derive([], today, noon("2026-12-09")).placement).toBeNull();
+    const log = [placement("p1", "u1", noon("2026-12-09")), placement("p3", "u3", noon("2026-12-09", 5)), placement("p2", "u2", noon("2026-12-09", 5))];
+    for (const l of [log, [...log].reverse()])
+      expect(derive(l, today, noon("2026-12-09", 10)).placement).toEqual({ cefr: "A2", unit: "u3" });
+  });
+
   it("cuenta para la racha el día del evento aunque llegue días después", () => {
     expect(derive5([...phone, ...tablet]).streak).toBe(1);
     expect(derive5([...phone, ...tablet, ...mountain]).streak).toBe(5);

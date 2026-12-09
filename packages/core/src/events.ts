@@ -1,4 +1,4 @@
-import type { GrammarTag } from "@euskera/schema";
+import type { Cefr, GrammarTag } from "@euskera/schema";
 import type { Verdict } from "./grade";
 
 /** "YYYY-MM-DD" en la zona local del dispositivo donde ocurrió el evento. */
@@ -20,7 +20,9 @@ export type EventBody =
   // Un ejercicio que el usuario cree incorrecto; no cambia el progreso.
   | { type: "report"; exercise: ExerciseRef; text: string }
   // Reclamar el premio de la misión `quest` del día `questDay`; `coins` es el premio que vio el usuario.
-  | { type: "quest_claim"; quest: string; questDay: LocalDay; coins: number };
+  | { type: "quest_claim"; quest: string; questDay: LocalDay; coins: number }
+  // Resultado de la prueba de nivel (P22): el nivel MCER y la unidad del camino donde empieza. Vale la última.
+  | { type: "placement"; cefr: Cefr; unit: string };
 
 /** Un ejercicio concreto: la versión del paquete, la lección (lessonKey) y su posición en `lesson.exercises`. */
 export type ExerciseRef = { version: string; lesson: string; index: number };
