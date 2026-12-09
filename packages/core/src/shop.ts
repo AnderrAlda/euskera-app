@@ -20,3 +20,9 @@ export function shopBlock(w: Wallet, item: ShopItem): ShopBlock | null {
 
 /** El gasto que registra una compra, con el precio que vio el usuario. */
 export const buy = (item: ShopItem): Extract<EventBody, { type: "spend" }> => ({ type: "spend", item, coins: RULES.PRICES[item] });
+
+/** Cuándo cambia el estado derivado sin que llegue un evento: la próxima vida o el fin del potenciador. */
+export function nextChangeAt(s: Pick<Wallet, "boostUntil"> & { nextLifeAt: Instant | null }): Instant | null {
+  const due = [s.nextLifeAt, s.boostUntil].filter((t) => t !== null);
+  return due.length ? (Math.min(...due) as Instant) : null;
+}

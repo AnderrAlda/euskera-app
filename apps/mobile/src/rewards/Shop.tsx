@@ -46,27 +46,28 @@ export function Shop() {
 
   return (
     <View testID="shop" style={styles.shop}>
-      <View style={styles.wallet} accessible>
+      <View
+        style={styles.wallet}
+        accessible
+        accessibilityLabel={`${coinsText(progress.coins)}, ${progress.lives} vidas, ${progress.shields} protectores`}
+      >
         <Text testID="coins" variant="heading">{coinsText(progress.coins)}</Text>
         <Text testID="shop-lives" accessibilityLabel={`${progress.lives} vidas`}>{`♥ ${progress.lives}`}</Text>
         <Text testID="shields" color="textMuted">{`Protectores: ${progress.shields}`}</Text>
       </View>
       {SHOP.map(({ item, price }) => {
         const block = shopBlock(progress, item);
+        const why = block && (block === "coins" ? `Te faltan ${coinsText(price - progress.coins)}.` : BLOCKED[block]);
         return (
           <Card key={item} testID={`item-${item}`}>
             <View style={styles.item}>
               <Text variant="label" accessibilityRole="header">{ITEMS[item].name}</Text>
               <Text>{ITEMS[item].what}</Text>
-              {block && (
-                <Text testID={`blocked-${item}`} color="textMuted">
-                  {block === "coins" ? `Te faltan ${coinsText(price - progress.coins)}.` : BLOCKED[block]}
-                </Text>
-              )}
+              {why && <Text testID={`blocked-${item}`} color="textMuted">{why}</Text>}
               <Button
                 testID={`buy-${item}`}
                 label={`Comprar por ${coinsText(price)}`}
-                accessibilityLabel={`${ITEMS[item].name}: comprar por ${coinsText(price)}`}
+                accessibilityLabel={`${ITEMS[item].name}: comprar por ${coinsText(price)}.${why ? ` ${why}` : ""}`}
                 disabled={block !== null || saving}
                 onPress={() => purchase(item)}
               />

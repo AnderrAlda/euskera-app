@@ -17,8 +17,9 @@ test("sin vidas a mitad de lección, se recargan en la tienda y la lección sigu
   const shot = shooter(page);
   await skipOnboarding(page);
 
-  // Monedas justas para una recarga: lecciones de /proba, una por acierto.
-  const lessons = RULES.PRICES.lives_refill / RULES.LESSON_COINS;
+  // Monedas para dos recargas (para que un doble toque se notara): lecciones de /proba, una por acierto.
+  const coins = 2 * RULES.PRICES.lives_refill;
+  const lessons = coins / RULES.LESSON_COINS;
   await page.goto("/proba");
   await page.getByTestId("option-Kaixo").click();
   for (let i = 1; i <= lessons; i++) {
@@ -28,10 +29,11 @@ test("sin vidas a mitad de lección, se recargan en la tienda y la lección sigu
 
   // La tienda: saldo derivado, recarga bloqueada con las vidas llenas.
   await page.goto("/tienda");
-  await expect(page.getByTestId("coins")).toHaveText(`${RULES.PRICES.lives_refill} monedas`);
+  await expect(page.getByTestId("coins")).toHaveText(`${coins} monedas`);
   await expect(page.getByTestId("blocked-lives_refill")).toHaveText("Ya tienes todas las vidas.");
   await expect(page.getByTestId("buy-lives_refill")).toBeDisabled();
-  await expect(page.getByTestId("blocked-shield")).toContainText("Te faltan");
+  await expect(page.getByTestId("blocked-xp_boost")).toHaveCount(0);
+  await expect(page.getByTestId("buy-xp_boost")).toBeEnabled();
   await shot("24-tienda");
 
   // Cinco fallos en la lección 1: el último deja sin vidas.
@@ -64,8 +66,8 @@ test("sin vidas a mitad de lección, se recargan en la tienda y la lección sigu
   await page.getByTestId("buy-lives_refill").dblclick();
   await expect(page.getByTestId("bought")).toHaveText("Comprado: recargar vidas.");
   await expect(page.getByTestId("shop-lives")).toHaveText(`♥ ${RULES.MAX_LIVES}`);
-  // Un doble toque es una sola compra: el saldo baja una vez.
-  await expect(page.getByTestId("coins")).toHaveText("0 monedas");
+  // Un doble toque es una sola compra: el saldo baja una vez, aunque alcanzaba para dos.
+  await expect(page.getByTestId("coins")).toHaveText(`${coins - RULES.PRICES.lives_refill} monedas`);
   await expect(page.getByTestId("out-of-lives")).toHaveText("Ya tienes vidas");
   await expect(page.getByTestId("resume")).toBeEnabled();
   await shot("26-vidas-recargadas");

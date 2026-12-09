@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { instant } from "./events";
 import { RULES } from "./rewards";
-import { buy, SHOP, shopBlock } from "./shop";
+import { buy, nextChangeAt, SHOP, shopBlock } from "./shop";
 
 const full = { coins: 1000, lives: RULES.MAX_LIVES, shields: 0, boostUntil: null };
 
@@ -41,5 +41,14 @@ describe("tienda", () => {
 
   it("lo que ya no hace falta se dice antes que la falta de saldo", () => {
     expect(shopBlock({ ...full, coins: 0 }, "lives_refill")).toBe("full");
+  });
+});
+
+describe("nextChangeAt", () => {
+  it("es el primero de la próxima vida y el fin del potenciador; sin ninguno, null", () => {
+    expect(nextChangeAt({ nextLifeAt: null, boostUntil: null })).toBeNull();
+    expect(nextChangeAt({ nextLifeAt: instant(500), boostUntil: null })).toBe(500);
+    expect(nextChangeAt({ nextLifeAt: instant(500), boostUntil: instant(200) })).toBe(200);
+    expect(nextChangeAt({ nextLifeAt: null, boostUntil: instant(200) })).toBe(200);
   });
 });
