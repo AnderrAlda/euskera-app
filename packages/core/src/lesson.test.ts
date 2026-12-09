@@ -1,8 +1,8 @@
 import { Sentence } from "@euskera/schema";
 import { describe, expect, it } from "vitest";
-import { instant } from "./events";
+import { eventId, instant, parseLocalDay } from "./events";
 import type { Verdict } from "./grade";
-import { gradeChoice, lessonDone, lessonReducer, lessonSummary, practiced, REPORT_MAX, reportEvent, reviewGroups, shown, start, type LessonState } from "./lesson";
+import { gradeChoice, lessonDone, lessonReducer, lessonSummary, isReported, practiced, REPORT_MAX, reportEvent, reviewGroups, shown, start, type LessonState } from "./lesson";
 import { RULES } from "./rewards";
 
 const correct: Verdict = { kind: "correct" };
@@ -189,5 +189,14 @@ describe("reportEvent", () => {
   });
   it("recorta un texto demasiado largo", () => {
     expect(reportEvent(ref, "a".repeat(2000)).text).toHaveLength(REPORT_MAX);
+  });
+});
+
+describe("isReported", () => {
+  const ref = { version: "1", lesson: "u_a1_01/l1", index: 2 };
+  const at = (body: Parameters<typeof reportEvent>[0]) => ({ ...reportEvent(body, "x"), id: eventId("e"), day: parseLocalDay("2026-01-01"), at: t0 });
+  it("solo cuenta el reporte del mismo ejercicio en la misma versión", () => {
+    expect(isReported([at(ref)], ref)).toBe(true);
+    expect(isReported([at({ ...ref, index: 1 }), at({ ...ref, version: "2" })], ref)).toBe(false);
   });
 });

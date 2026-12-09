@@ -15,6 +15,7 @@ export { bankTiles, gap, gradeBlank, gradeTiles, matchPairs, matchVerdict, shuff
 export { expand, grade, type Verdict } from "./grade";
 export {
   gradeChoice,
+  isReported,
   lessonDone,
   lessonReducer,
   lessonSummary,

@@ -7,6 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { append, localDay, migrate, readAll } from "./log";
 
 type Progress = ReturnType<typeof derive> & {
+  events: readonly ProgressEvent[];
   record(event: EventBody): Promise<void>;
 };
 
@@ -40,7 +41,7 @@ function Loaded({ children }: { children: ReactNode }) {
     },
     [db],
   );
-  const value = useMemo(() => events && { ...derive(events, today, now), record }, [events, today, now, record]);
+  const value = useMemo(() => events && { ...derive(events, today, now), events, record }, [events, today, now, record]);
 
   if (!value) return null;
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
