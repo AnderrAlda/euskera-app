@@ -1,5 +1,6 @@
-// Onboarding (roadmap P21): bienvenida, motivo, meta diaria y nivel declarado. Al terminar guarda las
-// respuestas en el dispositivo y deja al usuario en el camino; el camino ya no vuelve a mandarlo aquí.
+// Onboarding (roadmap P21): bienvenida, motivo, meta diaria, nivel declarado y, al final, el recordatorio diario
+// (P61), que se explica antes de pedir el permiso. Al terminar guarda las respuestas en el dispositivo y deja al
+// usuario en el camino; el camino ya no vuelve a mandarlo aquí.
 import { router } from "expo-router";
 import { useState } from "react";
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from "react-native";
@@ -10,6 +11,8 @@ import { Mascota } from "../ui/Mascota";
 import { ProgressBar } from "../ui/ProgressBar";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
+import { enableReminder } from "../notify/notifications";
+import { REMINDER_TIMES, saveReminder } from "../notify/reminder";
 import { saveAnswers, type Answers } from "./answers";
 
 type Option<T> = { value: T; title: string; detail: string };
@@ -49,26 +52,37 @@ const QUESTIONS = [
   } satisfies Question<"level">,
 ] as const;
 
-const STEPS = QUESTIONS.length + 1; // la bienvenida y una pantalla por pregunta
+const REMINDER_STEP = QUESTIONS.length + 1;
+const STEPS = QUESTIONS.length + 2; // la bienvenida, una pantalla por pregunta y el recordatorio
+const REMINDER_TITLE = "¿Te avisamos cada día?";
+
+type TimeId = (typeof REMINDER_TIMES)[number]["id"];
 
 export function OnboardingScreen() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<Answers>>({});
-  const question = step > 0 ? QUESTIONS[step - 1] : null;
+  const [time, setTime] = useState<TimeId>();
+  const question = step > 0 && step < REMINDER_STEP ? QUESTIONS[step - 1] : null;
 
   // Los pasos no son rutas: el cambio se anuncia con la región viva del título (web y Android) y, en iOS,
   // que no tiene regiones vivas, con un anuncio explícito.
   const go = (to: number) => {
     setStep(to);
     if (Platform.OS === "ios")
-      AccessibilityInfo.announceForAccessibility(`Paso ${to + 1} de ${STEPS}. ${to > 0 ? QUESTIONS[to - 1].title : "Kaixo!"}`);
+      AccessibilityInfo.announceForAccessibility(`Paso ${to + 1} de ${STEPS}. ${title(to)}`);
   };
 
-  const next = () => {
-    if (step < QUESTIONS.length) return go(step + 1);
-    saveAnswers(answers as Answers); // el último paso solo se puede confirmar con todo respondido
+  // Con hora, se pide el permiso tras la explicación (el diálogo del sistema sale ya sobre el camino); sin ella,
+  // no se pide nada.
+  const finish = (withReminder: boolean) => {
+    saveAnswers(answers as Answers); // el último paso solo se alcanza con todo respondido
+    const chosen = REMINDER_TIMES.find((t) => t.id === time);
+    if (withReminder && chosen) void enableReminder(chosen.time);
+    else saveReminder(null);
     router.replace("/");
   };
+
+  const next = () => (step < REMINDER_STEP ? go(step + 1) : finish(true));
 
   return (
     <SafeAreaView style={styles.flex}>
@@ -76,7 +90,7 @@ export function OnboardingScreen() {
         <ProgressBar value={(step + 1) / STEPS} accessibilityLabel={`Paso ${step + 1} de ${STEPS}`} />
         {question ? (
           <View testID={`onboarding-${question.key}`} style={styles.body}>
-            <View aria-live="polite">
+            <View aria-live="polite" accessibilityLiveRegion="polite">
               <Text variant="title" accessibilityRole="header">{question.title}</Text>
             </View>
             <Text color="textMuted">{question.hint}</Text>
@@ -94,6 +108,24 @@ export function OnboardingScreen() {
               ))}
             </View>
           </View>
+        ) : step === REMINDER_STEP ? (
+          <View testID="onboarding-reminder" style={styles.body}>
+            <View aria-live="polite" accessibilityLiveRegion="polite">
+              <Text variant="title" accessibilityRole="header">{REMINDER_TITLE}</Text>
+            </View>
+            <Text color="textMuted">
+              Un solo aviso al día, a la hora que elijas, para que el euskera encuentre su hueco. Nada de spam ni de
+              sermones, y lo puedes quitar desde los ajustes del teléfono.
+            </Text>
+            <View role="radiogroup" aria-label="Hora del recordatorio" style={styles.options}>
+              {REMINDER_TIMES.map((t) => (
+                <Card key={t.id} testID={`option-${t.id}`} selected={time === t.id} onPress={() => setTime(t.id)}>
+                  <Text variant="label">{t.title}</Text>
+                  <Text variant="caption" color="textMuted">{t.detail}</Text>
+                </Card>
+              ))}
+            </View>
+          </View>
         ) : (
           <View testID="onboarding-welcome" style={styles.body}>
             <Mascota />
@@ -106,16 +138,22 @@ export function OnboardingScreen() {
         <View style={styles.actions}>
           <Button
             testID="next"
-            label={step === 0 ? "Empezar" : step === QUESTIONS.length ? "Ir al camino" : "Continuar"}
-            disabled={question !== null && answers[question.key] === undefined}
+            label={step === 0 ? "Empezar" : step === REMINDER_STEP ? "Activar el recordatorio" : "Continuar"}
+            disabled={question ? answers[question.key] === undefined : step === REMINDER_STEP && time === undefined}
             onPress={next}
           />
+          {step === REMINDER_STEP && (
+            <Button testID="skip" label="Ahora no" variant="secondary" onPress={() => finish(false)} />
+          )}
           {step > 0 && <Button testID="back" label="Atrás" variant="secondary" onPress={() => go(step - 1)} />}
         </View>
       </ScrollView>
     </SafeAreaView>
   );
 }
+
+const title = (step: number) =>
+  step === 0 ? "Kaixo!" : step === REMINDER_STEP ? REMINDER_TITLE : QUESTIONS[step - 1].title;
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
