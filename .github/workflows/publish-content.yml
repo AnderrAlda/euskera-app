@@ -1,0 +1,32 @@
+# Publica el contenido al fusionar (roadmap P46): compila content/ y sube los paquetes al bucket `packs` de
+# Supabase Storage con content:publish. Un paquete publicado no cambia; el manifiesto se sube el último.
+# Necesita los secretos SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY del proyecto de producción; sin ellos, avisa
+# y no publica.
+name: Publicar contenido
+on:
+  push:
+    branches: [main]
+    paths: [content/**, pipeline/**, packages/schema/**]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-content
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - name: Sin secretos de Supabase no se publica
+        if: env.SUPABASE_URL == '' || env.SUPABASE_SERVICE_ROLE_KEY == ''
+        run: echo "::warning::Faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY en los secretos del repositorio; no se publica."
+      - uses: actions/checkout@v5
+        if: env.SUPABASE_URL != '' && env.SUPABASE_SERVICE_ROLE_KEY != ''
+      - uses: actions/setup-node@v5
+        if: env.SUPABASE_URL != '' && env.SUPABASE_SERVICE_ROLE_KEY != ''
+        with: { node-version: 24, cache: npm }
+      - if: env.SUPABASE_URL != '' && env.SUPABASE_SERVICE_ROLE_KEY != ''
+        run: npm ci && npm run content:build && npm run content:publish
