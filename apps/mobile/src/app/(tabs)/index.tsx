@@ -48,6 +48,7 @@ export default function Camino() {
                       testID={`guide-${unit.id}`}
                       variant="secondary"
                       label="Guía de la unidad"
+                      accessibilityLabel={`Guía de la unidad: ${unit.title}`}
                       onPress={() => router.push(`/guia/${unit.id}`)}
                     />
                   </View>

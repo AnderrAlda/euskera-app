@@ -27,6 +27,15 @@ describe("unitGuide", () => {
     expect(g.notes.map((n) => n.title)).toContain("El zurito");
   });
 
+  it("no pierde ninguna palabra ni frase de la guía en ninguna unidad del paquete", () => {
+    for (const unit of pack.units) {
+      const g = unitGuide(pack, unit.id);
+      const newWords = new Set(unit.lessons.flatMap((l) => l.newWords));
+      expect(g?.vocabulary, unit.id).toHaveLength(newWords.size);
+      expect(g?.keySentences, unit.id).toHaveLength(unit.guide.keySentences.length);
+    }
+  });
+
   it("devuelve null si la unidad no existe", () => {
     expect(unitGuide(pack, "u_nada")).toBeNull();
   });

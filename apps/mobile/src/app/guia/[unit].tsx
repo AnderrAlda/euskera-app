@@ -44,13 +44,17 @@ export default function Guia() {
           {guide.grammar.map((g) => <Text key={g} variant="label">{`· ${g}`}</Text>)}
         </Section>
 
-        <Section title="Frases clave" testID="guide-sentences">
-          {guide.keySentences.map((p) => <PairRow key={p.eu} pair={p} />)}
-        </Section>
+        {guide.keySentences.length > 0 && (
+          <Section title="Frases clave" testID="guide-sentences">
+            {guide.keySentences.map((p) => <PairRow key={p.eu} pair={p} />)}
+          </Section>
+        )}
 
-        <Section title="Vocabulario" testID="guide-vocabulary">
-          {guide.vocabulary.map((p) => <PairRow key={p.eu} pair={p} />)}
-        </Section>
+        {guide.vocabulary.length > 0 && (
+          <Section title="Vocabulario" testID="guide-vocabulary">
+            {guide.vocabulary.map((p, i) => <PairRow key={`${i}-${p.eu}`} pair={p} />)}
+          </Section>
+        )}
 
         {guide.notes.length > 0 && (
           <Section title="Notas culturales" testID="guide-notes">

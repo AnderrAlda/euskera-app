@@ -10,15 +10,18 @@ type Props = {
   disabled?: boolean;
   eu?: boolean;
   testID?: string;
+  /** Para el lector de pantalla, cuando el texto visible se repite (p. ej. un botón por unidad). */
+  accessibilityLabel?: string;
 };
 
-export function Button({ label, onPress, variant = "primary", disabled = false, eu, testID }: Props) {
+export function Button({ label, onPress, variant = "primary", disabled = false, eu, testID, accessibilityLabel }: Props) {
   const { colors } = useTheme();
   const primary = variant === "primary";
   return (
     <Pressable
       testID={testID}
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       accessibilityLanguage={eu ? "eu" : undefined}
       aria-disabled={disabled}
       disabled={disabled}
