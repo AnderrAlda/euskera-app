@@ -35,3 +35,4 @@ export { tokenHint, tokenSegments, type Hint, type Segment } from "./hint";
 export { coursePath, lessonKey, type CoursePath, type LessonStatus } from "./path";
 export { RULES } from "./rewards";
 export { type ItemKey, type SrsCard } from "./srs";
+export { buy, nextChangeAt, SHOP, shopBlock, type ShopBlock, type Wallet } from "./shop";

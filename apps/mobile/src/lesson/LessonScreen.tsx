@@ -28,6 +28,7 @@ import { Card } from "../ui/Card";
 import { ProgressBar } from "../ui/ProgressBar";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
+import { Shop } from "../rewards/Shop";
 import { Report } from "./Report";
 
 type Props = { pack: Pack; unitId: string; lesson: Lesson };
@@ -137,10 +138,16 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
   if (state.status === "out_of_lives") {
     const at = progress.nextLifeAt && new Date(progress.nextLifeAt).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
     return (
-      <SafeAreaView style={styles.center}>
-        <Text testID="out-of-lives" variant="title" accessibilityRole="header">Te has quedado sin vidas</Text>
-        {at && <Text color="textMuted">{`Recuperas una a las ${at}.`}</Text>}
-        <Button testID="quit" label="Salir" onPress={quit} />
+      <SafeAreaView style={styles.flex}>
+        <ScrollView contentContainerStyle={styles.summary}>
+          <Text testID="out-of-lives" variant="title" accessibilityRole="header">
+            {progress.lives === 0 ? "Te has quedado sin vidas" : "Ya tienes vidas"}
+          </Text>
+          {at && progress.lives === 0 && <Text color="textMuted">{`Recuperas una a las ${at}, o recárgalas en la tienda.`}</Text>}
+          <Button testID="resume" label="Seguir con la lección" disabled={progress.lives === 0} onPress={() => dispatch({ type: "recover" })} />
+          <Button testID="quit" variant="secondary" label="Salir" onPress={quit} />
+          <Shop />
+        </ScrollView>
       </SafeAreaView>
     );
   }

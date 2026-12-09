@@ -16,6 +16,9 @@ export const RULES = {
   BOOST_MS: 15 * 60_000,
   BOOST_MULTIPLIER: 2,
   REPAIR_MAX_GAP_DAYS: 3,
+  // Precios de la tienda en monedas; una lección da LESSON_COINS (y PERFECT_COINS más si es perfecta).
+  PRICES: { lives_refill: 50, shield: 100, xp_boost: 40, streak_repair: 150 },
+  MAX_SHIELDS: 2,
 } as const;
 
 type Lesson = Extract<ProgressEvent, { type: "lesson_done" }>;

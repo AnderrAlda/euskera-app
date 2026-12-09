@@ -1,6 +1,6 @@
 // Dueño del registro de progreso: abre SQLite, carga los eventos y deriva el estado con @euskera/core.
 // El estado derivado solo vive en memoria; se recalcula del registro cada vez que cambia.
-import { derive, eventId, instant, type EventBody, type ProgressEvent } from "@euskera/core";
+import { derive, eventId, instant, nextChangeAt, type EventBody, type ProgressEvent } from "@euskera/core";
 import { randomUUID } from "expo-crypto";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -41,11 +41,24 @@ function Loaded({ children }: { children: ReactNode }) {
     },
     [db],
   );
-  const value = useMemo(() => events && { ...derive(events, today, now), events, record }, [events, today, now, record]);
+  const derived = useMemo(() => events && derive(events, today, now), [events, today, now]);
+  // Las vidas se regeneran, el potenciador caduca y el día cambia sin que llegue un evento: se vuelve a derivar cuando toca.
+  const due = derived && Math.min(nextChangeAt(derived) ?? Infinity, nextMidnight(now));
+  useEffect(() => {
+    if (due === null) return;
+    const timer = setTimeout(() => setNow(instant(Date.now())), Math.max(0, due - Date.now()) + 1000);
+    return () => clearTimeout(timer);
+  }, [due]);
+  const value = useMemo(() => derived && { ...derived, events: events!, record }, [derived, events, record]);
 
   if (!value) return null;
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
+
+const nextMidnight = (at: number) => {
+  const d = new Date(at);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();
+};
 
 export function useProgress(): Progress {
   const progress = useContext(ProgressContext);
