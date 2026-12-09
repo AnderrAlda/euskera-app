@@ -29,13 +29,17 @@ const byTime = (a: ProgressEvent, b: ProgressEvent) => a.at - b.at || (a.id < b.
 // Orden canónico del ADR 0005: el mismo en todos los dispositivos, sea cual sea el orden de llegada.
 const canonical = (a: ProgressEvent, b: ProgressEvent) => (a.day < b.day ? -1 : a.day > b.day ? 1 : byTime(a, b));
 
-/** Un gasto que dejaría el saldo negativo se anula: no descuenta ni concede el objeto. */
+/**
+ * Un gasto que dejaría el saldo negativo se anula: no descuenta ni concede el objeto.
+ * Los reclamos de misiones que lleguen aquí suman su premio: quien llama deja fuera los no válidos.
+ */
 export function settleCoins(events: readonly ProgressEvent[]) {
   let coins = 0;
   const granted: Spend[] = [];
   const voided: EventId[] = [];
-  for (const e of events.filter((e) => e.type === "lesson_done" || e.type === "spend").sort(canonical)) {
+  for (const e of events.filter((e) => e.type === "lesson_done" || e.type === "spend" || e.type === "quest_claim").sort(canonical)) {
     if (e.type === "lesson_done") coins += RULES.LESSON_COINS + (e.perfect ? RULES.PERFECT_COINS : 0);
+    else if (e.type === "quest_claim") coins += e.coins;
     else if (e.coins > coins) voided.push(e.id);
     else {
       coins -= e.coins;

@@ -18,7 +18,9 @@ export type EventBody =
   // `coins` es el precio que vio el usuario, congelado en el evento.
   | { type: "spend"; item: ShopItem; coins: number }
   // Un ejercicio que el usuario cree incorrecto; no cambia el progreso.
-  | { type: "report"; exercise: ExerciseRef; text: string };
+  | { type: "report"; exercise: ExerciseRef; text: string }
+  // Reclamar el premio de la misión `quest` del día `questDay`; `coins` es el premio que vio el usuario.
+  | { type: "quest_claim"; quest: string; questDay: LocalDay; coins: number };
 
 /** Un ejercicio concreto: la versión del paquete, la lección (lessonKey) y su posición en `lesson.exercises`. */
 export type ExerciseRef = { version: string; lesson: string; index: number };
