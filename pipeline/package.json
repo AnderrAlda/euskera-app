@@ -6,7 +6,8 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "build": "tsx src/cli.ts"
+    "build": "tsx src/cli.ts",
+    "upload": "tsx src/publish-cli.ts"
   },
   "dependencies": {
     "@euskera/core": "*",

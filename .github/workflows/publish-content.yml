@@ -1,0 +1,40 @@
+# Publica el contenido al fusionar (roadmap P46): compila content/ y sube los paquetes al bucket `packs` de
+# Supabase Storage con content:publish. Un paquete publicado no cambia; el manifiesto se sube el último.
+# Necesita los secretos SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY del proyecto de producción; sin ellos, avisa
+# y no publica. La clave solo llega al paso que publica, nunca a npm ci ni a los scripts de las dependencias.
+name: Publicar contenido
+on:
+  push:
+    branches: [main]
+    paths: [content/**, pipeline/**, packages/schema/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-content
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Lanzado a mano, solo desde main: una rama no publica en producción.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - id: secrets
+        run: echo "ok=${{ secrets.SUPABASE_URL != '' && secrets.SUPABASE_SERVICE_ROLE_KEY != '' }}" >> "$GITHUB_OUTPUT"
+      - if: steps.secrets.outputs.ok != 'true'
+        run: echo "::warning::Faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY en los secretos del repositorio; no se publica."
+      - uses: actions/checkout@v5
+        if: steps.secrets.outputs.ok == 'true'
+      - uses: actions/setup-node@v5
+        if: steps.secrets.outputs.ok == 'true'
+        with: { node-version: 24, cache: npm }
+      - if: steps.secrets.outputs.ok == 'true'
+        run: npm ci && npm test -w @euskera/pipeline && npm run content:build
+      - if: steps.secrets.outputs.ok == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run content:publish

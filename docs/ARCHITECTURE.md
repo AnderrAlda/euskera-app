@@ -162,6 +162,8 @@ Los puntos clave son estos:
 3. La app incluye en el binario el paquete A1 y el audio de las primeras unidades, para que la primera lección funcione sin red.
 4. Al abrirse, la app consulta el manifiesto. Descarga en segundo plano los paquetes nuevos y el audio de las próximas lecciones.
 
+La CDN es el bucket público `packs` de Supabase Storage: `<nivel>/<versión>.json`, inmutable, y `manifest.json`, que se sube el último (`npm run content:publish`, flujo `publish-content.yml`). La app lo lee de `EXPO_PUBLIC_PACKS_URL` (`course/updates.ts`), valida cada paquete con el esquema y lo guarda en el dispositivo; una lección empezada sigue con su paquete. El audio se publicará igual cuando exista (P07).
+
 ### Una lección
 
 El ejecutor de lecciones es una máquina de estados con todas sus transiciones explícitas:
