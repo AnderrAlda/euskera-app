@@ -2,7 +2,7 @@
 // cinco aciertos y el resumen. El XP del resumen es el que da `derive` sobre los eventos de esa lección.
 import { derive, eventId, instant, parseLocalDay, RULES, type EventBody } from "@euskera/core";
 import { expect, test } from "@playwright/test";
-import { buildTiles, passMatchBlankDialogue } from "./l1";
+import { buildTiles, passRest } from "./l1";
 import { skipOnboarding } from "./onboarded";
 
 test("una lección de principio a fin con un fallo y un acierto", async ({ page }) => {
@@ -26,6 +26,15 @@ test("una lección de principio a fin con un fallo y un acierto", async ({ page 
   // 2. Traducir al castellano: un acierto.
   await expect(page.getByTestId("prompt")).toHaveText("Gaur mendira noa.");
   await expect(page.getByTestId("cultural-note")).toHaveCount(0);
+  // Pista por palabra (P17): tocar «mendira» muestra lema, sufijo, glosa y caso; otro toque la cierra.
+  await expect(page.getByTestId("hint")).toHaveCount(0);
+  await page.getByTestId("word-1").click();
+  await expect(page.getByTestId("word-1")).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByTestId("hint")).toContainText("mendira = mendi + -ra (al monte)");
+  await expect(page.getByTestId("hint")).toContainText("Adlativo (-ra)");
+  await shot("18-pista-mendira");
+  await page.getByTestId("word-1").click();
+  await expect(page.getByTestId("hint")).toHaveCount(0);
   await page.getByTestId("answer-input").fill("Hoy voy al monte");
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
@@ -42,21 +51,21 @@ test("una lección de principio a fin con un fallo y un acierto", async ({ page 
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
   await page.getByTestId("continue").click();
 
-  // 4-6. Emparejar, completar el hueco y completar el diálogo (P16): aciertos.
-  await passMatchBlankDialogue(page);
+  // 4-8. Elegir la imagen, emparejar, completar el hueco, completar el diálogo y leer y responder: aciertos.
+  await passRest(page, shot);
   // Doble toque en el último «Continuar»: la lección se registra una sola vez.
   await page.getByTestId("continue").dblclick();
 
-  // Resumen: el XP coincide con derive sobre los mismos eventos (un error rompe la lección perfecta; combo de 5).
+  // Resumen: el XP coincide con derive sobre los mismos eventos (un error rompe la lección perfecta; combo de 7).
   const day = parseLocalDay("2026-01-01");
   const bodies: EventBody[] = [
     { type: "answer", verdict: "wrong", words: [], tags: [] },
-    { type: "lesson_done", lesson: "u_a1_01/l1", xp: RULES.LESSON_XP, perfect: false, combo: 5 },
+    { type: "lesson_done", lesson: "u_a1_01/l1", xp: RULES.LESSON_XP, perfect: false, combo: 7 },
   ];
   const events = bodies.map((b, i) => ({ ...b, id: eventId(`e${i}`), day, at: instant(i) }));
   const { xp } = derive(events, day, instant(1));
   await expect(page.getByTestId("summary-xp")).toHaveText(`+${xp} XP`);
-  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 83 %");
+  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 88 %");
   await expect(page.getByTestId("summary-time")).toHaveText(/^Tiempo: \d+:\d\d$/);
   await shot("09-leccion-resumen");
 

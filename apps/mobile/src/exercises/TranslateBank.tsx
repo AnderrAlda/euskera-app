@@ -25,6 +25,7 @@ export function TranslateBank({ exercise, sentences, locked, onAnswer }: Exercis
         instruction={toEu ? "Construye la frase en euskera" : "Construye la frase en castellano"}
         text={toEu ? shown(sentence.es[0]) : sentence.eu}
         eu={!toEu}
+        tokens={toEu ? undefined : sentence.tokens}
       />
       <View
         testID="answer-tiles"

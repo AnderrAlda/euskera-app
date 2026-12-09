@@ -24,6 +24,7 @@ export {
   type LessonAction,
   type LessonState,
 } from "./lesson";
+export { tokenHint, tokenSegments, type Hint, type Segment } from "./hint";
 export { coursePath, lessonKey, type CoursePath, type LessonStatus } from "./path";
 export { RULES } from "./rewards";
 export { type ItemKey, type SrsCard } from "./srs";

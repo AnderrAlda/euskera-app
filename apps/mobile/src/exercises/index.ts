@@ -1,11 +1,13 @@
 // Registro de ejercicios por `kind`. Es exhaustivo: un `kind` nuevo en el esquema no compila hasta tener entrada.
-// `null` es un ejercicio que aún no tiene pantalla; la lección se lo salta (P17 y P18 los traen).
+// `null` es un ejercicio que aún no tiene pantalla; la lección se lo salta (P18 trae los de audio y voz).
 import type { Exercise } from "@euskera/schema";
 import { createElement, type ComponentType } from "react";
+import { ChooseImage } from "./ChooseImage";
 import { ChooseTranslation } from "./ChooseTranslation";
 import { CompleteDialogue } from "./CompleteDialogue";
 import { FillBlank } from "./FillBlank";
 import { MatchPairs } from "./MatchPairs";
+import { ReadAnswer } from "./ReadAnswer";
 import { Translate } from "./Translate";
 import type { ExerciseProps } from "./types";
 
@@ -14,7 +16,7 @@ type Registry = { [K in Exercise["kind"]]: ComponentType<ExerciseProps<K>> | nul
 export const EXERCISES: Registry = {
   translate: Translate,
   choose_translation: ChooseTranslation,
-  choose_image: null,
+  choose_image: ChooseImage,
   match_pairs: MatchPairs,
   fill_blank: FillBlank,
   complete_dialogue: CompleteDialogue,
@@ -22,7 +24,7 @@ export const EXERCISES: Registry = {
   listen_choose: null,
   speak: null,
   say_image: null,
-  read_answer: null,
+  read_answer: ReadAnswer,
 };
 
 export const playable = (e: Exercise) => EXERCISES[e.kind] !== null;

@@ -48,6 +48,13 @@ test("fichas, parejas, hueco y diálogo con su corrección", async ({ page }) =>
   await expect(page.getByTestId("lives")).toHaveText("♥ 4");
   await page.getByTestId("continue").click();
 
+  // Elegir la imagen (P17): cada opción es un radio con el significado como nombre accesible.
+  await expect(page.getByRole("radio", { name: "café" })).toBeVisible();
+  await page.getByRole("radio", { name: "café" }).click();
+  await check();
+  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  await page.getByTestId("continue").click();
+
   // 4. Emparejar con un fallo: la pareja equivocada se marca y no se fija; al terminar, cuenta como error.
   await expect(page.getByText("Empareja cada palabra con su significado")).toBeVisible();
   await page.getByTestId("pair-eu-etxe").click();
@@ -89,5 +96,11 @@ test("fichas, parejas, hueco y diálogo con su corrección", async ({ page }) =>
   await expect(page.getByTestId("lives")).toHaveText("♥ 1");
   await shot("17-dialogo-fallo");
   await page.getByTestId("continue").click();
-  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 33 %");
+
+  // Leer y responder (P17): un acierto.
+  await page.getByRole("radio", { name: "Los lunes" }).click();
+  await check();
+  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  await page.getByTestId("continue").click();
+  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 50 %");
 });

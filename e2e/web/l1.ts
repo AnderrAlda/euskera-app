@@ -14,16 +14,34 @@ export async function matchAll(page: Page, ids: string[]) {
   }
 }
 
-/** Ejercicios 4 a 6 (emparejar, completar el hueco y completar el diálogo) con aciertos; el último «Continuar» queda por pulsar. */
-export async function passMatchBlankDialogue(page: Page) {
-  await matchAll(page, ["etxe", "mendi", "kafe", "ogi"]);
-  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
-  await page.getByTestId("continue").click();
+/** Acierta tocando la primera opción y comprobando. */
+async function pickFirst(page: Page) {
   await page.getByTestId("option-0").click();
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
-  await page.getByTestId("continue").click();
+}
+
+/** Ejercicios 4 a 8 (elegir la imagen, emparejar, completar el hueco, completar el diálogo y leer y responder) con aciertos;
+ * el último «Continuar» queda por pulsar. `shot` guarda capturas de los ejercicios de P17. */
+export async function passRest(page: Page, shot?: (name: string) => Promise<unknown>) {
+  await expect(page.getByText("Elige la imagen")).toBeVisible();
+  await expect(page.getByTestId("prompt")).toHaveText("kafe");
   await page.getByTestId("option-0").click();
+  await shot?.("19-elegir-imagen");
+  await page.getByTestId("check").click();
+  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  await page.getByTestId("continue").click();
+  await matchAll(page, ["etxe", "mendi", "kafe", "ogi"]);
+  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  await page.getByTestId("continue").click();
+  await pickFirst(page);
+  await page.getByTestId("continue").click();
+  await pickFirst(page);
+  await page.getByTestId("continue").click();
+  await expect(page.getByTestId("reading")).toContainText("ITXITA. Astelehenetan atsedena.");
+  await expect(page.getByTestId("prompt")).toHaveText("¿Cuándo cierra este bar?");
+  await page.getByTestId("option-0").click();
+  await shot?.("20-leer-responder");
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
 }
