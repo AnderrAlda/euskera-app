@@ -1,5 +1,5 @@
 // Traducir con el banco de fichas: se construye la frase tocando palabras, en el orden del euskera
-// (el verbo al final). Tocar una ficha de la respuesta la devuelve al banco.
+// (el verbo al final). Tocar una ficha de la respuesta, o su hueco en el banco, la devuelve.
 import { bankTiles, gradeTiles, shown } from "@euskera/core";
 import { useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -44,11 +44,17 @@ export function TranslateBank({ exercise, sentences, locked, onAnswer }: Exercis
         ))}
       </View>
       <View testID="bank" role="group" aria-label="Palabras" style={styles.row}>
-        {tiles.map((t, i) =>
-          picked.includes(i) ? null : (
-            <Tile key={i} testID={`tile-${t}`} label={t} eu={toEu} onPress={locked ? undefined : () => setPicked([...picked, i])} />
-          ),
-        )}
+        {tiles.map((t, i) => (
+          <Tile
+            key={i}
+            testID={`tile-${t}`}
+            label={t}
+            eu={toEu}
+            toggle
+            state={picked.includes(i) ? "used" : "idle"}
+            onPress={locked ? undefined : () => setPicked(picked.includes(i) ? picked.filter((k) => k !== i) : [...picked, i])}
+          />
+        ))}
       </View>
       {!locked && (
         <Button testID="check" label="Comprobar" disabled={picked.length === 0} onPress={() => onAnswer(gradeTiles(sentence, exercise.to, answer))} />

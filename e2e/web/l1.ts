@@ -3,7 +3,7 @@ import { expect, type Page } from "@playwright/test";
 
 /** Construye la respuesta tocando fichas del banco, en orden. */
 export async function buildTiles(page: Page, words: string[]) {
-  for (const w of words) await page.getByTestId("bank").getByTestId(`tile-${w}`).first().click();
+  for (const w of words) await page.getByTestId("bank").locator(`[data-testid="tile-${w}"][aria-pressed="false"]`).first().click();
 }
 
 /** Empareja cada palabra en euskera con su significado. */

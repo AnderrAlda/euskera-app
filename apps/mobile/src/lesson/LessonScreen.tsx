@@ -64,9 +64,17 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
     guarded(async () => {
       if (state.status !== "asking") return;
       const exercise = exercises[state.index];
-      const sentence = "sentence" in exercise ? sentences.get(exercise.sentence) : undefined;
+      // Lo practicado: la frase del ejercicio, el turno que se completa o las palabras emparejadas.
+      const sentence =
+        "sentence" in exercise ? sentences.get(exercise.sentence)
+        : exercise.kind === "complete_dialogue" ? sentences.get(exercise.turns[exercise.blankTurn])
+        : undefined;
+      const seen =
+        sentence ? practiced(sentence)
+        : exercise.kind === "match_pairs" ? { words: exercise.words.map((w) => words.get(w)!.lemma), tags: [] }
+        : { words: [], tags: [] };
       dispatch({ type: "answer", verdict });
-      await progress.record({ type: "answer", verdict: verdict.kind, ...(sentence ? practiced(sentence) : { words: [], tags: [] }) });
+      await progress.record({ type: "answer", verdict: verdict.kind, ...seen });
     });
 
   const next = () =>

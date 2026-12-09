@@ -22,7 +22,13 @@ export function CompleteDialogue({ exercise, sentences, characters, locked, onAn
           const blank = i === exercise.blankTurn;
           const line = blank ? (choice === null ? "____" : options[choice].text) : s.eu;
           return (
-            <View key={i} testID={`turn-${i}`} style={styles.turn} accessible>
+            <View
+              key={i}
+              testID={`turn-${i}`}
+              style={styles.turn}
+              accessible
+              accessibilityLabel={blank && choice === null ? `${who ? `${who}: ` : ""}en blanco` : undefined}
+            >
               {who && <Text variant="label" color="textMuted">{who}</Text>}
               <Text variant={blank ? "heading" : "body"} eu>{line}</Text>
             </View>

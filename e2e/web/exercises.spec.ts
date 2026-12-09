@@ -21,12 +21,18 @@ test("fichas, parejas, hueco y diálogo con su corrección", async ({ page }) =>
   await expect(bank.getByRole("button", { name: "nik", exact: true })).toBeVisible();
   await buildTiles(page, ["duzu"]);
   await expect(page.getByTestId("answer-tiles").getByRole("button", { name: "duzu" })).toBeVisible();
+  await expect(bank.getByTestId("tile-duzu")).toHaveAttribute("aria-pressed", "true");
   await page.getByTestId("picked-duzu").click();
-  await expect(bank.getByRole("button")).toHaveCount(7);
-  // Con el teclado: Tab hasta la ficha y Enter.
+  await expect(bank.getByTestId("tile-duzu")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByTestId("picked-duzu")).toHaveCount(0);
+  // Con el teclado: la ficha se usa con Enter y se devuelve con otro Enter; el foco no se pierde.
   await bank.getByTestId("tile-nik").focus();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("picked-nik")).toBeVisible();
+  await expect(bank.getByTestId("tile-nik")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("picked-nik")).toHaveCount(0);
+  await page.keyboard.press("Enter");
   await buildTiles(page, ["kafe", "bat", "nahi", "dut"]);
   await shot("14-banco-fichas");
   await check();
@@ -48,9 +54,11 @@ test("fichas, parejas, hueco y diálogo con su corrección", async ({ page }) =>
   await expect(page.getByTestId("pair-eu-etxe")).toHaveAttribute("aria-pressed", "true");
   await page.getByTestId("pair-es-mendi").click();
   await expect(page.getByTestId("pair-es-mendi")).not.toBeDisabled();
+  await expect(page.getByTestId("match-status")).toHaveText("«etxe» y «monte» no son pareja.");
   await shot("15-emparejar-fallo");
   await matchAll(page, ["etxe", "mendi", "kafe", "ogi"]);
   await expect(page.getByTestId("pair-eu-ogi")).toBeDisabled();
+  await expect(page.getByRole("button", { name: "ogi, emparejada" })).toBeVisible();
   await expect(page.getByTestId("verdict")).toHaveText("No es correcto");
   await expect(page.getByTestId("why")).toHaveText("Has fallado 1 pareja.");
   await expect(page.getByTestId("best")).toContainText("etxe = casa");

@@ -87,6 +87,17 @@ describe("gap y gradeBlank", () => {
     expect(gap(s, 1)).toEqual({ before: "Batzuk ", answer: "bat", after: " nahi dut." });
   });
 
+  it("con un token repetido, el hueco es la aparición que toca", () => {
+    const s = Sentence.parse({ ...nik, eu: "Bat, bat eta bi.", tokens: [{ t: "Bat", lemma: "bat", gloss: "uno" }, { t: "bat", lemma: "bat", gloss: "uno" }, { t: "eta", lemma: "eta", gloss: "y" }, { t: "bi", lemma: "bi", gloss: "dos" }] });
+    expect(gap(s, 0)).toEqual({ before: "", answer: "Bat", after: ", bat eta bi." });
+    expect(gap(s, 1)).toEqual({ before: "Bat, ", answer: "bat", after: " eta bi." });
+  });
+
+  it("si el token no está tal cual en la frase, recompone con los tokens", () => {
+    const s = Sentence.parse({ ...nik, eu: "Nik kafea nahi dut." });
+    expect(gap(s, 2)).toEqual({ before: "Nik kafe ", answer: "bat", after: " nahi dut" });
+  });
+
   it("corrige la palabra escrita en la frase entera: acierto, errata y error previsto", () => {
     expect(gradeBlank(nik, 0, "nik")).toEqual({ kind: "correct" });
     expect(gradeBlank(nik, 1, "kafa")).toEqual({ kind: "typo", expected: "kafe", got: "kafa" });
