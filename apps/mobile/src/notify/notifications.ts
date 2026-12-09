@@ -14,6 +14,14 @@ import { loadReminder, saveReminder, syncReminders, type Notifier, type Reminder
 
 const CHANNEL = "recordatorio";
 
+// Una sincronización cada vez: la del arranque no debe cancelar lo que acaba de programar el onboarding.
+let queue: Promise<unknown> = Promise.resolve();
+const serial = <T>(task: () => Promise<T>): Promise<T> => {
+  const run = queue.then(task, task);
+  queue = run.catch(() => undefined);
+  return run;
+};
+
 const notifier: Notifier = {
   scheduledIds: async () => (await getAllScheduledNotificationsAsync()).map((r) => r.identifier),
   cancel: (id) => cancelScheduledNotificationAsync(id),
@@ -37,22 +45,26 @@ async function ensureChannel() {
 
 /** Guarda la hora, pide el permiso y programa los avisos. Devuelve si quedaron programados. */
 export async function enableReminder(reminder: Reminder): Promise<boolean> {
-  saveReminder(reminder);
-  try {
-    await ensureChannel();
-    const { granted } = await requestPermissionsAsync();
-    if (granted) await syncReminders(notifier, reminder, new Date());
-    return granted;
-  } catch {
-    return false;
-  }
+  saveReminder(reminder); // si niega el permiso y luego lo da en los ajustes del sistema, se programa al abrir
+  return serial(async () => {
+    try {
+      await ensureChannel();
+      const { granted } = await requestPermissionsAsync();
+      if (granted) await syncReminders(notifier, reminder, new Date());
+      return granted;
+    } catch {
+      return false;
+    }
+  });
 }
 
 /** Al abrir la app: rellena los próximos días con la hora guardada (si el usuario dio permiso). */
 export async function refreshReminders(): Promise<void> {
-  try {
-    if ((await getPermissionsAsync()).granted) await syncReminders(notifier, loadReminder(), new Date());
-  } catch {
-    // Sin avisos nuevos esta vez; los ya programados siguen.
-  }
+  return serial(async () => {
+    try {
+      if ((await getPermissionsAsync()).granted) await syncReminders(notifier, loadReminder(), new Date());
+    } catch {
+      // Sin avisos nuevos esta vez; los ya programados siguen.
+    }
+  });
 }

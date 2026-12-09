@@ -90,7 +90,7 @@ export function OnboardingScreen() {
         <ProgressBar value={(step + 1) / STEPS} accessibilityLabel={`Paso ${step + 1} de ${STEPS}`} />
         {question ? (
           <View testID={`onboarding-${question.key}`} style={styles.body}>
-            <View aria-live="polite">
+            <View aria-live="polite" accessibilityLiveRegion="polite">
               <Text variant="title" accessibilityRole="header">{question.title}</Text>
             </View>
             <Text color="textMuted">{question.hint}</Text>
@@ -110,12 +110,12 @@ export function OnboardingScreen() {
           </View>
         ) : step === REMINDER_STEP ? (
           <View testID="onboarding-reminder" style={styles.body}>
-            <View aria-live="polite">
+            <View aria-live="polite" accessibilityLiveRegion="polite">
               <Text variant="title" accessibilityRole="header">{REMINDER_TITLE}</Text>
             </View>
             <Text color="textMuted">
               Un solo aviso al día, a la hora que elijas, para que el euskera encuentre su hueco. Nada de spam ni de
-              sermones, y lo puedes quitar cuando quieras.
+              sermones, y lo puedes quitar desde los ajustes del teléfono.
             </Text>
             <View role="radiogroup" aria-label="Hora del recordatorio" style={styles.options}>
               {REMINDER_TIMES.map((t) => (

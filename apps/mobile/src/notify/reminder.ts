@@ -18,12 +18,12 @@ export const REMINDER_TIMES = [
 // Humor adulto, sin culpa ni chantaje (docs/PRODUCT.md, sección 10). Los títulos, en euskera sencillo.
 export const MESSAGES = [
   { title: "Kaixo!", body: "Tu lección de hoy está lista. Sin prisa y sin drama." },
-  { title: "Kafea eta euskara", body: "Un café, cinco minutos y tres palabras nuevas. Trato hecho." },
+  { title: "Prest?", body: "Cinco minutos y tres palabras nuevas. Trato hecho." },
   { title: "Zer moduz?", body: "El euskera no muerde. Bueno, el ergativo un poco." },
   { title: "Bost minutu", body: "Lo que tardas en elegir serie, pero sales sabiendo algo." },
   { title: "Euskara zain dago", body: "El euskera te espera. Tiene paciencia: lleva milenios esperando." },
   { title: "Ikasgai txiki bat?", body: "Una lección corta y sigues con lo tuyo." },
-  { title: "Aupa!", body: "Hoy toca euskera. Si hoy no puede ser, mañana también existe." },
+  { title: "Aupa!", body: "¿Un rato de euskera? Si hoy no puede ser, mañana también existe." },
 ] as const;
 
 export const DAYS_AHEAD = 14;
