@@ -30,6 +30,7 @@ export function PlacementScreen() {
   const [choice, setChoice] = useState<number>();
   const [asked, setAsked] = useState(0);
   const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const show = (next: PlacementState) => {
     setState(next);
@@ -45,10 +46,14 @@ export function PlacementScreen() {
   const finish = async (cefr: Cefr) => {
     const unit = pack && placementUnit(pack.units, cefr);
     setSaving(true);
+    setFailed(false);
     try {
       if (unit) await record({ type: "placement", cefr, unit });
-    } finally {
       router.replace("/");
+    } catch {
+      // Sin guardar, el camino empezaría desde el principio: se queda aquí para reintentar.
+      setFailed(true);
+      setSaving(false);
     }
   };
 
@@ -81,6 +86,11 @@ export function PlacementScreen() {
         <Text variant="caption" color="textMuted">
           Es orientativo: el nivel MCER de A1 a B2, la escala de los perfiles lingüísticos.
         </Text>
+        {failed && (
+          <Text testID="placement-error" color="danger" accessibilityRole="alert">
+            No se ha podido guardar el resultado. Vuelve a intentarlo.
+          </Text>
+        )}
         <Actions>
           <Button testID="go" label="Ir al camino" disabled={saving} onPress={() => void finish(state.cefr)} />
         </Actions>

@@ -32,7 +32,7 @@ export const PLACEMENT_ITEMS: Record<Cefr, readonly PlacementItem[]> = {
     { ask: "Completa: «Me han dicho que Mikel está enfermo».", eu: "Esan didate Mikel gaixorik ___.", options: ["dago", "dagoen", "dagoela"], optionsIn: "eu", answer: 2 },
   ],
   B2: [
-    { ask: "Completa: «Si tuviera dinero, compraría una casa».", eu: "Dirua izango banu, etxe bat ___.", options: ["erosiko dut", "erosiko nuke", "erosi nuen"], optionsIn: "eu", answer: 1 },
+    { ask: "Completa: «Si tuviera dinero, compraría una casa».", eu: "Dirua banu, etxe bat ___.", options: ["erosiko dut", "erosiko nuke", "erosi nuen"], optionsIn: "eu", answer: 1 },
     { ask: "Completa: «No sé si vendrá».", eu: "Ez dakit etorriko ___.", options: ["den", "dela", "da"], optionsIn: "eu", answer: 0 },
     { ask: "Completa: «Le he dado unas flores a mamá».", eu: "Amari lore batzuk eman ___.", options: ["diot", "dizkit", "dizkiot"], optionsIn: "eu", answer: 2 },
   ],
