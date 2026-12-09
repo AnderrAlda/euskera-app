@@ -82,6 +82,16 @@ describe("progreso y reclamo", () => {
     expect(derive([...lessons, claim(d, q.id), claim(d, q.id)], d, noon(d)).coins).toBe(base + q.coins);
   });
 
+  it("entre dos reclamos de la misma misión vale el primero en orden canónico, llegue como llegue", () => {
+    const { d, q } = firstWith("lessons");
+    const lessons = Array.from({ length: q.target }, () => lesson(d));
+    const early = { ...claim(d, q.id), coins: 1 };
+    const late = { ...claim(d, q.id, addDays(d, 1)), coins: 99 };
+    const base = derive(lessons, d, noon(d)).coins;
+    expect(derive([...lessons, late, early], addDays(d, 1), noon(addDays(d, 1))).coins).toBe(base + 1);
+    expect(derive([...lessons, early, late], addDays(d, 1), noon(addDays(d, 1))).coins).toBe(base + 1);
+  });
+
   it("un reclamo sin la misión hecha, de una misión que no tocaba ese día o anterior a ella no da nada", () => {
     const { d, q } = firstWith("lessons");
     const lessons = Array.from({ length: q.target }, () => lesson(d));

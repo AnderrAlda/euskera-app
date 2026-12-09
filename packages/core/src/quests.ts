@@ -80,8 +80,12 @@ export function quests(events: readonly ProgressEvent[], today: LocalDay) {
 
   const claimed = new Set<string>();
   const validClaims = new Set<EventId>();
-  for (const e of events) {
-    if (e.type !== "quest_claim" || e.day < e.questDay) continue;
+  // En orden canónico (día, instante, id): el reclamo que vale es el mismo en todos los dispositivos.
+  const claims = events
+    .filter((e) => e.type === "quest_claim")
+    .sort((a, b) => (a.day !== b.day ? (a.day < b.day ? -1 : 1) : a.at - b.at || (a.id < b.id ? -1 : 1)));
+  for (const e of claims) {
+    if (e.day < e.questDay) continue;
     const key = `${e.questDay}/${e.quest}`;
     const quest = dailyQuests(e.questDay).find((x) => x.id === e.quest);
     if (claimed.has(key) || !quest || !done(e.questDay, quest)) continue;
