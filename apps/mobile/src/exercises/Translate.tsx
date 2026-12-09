@@ -1,4 +1,4 @@
-// Traducir escribiendo. Con `input: "bank"` también se escribe hasta que llegue el banco de fichas (P16).
+// Traducir: escribiendo (`input: "type"`) o con el banco de fichas (`input: "bank"`).
 import { grade, shown } from "@euskera/core";
 import { useState } from "react";
 import { StyleSheet, TextInput } from "react-native";
@@ -6,9 +6,14 @@ import { Button } from "../ui/Button";
 import { useTheme } from "../ui/theme";
 import { radius, space, type } from "../ui/tokens";
 import { Prompt } from "./Prompt";
+import { TranslateBank } from "./TranslateBank";
 import type { ExerciseProps } from "./types";
 
-export function Translate({ exercise, sentences, locked, onAnswer }: ExerciseProps<"translate">) {
+export function Translate(props: ExerciseProps<"translate">) {
+  return props.exercise.input === "bank" ? <TranslateBank {...props} /> : <TranslateType {...props} />;
+}
+
+function TranslateType({ exercise, sentences, locked, onAnswer }: ExerciseProps<"translate">) {
   const { colors } = useTheme();
   const [text, setText] = useState("");
   const sentence = sentences.get(exercise.sentence)!;

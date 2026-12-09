@@ -30,6 +30,8 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
   const progress = useProgress();
   const exercises = useMemo(() => lesson.exercises.filter(playable), [lesson]);
   const sentences = useMemo(() => new Map(pack.sentences.map((s) => [s.id as string, s])), [pack]);
+  const words = useMemo(() => new Map(pack.words.map((w) => [w.id as string, w])), [pack]);
+  const characters = useMemo(() => new Map(pack.characters.map((c) => [c.id as string, c])), [pack]);
   // El contenido viene incluido en la app: la lección está cargada desde el primer render.
   const [state, dispatch] = useReducer(lessonReducer, null, () =>
     lessonReducer(lessonStart, { type: "loaded", total: exercises.length, lives: progress.lives, at: instant(Date.now()) }),
@@ -62,9 +64,17 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
     guarded(async () => {
       if (state.status !== "asking") return;
       const exercise = exercises[state.index];
-      const sentence = "sentence" in exercise ? sentences.get(exercise.sentence) : undefined;
+      // Lo practicado: la frase del ejercicio, el turno que se completa o las palabras emparejadas.
+      const sentence =
+        "sentence" in exercise ? sentences.get(exercise.sentence)
+        : exercise.kind === "complete_dialogue" ? sentences.get(exercise.turns[exercise.blankTurn])
+        : undefined;
+      const seen =
+        sentence ? practiced(sentence)
+        : exercise.kind === "match_pairs" ? { words: exercise.words.map((w) => words.get(w)!.lemma), tags: [] }
+        : { words: [], tags: [] };
       dispatch({ type: "answer", verdict });
-      await progress.record({ type: "answer", verdict: verdict.kind, ...(sentence ? practiced(sentence) : { words: [], tags: [] }) });
+      await progress.record({ type: "answer", verdict: verdict.kind, ...seen });
     });
 
   const next = () =>
@@ -110,7 +120,7 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
   const verdict = "verdict" in state ? state.verdict : null;
   const current = exercises[state.index];
   // La respuesta esperada está en el idioma al que se traduce; así el lector de pantalla la lee con su voz.
-  const answerInEu = "to" in current && current.to === "eu";
+  const answerInEu = "to" in current ? current.to === "eu" : current.kind === "fill_blank" || current.kind === "complete_dialogue";
   // La nota cultural de la frase sale tras responder, para no dar pistas antes.
   const note = verdict && "sentence" in current ? sentences.get(current.sentence)?.note : undefined;
 
@@ -125,7 +135,7 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
       </View>
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <View key={state.index} style={styles.exercise}>
-          <ExerciseView exercise={current} sentences={sentences} locked={verdict !== null} onAnswer={answer} />
+          <ExerciseView exercise={current} sentences={sentences} words={words} characters={characters} locked={verdict !== null} onAnswer={answer} />
         </View>
         {/* La región viva existe siempre: el lector anuncia lo que entra en ella, no lo que se monta ya lleno. */}
         <View testID="feedback" accessibilityLiveRegion="polite" aria-live="polite" style={styles.feedback}>

@@ -137,6 +137,12 @@ describe("fase integridad", () => {
     expect(r.issues[0]).toMatchObject({ file: unidad, path: ["units", 0, "lessons", 0, "exercises", 5, "blank"] });
   });
 
+  it("una palabra repetida en emparejar señala la repetición", () => {
+    const r = failure(mutate("unidad.yaml", (d) => (d.units[0].lessons[0].exercises[4].words = ["etxe", "mendi", "etxe"])));
+    expect(r.issues[0]).toMatchObject({ file: unidad, path: ["units", 0, "lessons", 0, "exercises", 4, "words", 2] });
+    expect(r.issues[0].message).toContain("etxe");
+  });
+
   it("un next de conversación que no existe señala la respuesta", () => {
     const files = mutate("lexico.yaml", (d) => {
       d.sentences.push(structuredClone(d.sentences[4]), structuredClone(d.sentences[5]));

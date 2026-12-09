@@ -59,7 +59,12 @@ const exerciseChecks: { [K in Exercise["kind"]]: Check<K> } = {
     r.word(e.word, [...at, "word"]);
     e.options.forEach((w, i) => r.word(w, [...at, "options", i]));
   },
-  match_pairs: (e, at, r) => e.words.forEach((w, i) => r.word(w, [...at, "words", i])),
+  match_pairs: (e, at, r) =>
+    e.words.forEach((w, i) => {
+      r.word(w, [...at, "words", i]);
+      // Dos fichas con la misma palabra no se pueden emparejar: el ejercicio no terminaría.
+      if (e.words.indexOf(w) < i) r.problem([...at, "words", i], `la palabra «${w}» está repetida en el ejercicio`);
+    }),
   fill_blank: (e, at, r) => {
     const s = r.sentence(e.sentence, [...at, "sentence"]);
     if (s && (e.blank < 0 || e.blank >= s.tokens.length))
