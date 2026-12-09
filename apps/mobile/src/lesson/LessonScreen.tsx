@@ -19,6 +19,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { ExerciseView, playable } from "../exercises";
 import { useProgress } from "../progress/ProgressProvider";
 import { Button } from "../ui/Button";
+import { Card } from "../ui/Card";
 import { ProgressBar } from "../ui/ProgressBar";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
@@ -110,6 +111,8 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
   const current = exercises[state.index];
   // La respuesta esperada está en el idioma al que se traduce; así el lector de pantalla la lee con su voz.
   const answerInEu = "to" in current && current.to === "eu";
+  // La nota cultural de la frase sale tras responder, para no dar pistas antes.
+  const note = verdict && "sentence" in current ? sentences.get(current.sentence)?.note : undefined;
 
   return (
     <SafeAreaView style={styles.flex}>
@@ -128,6 +131,12 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
         <View testID="feedback" accessibilityLiveRegion="polite" aria-live="polite" style={styles.feedback}>
           {verdict && <Feedback verdict={verdict} eu={answerInEu} />}
         </View>
+        {note && (
+          <Card testID="cultural-note">
+            <Text variant="label" color="textMuted">Nota cultural</Text>
+            <Text>{note}</Text>
+          </Card>
+        )}
         {verdict && <Button testID="continue" label="Continuar" disabled={saving} onPress={next} />}
       </ScrollView>
     </SafeAreaView>

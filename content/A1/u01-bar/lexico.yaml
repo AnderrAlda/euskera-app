@@ -17,6 +17,7 @@ sentences:
     euAccepted: ["{gaur / mendira noa}"]
     explanations:
       - { wrong: "gaur mendian noa", tag: allative, why: "Con un verbo de movimiento se usa -ra (a dónde vas): mendira. -n (mendian) indica dónde estás." }
+    note: "Subir al monte el fin de semana es casi un ritual en Euskal Herria, a menudo con la cuadrilla."
   - id: s_nik_kafea
     eu: "Nik kafe bat nahi dut."
     tokens:

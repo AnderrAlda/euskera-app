@@ -8,6 +8,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { bundled } from "../../course/bundled";
 import { lessonLabels, STATUS } from "../../course/labels";
 import { useProgress } from "../../progress/ProgressProvider";
+import { Button } from "../../ui/Button";
 import { Card } from "../../ui/Card";
 import { Text } from "../../ui/Text";
 import { useTheme } from "../../ui/theme";
@@ -42,6 +43,15 @@ export default function Camino() {
                 <Card key={unit.id} testID={`unit-${unit.id}`}>
                   <Text variant="label" color="textMuted">{unit.situation}</Text>
                   <Text variant="heading" accessibilityRole="header">{unit.title}</Text>
+                  <View style={styles.guide}>
+                    <Button
+                      testID={`guide-${unit.id}`}
+                      variant="secondary"
+                      label="Guía de la unidad"
+                      accessibilityLabel={`Guía de la unidad: ${unit.title}`}
+                      onPress={() => router.push(`/guia/${unit.id}`)}
+                    />
+                  </View>
                   <View style={styles.lessons}>
                     {unit.lessons.map((l, i) => (
                       <LessonRow
@@ -99,6 +109,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: "center", padding: space.xl, gap: space.md },
   screen: { padding: space.xl, gap: space.xl },
   section: { gap: space.md },
+  guide: { flexDirection: "row", marginTop: space.sm },
   lessons: { gap: space.sm, marginTop: space.md },
   lessonLabel: { flexShrink: 1 },
   lesson: {
