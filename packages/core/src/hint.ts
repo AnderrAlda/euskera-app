@@ -8,7 +8,8 @@ export function tokenHint(token: Token): Hint {
   // Minúscula salvo nombres propios (lema en mayúscula): "Nik" abre la frase, "Ane" es un nombre.
   const proper = token.lemma[0] !== token.lemma[0]?.toLowerCase();
   const word = proper ? token.t : token.t.toLowerCase();
-  const suffix = token.stem !== undefined && token.stem < word.length ? word.slice(token.stem) : undefined;
+  // Solo una raíz que deja algo a cada lado parte la palabra; cualquier otra se ignora.
+  const suffix = token.stem !== undefined && token.stem > 0 && token.stem < word.length ? word.slice(token.stem) : undefined;
   const base = token.lemma === word ? word : `${word} = ${token.lemma}${suffix ? ` + -${suffix}` : ""}`;
   return { text: `${base} (${token.gloss})`, word, lemma: token.lemma, suffix, gloss: token.gloss, tags: token.tags };
 }

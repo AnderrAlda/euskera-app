@@ -52,14 +52,17 @@ function HintedSentence({ text, tokens }: { text: string; tokens: readonly Token
           ),
         )}
       </View>
-      {hint && (
-        <View testID="hint" aria-live="polite" style={[styles.hint, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          <Text variant="body" eu>{hint.text}</Text>
-          {hint.tags.map((t) => (
-            <Text key={t} variant="label" color="textMuted">{GRAMMAR[t]}</Text>
-          ))}
-        </View>
-      )}
+      {/* La región viva existe siempre: un lector de pantalla no anuncia una región que aparece ya llena. */}
+      <View aria-live="polite">
+        {hint && (
+          <View testID="hint" style={[styles.hint, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Text variant="body" eu>{hint.text}</Text>
+            {hint.tags.map((t) => (
+              <Text key={t} variant="label" color="textMuted">{GRAMMAR[t]}</Text>
+            ))}
+          </View>
+        )}
+      </View>
     </>
   );
 }

@@ -22,6 +22,13 @@ describe("tokenHint", () => {
   it("sin raíz pero con otra forma remite al lema", () => {
     expect(tokenHint(tok({ t: "noa", lemma: "joan", gloss: "voy" })).text).toBe("noa = joan (voy)");
   });
+  it("ignora una raíz fuera de la palabra o vacía", () => {
+    for (const stem of [0, -2, 7, 99]) {
+      const h = tokenHint(tok({ t: "mendira", lemma: "mendi", gloss: "al monte", stem }));
+      expect(h.suffix).toBeUndefined();
+      expect(h.text).toBe("mendira = mendi (al monte)");
+    }
+  });
   it("respeta las mayúsculas de los nombres propios en el lema", () => {
     expect(tokenHint(tok({ t: "Ane", lemma: "Ane", gloss: "Ane" })).text).toBe("Ane (Ane)");
   });

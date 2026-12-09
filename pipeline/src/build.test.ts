@@ -143,6 +143,17 @@ describe("fase integridad", () => {
     expect(r.issues[0].message).toContain("etxe");
   });
 
+  it("elegir la imagen sin la palabra entre las opciones falla", () => {
+    const r = failure(mutate("unidad.yaml", (d) => (d.units[0].lessons[0].exercises[3].options = ["ogi", "etxe"])));
+    expect(r.issues[0]).toMatchObject({ file: unidad, path: ["units", 0, "lessons", 0, "exercises", 3, "options"] });
+    expect(r.issues[0].message).toContain("kafe");
+  });
+
+  it("una opción repetida en elegir la imagen señala la repetición", () => {
+    const r = failure(mutate("unidad.yaml", (d) => (d.units[0].lessons[0].exercises[3].options = ["kafe", "ogi", "kafe"])));
+    expect(r.issues[0]).toMatchObject({ file: unidad, path: ["units", 0, "lessons", 0, "exercises", 3, "options", 2] });
+  });
+
   it("un next de conversación que no existe señala la respuesta", () => {
     const files = mutate("lexico.yaml", (d) => {
       d.sentences.push(structuredClone(d.sentences[4]), structuredClone(d.sentences[5]));
