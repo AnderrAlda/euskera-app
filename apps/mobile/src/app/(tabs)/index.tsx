@@ -7,6 +7,7 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { bundled } from "../../course/bundled";
 import { lessonLabels, STATUS } from "../../course/labels";
+import { usePack } from "../../course/updates";
 import { useProgress } from "../../progress/ProgressProvider";
 import { Button } from "../../ui/Button";
 import { Card } from "../../ui/Card";
@@ -16,7 +17,8 @@ import { radius, space } from "../../ui/tokens";
 
 export default function Camino() {
   const { lessonsDone } = useProgress();
-  const path = useMemo(() => (bundled.ok ? coursePath(bundled.pack.units, lessonsDone) : null), [lessonsDone]);
+  const pack = usePack();
+  const path = useMemo(() => (pack ? coursePath(pack.units, lessonsDone) : null), [pack, lessonsDone]);
 
   if (!path) {
     return (

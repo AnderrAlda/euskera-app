@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { bundled } from "../../course/bundled";
 import { unitGuide, type Pair } from "../../course/guide";
+import { usePack } from "../../course/updates";
 import { Button } from "../../ui/Button";
 import { Card } from "../../ui/Card";
 import { Text } from "../../ui/Text";
@@ -17,7 +18,8 @@ const back = () => (router.canGoBack() ? router.back() : router.replace("/"));
 
 export default function Guia() {
   const { unit } = useLocalSearchParams<{ unit: string }>();
-  const guide = bundled.ok ? unitGuide(bundled.pack, unit) : null;
+  const pack = usePack();
+  const guide = pack ? unitGuide(pack, unit) : null;
 
   if (!guide) {
     return (

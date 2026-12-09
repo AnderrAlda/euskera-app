@@ -1,8 +1,11 @@
-// /leccion/<unidad>/<lección>: busca la lección en el paquete incluido y la ejecuta.
+// /leccion/<unidad>/<lección>: busca la lección en el paquete vigente (el incluido o uno
+// descargado, ver course/updates.ts) y la ejecuta.
 import { useLocalSearchParams } from "expo-router";
+import { useState } from "react";
 import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { bundled } from "../../../course/bundled";
+import { usePack } from "../../../course/updates";
 import { playable } from "../../../exercises";
 import { LessonScreen } from "../../../lesson/LessonScreen";
 import { Text } from "../../../ui/Text";
@@ -15,7 +18,8 @@ export function generateStaticParams() {
 
 export default function Leccion() {
   const { unit, lesson } = useLocalSearchParams<{ unit: string; lesson: string }>();
-  const pack = bundled.ok ? bundled.pack : null;
+  // La lección sigue con el paquete con el que empezó aunque llegue uno nuevo a mitad.
+  const [pack] = useState(usePack());
   const found = pack?.units.find((u) => u.id === unit)?.lessons.find((l) => l.id === lesson);
 
   if (!pack || !found || !found.exercises.some(playable)) {

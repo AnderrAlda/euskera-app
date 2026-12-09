@@ -1,6 +1,7 @@
 // Respuestas del onboarding (roadmap P21). Son preferencias del dispositivo, no progreso: no van al registro
 // de eventos del ADR 0005. Se guardan en localStorage, que en nativo instala expo-sqlite (ver app/_layout.tsx)
 // y en web es el del navegador.
+import { deviceStorage as device, type KeyValue as DeviceStorage } from "../device";
 
 export const REASONS = ["trabajo", "familia", "vivir", "identidad"] as const;
 export const MINUTES = [5, 10, 15] as const;
@@ -12,17 +13,9 @@ export type Answers = {
   level: (typeof LEVELS)[number];
 };
 
-type KeyValue = Pick<Storage, "getItem" | "setItem">;
+type KeyValue = Pick<DeviceStorage, "getItem" | "setItem">;
 
 const KEY = "euskera.onboarding.v1";
-// El navegador puede negar el acceso (lanza SecurityError) o no dejar escribir (cuota, modo privado).
-function device(): KeyValue | undefined {
-  try {
-    return globalThis.localStorage;
-  } catch {
-    return undefined;
-  }
-}
 // Si no se pudo guardar, lo respondido vale para esta sesión: el usuario llega al camino y no entra en bucle.
 let session: Answers | null = null;
 const listeners = new Set<() => void>();
@@ -41,7 +34,7 @@ export function parseAnswers(raw: string | null): Answers | null {
   return oneOf(REASONS, reason) && oneOf(MINUTES, minutes) && oneOf(LEVELS, level) ? { reason, minutes, level } : null;
 }
 
-export function loadAnswers(storage = device()): Answers | null {
+export function loadAnswers(storage: KeyValue | undefined = device()): Answers | null {
   try {
     return parseAnswers(storage?.getItem(KEY) ?? null) ?? session;
   } catch {
@@ -49,10 +42,10 @@ export function loadAnswers(storage = device()): Answers | null {
   }
 }
 
-export const hasOnboarded = (storage = device()) => loadAnswers(storage) !== null;
+export const hasOnboarded = (storage: KeyValue | undefined = device()) => loadAnswers(storage) !== null;
 
 /** Devuelve si quedó guardado en el dispositivo; si no, las respuestas valen solo para esta sesión. */
-export function saveAnswers(answers: Answers, storage = device()): boolean {
+export function saveAnswers(answers: Answers, storage: KeyValue | undefined = device()): boolean {
   session = answers;
   let saved = false;
   try {
