@@ -57,7 +57,12 @@ const exerciseChecks: { [K in Exercise["kind"]]: Check<K> } = {
   choose_translation: (e, at, r) => void r.sentence(e.sentence, [...at, "sentence"]),
   choose_image: (e, at, r) => {
     r.word(e.word, [...at, "word"]);
-    e.options.forEach((w, i) => r.word(w, [...at, "options", i]));
+    // Sin la palabra entre las opciones no hay respuesta correcta; una opción repetida se vería dos veces.
+    if (!e.options.includes(e.word)) r.problem([...at, "options"], `las opciones no incluyen la palabra «${e.word}»`);
+    e.options.forEach((w, i) => {
+      r.word(w, [...at, "options", i]);
+      if (e.options.indexOf(w) < i) r.problem([...at, "options", i], `la opción «${w}» está repetida en el ejercicio`);
+    });
   },
   match_pairs: (e, at, r) =>
     e.words.forEach((w, i) => {

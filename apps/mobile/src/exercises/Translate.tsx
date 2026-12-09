@@ -26,6 +26,7 @@ function TranslateType({ exercise, sentences, locked, onAnswer }: ExerciseProps<
         instruction={toEu ? "Escribe en euskera" : "Escribe en castellano"}
         text={toEu ? shown(sentence.es[0]) : sentence.eu}
         eu={!toEu}
+        tokens={toEu ? undefined : sentence.tokens}
       />
       <TextInput
         testID="answer-input"

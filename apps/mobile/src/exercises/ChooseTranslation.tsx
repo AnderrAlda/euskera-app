@@ -14,7 +14,7 @@ export function ChooseTranslation({ exercise, sentences, locked, onAnswer }: Exe
 
   return (
     <>
-      <Prompt instruction="Elige la traducción" text={toEu ? shown(sentence.es[0]) : sentence.eu} eu={!toEu} />
+      <Prompt instruction="Elige la traducción" text={toEu ? shown(sentence.es[0]) : sentence.eu} eu={!toEu} tokens={toEu ? undefined : sentence.tokens} />
       {exercise.options.map((o, i) => (
         <Card key={o.text} testID={`option-${i}`} selected={choice === i} eu={toEu} onPress={locked ? undefined : () => setChoice(i)}>
           <Text eu={toEu}>{o.text}</Text>
