@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { buildTiles, passMatchBlankDialogue } from "./l1";
 import { skipOnboarding } from "./onboarded";
 
 const a1 = JSON.parse(readFileSync(join(__dirname, "../../apps/mobile/src/course/packs/A1.json"), "utf8"));
@@ -41,7 +42,7 @@ test("una versión publicada llega sin reinstalar y su lección se hace sin red"
   await context.setOffline(true);
   await page.getByTestId("lesson-u_a1_01/l1").click();
   await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café solo");
-  await page.getByTestId("answer-input").fill("Nik kafe bat nahi dut");
+  await buildTiles(page, ["nik", "kafe", "bat", "nahi", "dut"]);
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
   await page.getByTestId("continue").click();
@@ -51,6 +52,8 @@ test("una versión publicada llega sin reinstalar y su lección se hace sin red"
   await page.getByTestId("option-0").click();
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  await page.getByTestId("continue").click();
+  await passMatchBlankDialogue(page);
   await page.getByTestId("continue").click();
   await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 100 %");
   await shot("13-leccion-sin-red");

@@ -1,7 +1,8 @@
 // Ejecutor de lecciones (roadmap P15): la lección 1 de la unidad de muestra desde el camino, con un fallo,
-// dos aciertos y el resumen. El XP del resumen es el que da `derive` sobre los eventos de esa lección.
+// cinco aciertos y el resumen. El XP del resumen es el que da `derive` sobre los eventos de esa lección.
 import { derive, eventId, instant, parseLocalDay, RULES, type EventBody } from "@euskera/core";
 import { expect, test } from "@playwright/test";
+import { buildTiles, passMatchBlankDialogue } from "./l1";
 import { skipOnboarding } from "./onboarded";
 
 test("una lección de principio a fin con un fallo y un acierto", async ({ page }) => {
@@ -10,10 +11,10 @@ test("una lección de principio a fin con un fallo y un acierto", async ({ page 
   await page.goto("/");
   await page.getByTestId("lesson-u_a1_01/l1").click();
 
-  // 1. Traducir al euskera, con el error previsto del ergativo.
+  // 1. Traducir al euskera con el banco de fichas, con el error previsto del ergativo (la ficha de relleno «ni»).
   await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café");
   await expect(page.getByTestId("lives")).toHaveText("♥ 5");
-  await page.getByTestId("answer-input").fill("Ni kafe bat nahi dut");
+  await buildTiles(page, ["ni", "kafe", "bat", "nahi", "dut"]);
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("No es correcto");
   await expect(page.getByTestId("best")).toHaveText("Nik kafe bat nahi dut.");
@@ -39,19 +40,23 @@ test("una lección de principio a fin con un fallo y un acierto", async ({ page 
   await page.getByTestId("option-0").click();
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  await page.getByTestId("continue").click();
+
+  // 4-6. Emparejar, completar el hueco y completar el diálogo (P16): aciertos.
+  await passMatchBlankDialogue(page);
   // Doble toque en el último «Continuar»: la lección se registra una sola vez.
   await page.getByTestId("continue").dblclick();
 
-  // Resumen: el XP coincide con derive sobre los mismos eventos (un error rompe la lección perfecta; combo de 2).
+  // Resumen: el XP coincide con derive sobre los mismos eventos (un error rompe la lección perfecta; combo de 5).
   const day = parseLocalDay("2026-01-01");
   const bodies: EventBody[] = [
     { type: "answer", verdict: "wrong", words: [], tags: [] },
-    { type: "lesson_done", lesson: "u_a1_01/l1", xp: RULES.LESSON_XP, perfect: false, combo: 2 },
+    { type: "lesson_done", lesson: "u_a1_01/l1", xp: RULES.LESSON_XP, perfect: false, combo: 5 },
   ];
   const events = bodies.map((b, i) => ({ ...b, id: eventId(`e${i}`), day, at: instant(i) }));
   const { xp } = derive(events, day, instant(1));
   await expect(page.getByTestId("summary-xp")).toHaveText(`+${xp} XP`);
-  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 67 %");
+  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 83 %");
   await expect(page.getByTestId("summary-time")).toHaveText(/^Tiempo: \d+:\d\d$/);
   await shot("09-leccion-resumen");
 
