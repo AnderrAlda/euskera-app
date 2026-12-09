@@ -22,6 +22,7 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: "Camino" }} />
+      <Tabs.Screen name="tienda" options={{ title: "Tienda" }} />
     </Tabs>
   );
 }

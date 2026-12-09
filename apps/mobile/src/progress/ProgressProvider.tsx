@@ -41,7 +41,17 @@ function Loaded({ children }: { children: ReactNode }) {
     },
     [db],
   );
-  const value = useMemo(() => events && { ...derive(events, today, now), events, record }, [events, today, now, record]);
+  const derived = useMemo(() => events && derive(events, today, now), [events, today, now]);
+  // Las vidas se regeneran y el potenciador caduca con el tiempo: se vuelve a derivar cuando toca.
+  const nextLifeAt = derived?.nextLifeAt ?? null;
+  const boostUntil = derived?.boostUntil ?? null;
+  useEffect(() => {
+    const due = [nextLifeAt, boostUntil].filter((t) => t !== null);
+    if (due.length === 0) return;
+    const timer = setTimeout(() => setNow(instant(Date.now())), Math.max(0, Math.min(...due) - Date.now()) + 1000);
+    return () => clearTimeout(timer);
+  }, [nextLifeAt, boostUntil]);
+  const value = useMemo(() => derived && { ...derived, events: events!, record }, [derived, events, record]);
 
   if (!value) return null;
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
