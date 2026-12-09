@@ -178,7 +178,7 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
           </Card>
         )}
         {verdict && <Button testID="continue" label="Continuar" disabled={saving} onPress={next} />}
-        <Report key={state.index} reported={isReported(progress.events, ref)} disabled={saving} onSend={report} />
+        <Report key={`report-${state.index}`} reported={isReported(progress.events, ref)} disabled={saving} onSend={report} />
       </ScrollView>
     </SafeAreaView>
   );
