@@ -115,6 +115,7 @@ type ProgressEvent = { id: EventId /* uuid v4 */; deviceId: DeviceId; at: Instan
   | { type: "spend"; coins: number; item: ShopItem } // los protectores se aplican solos al derivar
   | { type: "quest_claimed"; quest: QuestId }
   | { type: "report"; exercise: ExerciseRef; text: string /* máx. 500 */ }
+  | { type: "placement"; cefr: Cefr; unit: UnitId } // prueba de nivel (P22); vale la última
 );
 type ExerciseRef = { version: string /* del paquete */; lesson: string /* lessonKey */; index: number /* en lesson.exercises */ };
 type Verdict =

@@ -45,6 +45,14 @@ describe("coursePath", () => {
     expect(statuses(coursePath(desordenadas, new Set()))).toEqual(["u1/l1:open", "u3/l1:locked"]);
   });
 
+  it("con la prueba de nivel, las unidades anteriores a la colocada quedan saltadas y se abre la colocada", () => {
+    expect(statuses(coursePath(units, new Set(), "u3"))).toEqual(["u1/l1:skipped", "u1/l2:skipped", "u2/l1:skipped", "u3/l1:open"]);
+    // Lo hecho sigue contando como hecho, también antes de la colocación.
+    expect(statuses(coursePath(units, new Set(["u1/l1"]), "u2"))).toEqual(["u1/l1:done", "u1/l2:skipped", "u2/l1:open", "u3/l1:locked"]);
+    // Una colocación que el paquete ya no tiene no salta nada.
+    expect(statuses(coursePath(units, new Set(), "u9"))).toEqual(["u1/l1:open", "u1/l2:locked", "u2/l1:locked", "u3/l1:locked"]);
+  });
+
   it("todo hecho: no queda ninguna abierta ni bloqueada", () => {
     const all = new Set(["u1/l1", "u1/l2", "u2/l1", "u3/l1"]);
     expect(statuses(coursePath(units, all)).every((s) => s.endsWith(":done"))).toBe(true);

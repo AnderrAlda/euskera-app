@@ -1,6 +1,6 @@
 // Onboarding (roadmap P21): bienvenida, motivo, meta diaria, nivel declarado y, al final, el recordatorio diario
 // (P61), que se explica antes de pedir el permiso. Al terminar guarda las respuestas en el dispositivo y deja al
-// usuario en el camino; el camino ya no vuelve a mandarlo aquí.
+// usuario en el camino (o en la prueba de nivel si dijo que ya sabe algo); el camino ya no vuelve a mandarlo aquí.
 import { router } from "expo-router";
 import { useState } from "react";
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from "react-native";
@@ -79,7 +79,8 @@ export function OnboardingScreen() {
     const chosen = REMINDER_TIMES.find((t) => t.id === time);
     if (withReminder && chosen) void enableReminder(chosen.time);
     else saveReminder(null);
-    router.replace("/");
+    // A quien ya sabe algo se le ofrece la prueba de nivel (P22) antes del camino.
+    router.replace(answers.level === "cero" ? "/" : "/nivel");
   };
 
   const next = () => (step < REMINDER_STEP ? go(step + 1) : finish(true));

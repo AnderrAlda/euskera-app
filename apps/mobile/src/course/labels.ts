@@ -9,7 +9,7 @@ const KIND: Record<Exclude<Lesson["kind"], "lesson">, string> = {
   jump_test: "Saltar adelante",
 };
 
-export const STATUS: Record<LessonStatus, string> = { done: "hecha", open: "abierta", locked: "bloqueada" };
+export const STATUS: Record<LessonStatus, string> = { done: "hecha", skipped: "saltada", open: "abierta", locked: "bloqueada" };
 
 /** «Lección 1», «Lección 2»… para las normales; el nombre del tipo para las demás. */
 export function lessonLabels(lessons: readonly Lesson[]): string[] {
