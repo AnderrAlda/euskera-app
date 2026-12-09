@@ -1,14 +1,18 @@
 // Ejecutor de lecciones (ARCHITECTURE, «Una lección»): la máquina de estados es un reductor puro.
 // La pantalla despacha acciones, corrige con `grade` y registra los eventos; aquí no hay efectos.
 import type { Exercise, GrammarTag, Sentence } from "@euskera/schema";
-import type { EventBody, Instant } from "./events";
+import type { EventBody, ExerciseRef, Instant, ProgressEvent } from "./events";
 import { expand, type Verdict } from "./grade";
 import { RULES } from "./rewards";
+
+export type WrongVerdict = Extract<Verdict, { kind: "wrong" }>;
+export type Miss = { index: number; verdict: WrongVerdict };
 
 type Run = {
   total: number;
   index: number; // pregunta actual; en el resumen, igual a `total`
   results: Verdict["kind"][];
+  misses: Miss[]; // los fallos, para la revisión del final
   combo: number;
   bestCombo: number;
   startedAt: Instant;
@@ -38,7 +42,7 @@ export function lessonReducer(state: LessonState, action: LessonAction): LessonS
     case "loaded": {
       // Una lección sin ejercicios no tiene preguntas que hacer: se queda cargando.
       if (state.status !== "loading" || action.total < 1) return state;
-      const run = { total: action.total, index: 0, results: [], combo: 0, bestCombo: 0, startedAt: action.at };
+      const run = { total: action.total, index: 0, results: [], misses: [], combo: 0, bestCombo: 0, startedAt: action.at };
       return { ...run, status: action.lives > 0 ? "asking" : "out_of_lives" };
     }
     case "answer": {
@@ -50,14 +54,15 @@ export function lessonReducer(state: LessonState, action: LessonAction): LessonS
         status: verdict.kind === "wrong" ? "explaining" : "answered",
         verdict,
         results: [...state.results, verdict.kind],
+        misses: verdict.kind === "wrong" ? [...state.misses, { index: state.index, verdict }] : state.misses,
         combo,
         bestCombo: Math.max(state.bestCombo, combo),
       };
     }
     case "continue": {
       if (state.status !== "answered" && state.status !== "explaining") return state;
-      const { total, results, combo, bestCombo, startedAt } = state;
-      const run = { total, results, combo, bestCombo, startedAt };
+      const { total, results, misses, combo, bestCombo, startedAt } = state;
+      const run = { total, results, misses, combo, bestCombo, startedAt };
       const index = state.index + 1;
       if (index === total) return { ...run, index, status: "summary", endedAt: action.at };
       return { ...run, index, status: action.lives > 0 ? "asking" : "out_of_lives" };
@@ -85,6 +90,32 @@ export function lessonDone(s: FinishedLesson, lesson: string): EventBody {
   const { perfect, combo } = lessonSummary(s);
   return { type: "lesson_done", lesson, xp: RULES.LESSON_XP, perfect, combo };
 }
+
+export type ReviewGroup = { tag: GrammarTag | null; misses: Miss[] };
+
+/** La revisión: los fallos agrupados por la etiqueta del error, en orden de aparición; los que no la tienen, al final. */
+export function reviewGroups(misses: readonly Miss[]): ReviewGroup[] {
+  const groups = new Map<GrammarTag | null, Miss[]>();
+  for (const m of misses) {
+    const tag = m.verdict.tag ?? null;
+    groups.set(tag, [...(groups.get(tag) ?? []), m]);
+  }
+  const untagged = groups.get(null);
+  groups.delete(null);
+  return [...[...groups].map(([tag, misses]) => ({ tag, misses })), ...(untagged ? [{ tag: null, misses: untagged }] : [])];
+}
+
+export const REPORT_MAX = 500;
+
+export function reportEvent(exercise: ExerciseRef, text: string): Extract<EventBody, { type: "report" }> {
+  return { type: "report", exercise, text: text.trim().slice(0, REPORT_MAX) };
+}
+
+/** Si el registro ya tiene un reporte de ese ejercicio. */
+export const isReported = (events: readonly ProgressEvent[], ref: ExerciseRef) =>
+  events.some(
+    (e) => e.type === "report" && e.exercise.version === ref.version && e.exercise.lesson === ref.lesson && e.exercise.index === ref.index,
+  );
 
 /** Lo que practica una respuesta: los lemas y las etiquetas de la frase, sin repetir. */
 export function practiced(sentence: Sentence): { words: string[]; tags: GrammarTag[] } {

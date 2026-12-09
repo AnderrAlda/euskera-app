@@ -1,21 +1,26 @@
 // Pantalla de la lección: pinta el estado del reductor de @euskera/core, registra un `answer` por respuesta
 // y el `lesson_done` al final. El XP del resumen sale del estado derivado, no de un contador propio.
+// Tras responder explica el fallo o enseña la otra forma; al final, la revisión agrupa los fallos (P19).
 import {
   instant,
+  isReported,
   lessonDone,
   lessonKey,
   lessonReducer,
   lessonStart,
   lessonSummary,
   practiced,
+  reportEvent,
+  reviewGroups,
   type LessonAction,
   type Verdict,
 } from "@euskera/core";
-import type { Lesson, Pack } from "@euskera/schema";
+import type { Exercise, Lesson, Pack } from "@euskera/schema";
 import { router } from "expo-router";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { GRAMMAR } from "../course/guide";
 import { ExerciseView, playable } from "../exercises";
 import { useProgress } from "../progress/ProgressProvider";
 import { Button } from "../ui/Button";
@@ -23,8 +28,12 @@ import { Card } from "../ui/Card";
 import { ProgressBar } from "../ui/ProgressBar";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
+import { Report } from "./Report";
 
 type Props = { pack: Pack; unitId: string; lesson: Lesson };
+
+// La respuesta esperada está en el idioma al que se traduce; así el lector de pantalla la lee con su voz.
+const answersInEu = (e: Exercise) => ("to" in e ? e.to === "eu" : e.kind === "fill_blank" || e.kind === "complete_dialogue");
 
 export function LessonScreen({ pack, unitId, lesson }: Props) {
   const progress = useProgress();
@@ -91,15 +100,36 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
   if (state.status === "summary" || state.status === "done") {
     const { accuracy, ms } = lessonSummary(state);
     const seconds = Math.round(ms / 1000);
+    const groups = reviewGroups(state.misses);
     return (
-      <SafeAreaView style={styles.center}>
-        <Text variant="title" accessibilityRole="header">¡Lección terminada!</Text>
-        <View style={styles.stats} accessible>
-          <Text testID="summary-xp" variant="heading">{`+${progress.xp - xpBefore} XP`}</Text>
-          <Text testID="summary-accuracy">{`Precisión: ${Math.round(accuracy * 100)} %`}</Text>
-          <Text testID="summary-time">{`Tiempo: ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`}</Text>
-        </View>
-        <Button testID="finish" label="Continuar" onPress={() => dispatch({ type: "finish" })} />
+      <SafeAreaView style={styles.flex}>
+        <ScrollView contentContainerStyle={styles.summary}>
+          <Text variant="title" accessibilityRole="header">¡Lección terminada!</Text>
+          <View style={styles.stats} accessible>
+            <Text testID="summary-xp" variant="heading">{`+${progress.xp - xpBefore} XP`}</Text>
+            <Text testID="summary-accuracy">{`Precisión: ${Math.round(accuracy * 100)} %`}</Text>
+            <Text testID="summary-time">{`Tiempo: ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`}</Text>
+          </View>
+          {groups.length > 0 && (
+            <View testID="review" style={styles.stats}>
+              <Text variant="heading" accessibilityRole="header">Repasa tus fallos</Text>
+              {groups.map((g) => (
+                <Card key={g.tag ?? "otros"} testID={`review-${g.tag ?? "otros"}`}>
+                  <View style={styles.stats}>
+                    <Text variant="label" accessibilityRole="header">{g.tag ? GRAMMAR[g.tag] : "Otros fallos"}</Text>
+                    {g.misses.map((m) => (
+                      <View key={m.index} style={styles.miss}>
+                        <Text eu={answersInEu(exercises[m.index])}>{m.verdict.best}</Text>
+                        {m.verdict.why && <Text color="textMuted">{m.verdict.why}</Text>}
+                      </View>
+                    ))}
+                  </View>
+                </Card>
+              ))}
+            </View>
+          )}
+          <Button testID="finish" label="Continuar" onPress={() => dispatch({ type: "finish" })} />
+        </ScrollView>
       </SafeAreaView>
     );
   }
@@ -119,8 +149,8 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
 
   const verdict = "verdict" in state ? state.verdict : null;
   const current = exercises[state.index];
-  // La respuesta esperada está en el idioma al que se traduce; así el lector de pantalla la lee con su voz.
-  const answerInEu = "to" in current ? current.to === "eu" : current.kind === "fill_blank" || current.kind === "complete_dialogue";
+  const ref = { version: pack.version, lesson: lessonKey(unitId, lesson.id), index: lesson.exercises.indexOf(current) };
+  const report = (text: string) => guarded(() => progress.record(reportEvent(ref, text)));
   // La nota cultural de la frase sale tras responder, para no dar pistas antes.
   const note = verdict && "sentence" in current ? sentences.get(current.sentence)?.note : undefined;
 
@@ -139,7 +169,7 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
         </View>
         {/* La región viva existe siempre: el lector anuncia lo que entra en ella, no lo que se monta ya lleno. */}
         <View testID="feedback" accessibilityLiveRegion="polite" aria-live="polite" style={styles.feedback}>
-          {verdict && <Feedback verdict={verdict} eu={answerInEu} />}
+          {verdict && <Feedback verdict={verdict} eu={answersInEu(current)} />}
         </View>
         {note && (
           <Card testID="cultural-note">
@@ -148,6 +178,7 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
           </Card>
         )}
         {verdict && <Button testID="continue" label="Continuar" disabled={saving} onPress={next} />}
+        <Report key={`report-${state.index}`} reported={isReported(progress.events, ref)} disabled={saving} onSend={report} />
       </ScrollView>
     </SafeAreaView>
   );
@@ -160,7 +191,10 @@ function Feedback({ verdict, eu }: { verdict: Verdict; eu: boolean }) {
       <Text testID="verdict" variant="heading" color={ok ? "success" : "danger"}>
         {verdict.kind === "correct" ? "¡Bien!" : verdict.kind === "typo" ? "Bien, con una errata" : "No es correcto"}
       </Text>
-      {verdict.kind === "typo" && <Text>{"Se escribe "}<Text eu={eu} variant="label">{verdict.expected}</Text></Text>}
+      {verdict.kind === "correct" && verdict.other && (
+        <Text testID="other">{"Otra forma correcta: "}<Text eu={eu} variant="label">{verdict.other}</Text></Text>
+      )}
+      {verdict.kind === "typo" && <Text testID="typo">{"Se escribe "}<Text eu={eu} variant="label">{verdict.expected}</Text></Text>}
       {verdict.kind === "wrong" && (
         <>
           <Text>{"Respuesta correcta: "}<Text testID="best" eu={eu} variant="label">{verdict.best}</Text></Text>
@@ -174,6 +208,8 @@ function Feedback({ verdict, eu }: { verdict: Verdict; eu: boolean }) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   center: { flex: 1, justifyContent: "center", padding: space.xl, gap: space.lg },
+  summary: { flexGrow: 1, justifyContent: "center", padding: space.xl, gap: space.lg },
+  miss: { gap: space.xs },
   stats: { gap: space.sm },
   top: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.xl, paddingTop: space.md },
   body: { padding: space.xl, gap: space.lg },

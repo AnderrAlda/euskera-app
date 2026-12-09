@@ -114,12 +114,13 @@ type ProgressEvent = { id: EventId /* uuid v4 */; deviceId: DeviceId; at: Instan
   | { type: "lesson_done"; lesson: LessonId; xp: number /* base */; perfect: boolean; combo: number }
   | { type: "spend"; coins: number; item: ShopItem } // los protectores se aplican solos al derivar
   | { type: "quest_claimed"; quest: QuestId }
-  | { type: "report"; exercise: ExerciseRef; text: string }
+  | { type: "report"; exercise: ExerciseRef; text: string /* máx. 500 */ }
 );
+type ExerciseRef = { version: string /* del paquete */; lesson: string /* lessonKey */; index: number /* en lesson.exercises */ };
 type Verdict =
-  | { kind: "correct" }
+  | { kind: "correct"; other?: string /* la forma principal, si se respondió otra aceptada */ }
   | { kind: "typo"; expected: string; got: string }
-  | { kind: "wrong"; why?: string; best: string };
+  | { kind: "wrong"; why?: string; tag?: GrammarTag /* del error previsto; agrupa la revisión */; best: string };
 type DerivedState = { xp: number; streak: number; coins: number; shields: number; voided: EventId[] /* gastos anulados en orden (day, at, id) */;
                       lives: number; nextLifeAt: Instant | null; boostUntil: Instant | null; srs: Map<ItemKey, SrsCard>; quests: QuestState[] };
 

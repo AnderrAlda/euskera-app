@@ -1,10 +1,12 @@
 // Corrector del ADR 0003: expande los patrones de respuesta y distingue correcto, errata y error.
-import type { Sentence } from "@euskera/schema";
+import type { GrammarTag, Sentence } from "@euskera/schema";
 
 export type Verdict =
-  | { kind: "correct" }
+  // `other`: la forma principal, cuando la respuesta es otra forma correcta de decirlo.
+  | { kind: "correct"; other?: string }
   | { kind: "typo"; expected: string; got: string }
-  | { kind: "wrong"; why?: string; best: string };
+  // `tag`: la etiqueta del error previsto que explica `why`; la revisión agrupa los fallos por ella.
+  | { kind: "wrong"; why?: string; tag?: GrammarTag; best: string };
 
 const normalize = (s: string) =>
   s.normalize("NFC").toLowerCase().replace(/[¿?¡!.,;:"«»()]/g, " ").replace(/\s+/g, " ").trim();
@@ -42,11 +44,12 @@ function damerau(a: string, b: string): number {
 export function grade(sentence: Sentence, to: "eu" | "es", answer: string): Verdict {
   const got = normalize(answer);
   const accepted = to === "eu" ? [sentence.eu, ...sentence.euAccepted].flatMap(expand) : sentence.es.flatMap(expand);
-  if (accepted.includes(got)) return { kind: "correct" };
   const best = to === "eu" ? sentence.eu : expand(sentence.es[0])[0];
+  if (accepted.includes(got))
+    return expand(to === "eu" ? sentence.eu : sentence.es[0]).includes(got) ? { kind: "correct" } : { kind: "correct", other: best };
   // Una respuesta incorrecta prevista por el autor es un error aunque quede a distancia de errata.
-  const why = sentence.explanations.find((e) => expand(e.wrong).includes(got))?.why;
-  if (why) return { kind: "wrong", why, best };
+  const explained = sentence.explanations.find((e) => expand(e.wrong).includes(got));
+  if (explained) return explained.tag ? { kind: "wrong", why: explained.why, tag: explained.tag, best } : { kind: "wrong", why: explained.why, best };
   if (got === "") return { kind: "wrong", best };
 
   const tokenByForm = new Map(sentence.tokens.map((t) => [normalize(t.t), t]));

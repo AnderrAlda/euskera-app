@@ -63,7 +63,7 @@ const koadrila = Sentence.parse({
 
 describe("grade", () => {
   it("acepta cualquier orden en un patrón {a / b}", () => {
-    expect(grade(gaurMendira, "eu", "Mendira noa gaur")).toEqual({ kind: "correct" });
+    expect(grade(gaurMendira, "eu", "Mendira noa gaur")).toEqual({ kind: "correct", other: "Gaur mendira noa." });
   });
   it("acepta la frase original ignorando mayúsculas y puntuación", () => {
     expect(grade(gaurMendira, "eu", "GAUR, mendira noa!")).toEqual({ kind: "correct" });
@@ -91,7 +91,7 @@ describe("grade", () => {
     expect(grade(nikKafea, "eu", "ni kafe bat nahi dut")).toMatchObject({ kind: "wrong", why: expect.stringContaining("ergativo") });
   });
   it("acepta el sujeto omitido", () => {
-    expect(grade(nikKafea, "eu", "kafe bat nahi dut")).toEqual({ kind: "correct" });
+    expect(grade(nikKafea, "eu", "kafe bat nahi dut")).toEqual({ kind: "correct", other: "Nik kafe bat nahi dut." });
   });
   it("trata un fallo en el auxiliar como error, no como errata", () => {
     expect(grade(nikKafea, "eu", "nik kafe bat nahi dun").kind).toBe("wrong");
@@ -120,8 +120,21 @@ describe("grade", () => {
     const y = Sentence.parse({ ...gaurMendira, es: ["y"] });
     expect(grade(y, "es", " ¿? ")).toEqual({ kind: "wrong", best: "y" });
   });
+  it("no muestra otra forma cuando la respuesta es la principal", () => {
+    expect(grade(nikKafea, "eu", "nik kafe bat nahi dut")).toEqual({ kind: "correct" });
+    expect(grade(gaurMendira, "es", "hoy voy al monte")).toEqual({ kind: "correct" });
+  });
+  it("muestra la traducción principal cuando la respuesta es otra aceptada", () => {
+    expect(grade(gaurMendira, "es", "voy al monte hoy")).toEqual({ kind: "correct", other: "hoy voy al monte" });
+  });
+  it("da la etiqueta del error previsto", () => {
+    expect(grade(nikKafea, "eu", "ni kafe bat nahi dut")).toMatchObject({ kind: "wrong", tag: "ergative" });
+  });
   it("acepta cualquier orden de varios trozos", () => {
-    expect(grade(koadrila, "eu", "koadrilarekin afaltzen dut ostiraletan")).toEqual({ kind: "correct" });
+    expect(grade(koadrila, "eu", "koadrilarekin afaltzen dut ostiraletan")).toEqual({
+      kind: "correct",
+      other: "Ostiraletan koadrilarekin afaltzen dut.",
+    });
   });
 });
 

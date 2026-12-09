@@ -5,6 +5,7 @@ export {
   parseLocalDay,
   type EventBody,
   type EventId,
+  type ExerciseRef,
   type Instant,
   type LocalDay,
   type ProgressEvent,
@@ -14,15 +15,21 @@ export { bankTiles, gap, gradeBlank, gradeTiles, matchPairs, matchVerdict, shuff
 export { expand, grade, type Verdict } from "./grade";
 export {
   gradeChoice,
+  isReported,
   lessonDone,
   lessonReducer,
   lessonSummary,
   practiced,
+  REPORT_MAX,
+  reportEvent,
+  reviewGroups,
   shown,
   start as lessonStart,
   type FinishedLesson,
   type LessonAction,
   type LessonState,
+  type Miss,
+  type ReviewGroup,
 } from "./lesson";
 export { tokenHint, tokenSegments, type Hint, type Segment } from "./hint";
 export { coursePath, lessonKey, type CoursePath, type LessonStatus } from "./path";
