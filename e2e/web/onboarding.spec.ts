@@ -1,4 +1,5 @@
-// Onboarding (roadmap P21 y P61): un usuario nuevo recorre bienvenida, motivo, meta, nivel y recordatorio y llega al camino.
+// Onboarding (roadmap P21 y P61): un usuario nuevo recorre bienvenida, motivo, meta, nivel y recordatorio y llega al camino
+// (si dijo que ya sabe algo, tras rechazar la prueba de nivel de P22).
 // Tras recargar (el equivalente web de reiniciar la app) va directo al camino.
 import { expect, test } from "@playwright/test";
 
@@ -47,6 +48,10 @@ test("un usuario nuevo recorre las cinco pantallas, llega al camino y no las rep
   await expect(page.getByTestId("option-transporte")).toHaveAttribute("aria-checked", "true");
   await shot("12b-onboarding-recordatorio");
   await page.getByTestId("next").click();
+
+  // Dijo que lo aprendió y lo ha olvidado: se le ofrece la prueba de nivel (P22, placement.spec.ts). No la hace.
+  await expect(page.getByTestId("placement-intro")).toBeVisible();
+  await page.getByTestId("skip").click();
 
   await expect(page.getByTestId("section-A1")).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("euskera.onboarding.v1"))).toBe(

@@ -16,9 +16,10 @@ import { useTheme } from "../../ui/theme";
 import { radius, space } from "../../ui/tokens";
 
 export default function Camino() {
-  const { lessonsDone } = useProgress();
+  const { lessonsDone, placement } = useProgress();
+  const placedAt = placement?.unit ?? null;
   const pack = usePack();
-  const path = useMemo(() => (pack ? coursePath(pack.units, lessonsDone) : null), [pack, lessonsDone]);
+  const path = useMemo(() => (pack ? coursePath(pack.units, lessonsDone, placedAt) : null), [pack, lessonsDone, placedAt]);
 
   if (!path) {
     return (
@@ -75,7 +76,7 @@ export default function Camino() {
   );
 }
 
-// Solo la lección abierta se puede empezar; las hechas y las bloqueadas son informativas.
+// Solo la lección abierta se puede empezar; las hechas, las saltadas (prueba de nivel) y las bloqueadas son informativas.
 function LessonRow({ label, status, testID, onPress }: { label: string; status: LessonStatus; testID: string; onPress: () => void }) {
   const { colors } = useTheme();
   const open = status === "open";
