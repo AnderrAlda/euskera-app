@@ -102,7 +102,7 @@ export function Quests() {
           <Text>{month.badge.what}</Text>
           <Bar value={Math.min(month.done, month.target)} max={month.target} label={`Reto del mes: misiones hechas`} />
           <Text testID="monthly-progress" color="textMuted">
-            {month.done >= month.target ? "¡Insignia ganada!" : `${month.done} / ${month.target} misiones este mes`}
+            {month.done >= month.target ? "¡Insignia ganada!" : `${month.done} / ${month.target} misiones hechas este mes`}
           </Text>
         </View>
       </Card>

@@ -72,7 +72,7 @@ const monthOf = (d: LocalDay) => d.slice(0, 7);
 /**
  * Estado de las misiones: las de hoy con su progreso, los reclamos válidos (los demás no dan monedas),
  * el reto del mes en curso y las insignias ganadas. Un reclamo vale si la misión tocaba ese día, estaba hecha,
- * no se reclamó antes y no se registró antes del día de la misión.
+ * no se reclamó antes, no se registró antes del día de la misión y no pide más premio que el de la misión.
  */
 export function quests(events: readonly ProgressEvent[], today: LocalDay) {
   const stats = dayStats(events);
@@ -88,7 +88,8 @@ export function quests(events: readonly ProgressEvent[], today: LocalDay) {
     if (e.day < e.questDay) continue;
     const key = `${e.questDay}/${e.quest}`;
     const quest = dailyQuests(e.questDay).find((x) => x.id === e.quest);
-    if (claimed.has(key) || !quest || !done(e.questDay, quest)) continue;
+    // El premio congelado nunca puede superar el de la misión: un evento manipulado no crea monedas.
+    if (claimed.has(key) || !quest || e.coins > quest.coins || !done(e.questDay, quest)) continue;
     claimed.add(key);
     validClaims.add(e.id);
   }

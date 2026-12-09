@@ -14,13 +14,14 @@ const answer = (d: string, verdict: "correct" | "typo" | "wrong"): ProgressEvent
   id: id(), day: day(d), at: noon(d), type: "answer", verdict, words: [], tags: [],
 });
 /** Un reclamo registrado el día `on` (puede ser después del día de la misión, al sincronizar). */
-const claim = (questDay: string, quest: string, on = questDay): ProgressEvent => {
+const claim = (questDay: string, quest: string, on = questDay, coins?: number): ProgressEvent => {
   const q = QUESTS.find((x) => x.id === quest)!;
-  return { id: id(), day: day(on), at: noon(on), ...claimQuest(day(questDay), q) };
+  const body = claimQuest(day(questDay), q);
+  return { id: id(), day: day(on), at: noon(on), ...body, coins: coins ?? body.coins };
 };
-const firstWith = (kind: string) => {
+const firstWith = (kind: string, minTarget = 1) => {
   for (let d = day("2026-12-01"); ; d = addDays(d, 1)) {
-    const q = dailyQuests(d).find((x) => x.kind === kind);
+    const q = dailyQuests(d).find((x) => x.kind === kind && x.target >= minTarget);
     if (q) return { d, q };
   }
 };
@@ -85,15 +86,15 @@ describe("progreso y reclamo", () => {
   it("entre dos reclamos de la misma misión vale el primero en orden canónico, llegue como llegue", () => {
     const { d, q } = firstWith("lessons");
     const lessons = Array.from({ length: q.target }, () => lesson(d));
-    const early = { ...claim(d, q.id), coins: 1 };
-    const late = { ...claim(d, q.id, addDays(d, 1)), coins: 99 };
+    const early = claim(d, q.id, d, 1);
+    const late = claim(d, q.id, addDays(d, 1));
     const base = derive(lessons, d, noon(d)).coins;
     expect(derive([...lessons, late, early], addDays(d, 1), noon(addDays(d, 1))).coins).toBe(base + 1);
     expect(derive([...lessons, early, late], addDays(d, 1), noon(addDays(d, 1))).coins).toBe(base + 1);
   });
 
-  it("un reclamo sin la misión hecha, de una misión que no tocaba ese día o anterior a ella no da nada", () => {
-    const { d, q } = firstWith("lessons");
+  it("un reclamo sin la misión hecha, de una misión que no tocaba ese día, anterior a ella o con más premio no da nada", () => {
+    const { d, q } = firstWith("lessons", 2);
     const lessons = Array.from({ length: q.target }, () => lesson(d));
     const base = derive(lessons, d, noon(d)).coins;
     const other = QUESTS.find((x) => !dailyQuests(d).some((y) => y.id === x.id))!;
@@ -101,6 +102,7 @@ describe("progreso y reclamo", () => {
     expect(derive([lesson(d), ...lessons.slice(1, -1), claim(d, q.id)], d, noon(d)).coins).toBe(derive([lesson(d), ...lessons.slice(1, -1)], d, noon(d)).coins);
     expect(derive([...lessons, claim(d, other.id)], d, noon(d)).coins).toBe(base);
     expect(derive([...lessons, early], d, noon(d)).coins).toBe(base);
+    expect(derive([...lessons, claim(d, q.id, d, q.coins + 1)], d, noon(d)).coins).toBe(base);
   });
 
   it("se puede reclamar días después (sin red) y las monedas sirven para gastar", () => {

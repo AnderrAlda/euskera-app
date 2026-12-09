@@ -17,7 +17,7 @@ test("una misión hecha se reclama una vez y su premio llega a la tienda", async
   await page.goto("/misiones");
   await expect(page.getByTestId(`quest-progress-${easy!.id}`)).toHaveText(`0 / 1 · ${easy!.coins} monedas`);
   await expect(page.getByTestId(`claim-${easy!.id}`)).toBeDisabled();
-  await expect(page.getByTestId("monthly-progress")).toHaveText(/^0 \/ \d+ misiones este mes$/);
+  await expect(page.getByTestId("monthly-progress")).toHaveText(/^0 \/ \d+ misiones hechas este mes$/);
 
   // Una lección en /proba.
   await page.goto("/proba");
@@ -27,7 +27,7 @@ test("una misión hecha se reclama una vez y su premio llega a la tienda", async
 
   await page.goto("/misiones");
   await expect(page.getByTestId(`quest-progress-${easy!.id}`)).toHaveText(`1 / 1 · ${easy!.coins} monedas`);
-  await expect(page.getByTestId("monthly-progress")).toHaveText(/^1 \/ \d+ misiones este mes$/);
+  await expect(page.getByTestId("monthly-progress")).toHaveText(/^1 \/ \d+ misiones hechas este mes$/);
   for (const q of rest) await expect(page.getByTestId(`claim-${q!.id}`)).toBeDisabled();
   await shot("27-mision-hecha");
 
