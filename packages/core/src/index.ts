@@ -10,6 +10,7 @@ export {
   type ProgressEvent,
   type ShopItem,
 } from "./events";
+export { bankTiles, gap, gradeBlank, gradeTiles, matchPairs, matchVerdict, shuffled, type Pair } from "./exercises";
 export { expand, grade, type Verdict } from "./grade";
 export {
   gradeChoice,
