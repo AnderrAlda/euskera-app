@@ -31,6 +31,11 @@ test("una versión publicada llega sin reinstalar y su lección se hace sin red"
   await page.reload();
   await expect(page.getByTestId("unit-u_a1_01")).toContainText("Lo de siempre, versión publicada");
 
+  // Por enlace directo: la web estática pinta el paquete incluido y, al hidratar, la lección pasa al descargado.
+  await page.goto("/leccion/u_a1_01/l1");
+  await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café solo");
+  await page.goto("/");
+
   // Sin red, la lección siguiente sale del paquete descargado y se completa.
   await context.setOffline(true);
   await page.getByTestId("lesson-u_a1_01/l1").click();

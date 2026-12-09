@@ -36,10 +36,12 @@ describe("parseManifest", () => {
     expect(parseManifest(manifest("abc123def456"))).toEqual({ A1: { version: "abc123def456" } });
   });
 
-  it("rechaza versiones que no son un hash (no se usan para construir rutas raras)", () => {
-    expect(parseManifest({ A1: { version: "../../x" } })).toBeNull();
-    expect(parseManifest({ Z9: { version: "abc" } })).toBeNull();
+  it("ignora versiones que no son un hash (no se usan para construir rutas raras) y niveles que no conoce", () => {
+    // Un nivel nuevo en el manifiesto no debe impedir que una app antigua actualice los que sí conoce.
+    expect(parseManifest({ A1: { version: "../../x" }, A2: { version: "abc" } })).toEqual({ A2: { version: "abc" } });
+    expect(parseManifest({ C1: { version: "abc" }, A1: { version: "def" } })).toEqual({ A1: { version: "def" } });
     expect(parseManifest("hola")).toBeNull();
+    expect(parseManifest([])).toBeNull();
     expect(parseManifest(null)).toBeNull();
   });
 });
@@ -130,6 +132,27 @@ describe("createPackStore", () => {
     expect(await s.refresh(BASE, server(files).fetchFn)).toEqual(["A2"]);
     expect(s.get("A2")?.version).toBe(a2.version);
     expect(store().get("A2")?.version).toBe(a2.version);
+  });
+
+  it("dos aperturas a la vez comparten la misma consulta", async () => {
+    const s = store();
+    const { fetchFn, asked } = server({ [`${BASE}/manifest.json`]: manifest(v2.version), [`${BASE}/A1/${v2.version}.json`]: v2 });
+    let notified = 0;
+    s.subscribe(() => notified++);
+    const [a, b] = await Promise.all([s.refresh(BASE, fetchFn), s.refresh(BASE, fetchFn)]);
+    expect(a).toEqual(["A1"]);
+    expect(b).toEqual(["A1"]);
+    expect(asked).toHaveLength(2);
+    expect(notified).toBe(1);
+  });
+
+  it("si no puede borrar lo descargado al volver a la versión incluida, no lo vuelve a usar al reabrir", async () => {
+    await store().refresh(BASE, server({ [`${BASE}/manifest.json`]: manifest(v2.version), [`${BASE}/A1/${v2.version}.json`]: v2 }).fetchFn);
+    storage.removeItem = () => {
+      throw new Error("no");
+    };
+    await store().refresh(BASE, server({ [`${BASE}/manifest.json`]: manifest(bundledA1.version) }).fetchFn);
+    expect(store().get("A1")?.version).toBe(bundledA1.version);
   });
 
   it("si el dispositivo no deja guardar, la versión nueva vale para esta sesión", async () => {

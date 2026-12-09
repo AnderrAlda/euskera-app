@@ -3,7 +3,7 @@
 // el manifiesto, descarga en segundo plano lo que no tenga, lo valida con el esquema y lo guarda en el
 // dispositivo para usarlo sin red. Cualquier fallo (sin red, 404, paquete roto) deja el paquete que había.
 import { Cefr, type Pack } from "@euskera/schema";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { deviceStorage, type KeyValue } from "../device";
 import { bundled } from "./bundled";
 import { parsePack } from "./pack";
@@ -15,14 +15,14 @@ type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 // La versión es un hash del contenido (pipeline/src/compile.ts) y forma parte de la URL: nada más que hex.
 const VERSION = /^[0-9a-f]{1,64}$/;
 
+/** Las entradas que no entiende (un nivel que esta app no conoce, una versión rara) se ignoran sin más. */
 export function parseManifest(raw: unknown): Manifest | null {
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
   const out: Manifest = {};
   for (const [level, entry] of Object.entries(raw)) {
     const version = (entry as { version?: unknown } | null)?.version;
     const l = Cefr.safeParse(level);
-    if (!l.success || typeof version !== "string" || !VERSION.test(version)) return null;
-    out[l.data] = { version };
+    if (l.success && typeof version === "string" && VERSION.test(version)) out[l.data] = { version };
   }
   return out;
 }
@@ -70,6 +70,41 @@ export function createPackStore({ bundled, storage }: { bundled: Packs; storage:
     loaded = { ...all(), [level]: pack };
   };
 
+  async function run(base: string, fetchFn: Fetch): Promise<Cefr[]> {
+    // El manifiesto es lo único que cambia en el servidor: se pide sin caché.
+    const manifest = parseManifest(await getJson(fetchFn, `${base}/manifest.json`, { cache: "no-cache" }));
+    const changed: Cefr[] = [];
+    for (const [level, { version }] of Object.entries(manifest ?? {}) as [Cefr, { version: string }][]) {
+      if (all()[level]?.version === version) continue;
+      const included = bundled[level];
+      if (included?.version === version) {
+        try {
+          storage?.removeItem(key(level));
+        } catch {
+          try {
+            storage?.setItem(key(level), "null"); // si tampoco se puede, al reabrir vuelve lo descargado hasta el siguiente manifiesto
+          } catch {}
+        }
+        set(level, included);
+        changed.push(level);
+        continue;
+      }
+      const p = parsePack(await getJson(fetchFn, `${base}/${level}/${version}.json`));
+      if (!p.ok || p.pack.version !== version) continue;
+      try {
+        storage?.setItem(key(level), JSON.stringify({ base: baseOf(level), pack: p.pack } satisfies Cached));
+      } catch {
+        // sin espacio o sin permiso: la versión nueva vale para esta sesión
+      }
+      set(level, p.pack);
+      changed.push(level);
+    }
+    if (changed.length) for (const l of listeners) l();
+    return changed;
+  }
+  // Una sola consulta a la vez: dos aperturas seguidas comparten la misma y ninguna pisa a la otra.
+  let inflight: Promise<Cefr[]> | null = null;
+
   return {
     get: (level: Cefr): Pack | undefined => all()[level],
     /** El paquete incluido en la app: lo que pinta la exportación web estática antes de hidratar. */
@@ -79,42 +114,34 @@ export function createPackStore({ bundled, storage }: { bundled: Packs; storage:
       return () => void listeners.delete(listener);
     },
     /** Pone al día los paquetes con el manifiesto de `base`. Devuelve los niveles que cambiaron. */
-    async refresh(base: string, fetchFn: Fetch = fetch): Promise<Cefr[]> {
-      // El manifiesto es lo único que cambia en el servidor: se pide sin caché.
-      const manifest = parseManifest(await getJson(fetchFn, `${base}/manifest.json`, { cache: "no-cache" }));
-      const changed: Cefr[] = [];
-      for (const [level, { version }] of Object.entries(manifest ?? {}) as [Cefr, { version: string }][]) {
-        if (all()[level]?.version === version) continue;
-        const included = bundled[level];
-        if (included?.version === version) {
-          try {
-            storage?.removeItem(key(level));
-          } catch {
-            // la caché que no se pudo borrar ya no se usa: su `base` sigue siendo otra versión o la misma
-          }
-          set(level, included);
-          changed.push(level);
-          continue;
-        }
-        const p = parsePack(await getJson(fetchFn, `${base}/${level}/${version}.json`));
-        if (!p.ok || p.pack.version !== version) continue;
-        try {
-          storage?.setItem(key(level), JSON.stringify({ base: baseOf(level), pack: p.pack } satisfies Cached));
-        } catch {
-          // sin espacio o sin permiso: la versión nueva vale para esta sesión
-        }
-        set(level, p.pack);
-        changed.push(level);
-      }
-      if (changed.length) for (const l of listeners) l();
-      return changed;
+    refresh(base: string, fetchFn: Fetch = fetch): Promise<Cefr[]> {
+      inflight ??= run(base, fetchFn).finally(() => {
+        inflight = null;
+      });
+      return inflight;
     },
   };
 }
 
 export const packs = createPackStore({ bundled: bundled.ok ? { A1: bundled.pack } : {}, storage: deviceStorage() });
 
+const noSubscribe = () => () => {};
+/** false mientras la web estática hidrata (se pinta lo del servidor), true después y siempre en nativo. */
+const useHydrated = () => useSyncExternalStore(noSubscribe, () => true, () => false);
+
 /** El paquete vigente de un nivel; la pantalla se vuelve a pintar cuando llega uno nuevo. */
 export function usePack(level: Cefr = "A1"): Pack | undefined {
   return useSyncExternalStore(packs.subscribe, () => packs.get(level), () => packs.bundled(level));
+}
+
+/**
+ * Como usePack, pero se queda con el primer paquete que ve tras hidratar: una lección empezada no cambia de
+ * paquete a mitad. Durante la hidratación web devuelve el incluido y no lo fija.
+ */
+export function usePinnedPack(level: Cefr = "A1"): Pack | undefined {
+  const live = usePack(level);
+  const hydrated = useHydrated();
+  const [pinned, setPinned] = useState<Pack | undefined>(undefined);
+  if (hydrated && !pinned && live) setPinned(live);
+  return pinned ?? live;
 }
