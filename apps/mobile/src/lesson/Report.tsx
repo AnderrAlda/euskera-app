@@ -8,39 +8,81 @@ import { Text } from "../ui/Text";
 import { useTheme } from "../ui/theme";
 import { radius, space, type } from "../ui/tokens";
 
-type Props = { reported: boolean; disabled: boolean; onSend: (text: string) => void };
+type Props = {
+  reported: boolean;
+  disabled: boolean;
+  onSend: (text: string) => void;
+};
 
 export function Report({ reported, disabled, onSend }: Props) {
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
 
-  if (reported) return <Text testID="reported" color="textMuted">Has reportado este ejercicio. Gracias, lo revisaremos.</Text>;
-  if (!open) return <Button testID="report" variant="secondary" label="Reportar un problema" onPress={() => setOpen(true)} />;
+  // La región viva anuncia la confirmación cuando el reporte queda en el registro.
   return (
-    <Card testID="report-form">
-      <View style={styles.form}>
-        <Text variant="label">¿Qué está mal en este ejercicio?</Text>
-        <TextInput
-          testID="report-input"
-          accessibilityLabel="Qué está mal en este ejercicio"
-          value={text}
-          onChangeText={setText}
-          maxLength={REPORT_MAX}
-          multiline
-          autoFocus
-          placeholder="Por ejemplo: mi respuesta también es correcta"
-          placeholderTextColor={colors.textMuted}
-          style={[styles.input, type.body, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]}
+    <View accessibilityLiveRegion="polite" aria-live="polite">
+      {reported ? (
+        <Text testID="reported" color="textMuted">
+          Has reportado este ejercicio. Gracias, lo revisaremos.
+        </Text>
+      ) : !open ? (
+        <Button
+          testID="report"
+          variant="secondary"
+          label="Reportar un problema"
+          onPress={() => setOpen(true)}
         />
-        <Button testID="report-send" label="Enviar" disabled={disabled || !text.trim()} onPress={() => onSend(text)} />
-        <Button testID="report-cancel" variant="secondary" label="Cancelar" onPress={() => setOpen(false)} />
-      </View>
-    </Card>
+      ) : (
+        <Card testID="report-form">
+          <View style={styles.form}>
+            <Text variant="label">¿Qué está mal en este ejercicio?</Text>
+            <TextInput
+              testID="report-input"
+              accessibilityLabel="Qué está mal en este ejercicio"
+              value={text}
+              onChangeText={setText}
+              maxLength={REPORT_MAX}
+              multiline
+              autoFocus
+              placeholder="Por ejemplo: mi respuesta también es correcta"
+              placeholderTextColor={colors.textMuted}
+              style={[
+                styles.input,
+                type.body,
+                {
+                  color: colors.text,
+                  borderColor: colors.border,
+                  backgroundColor: colors.surface,
+                },
+              ]}
+            />
+            <Button
+              testID="report-send"
+              label="Enviar"
+              disabled={disabled || !text.trim()}
+              onPress={() => onSend(text)}
+            />
+            <Button
+              testID="report-cancel"
+              variant="secondary"
+              label="Cancelar"
+              onPress={() => setOpen(false)}
+            />
+          </View>
+        </Card>
+      )}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   form: { gap: space.md },
-  input: { minHeight: 88, borderWidth: 2, borderRadius: radius.md, padding: space.md, textAlignVertical: "top" },
+  input: {
+    minHeight: 88,
+    borderWidth: 2,
+    borderRadius: radius.md,
+    padding: space.md,
+    textAlignVertical: "top",
+  },
 });
