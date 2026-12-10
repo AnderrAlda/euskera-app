@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { chestCoins } from "./chests";
 import { derive } from "./derive";
 import { eventId, instant, parseLocalDay, type Instant, type ProgressEvent, type ShopItem } from "./events";
 
@@ -139,8 +140,8 @@ describe("derive", () => {
 });
 
 describe("monedas", () => {
-  it("da 10 monedas por lección y 5 más si es perfecta", () => {
-    expect(derive5([lesson("a", "2026-12-04"), lesson("b", "2026-12-05", { perfect: true })]).coins).toBe(25);
+  it("da 10 monedas por lección y 5 más si es perfecta, más su cofre (P36)", () => {
+    expect(derive5([lesson("a", "2026-12-04"), lesson("b", "2026-12-05", { perfect: true })]).coins).toBe(25 + chestCoins("b"));
   });
 
   it("anula un gasto sin saldo: no descuenta ni concede el objeto", () => {

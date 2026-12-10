@@ -21,7 +21,7 @@ const TIERS: readonly (readonly Quest[])[] = [
 export const QUESTS: readonly Quest[] = TIERS.flat();
 
 /** Un índice estable en [0, n) a partir de la semilla (FNV-1a con el mezclado final de murmur3). */
-function pick(seed: string, n: number) {
+export function pick(seed: string, n: number) {
   let h = 2166136261;
   for (const c of seed) h = Math.imul(h ^ c.codePointAt(0)!, 16777619);
   h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);

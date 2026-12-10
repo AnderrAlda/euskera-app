@@ -4,6 +4,7 @@ import { buy, RULES, SHOP, shopBlock, type ShopBlock, type ShopItem } from "@eus
 import { useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useProgress } from "../progress/ProgressProvider";
+import { coinsText } from "./Chest";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
@@ -21,8 +22,6 @@ const BLOCKED: Record<Exclude<ShopBlock, "coins">, string> = {
   max: `Ya tienes ${RULES.MAX_SHIELDS} protectores, el máximo.`,
   active: "Ya tienes uno activo.",
 };
-
-const coinsText = (n: number) => `${n} ${n === 1 ? "moneda" : "monedas"}`;
 
 export function Shop() {
   const progress = useProgress();
