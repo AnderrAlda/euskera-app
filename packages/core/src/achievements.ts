@@ -1,7 +1,7 @@
 // Logros y puntuación de nivel (roadmap P38). Las insignias se ganan por hitos acumulados del registro y no se
 // pierden (la racha cuenta la mejor, no la actual). La puntuación resume el camino en bandas de 100 por nivel MCER.
 import { Cefr } from "@euskera/schema";
-import { addDays, type ProgressEvent } from "./events";
+import { addDays, type LocalDay, type ProgressEvent } from "./events";
 import { isRequired, type LessonStatus } from "./path";
 
 export type AchievementId = "lessons" | "perfect" | "streak" | "xp";
@@ -12,9 +12,10 @@ export const ACHIEVEMENTS: readonly { id: AchievementId; what: string; tiers: re
   { id: "lessons", what: "Lecciones terminadas", tiers: [{ at: 1, name: "Lehen urratsa" }, { at: 10, name: "Bidean" }, { at: 50, name: "Ibiltaria" }, { at: 100, name: "Mendizalea" }] },
   { id: "perfect", what: "Lecciones sin fallos", tiers: [{ at: 1, name: "Zuzen-zuzen" }, { at: 10, name: "Txukuna" }, { at: 50, name: "Zehatza" }] },
   { id: "streak", what: "Mejor racha en días", tiers: [{ at: 3, name: "Hiru egun" }, { at: 7, name: "Astebete" }, { at: 30, name: "Hilabete" }, { at: 100, name: "Ehun egun" }] },
-  { id: "xp", what: "XP ganado", tiers: [{ at: 100, name: "Txinparta" }, { at: 500, name: "Sugarra" }, { at: 2000, name: "Sutondoa" }, { at: 10000, name: "Sutegia" }] },
+  { id: "xp", what: "XP ganado", tiers: [{ at: 100, name: "Txinparta" }, { at: 500, name: "Txingarra" }, { at: 2000, name: "Sugarra" }, { at: 10000, name: "Su handia" }] },
 ];
 
+/** `lessons` y `perfect` cuentan lecciones terminadas, repeticiones incluidas. */
 export type AchievementStats = Record<"lessons" | "perfect" | "xp" | "bestStreak", number>;
 
 export function achievements(s: AchievementStats) {
@@ -30,9 +31,12 @@ export function achievements(s: AchievementStats) {
 
 export type Achievement = ReturnType<typeof achievements>[number];
 
-/** La serie más larga de días seguidos con alguna lección (sin protectores: es un hito, no la racha viva). */
-export function bestStreak(lessons: readonly Extract<ProgressEvent, { type: "lesson_done" }>[]) {
-  const days = [...new Set(lessons.map((l) => l.day))].sort();
+/**
+ * La serie más larga de días seguidos con alguna lección hasta `today`. No ve protectores ni arreglos: quien
+ * llama toma el máximo con la racha viva, para que la mejor nunca sea menor que la actual.
+ */
+export function bestStreak(lessons: readonly Extract<ProgressEvent, { type: "lesson_done" }>[], today: LocalDay) {
+  const days = [...new Set(lessons.map((l) => l.day))].filter((d) => d <= today).sort();
   let best = 0;
   let run = 0;
   days.forEach((d, i) => {
@@ -60,6 +64,7 @@ export function levelScore(path: PathLike, placement: Cefr | null) {
   const at = Math.max(first === -1 ? levels.length : levels.indexOf(share[first].cefr), placement ? levels.indexOf(placement) : 0);
   if (at >= levels.length) return { score: 100 * levels.length, cefr: levels.at(-1)! };
   const s = share.find((x) => x.cefr === levels[at]);
-  const pct = s && s.required ? Math.floor((100 * s.covered) / s.required) : 0;
+  // Tope 99: con el suelo de la colocación en un nivel ya cubierto, la puntuación no invade la banda siguiente.
+  const pct = s && s.required ? Math.min(99, Math.floor((100 * s.covered) / s.required)) : 0;
   return { score: 100 * at + pct, cefr: levels[at] };
 }

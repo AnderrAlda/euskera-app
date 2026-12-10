@@ -15,9 +15,10 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
   );
   const wrongs = events.filter((e) => e.type === "answer").filter((e) => e.verdict === "wrong");
   const earned = lessonXp(lessons, items("xp_boost"), now);
+  const live = streak(lessons, items("shield"), items("streak_repair"), today);
   return {
     ...earned,
-    ...streak(lessons, items("shield"), items("streak_repair"), today),
+    ...live,
     coins,
     voided,
     chestsOpened,
@@ -31,7 +32,7 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
       lessons: lessons.length,
       perfect: lessons.filter((l) => l.perfect).length,
       xp: earned.xp,
-      bestStreak: bestStreak(lessons),
+      bestStreak: Math.max(bestStreak(lessons, today), live.streak),
     }),
   };
 }

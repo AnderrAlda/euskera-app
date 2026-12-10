@@ -41,11 +41,23 @@ describe("logros", () => {
   });
 
   it("la mejor racha es la serie más larga de días seguidos con lección, aunque ya se haya roto", () => {
-    expect(bestStreak([])).toBe(0);
+    const today = parseLocalDay("2026-12-10");
+    expect(bestStreak([], today)).toBe(0);
     const days = ["2026-11-01", "2026-11-02", "2026-11-02", "2026-11-03", "2026-11-10", "2026-11-11"];
-    expect(bestStreak(days.reverse().map((d) => lesson(d)) as never)).toBe(3);
+    expect(bestStreak(days.reverse().map((d) => lesson(d)) as never, today)).toBe(3);
     // Cruza el cambio de mes.
-    expect(bestStreak(["2026-11-30", "2026-12-01"].map((d) => lesson(d)) as never)).toBe(2);
+    expect(bestStreak(["2026-11-30", "2026-12-01"].map((d) => lesson(d)) as never, today)).toBe(2);
+    // Los días futuros (reloj adelantado) no cuentan.
+    expect(bestStreak(["2026-12-10", "2026-12-11", "2026-12-12"].map((d) => lesson(d)) as never, today)).toBe(1);
+  });
+
+  it("la mejor racha nunca es menor que la viva, que un protector puede sostener", () => {
+    const shield: ProgressEvent = { type: "spend", item: "shield", coins: RULES.PRICES.shield, id: eventId("s0"), day: parseLocalDay("2026-11-30"), at: instant(0) };
+    const perfect = ["2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"].map((d) => lesson(d, true));
+    const log = [...perfect, shield, lesson("2026-12-01"), lesson("2026-12-02")];
+    const got = derive(log, parseLocalDay("2026-12-02"), instant(1e9));
+    expect(got.streak).toBeGreaterThan(bestStreak(log.filter((e) => e.type === "lesson_done") as never, parseLocalDay("2026-12-02")));
+    expect(got.achievements.find((a) => a.id === "streak")!.value).toBe(got.streak);
   });
 
   it("derive cuenta lecciones, perfectas, XP y mejor racha del registro", () => {
@@ -87,6 +99,13 @@ describe("puntuación de nivel", () => {
     const path = [section("A1", "done", "open"), section("A2"), section("B1"), section("B2")];
     expect(levelScore(path, "A2")).toEqual({ score: 100, cefr: "A2" });
     expect(levelScore(path, "A1")).toEqual({ score: 50, cefr: "A1" });
+    const a2 = [section("A1", "done", "open"), section("A2", "done", "open", "locked", "locked"), section("B1"), section("B2")];
+    expect(levelScore(a2, "A2")).toEqual({ score: 125, cefr: "A2" });
+  });
+
+  it("con el suelo en un nivel ya cubierto, la puntuación no pasa a la banda siguiente", () => {
+    const path = [section("A1", "open"), section("A2", "done", "done"), section("B1"), section("B2")];
+    expect(levelScore(path, "A2")).toEqual({ score: 199, cefr: "A2" });
   });
 
   it("con todo B2 hecho: 400, B2", () => {
