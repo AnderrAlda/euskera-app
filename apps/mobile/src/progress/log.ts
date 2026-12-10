@@ -13,9 +13,9 @@ const STEPS = [
      WHERE json_extract(body, '$.at') IS NULL;
    UPDATE events SET body = json_set(body, '$.perfect', json('false'), '$.combo', 0)
      WHERE json_extract(body, '$.type') = 'lesson_done' AND json_extract(body, '$.perfect') IS NULL`,
-  // v3 (P42): qué eventos tiene ya el servidor de cada cuenta, y hasta dónde se bajó de él.
-  `CREATE TABLE synced (user TEXT NOT NULL, id TEXT NOT NULL, PRIMARY KEY (user, id)) WITHOUT ROWID;
-   CREATE TABLE sync_cursor (user TEXT PRIMARY KEY NOT NULL, received_at TEXT NOT NULL) WITHOUT ROWID`,
+  // v3 (P42): qué eventos tiene ya el servidor de cada cuenta, y hasta dónde se bajó de él (y con qué tipos conocidos).
+  `CREATE TABLE synced (id TEXT NOT NULL, user TEXT NOT NULL, PRIMARY KEY (id, user)) WITHOUT ROWID;
+   CREATE TABLE sync_cursor (user TEXT PRIMARY KEY NOT NULL, received_at TEXT NOT NULL, types TEXT NOT NULL) WITHOUT ROWID`,
 ];
 const VERSION = STEPS.length;
 

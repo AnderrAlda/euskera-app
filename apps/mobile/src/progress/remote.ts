@@ -1,7 +1,10 @@
 // La tabla public.progress_events como Remote de la sincronización (roadmap P42). Sin dependencias de React Native:
 // la prueba en vivo (remote.live.test.ts) la usa desde Node.
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Remote } from "./sync";
+import { Rejected, type Remote } from "./sync";
+
+// Clases de error de Postgres 22 (dato no válido) y 23 (restricción, p. ej. un check): la fila no entrará nunca.
+const rejected = (code: string | undefined) => /^2[23]/.test(code ?? "");
 
 export function supabaseRemote(sb: SupabaseClient, user: string): Remote {
   const table = () => sb.from("progress_events");
@@ -12,7 +15,7 @@ export function supabaseRemote(sb: SupabaseClient, user: string): Remote {
         rows.map((r) => ({ ...r, user_id: user })),
         { onConflict: "user_id,id", ignoreDuplicates: true },
       );
-      if (error) throw error;
+      if (error) throw rejected(error.code) ? new Rejected(error.message) : error;
     },
     async pull(since, offset, limit) {
       let query = table().select("id,day,at,type,body,received_at").eq("user_id", user);

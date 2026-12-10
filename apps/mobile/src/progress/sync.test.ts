@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { append, migrate, readAll } from "./log";
 import { open } from "./sqlite.testing";
-import { BATCH, createSyncer, fromRow, pending, PULL_MARGIN_MS, RETRY_MS, syncOnce, toRow, type Remote, type ServerRow } from "./sync";
+import { BATCH, createSyncer, fromRow, pending, PULL_MARGIN_MS, Rejected, RETRY_MS, syncOnce, toRow, type Remote, type ServerRow } from "./sync";
 
 async function device() {
   const db = open(join(mkdtempSync(join(tmpdir(), "euskera-app-sync-")), "progress.db"));
@@ -105,7 +105,7 @@ describe("syncOnce", () => {
     const pushes = s.pushes;
     expect(await syncOnce(db, ANE, s.remote)).toEqual([]);
     expect(s.pushes).toBe(pushes);
-    expect(await pending(db, ANE)).toEqual([]);
+    expect(await pending(db)).toEqual([]);
   });
 
   it("si la subida falla no marca nada, y reintentar no duplica en el servidor", async () => {
@@ -115,10 +115,10 @@ describe("syncOnce", () => {
     // El servidor guarda la tanda pero la respuesta se pierde.
     const lost: Remote = { ...s.remote, push: async (rows) => { await s.remote.push(rows); throw new Error("se cortó"); } };
     await expect(syncOnce(db, ANE, lost)).rejects.toThrow("se cortó");
-    expect(await pending(db, ANE)).toHaveLength(2);
+    expect(await pending(db)).toHaveLength(2);
     await syncOnce(db, ANE, s.remote);
     expect(s.rows.map((r) => r.id).sort()).toEqual(["a", "b"]);
-    expect(await pending(db, ANE)).toEqual([]);
+    expect(await pending(db)).toEqual([]);
   });
 
   it("sube y baja por tandas", async () => {
@@ -146,15 +146,59 @@ describe("syncOnce", () => {
     expect(fresh.map((e) => e.id)).toEqual(["b"]);
   });
 
-  it("lo subido a una cuenta queda pendiente para otra", async () => {
+  it("lo de una cuenta no sube nunca a otra; lo hecho sin sesión va a la primera que entra", async () => {
     const ane = server();
     const jon = server();
     const db = await device();
-    await append(db, [lesson("a", "2026-12-10")]);
+    ane.rows.push({ ...toRow(lesson("de-ane", "2026-12-09")), received_at: "2026-12-10T07:00:00.000Z" });
+    await append(db, [lesson("sin-sesion", "2026-12-10")]);
     await syncOnce(db, ANE, ane.remote);
-    expect(await pending(db, "user-jon")).toHaveLength(1);
+    expect(ane.rows.map((r) => r.id).sort()).toEqual(["de-ane", "sin-sesion"]);
+
+    // Ane sale y Jon entra en el mismo dispositivo: solo sube lo que hizo Jon.
+    await append(db, [lesson("de-jon", "2026-12-10")]);
     await syncOnce(db, "user-jon", jon.remote);
-    expect(jon.rows).toHaveLength(1);
+    expect(jon.rows.map((r) => r.id)).toEqual(["de-jon"]);
+  });
+
+  it("un evento que el servidor rechaza se queda en el dispositivo y no bloquea los demás", async () => {
+    const s = server();
+    const db = await device();
+    const bad = { ...lesson("malo", "2026-12-10"), lesson: "x".repeat(5000) };
+    await append(db, [lesson("a", "2026-12-10"), bad, lesson("b", "2026-12-10")]);
+    const strict: Remote = {
+      ...s.remote,
+      async push(rows) {
+        if (rows.some((r) => JSON.stringify(r.body).length > 4096)) throw new Rejected("body demasiado grande");
+        await s.remote.push(rows);
+      },
+    };
+    await syncOnce(db, ANE, strict);
+    expect(s.rows.map((r) => r.id).sort()).toEqual(["a", "b"]);
+    expect(await pending(db)).toEqual([]);
+    expect(await readAll(db)).toHaveLength(3);
+  });
+
+  it("un error de red no marca nada como rechazado", async () => {
+    const s = server();
+    const db = await device();
+    await append(db, [lesson("a", "2026-12-10")]);
+    s.offline = true;
+    await expect(syncOnce(db, ANE, s.remote)).rejects.toThrow("sin red");
+    expect(await pending(db)).toHaveLength(1);
+  });
+
+  it("si la app entiende tipos nuevos, vuelve a bajarlo todo una vez", async () => {
+    const s = server();
+    const db = await device();
+    s.rows.push({ ...toRow(lesson("a", "2026-12-10")), received_at: "2026-12-10T08:00:00.000Z" });
+    await syncOnce(db, ANE, s.remote);
+    // Una versión anterior guardó el cursor con otros tipos.
+    await db.runAsync("UPDATE sync_cursor SET types = 'lesson_done'");
+    await syncOnce(db, ANE, s.remote);
+    expect(s.pulls).toEqual([null, null]);
+    await syncOnce(db, ANE, s.remote);
+    expect(s.pulls[2]).not.toBeNull();
   });
 });
 

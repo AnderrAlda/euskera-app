@@ -50,6 +50,9 @@ describe.skipIf(!service)("sincronización en vivo", () => {
       ev("2026-12-09", { type: "placement", cefr: "A1", unit: "u_a1_01" }),
       ...Array.from({ length: BATCH + 2 }, () => ev("2026-12-10", { type: "lesson_done", lesson: "u_a1_01/l2", xp: 1, perfect: false, combo: 0 })),
     ]);
+    // Más de 4096 bytes de cuerpo: el servidor lo rechaza (check), se queda en el móvil y no bloquea el resto.
+    const huge = ev("2026-12-10", { type: "report", exercise: { version: "1", lesson: "u_a1_01/l1", index: 0 }, text: "x".repeat(5000) });
+    await append(phone, [huge]);
     await append(tablet, [ev("2026-12-10", { type: "quest_claim", quest: "q", questDay: parseLocalDay("2026-12-10"), coins: 5 })]);
 
     await syncOnce(phone, ane.user, supabaseRemote(ane.sb, ane.user));
@@ -57,7 +60,7 @@ describe.skipIf(!service)("sincronización en vivo", () => {
     await syncOnce(phone, ane.user, supabaseRemote(ane.sb, ane.user));
     // Una ronda repetida no sube ni baja nada.
     expect(await syncOnce(phone, ane.user, supabaseRemote(ane.sb, ane.user))).toEqual([]);
-    expect(await pending(phone, ane.user)).toEqual([]);
+    expect(await pending(phone)).toEqual([]);
 
     const day = parseLocalDay("2026-12-10");
     const now = instant(Date.parse("2026-12-10T20:00:00Z"));
