@@ -6,6 +6,7 @@ import { StyleSheet, View } from "react-native";
 import { useAccount } from "../account/useAccount";
 import { useProgress } from "../progress/ProgressProvider";
 import { usePublishSummary } from "../social/usePublishSummary";
+import { nombres } from "../ui/nombres";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
@@ -55,6 +56,7 @@ function AccountCard() {
           {signedIn ? `Has entrado como ${account.email}` : "Crea una cuenta para no perder tu progreso si cambias de móvil."}
         </Text>
         {signedIn && <Button testID="open-friends" label="Amigos" onPress={() => router.push("/amigos")} />}
+        {signedIn && <Button testID="open-league" label={nombres.liga} variant="secondary" onPress={() => router.push("/liga")} />}
         <Button
           testID="open-account"
           label={signedIn ? "Ver tu cuenta" : "Crear cuenta o entrar"}

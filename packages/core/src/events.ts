@@ -45,6 +45,9 @@ export function sinceReset<E extends ProgressEvent>(events: readonly E[]): reado
   return last ? events.filter((e) => after(e, last)) : events;
 }
 
+/** Sin duplicados (por id) y desde el último reinicio: lo que cuenta del registro. */
+export const counted = (log: readonly ProgressEvent[]) => sinceReset([...new Map(log.map((e) => [e.id, e])).values()]);
+
 const after = (a: ProgressEvent, b: ProgressEvent) => a.at > b.at || (a.at === b.at && a.id > b.id);
 
 export const eventId = (s: string) => s as EventId;
