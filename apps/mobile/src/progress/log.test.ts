@@ -3,37 +3,9 @@ import { derive, eventId, instant, parseLocalDay, type ProgressEvent } from "@eu
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { describe, expect, it } from "vitest";
-import { append, localDay, migrate, readAll, type Db } from "./log";
-
-// El mismo subconjunto de la API de expo-sqlite, sobre el SQLite de Node, para probar el SQL de verdad.
-function open(path: string): Db & { close(): void } {
-  const db = new DatabaseSync(path);
-  return {
-    close: () => db.close(),
-    execAsync: async (sql: string) => db.exec(sql),
-    runAsync: (async (sql: string, ...params: SQLInputValue[]) => {
-      const r = db.prepare(sql).run(...params);
-      return { lastInsertRowId: Number(r.lastInsertRowid), changes: Number(r.changes) };
-    }) as Db["runAsync"],
-    getAllAsync: (async (sql: string) => db.prepare(sql).all()) as Db["getAllAsync"],
-    getFirstAsync: (async (sql: string) => db.prepare(sql).get() ?? null) as Db["getFirstAsync"],
-    // Igual que SQLiteDatabase.withTransactionAsync de expo-sqlite: no es exclusiva.
-    withTransactionAsync: async (task: () => Promise<void>) => {
-      try {
-        db.exec("BEGIN");
-        await task();
-        db.exec("COMMIT");
-      } catch (e) {
-        try {
-          db.exec("ROLLBACK");
-        } catch { /* ya no había transacción */ }
-        throw e;
-      }
-    },
-  };
-}
+import { append, localDay, migrate, readAll } from "./log";
+import { open } from "./sqlite.testing";
 
 const lesson = (id: string, day: string, xp = 10): ProgressEvent => ({
   id: eventId(id),
@@ -93,8 +65,8 @@ describe("registro de progreso", () => {
 
   it("no abre un registro de una versión más nueva de la app", async () => {
     const { db } = await fresh();
-    await db.execAsync("PRAGMA user_version = 3");
-    await expect(migrate(db)).rejects.toThrow(/hasta v2/);
+    await db.execAsync("PRAGMA user_version = 4");
+    await expect(migrate(db)).rejects.toThrow(/hasta v3/);
   });
 
   it("completa los eventos de un registro v1, sin instante ni bonificaciones", async () => {

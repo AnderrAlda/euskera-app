@@ -5,6 +5,7 @@ import { randomUUID } from "expo-crypto";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { append, localDay, migrate, readAll } from "./log";
+import { useSync } from "./useSync";
 
 type Progress = ReturnType<typeof derive> & {
   events: readonly ProgressEvent[];
@@ -30,6 +31,13 @@ function Loaded({ children }: { children: ReactNode }) {
     readAll(db).then(setEvents);
   }, [db]);
 
+  // Lo que baja de la cuenta ya está en SQLite; aquí solo se suma a lo cargado.
+  const merge = useCallback((fresh: ProgressEvent[]) => {
+    setEvents((prev) => [...prev!, ...fresh]);
+    setNow(instant(Date.now()));
+  }, []);
+  const sync = useSync(db, events !== null, merge);
+
   const today = localDay(new Date());
   const record = useCallback(
     async (event: EventBody) => {
@@ -38,8 +46,9 @@ function Loaded({ children }: { children: ReactNode }) {
       await append(db, [e]);
       setEvents((prev) => [...prev!, e]);
       setNow(e.at);
+      sync();
     },
-    [db],
+    [db, sync],
   );
   const derived = useMemo(() => events && derive(events, today, now), [events, today, now]);
   // Las vidas se regeneran, el potenciador caduca y el día cambia sin que llegue un evento: se vuelve a derivar cuando toca.
