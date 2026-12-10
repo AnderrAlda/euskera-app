@@ -41,3 +41,11 @@ export function coursePath(units: readonly Unit[], done: ReadonlySet<string>, pl
 }
 
 export type CoursePath = ReturnType<typeof coursePath>;
+
+/** La lección abierta del camino (la siguiente que toca hacer), o `null` si no queda ninguna. */
+export function openLesson(units: readonly Unit[], done: ReadonlySet<string>, placedAt: string | null = null) {
+  for (const section of coursePath(units, done, placedAt))
+    for (const u of section.units)
+      for (const l of u.lessons) if (l.status === "open") return { unit: u.id, lesson: l.key.slice(u.id.length + 1) };
+  return null;
+}

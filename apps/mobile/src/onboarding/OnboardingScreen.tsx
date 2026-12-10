@@ -14,6 +14,7 @@ import { space } from "../ui/tokens";
 import { enableReminder } from "../notify/notifications";
 import { REMINDER_TIMES, saveReminder } from "../notify/reminder";
 import { saveAnswers, type Answers } from "./answers";
+import { useStartFirstLesson } from "./firstLesson";
 
 type Option<T> = { value: T; title: string; detail: string };
 type Question<K extends keyof Answers> = { key: K; title: string; hint: string; options: Option<Answers[K]>[] };
@@ -62,6 +63,7 @@ export function OnboardingScreen() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<Answers>>({});
   const [time, setTime] = useState<TimeId>();
+  const startFirstLesson = useStartFirstLesson();
   const question = step > 0 && step < REMINDER_STEP ? QUESTIONS[step - 1] : null;
 
   // Los pasos no son rutas: el cambio se anuncia con la región viva del título (web y Android) y, en iOS,
@@ -79,8 +81,9 @@ export function OnboardingScreen() {
     const chosen = REMINDER_TIMES.find((t) => t.id === time);
     if (withReminder && chosen) void enableReminder(chosen.time);
     else saveReminder(null);
-    // A quien ya sabe algo se le ofrece la prueba de nivel (P22) antes del camino.
-    router.replace(answers.level === "cero" ? "/" : "/nivel");
+    // A quien ya sabe algo se le ofrece la prueba de nivel (P22) antes de su primera lección (P23).
+    if (answers.level === "cero") startFirstLesson();
+    else router.replace("/nivel");
   };
 
   const next = () => (step < REMINDER_STEP ? go(step + 1) : finish(true));

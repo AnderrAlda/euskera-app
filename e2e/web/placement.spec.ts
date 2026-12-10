@@ -1,6 +1,6 @@
 // Prueba de nivel (roadmap P22): quien dice saber algo la hace completa al terminar el onboarding. Quien lo acierta
-// todo sale con B2 y quien no sabe nada, con A1; el resultado queda en el registro y lleva al camino. Que el primero
-// acabe más adelante en el camino lo prueba core (placement.test.ts): el paquete de hoy solo tiene una unidad de A1.
+// todo sale con B2 y quien no sabe nada, con A1; el resultado queda en el registro y lleva a la primera lección de
+// su unidad (P23). Que el primero acabe más adelante en el camino lo prueba core (placement.test.ts): el paquete de hoy solo tiene una unidad de A1.
 import { expect, test, type Page } from "@playwright/test";
 import { PLACEMENT_ITEMS } from "../../apps/mobile/src/onboarding/placementItems";
 
@@ -41,14 +41,15 @@ async function answerAll(page: Page, right: boolean) {
   return n;
 }
 
-test("quien lo acierta todo sube hasta B2 y llega al camino", async ({ page }) => {
+test("quien lo acierta todo sube hasta B2 y empieza en la unidad donde le coloca", async ({ page }) => {
   await startTest(page);
   expect(await answerAll(page, true)).toBe(6); // A2, B1 y B2: dos aciertos en cada uno
   await expect(page.getByText("Tu nivel: B2")).toBeVisible();
   await expect(page.getByTestId("placement-later")).toContainText("Las unidades de B2 llegan más adelante");
   await page.screenshot({ path: `${process.env.OUT}/15-nivel-b2.png`, fullPage: true });
   await page.getByTestId("go").click();
-  await expect(page.getByTestId("section-A1")).toBeVisible();
+  // Sin unidades de B2 en el paquete, coloca en la última que hay (de momento, la del bar).
+  await expect(page).toHaveURL(/\/leccion\/u_a1_01\/l1$/);
 });
 
 test("quien no sabe ninguna baja hasta A1 y empieza por la primera lección", async ({ page }) => {
@@ -58,6 +59,8 @@ test("quien no sabe ninguna baja hasta A1 y empieza por la primera lección", as
   await expect(page.getByTestId("placement-later")).toHaveCount(0);
   await page.screenshot({ path: `${process.env.OUT}/16-nivel-a1.png`, fullPage: true });
   await page.getByTestId("go").click();
+  await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café");
+  await page.getByTestId("quit").click();
   await expect(page.getByTestId("lesson-u_a1_01/l1-status")).toHaveText("abierta");
 });
 
@@ -67,5 +70,7 @@ test("quien no quiere la prueba empieza desde el principio", async ({ page }) =>
   );
   await page.goto("/nivel");
   await page.getByTestId("skip").click();
+  await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café");
+  await page.getByTestId("quit").click();
   await expect(page.getByTestId("lesson-u_a1_01/l1-status")).toHaveText("abierta");
 });

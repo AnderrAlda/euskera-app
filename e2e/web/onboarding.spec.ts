@@ -1,9 +1,9 @@
-// Onboarding (roadmap P21 y P61): un usuario nuevo recorre bienvenida, motivo, meta, nivel y recordatorio y llega al camino
-// (si dijo que ya sabe algo, tras rechazar la prueba de nivel de P22).
+// Onboarding (roadmap P21 y P61): un usuario nuevo recorre bienvenida, motivo, meta, nivel y recordatorio y entra en su primera
+// lección (P23; si dijo que ya sabe algo, tras rechazar la prueba de nivel de P22). Al salir de ella, el camino.
 // Tras recargar (el equivalente web de reiniciar la app) va directo al camino.
 import { expect, test } from "@playwright/test";
 
-test("un usuario nuevo recorre las cinco pantallas, llega al camino y no las repite", async ({ page }) => {
+test("un usuario nuevo recorre las cinco pantallas, entra en la primera lección y no las repite", async ({ page }) => {
   const shot = (name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png`, fullPage: true });
   await page.goto("/");
 
@@ -53,6 +53,8 @@ test("un usuario nuevo recorre las cinco pantallas, llega al camino y no las rep
   await expect(page.getByTestId("placement-intro")).toBeVisible();
   await page.getByTestId("skip").click();
 
+  await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café");
+  await page.getByTestId("quit").click();
   await expect(page.getByTestId("section-A1")).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("euskera.onboarding.v1"))).toBe(
     JSON.stringify({ reason: "familia", minutes: 10, level: "olvidado" }),
@@ -76,6 +78,6 @@ test("«Ahora no» termina el onboarding sin recordatorio", async ({ page }) => 
   }
   await expect(page.getByTestId("onboarding-reminder")).toBeVisible();
   await page.getByTestId("skip").click();
-  await expect(page.getByTestId("section-A1")).toBeVisible();
+  await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café");
   expect(await page.evaluate(() => localStorage.getItem("euskera.reminder.v1"))).toBeNull();
 });
