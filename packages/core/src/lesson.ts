@@ -188,9 +188,14 @@ export function lessonPlan(
   if (lesson.kind !== "unit_review") return own;
 
   const misses = new Map<string, number>();
-  for (const e of events) if (e.type === "answer" && e.verdict === "wrong") misses.set(wordsKey(e.words), (misses.get(wordsKey(e.words)) ?? 0) + 1);
+  for (const e of events) {
+    if (e.type !== "answer" || e.verdict !== "wrong") continue;
+    const key = wordsKey(e.words);
+    misses.set(key, (misses.get(key) ?? 0) + 1);
+  }
   const score = (e: Exercise) => {
-    const s = sentenceOf(e) && sentences.get(sentenceOf(e)!);
+    const id = sentenceOf(e);
+    const s = id === null ? undefined : sentences.get(id);
     return s ? (misses.get(wordsKey(practiced(s).words)) ?? 0) : 0;
   };
 
