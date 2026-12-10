@@ -5,14 +5,23 @@ import { lessonXp, lives, settleCoins, streak } from "./rewards";
 import { quests } from "./quests";
 import { srs } from "./srs";
 
-export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Instant) {
-  const events = sinceReset([...new Map(log.map((e) => [e.id, e])).values()]);
-  const lessons = events.filter((e) => e.type === "lesson_done");
+/** Sin duplicados (por id) y desde el último reinicio: lo que cuenta del registro. */
+export const counted = (log: readonly ProgressEvent[]) => sinceReset([...new Map(log.map((e) => [e.id, e])).values()]);
+
+/** Monedas y objetos concedidos: solo cuentan los reclamos y cofres válidos. */
+export function economy(events: readonly ProgressEvent[], today: LocalDay) {
   const { validClaims, ...questState } = quests(events, today);
   const { opened: chestsOpened, valid: validChests } = chests(events);
-  const { coins, voided, items } = settleCoins(
+  const settled = settleCoins(
     events.filter((e) => (e.type !== "quest_claim" || validClaims.has(e.id)) && (e.type !== "chest_open" || validChests.has(e.id))),
   );
+  return { questState, chestsOpened, ...settled };
+}
+
+export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Instant) {
+  const events = counted(log);
+  const lessons = events.filter((e) => e.type === "lesson_done");
+  const { questState, chestsOpened, coins, voided, items } = economy(events, today);
   const wrongs = events.filter((e) => e.type === "answer").filter((e) => e.verdict === "wrong");
   const earned = lessonXp(lessons, items("xp_boost"), now);
   const live = streak(lessons, items("shield"), items("streak_repair"), today);

@@ -1,6 +1,7 @@
 export { ACHIEVEMENTS, achievements, levelScore, type Achievement, type AchievementId, type Tier } from "./achievements";
 export { chestCoins, lessonChest, openChest, RULES_CHESTS, unitChest, type ChestStatus } from "./chests";
 export { derive } from "./derive";
+export { ELITE_TIER, LEAGUE_RULES, rankGroup, settleGroup, weeklyXp, weekOf, type Outcome, type Ranked, type Standing } from "./leagues";
 export {
   addDays,
   eventId,
