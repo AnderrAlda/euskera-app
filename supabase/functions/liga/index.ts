@@ -5,7 +5,7 @@
 // Las tablas de ligas solo se tocan aquí, con service_role; nunca se usa un total que envíe el cliente.
 // La semana cambia el lunes a las 00:00 UTC; la XP cuenta por el día local de cada evento.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { LEAGUE_RULES, settleGroup, weeklyXp, weekOf } from "../_shared/core.js";
+import { addDays, LEAGUE_RULES, settleGroup, weeklyXp, weekOf } from "../_shared/core.js";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
     if (current) tier = current.league_groups.tier;
     else {
       const { count, error } = await db.from("progress_events").select("id", { count: "exact", head: true })
-        .eq("user_id", me).eq("type", "lesson_done").gte("day", week);
+        .eq("user_id", me).eq("type", "lesson_done").gte("day", week).lte("day", addDays(week, 6));
       if (error) throw error;
       if (count) group = ok(await db.rpc("league_join", { p_user: me, p_week: week, p_tier: tier, p_size: LEAGUE_RULES.GROUP_SIZE })) as number;
     }

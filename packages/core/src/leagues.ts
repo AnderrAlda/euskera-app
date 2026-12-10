@@ -1,7 +1,7 @@
 // Ligas semanales (roadmap P49). El servidor las calcula con este módulo a partir de los eventos (ADR 0002 y 0005),
 // nunca a partir de un total que envíe el cliente. Los nombres de las ligas viven en la app (ui/nombres.ts).
 import { addDays, counted, instant, type LocalDay, type ProgressEvent } from "./events";
-import { lessonXp } from "./rewards";
+import { lessonXp, RULES } from "./rewards";
 
 export const LEAGUE_RULES = {
   GROUP_SIZE: 30,
@@ -11,6 +11,8 @@ export const LEAGUE_RULES = {
   /** Desde la liga más alta solo suben al torneo los primeros. */
   ELITE_PROMOTE: 3,
   DEMOTE: 5,
+  /** Tope contra eventos fabricados: más lecciones al día no suman en la liga. */
+  MAX_LESSONS_PER_DAY: 40,
 } as const;
 
 export const ELITE_TIER = LEAGUE_RULES.TIERS - 1;
@@ -26,16 +28,24 @@ export function weekOf(day: LocalDay): LocalDay {
  * potenciadores que no se acumulan). Basta con los eventos de la semana y del día anterior (un potenciador del
  * domingo por la noche alcanza al lunes). No comprueba el saldo de cada potenciador, que exigiría un año de
  * eventos por grupo: un gasto anulado por `derive` (doble gasto sin monedas) aquí sí cuenta.
+ * Lo que declara cada lección se acota (XP base entre 0 y RULES.LESSON_XP, que es lo que manda la app) y solo cuentan
+ * MAX_LESSONS_PER_DAY lecciones al día: un evento roto o inflado no rompe la liga ni la gana.
  */
 export function weeklyXp(log: readonly ProgressEvent[], week: LocalDay): number {
   const events = counted(log);
   const end = addDays(week, 6);
-  const lessons = events.filter(
-    (e): e is Extract<ProgressEvent, { type: "lesson_done" }> => e.type === "lesson_done" && e.day >= week && e.day <= end,
-  );
+  const perDay = new Map<string, number>();
+  const lessons = events
+    .filter((e): e is Lesson => e.type === "lesson_done" && e.day >= week && e.day <= end)
+    .sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1))
+    .filter((l) => perDay.set(l.day, (perDay.get(l.day) ?? 0) + 1).get(l.day)! <= LEAGUE_RULES.MAX_LESSONS_PER_DAY)
+    .map((l) => ({ ...l, xp: bounded(l.xp, RULES.LESSON_XP), perfect: l.perfect === true, combo: bounded(l.combo, 1000) }));
   const boosts = events.filter((e): e is Extract<ProgressEvent, { type: "spend" }> => e.type === "spend" && e.item === "xp_boost");
   return lessonXp(lessons, boosts, instant(0)).xp;
 }
+
+type Lesson = Extract<ProgressEvent, { type: "lesson_done" }>;
+const bounded = (v: unknown, max: number) => (typeof v === "number" && Number.isFinite(v) ? Math.min(max, Math.max(0, Math.floor(v))) : 0);
 
 export type Standing = { user: string; xp: number };
 export type Ranked = Standing & { rank: number };

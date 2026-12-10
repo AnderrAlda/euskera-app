@@ -49,18 +49,18 @@ describe.skipIf(!service)("liga en vivo (P49)", () => {
     // Sin lecciones esta semana no entra en ningún grupo.
     expect(await fetchLeague(ane.sb)).toMatchObject({ week, tier: 0, joined: false, standings: [], last: null });
 
-    await push(ane.sb, [lesson(today), lesson(today, 12), lesson(addDays(week, -1))]);
-    await push(jon.sb, [boost(today), lesson(today)]);
+    await push(ane.sb, [lesson(today), lesson(today), lesson(today), lesson(addDays(week, -1))]);
+    await push(jon.sb, [boost(today), lesson(today), { ...lesson(today), xp: "abc" } as unknown as ProgressEvent]);
     // El total que declara el perfil no cuenta.
     await ane.sb.from("profiles").update({ xp: 99999 }).eq("id", ane.user);
 
     const a = await fetchLeague(ane.sb);
     expect(a.joined).toBe(true);
-    expect(a.standings.map((r) => [r.name, r.xp, r.rank, r.me])).toContainEqual(["Ane", 22, expect.any(Number), true]);
+    expect(a.standings.map((r) => [r.name, r.xp, r.rank, r.me])).toContainEqual(["Ane", 30, expect.any(Number), true]);
     const j = await fetchLeague(jon.sb);
     const mine = j.standings.find((r) => r.me)!;
     expect(mine).toMatchObject({ name: "Jon", xp: 20 });
-    expect(j.standings.some((r) => r.name === "Ane" && !r.me && r.xp === 22)).toBe(true); // mismo grupo
+    expect(j.standings.some((r) => r.name === "Ane" && !r.me && r.xp === 30)).toBe(true); // mismo grupo
     expect((await fetchLeague(jon.sb)).standings.filter((r) => r.me)).toHaveLength(1); // volver a pedir no duplica
 
     // Nadie lee las tablas de ligas directamente.

@@ -13,6 +13,8 @@ describe("liga en la app (P49)", () => {
   it("cuenta los días que quedan, con el de hoy", () => {
     expect(daysLeft("2026-12-07", "2026-12-07")).toBe(7);
     expect(daysLeft("2026-12-07", "2026-12-13")).toBe(1);
+    expect(daysLeft("2026-12-07", "2026-12-20")).toBe(1);
+    expect(daysLeft("2026-12-07", "2026-11-20")).toBe(7);
   });
 
   it("lee cada fila entera, con la zona", () => {

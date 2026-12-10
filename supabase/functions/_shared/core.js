@@ -60,7 +60,9 @@ var LEAGUE_RULES = {
   PROMOTE: 7,
   /** Desde la liga más alta solo suben al torneo los primeros. */
   ELITE_PROMOTE: 3,
-  DEMOTE: 5
+  DEMOTE: 5,
+  /** Tope contra eventos fabricados: más lecciones al día no suman en la liga. */
+  MAX_LESSONS_PER_DAY: 40
 };
 var ELITE_TIER = LEAGUE_RULES.TIERS - 1;
 function weekOf(day) {
@@ -70,12 +72,12 @@ function weekOf(day) {
 function weeklyXp(log, week) {
   const events = counted(log);
   const end = addDays(week, 6);
-  const lessons = events.filter(
-    (e) => e.type === "lesson_done" && e.day >= week && e.day <= end
-  );
+  const perDay = /* @__PURE__ */ new Map();
+  const lessons = events.filter((e) => e.type === "lesson_done" && e.day >= week && e.day <= end).sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)).filter((l) => perDay.set(l.day, (perDay.get(l.day) ?? 0) + 1).get(l.day) <= LEAGUE_RULES.MAX_LESSONS_PER_DAY).map((l) => ({ ...l, xp: bounded(l.xp, RULES.LESSON_XP), perfect: l.perfect === true, combo: bounded(l.combo, 1e3) }));
   const boosts = events.filter((e) => e.type === "spend" && e.item === "xp_boost");
   return lessonXp(lessons, boosts, instant(0)).xp;
 }
+var bounded = (v, max) => typeof v === "number" && Number.isFinite(v) ? Math.min(max, Math.max(0, Math.floor(v))) : 0;
 var rankGroup = (group) => [...group].sort((a, b) => b.xp - a.xp || (a.user < b.user ? -1 : a.user > b.user ? 1 : 0)).map((s, i) => ({ ...s, rank: i + 1 }));
 function settleGroup(group, tier) {
   const { PROMOTE, ELITE_PROMOTE, DEMOTE } = LEAGUE_RULES;
@@ -90,6 +92,7 @@ function settleGroup(group, tier) {
 export {
   ELITE_TIER,
   LEAGUE_RULES,
+  addDays,
   rankGroup,
   settleGroup,
   weekOf,

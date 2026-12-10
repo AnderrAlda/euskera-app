@@ -11,7 +11,7 @@ const EXPORTS = ["ELITE_TIER", "LEAGUE_RULES", "rankGroup", "settleGroup", "week
 
 export async function bundle() {
   const result = await build({
-    stdin: { contents: `export { ${EXPORTS.join(", ")} } from "./packages/core/src/leagues.ts";`, resolveDir: root, loader: "ts" },
+    stdin: { contents: `export { ${EXPORTS.join(", ")} } from "./packages/core/src/leagues.ts";\nexport { addDays } from "./packages/core/src/events.ts";`, resolveDir: root, loader: "ts" },
     bundle: true,
     format: "esm",
     platform: "neutral",

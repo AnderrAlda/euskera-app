@@ -15,9 +15,9 @@ export async function fetchLeague(sb: SupabaseClient): Promise<League> {
 
 export const leagueName = (tier: number) => `${tier >= ELITE_TIER ? nombres.torneo : nombres.liga} ${ligas[tier] ?? ""}`.trim();
 
-/** Días que quedan de la semana que empieza en `week`, contando hoy. */
+/** Días que quedan de la semana que empieza en `week`, contando hoy (entre 1 y 7 aunque el reloj del móvil vaya mal). */
 export const daysLeft = (week: string, today: string) =>
-  Math.round((Date.parse(addDays(parseLocalDay(week), 7)) - Date.parse(today)) / 86_400_000);
+  Math.min(7, Math.max(1, Math.round((Date.parse(addDays(parseLocalDay(week), 7)) - Date.parse(today)) / 86_400_000)));
 
 const ZONE = { up: ", zona de ascenso", down: ", zona de descenso", stay: "" } as const;
 

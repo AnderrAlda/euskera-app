@@ -26,8 +26,8 @@ describe("weekOf", () => {
 
 describe("weeklyXp", () => {
   it("suma solo las lecciones de la semana", () => {
-    const log = [lesson("a", "2026-12-06"), lesson("b", "2026-12-07"), lesson("c", "2026-12-13", 12), lesson("d", "2026-12-14")];
-    expect(weeklyXp(log, MON)).toBe(22);
+    const log = [lesson("a", "2026-12-06"), lesson("b", "2026-12-07"), lesson("c", "2026-12-13"), lesson("d", "2026-12-14")];
+    expect(weeklyXp(log, MON)).toBe(20);
   });
 
   it("no cuenta duplicados ni lo anterior a un reinicio", () => {
@@ -46,6 +46,19 @@ describe("weeklyXp", () => {
     const poor = [boost("x", "2026-12-09"), lesson("c", "2026-12-09")];
     expect(weeklyXp(poor, MON)).toBe(20);
     expect(derive(poor, day("2026-12-09"), noon("2026-12-09")).xp).toBe(10);
+  });
+
+  it("acota lo que declara el cliente: un evento roto o inflado no rompe ni gana la liga", () => {
+    const bad = (id: string, body: Record<string, unknown>) => ({ ...lesson(id, "2026-12-08"), ...body }) as unknown as ProgressEvent;
+    const log = [bad("a", { xp: "abc" }), bad("b", { xp: undefined, combo: null }), bad("c", { xp: -5 }), bad("d", { xp: 1e12, combo: 1e12, perfect: "sí" })];
+    const xp = weeklyXp(log, MON);
+    expect(Number.isInteger(xp)).toBe(true);
+    expect(xp).toBe(RULES.LESSON_XP + RULES.COMBO_XP[0].xp);
+  });
+
+  it("cuenta como mucho MAX_LESSONS_PER_DAY lecciones al día", () => {
+    const many = Array.from({ length: LEAGUE_RULES.MAX_LESSONS_PER_DAY + 5 }, (_, i) => lesson(`m${i}`, "2026-12-08", 10, i));
+    expect(weeklyXp([...many, lesson("x", "2026-12-09")], MON)).toBe((LEAGUE_RULES.MAX_LESSONS_PER_DAY + 1) * 10);
   });
 
   it("todas las semanas suman la XP total de derive", () => {
