@@ -4,7 +4,7 @@
 import { router } from "expo-router";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Platform, Share, StyleSheet, View } from "react-native";
-import { loadAnswers, forgetAnswers, saveAnswers, subscribe } from "../onboarding/answers";
+import { forgetAnswers, loadAnswers, saveAnswers, subscribe, type Answers } from "../onboarding/answers";
 import { REASON_OPTIONS } from "../onboarding/OnboardingScreen";
 import { useProgress } from "../progress/ProgressProvider";
 import { supabaseRemote } from "../progress/remote";
@@ -88,7 +88,8 @@ export function ProfileEditor({ account }: { account: SignedIn }) {
 /** El motivo (reajusta la práctica personalizada), repetir la prueba de nivel y reiniciar el progreso. */
 export function LearningSection() {
   const { record } = useProgress();
-  const answers = useSyncExternalStore(subscribe, loadAnswers, () => null);
+  // La instantánea tiene que ser estable: el motivo (texto), no el objeto que loadAnswers crea en cada lectura.
+  const reason = useSyncExternalStore(subscribe, () => loadAnswers()?.reason ?? null, () => null);
   const [confirm, setConfirm] = useState(false);
   const [done, setDone] = useState(false);
   const pending = useRef(false);
@@ -103,12 +104,12 @@ export function LearningSection() {
   return (
     <View style={styles.list}>
       <Text variant="heading" accessibilityRole="header">Tu aprendizaje</Text>
-      {answers && (
+      {reason && (
         <>
           <Text variant="label">Para qué quieres el euskera</Text>
           <View style={styles.list} accessibilityRole="radiogroup" aria-label="Para qué quieres el euskera">
             {REASON_OPTIONS.map((o) => (
-              <Card key={o.value} testID={`reason-${o.value}`} selected={answers.reason === o.value} onPress={() => saveAnswers({ ...answers, reason: o.value })}>
+              <Card key={o.value} testID={`reason-${o.value}`} selected={reason === o.value} onPress={() => changeReason(o.value)}>
                 <Text>{o.title}</Text>
               </Card>
             ))}
@@ -131,6 +132,11 @@ export function LearningSection() {
       <Status id="reset-done" text={done ? "Tu progreso empieza de cero." : null} />
     </View>
   );
+}
+
+function changeReason(reason: Answers["reason"]) {
+  const answers = loadAnswers();
+  if (answers) saveAnswers({ ...answers, reason });
 }
 
 /** Exportar los datos en JSON y, con cuenta, borrarla. */
