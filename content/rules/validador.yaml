@@ -18,3 +18,10 @@ rules:
     message: "el texto con audio lleva siglas o números romanos: da la forma hablada en `spoken`"
     triggers: ["EHUn ikasten dut.", "XXI. mendea", "BBK"]
     passes: ["Ane Donostian bizi da.", "Kaixo, Mikel!"]
+  - id: signos-de-apertura
+    why: "Regla de ejemplo de un reporte (docs/reportes.md): «¿Zer hartuko duzu?». El euskera no abre preguntas ni exclamaciones con ¿ ni ¡."
+    on: eu
+    pattern: "[¿¡]"
+    message: "el texto en euskera lleva ¿ o ¡: en euskera solo se cierran las preguntas y exclamaciones"
+    triggers: ["¿Zer hartuko duzu?", "¡Kaixo!"]
+    passes: ["Zer hartuko duzu?", "Kaixo, Mikel!"]
