@@ -13,6 +13,9 @@ const STEPS = [
      WHERE json_extract(body, '$.at') IS NULL;
    UPDATE events SET body = json_set(body, '$.perfect', json('false'), '$.combo', 0)
      WHERE json_extract(body, '$.type') = 'lesson_done' AND json_extract(body, '$.perfect') IS NULL`,
+  // v3 (P42): qué eventos tiene ya el servidor de cada cuenta, y hasta dónde se bajó de él.
+  `CREATE TABLE synced (user TEXT NOT NULL, id TEXT NOT NULL, PRIMARY KEY (user, id)) WITHOUT ROWID;
+   CREATE TABLE sync_cursor (user TEXT PRIMARY KEY NOT NULL, received_at TEXT NOT NULL) WITHOUT ROWID`,
 ];
 const VERSION = STEPS.length;
 
@@ -30,17 +33,18 @@ export async function migrate(db: Db): Promise<void> {
 // withTransactionAsync no es exclusiva: dos BEGIN solapados en la misma conexión se deshacen entre sí.
 const writes = new WeakMap<Db, Promise<void>>();
 
+/** Ejecuta `task` en una transacción, en serie con las demás escrituras de esta conexión. */
+export function write(db: Db, task: () => Promise<void>): Promise<void> {
+  const next = (writes.get(db) ?? Promise.resolve()).catch(() => {}).then(() => db.withTransactionAsync(task));
+  writes.set(db, next);
+  return next;
+}
+
 export function append(db: Db, events: readonly ProgressEvent[]): Promise<void> {
-  const write = (writes.get(db) ?? Promise.resolve())
-    .catch(() => {})
-    .then(() =>
-      db.withTransactionAsync(async () => {
-        for (const e of events)
-          await db.runAsync("INSERT OR IGNORE INTO events (id, day, body) VALUES (?, ?, ?)", e.id, e.day, JSON.stringify(e));
-      }),
-    );
-  writes.set(db, write);
-  return write;
+  return write(db, async () => {
+    for (const e of events)
+      await db.runAsync("INSERT OR IGNORE INTO events (id, day, body) VALUES (?, ?, ?)", e.id, e.day, JSON.stringify(e));
+  });
 }
 
 export async function readAll(db: Db): Promise<ProgressEvent[]> {
