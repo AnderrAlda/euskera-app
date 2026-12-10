@@ -8,8 +8,6 @@ alter table public.reports
 
 comment on column public.reports.topic is 'De qué trata: contenido (fallos del curso), app, cuenta, idea u otro. REPORT_TOPICS de packages/core.';
 
-create index reports_pending_topic on public.reports (topic, received_at) where status = 'nuevo';
-
 create or replace function public.copy_report()
 returns trigger
 language plpgsql

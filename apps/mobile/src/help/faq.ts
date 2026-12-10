@@ -45,7 +45,7 @@ export const FAQ: readonly Faq[] = [
   {
     id: "datos",
     q: "¿Cómo descargo o borro mis datos?",
-    a: "En Perfil → Ver tu cuenta tienes «Descargar mis datos», «Reiniciar el progreso» y «Borrar la cuenta». Borrar la cuenta elimina también lo que había en el servidor.",
+    a: "Con cuenta, en Perfil → Ver tu cuenta tienes «Descargar mis datos», «Reiniciar el progreso» y «Borrar la cuenta», que elimina también lo que hay en el servidor. Sin cuenta, todo está solo en este móvil: al desinstalar la app desaparece.",
   },
 ];
 

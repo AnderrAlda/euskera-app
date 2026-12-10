@@ -43,7 +43,7 @@ test("abre una pregunta frecuente y envía un fallo de contenido que llega al se
   await expect(page.getByTestId("topic-contenido")).toHaveAttribute("aria-checked", "false");
   await page.getByTestId("help-input").fill("La pantalla de la tienda tarda en cargar");
   await page.getByTestId("help-send").click();
-  await expect(page.getByTestId("help-sent")).toContainText("Recibido.");
+  await expect(page.getByTestId("help-sent")).toContainText("Enviado");
   await expect.poll(() => server.rows.filter((r) => r.type === "report").length, { timeout: 15_000 }).toBe(2);
   expect(server.rows.filter((r) => r.type === "report").map((r) => (r.body as { topic: string }).topic)).toEqual(["contenido", "app"]);
   await page.getByTestId("help-sent").scrollIntoViewIfNeeded();

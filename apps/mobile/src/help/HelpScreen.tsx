@@ -60,16 +60,19 @@ function Contact() {
   const account = useAccount();
   const [topic, setTopic] = useState<ReportTopic>("contenido");
   const [text, setText] = useState("");
-  const [sent, setSent] = useState(false);
-  const busy = useRef(false); // contra el doble toque: un mensaje, un evento
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const busy = useRef(false); // contra el doble toque antes de que se pinte «sending»: un mensaje, un evento
 
   const send = async () => {
     if (busy.current || !text.trim()) return;
     busy.current = true;
+    setStatus("sending");
     try {
       await progress.record(supportEvent(topic, text));
       setText("");
-      setSent(true);
+      setStatus("sent");
+    } catch {
+      setStatus("error");
     } finally {
       busy.current = false;
     }
@@ -79,13 +82,14 @@ function Contact() {
     <View style={styles.list}>
       <Text variant="heading" accessibilityRole="header">Escríbenos</Text>
       <View accessibilityLiveRegion="polite" aria-live="polite">
-        {sent && (
+        {status === "sent" && (
           <Text testID="help-sent">
             {account.status === "signed-in"
-              ? "Recibido. Lo leerá una persona del equipo; si es un fallo del curso, lo corregiremos para todos."
+              ? "Enviado (si no tienes conexión, saldrá cuando vuelva). Lo leerá una persona del equipo; si es un fallo del curso, lo corregiremos para todos."
               : "Guardado. Lo enviaremos en cuanto entres en tu cuenta."}
           </Text>
         )}
+        {status === "error" && <Text testID="help-error">No se ha podido guardar. Vuelve a intentarlo.</Text>}
       </View>
       <Text variant="label" nativeID="help-topic">¿De qué se trata?</Text>
       <View role="radiogroup" aria-labelledby="help-topic" style={styles.list}>
@@ -100,14 +104,14 @@ function Contact() {
         testID="help-input"
         accessibilityLabel="Tu mensaje"
         value={text}
-        onChangeText={(t) => (setText(t), setSent(false))}
+        onChangeText={(t) => (setText(t), setStatus("idle"))}
         maxLength={REPORT_MAX}
         multiline
         autoCorrect
         placeholder={topic === "contenido" ? "Qué lección, qué frase y qué crees que está mal" : "Cuéntanos"}
         style={[styles.input, { borderColor: colors.border }]}
       />
-      <Button testID="help-send" label="Enviar" disabled={!text.trim()} onPress={() => void send()} />
+      <Button testID="help-send" label="Enviar" disabled={!text.trim() || status === "sending"} onPress={() => void send()} />
       {account.status === "signed-out" && (
         <View style={styles.list}>
           <Text testID="help-needs-account" color="textMuted">

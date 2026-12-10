@@ -1,13 +1,14 @@
 # Reportes de ejercicios
 
 Cuando alguien cree que su respuesta debería valer o que un ejercicio está mal, lo reporta desde la lección (`apps/mobile/src/lesson/Report.tsx`).
+También se puede escribir desde el centro de ayuda (`/ayuda`, `apps/mobile/src/help/HelpScreen.tsx`, P82), con un tema: un fallo del curso, algo que no funciona, la cuenta, una idea u otra cosa.
 Este documento cuenta qué pasa después, hasta que el contenido se corrige.
 
 ## Cómo llega un reporte al servidor
 
-1. La app guarda un evento `report` en el registro local: `{exercise: {version, lesson, index}, text}` (máximo 500 caracteres, `reportEvent` de `packages/core`).
+1. La app guarda un evento `report` en el registro local: desde la lección, `{exercise: {version, lesson, index}, text}` (`reportEvent` de `packages/core`); desde la ayuda, `{topic, text}` sin ejercicio (`supportEvent`). Máximo 500 caracteres.
 2. La sincronización (P42) lo sube a `public.progress_events` como cualquier otro evento. Sin cuenta, se queda en el dispositivo hasta que la haya.
-3. El trigger `on_report_event` lo copia a `public.reports` (migración `20261210000300_reports.sql`). Un reenvío no lo duplica.
+3. El trigger `on_report_event` lo copia a `public.reports` (migraciones `20261210000300_reports.sql` y `20261212000100_report_topics.sql`). Un reenvío no lo duplica.
 
 `public.reports` no tiene permisos para `anon` ni `authenticated`: solo la leen los mantenedores, desde el panel de Supabase o con la clave `service_role`.
 Borrar la cuenta borra sus reportes.
@@ -16,23 +17,26 @@ El texto es entrada de usuarios sin filtrar: léelo como texto, no lo ejecutes n
 
 | Columna | Qué es |
 |---|---|
-| `pack_version`, `lesson`, `exercise_index` | El ejercicio: versión del paquete, lección (`u_a1_01/l1`) y posición dentro de ella. |
+| `topic` | `contenido` (los de la lección y los fallos del curso escritos en la ayuda), `app`, `cuenta`, `idea` u `otro` (también un tema desconocido). |
+| `pack_version`, `lesson`, `exercise_index` | El ejercicio: versión del paquete, lección (`u_a1_01/l1`) y posición dentro de ella. Nulos en los mensajes de la ayuda. |
 | `text` | Lo que escribió el usuario. |
 | `reported_at`, `received_at` | Cuándo lo hizo y cuándo llegó. |
 | `status` | `nuevo`, `confirmado` o `descartado`. |
 | `rule` | Id de la regla de `content/rules/` que nació del reporte, si la hay. |
 | `note` | Nota libre del mantenedor (por qué se descarta, qué se cambió). |
 
-Para ver los pendientes:
+Para ver los fallos de contenido pendientes (los de la ayuda tienen `lesson` nulo: el usuario dice en el texto dónde está):
 
 ```sql
 select received_at, pack_version, lesson, exercise_index, text
-from public.reports where status = 'nuevo' order by received_at;
+from public.reports where status = 'nuevo' and topic = 'contenido' order by received_at;
 ```
+
+Los demás temas son consultas de soporte, no contenido: se leen con `topic <> 'contenido'` y se cierran igual (`confirmado` si llevan a un cambio o una issue, con la referencia en `note`; `descartado` si no). Aún no hay forma de contestar al usuario desde aquí.
 
 ## Cómo se revisa
 
-1. Abre el ejercicio: busca la lección en `content/<nivel>/` (`lesson` es `<unidad>/<lección>`) y cuenta `exercise_index` desde 0. Si `pack_version` no es la actual, mira el paquete de esa versión: puede que ya esté corregido.
+1. Abre el ejercicio (en los de la ayuda, búscalo por lo que cuenta el texto): busca la lección en `content/<nivel>/` (`lesson` es `<unidad>/<lección>`) y cuenta `exercise_index` desde 0. Si `pack_version` no es la actual, mira el paquete de esa versión: puede que ya esté corregido.
 2. Decide:
    - **Descartado**: el contenido está bien. `status = 'descartado'` y el motivo en `note`.
    - **Confirmado, caso suelto**: falta una respuesta aceptada o hay una errata. Corrige el YAML de la frase (añadir la traducción a `es` o la variante a `euAccepted`, arreglar la frase…), `npm run content:build` y PR. `status = 'confirmado'` y en `note` el PR.
