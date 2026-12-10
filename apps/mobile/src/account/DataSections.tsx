@@ -1,0 +1,230 @@
+// Editar el perfil, el motivo, repetir la prueba de nivel, reiniciar el progreso, exportar y borrar (roadmap P43).
+// Reiniciar es un evento `reset` (ADR 0005): el registro sigue entero y la derivación empieza de cero.
+// Borrar la cuenta borra en el servidor (delete_account, en cascada) y después el progreso de este dispositivo.
+import { router } from "expo-router";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Platform, Share, StyleSheet, View } from "react-native";
+import { loadAnswers, forgetAnswers, saveAnswers, subscribe } from "../onboarding/answers";
+import { REASON_OPTIONS } from "../onboarding/OnboardingScreen";
+import { useProgress } from "../progress/ProgressProvider";
+import { supabaseRemote } from "../progress/remote";
+import { Button } from "../ui/Button";
+import { Card } from "../ui/Card";
+import { Text } from "../ui/Text";
+import { space } from "../ui/tokens";
+import { supabase } from "./client";
+import { AVATARS, buildExport, cleanName, isName, NAME_MAX, serverEvents, type AccountData, type AvatarId } from "./data";
+import { Field } from "./Field";
+import { localDay } from "../progress/log";
+
+type SignedIn = { id: string; email: string };
+
+const Status = ({ id, text, error }: { id: string; text: string | null; error?: boolean }) =>
+  text ? (
+    <Text testID={id} color={error ? "danger" : "textMuted"} accessibilityRole={error ? "alert" : undefined} aria-live="polite">
+      {text}
+    </Text>
+  ) : null;
+
+/** Nombre y avatar de la cuenta (public.profiles). */
+export function ProfileEditor({ account }: { account: SignedIn }) {
+  const [name, setName] = useState("");
+  const [avatar, setAvatar] = useState<AvatarId | null>(null);
+  const [status, setStatus] = useState<{ text: string; error?: boolean } | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    supabase()
+      ?.from("profiles")
+      .select("display_name,avatar")
+      .eq("id", account.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!data) return;
+        setName(data.display_name ?? "");
+        setAvatar(data.avatar ?? null);
+      });
+  }, [account.id]);
+  const clean = cleanName(name);
+  const save = async () => {
+    const sb = supabase();
+    if (!sb) return;
+    setBusy(true);
+    const { error } = await sb.from("profiles").update({ display_name: clean, avatar }).eq("id", account.id);
+    setBusy(false);
+    setStatus(error ? { text: "No se ha podido guardar. Inténtalo de nuevo.", error: true } : { text: "Guardado." });
+  };
+  return (
+    <View style={styles.list}>
+      <Text variant="heading" accessibilityRole="header">Tu perfil</Text>
+      <Text variant="label">Nombre</Text>
+      <Field
+        testID="name-input"
+        accessibilityLabel="Nombre"
+        value={name}
+        maxLength={NAME_MAX}
+        autoComplete="name"
+        onChangeText={(t) => {
+          setName(t);
+          setStatus(null);
+        }}
+        placeholder="Cómo quieres que te vean"
+      />
+      <Text variant="label">Avatar</Text>
+      <View style={styles.grid} accessibilityRole="radiogroup" aria-label="Avatar">
+        {AVATARS.map((a) => (
+          <View key={a.id} style={styles.cell}>
+            <Card testID={`avatar-${a.id}`} selected={avatar === a.id} onPress={() => (setAvatar(a.id), setStatus(null))}>
+              <Text variant="title" accessibilityLabel={a.label} style={styles.center}>{a.emoji}</Text>
+            </Card>
+          </View>
+        ))}
+      </View>
+      <Status id="profile-status" text={status?.text ?? null} error={status?.error} />
+      <Button testID="save-profile" label="Guardar perfil" disabled={busy || !isName(clean)} onPress={() => void save()} />
+    </View>
+  );
+}
+
+/** El motivo (reajusta la práctica personalizada), repetir la prueba de nivel y reiniciar el progreso. */
+export function LearningSection() {
+  const { record } = useProgress();
+  const answers = useSyncExternalStore(subscribe, loadAnswers, () => null);
+  const [confirm, setConfirm] = useState(false);
+  const [done, setDone] = useState(false);
+  const pending = useRef(false);
+  const reset = async () => {
+    if (pending.current) return;
+    pending.current = true;
+    await record({ type: "reset" });
+    pending.current = false;
+    setConfirm(false);
+    setDone(true);
+  };
+  return (
+    <View style={styles.list}>
+      <Text variant="heading" accessibilityRole="header">Tu aprendizaje</Text>
+      {answers && (
+        <>
+          <Text variant="label">Para qué quieres el euskera</Text>
+          <View style={styles.list} accessibilityRole="radiogroup" aria-label="Para qué quieres el euskera">
+            {REASON_OPTIONS.map((o) => (
+              <Card key={o.value} testID={`reason-${o.value}`} selected={answers.reason === o.value} onPress={() => saveAnswers({ ...answers, reason: o.value })}>
+                <Text>{o.title}</Text>
+              </Card>
+            ))}
+          </View>
+          <Text color="textMuted">La práctica personalizada se ajusta a tu motivo.</Text>
+        </>
+      )}
+      <Button testID="repeat-placement" label="Repetir la prueba de nivel" variant="secondary" onPress={() => router.push("/nivel")} />
+      {!confirm ? (
+        <Button testID="reset" label="Reiniciar el progreso" variant="secondary" onPress={() => (setConfirm(true), setDone(false))} />
+      ) : (
+        <Card testID="reset-confirm">
+          <View style={styles.list}>
+            <Text>Empezarás desde la primera lección, con el XP, la racha, las monedas y los logros a cero. No se puede deshacer.</Text>
+            <Button testID="reset-yes" label="Sí, empezar de cero" onPress={() => void reset()} />
+            <Button testID="reset-no" label="Cancelar" variant="secondary" onPress={() => setConfirm(false)} />
+          </View>
+        </Card>
+      )}
+      <Status id="reset-done" text={done ? "Tu progreso empieza de cero." : null} />
+    </View>
+  );
+}
+
+/** Exportar los datos en JSON y, con cuenta, borrarla. */
+export function DataSection({ account }: { account: SignedIn | null }) {
+  const { log, wipe } = useProgress();
+  const [status, setStatus] = useState<{ text: string; error?: boolean } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const pending = useRef(false);
+  const once = async (task: () => Promise<void>) => {
+    if (pending.current) return;
+    pending.current = true;
+    setBusy(true);
+    setStatus(null);
+    try {
+      await task();
+    } catch {
+      setStatus({ text: "No se ha podido completar. Comprueba la red e inténtalo de nuevo.", error: true });
+    }
+    pending.current = false;
+    setBusy(false);
+  };
+
+  const exportData = () =>
+    once(async () => {
+      const sb = account && supabase();
+      let profile: AccountData | null = null;
+      let server: Awaited<ReturnType<typeof serverEvents>> = [];
+      if (sb && account) {
+        const { data, error } = await sb.from("profiles").select("display_name,avatar").eq("id", account.id).maybeSingle();
+        if (error) throw error;
+        profile = { email: account.email, displayName: data?.display_name ?? null, avatar: data?.avatar ?? null };
+        server = await serverEvents(supabaseRemote(sb, account.id));
+      }
+      const at = new Date();
+      const json = JSON.stringify(buildExport({ local: log, server, account: profile, preferences: loadAnswers(), at }), null, 2);
+      await save(`euskera-datos-${localDay(at)}.json`, json);
+      setStatus({ text: "Tus datos están en el archivo descargado." });
+    });
+
+  const deleteAccount = () =>
+    once(async () => {
+      const sb = supabase();
+      if (!sb) return;
+      const { error } = await sb.rpc("delete_account");
+      if (error) throw error;
+      // La cuenta ya no existe: se cierra la sesión de este dispositivo y se borra lo que queda en él.
+      await sb.auth.signOut({ scope: "local" }).catch(() => {});
+      await wipe();
+      forgetAnswers();
+      router.replace("/bienvenida");
+    });
+
+  return (
+    <View style={styles.list}>
+      <Text variant="heading" accessibilityRole="header">Tus datos</Text>
+      <Text color="textMuted">Descarga en un archivo JSON todo lo que guardamos de ti: tu progreso{account ? ", tu perfil" : ""} y tus preferencias.</Text>
+      <Button testID="export" label="Descargar mis datos" variant="secondary" disabled={busy} onPress={() => void exportData()} />
+      {account &&
+        (!confirm ? (
+          <Button testID="delete-account" label="Borrar la cuenta" variant="secondary" disabled={busy} onPress={() => setConfirm(true)} />
+        ) : (
+          <Card testID="delete-confirm">
+            <View style={styles.list}>
+              <Text>
+                Se borrarán tu cuenta, tu perfil y todo tu progreso, en el servidor y en este dispositivo. No se puede deshacer.
+              </Text>
+              <Button testID="delete-yes" label="Sí, borrar mi cuenta" disabled={busy} onPress={() => void deleteAccount()} />
+              <Button testID="delete-no" label="Cancelar" variant="secondary" disabled={busy} onPress={() => setConfirm(false)} />
+            </View>
+          </Card>
+        ))}
+      <Status id="data-status" text={status?.text ?? null} error={status?.error} />
+    </View>
+  );
+}
+
+/** En web descarga el archivo; en el móvil abre la hoja de compartir con el JSON. */
+async function save(name: string, json: string) {
+  if (Platform.OS === "web") {
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return;
+  }
+  await Share.share({ title: name, message: json });
+}
+
+const styles = StyleSheet.create({
+  list: { gap: space.md },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
+  cell: { width: 72 },
+  center: { textAlign: "center" },
+});
