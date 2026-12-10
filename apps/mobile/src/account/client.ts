@@ -21,7 +21,13 @@ export function supabase(): SupabaseClient | null {
     url && key
       ? createClient(url.replace(/\/+$/, ""), key, {
           // Si el navegador niega el almacenamiento, el cliente guarda la sesión en memoria.
-          auth: { ...(storage && { storage }), autoRefreshToken: true, persistSession: true, detectSessionInUrl: false, lock: processLock },
+          auth: {
+            ...(storage && { storage }),
+            autoRefreshToken: true,
+            persistSession: true, detectSessionInUrl: false,
+            // En web vale el cerrojo por defecto, que coordina las pestañas; en nativo, el de un solo proceso.
+            ...(Platform.OS !== "web" && { lock: processLock }),
+          },
         })
       : null;
   // En nativo el refresco del token solo corre con la app en primer plano (en web ya lo hace el cliente).

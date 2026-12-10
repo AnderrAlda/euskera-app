@@ -2,7 +2,7 @@
 // de 6 cifras y verifyOtp abre la sesión (si el correo es nuevo, crea la cuenta). El progreso no se toca: es el
 // registro local de eventos (ADR 0005), que sigue igual al entrar y al salir; la sincronización (P42) lo sube.
 import { router } from "expo-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ScrollView, StyleSheet, TextInput, View, type TextInputProps } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useProgress } from "../progress/ProgressProvider";
@@ -42,9 +42,12 @@ function SignIn() {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Cerrojo síncrono contra dobles toques o Enter: el estado de React llega tarde y un segundo envío anula el código.
+  const pending = useRef(false);
 
   const run = async (step: () => Promise<{ error: unknown }>) => {
-    if (busy) return false;
+    if (pending.current) return false;
+    pending.current = true;
     setBusy(true);
     setError(null);
     let failed: unknown = null;
@@ -53,6 +56,7 @@ function SignIn() {
     } catch (e) {
       failed = e ?? new Error("auth");
     }
+    pending.current = false;
     setBusy(false);
     if (failed) setError(authErrorText(failed));
     return !failed;
@@ -86,11 +90,15 @@ function SignIn() {
           Crea tu cuenta o entra con tu correo. Te mandamos un código de {CODE_LENGTH} cifras: no hace falta contraseña.
           Lo que llevas hecho en este dispositivo se queda contigo.
         </Text>
+        <Text variant="label">Correo electrónico</Text>
         <Field
           testID="email-input"
           accessibilityLabel="Correo electrónico"
           value={email}
-          onChangeText={setEmail}
+          onChangeText={(t) => {
+            setEmail(t);
+            setError(null);
+          }}
           inputMode="email"
           keyboardType="email-address"
           autoComplete="email"
@@ -107,11 +115,15 @@ function SignIn() {
   return (
     <View style={styles.list}>
       <Text testID="code-sent">{`Te hemos mandado un código a ${sentTo}. Escríbelo aquí; si no lo ves, mira en el correo no deseado.`}</Text>
+      <Text variant="label">Código</Text>
       <Field
         testID="code-input"
         accessibilityLabel={`Código de ${CODE_LENGTH} cifras`}
         value={code}
-        onChangeText={(t) => setCode(cleanCode(t))}
+        onChangeText={(t) => {
+          setCode(cleanCode(t));
+          setError(null);
+        }}
         inputMode="numeric"
         keyboardType="number-pad"
         autoComplete="one-time-code"
