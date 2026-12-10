@@ -1,6 +1,6 @@
 import { Unit, type Cefr } from "@euskera/schema";
 import { describe, expect, it } from "vitest";
-import { coursePath, lessonKey } from "./path";
+import { coursePath, lessonKey, openLesson } from "./path";
 
 const exercises = [{ kind: "speak", sentence: "s_x" }];
 const unit = (id: string, cefr: Cefr, lessons: string[]) =>
@@ -56,5 +56,30 @@ describe("coursePath", () => {
   it("todo hecho: no queda ninguna abierta ni bloqueada", () => {
     const all = new Set(["u1/l1", "u1/l2", "u2/l1", "u3/l1"]);
     expect(statuses(coursePath(units, all)).every((s) => s.endsWith(":done"))).toBe(true);
+  });
+});
+
+describe("openLesson", () => {
+  const units = [unit("u1", "A1", ["l1", "l2"]), unit("u2", "A1", ["l1"]), unit("u3", "A2", ["l1"])];
+
+  it("sin progreso es la primera lección del camino", () => {
+    expect(openLesson(units, new Set())).toEqual({ unit: "u1", lesson: "l1" });
+  });
+
+  it("sigue el orden de las secciones, no el del paquete", () => {
+    expect(openLesson([units[2], ...units.slice(0, 2)], new Set())).toEqual({ unit: "u1", lesson: "l1" });
+  });
+
+  it("tras la prueba de nivel es la primera lección de la unidad donde colocó", () => {
+    expect(openLesson(units, new Set(), "u3")).toEqual({ unit: "u3", lesson: "l1" });
+  });
+
+  it("si la unidad colocada no está en el paquete, no salta nada", () => {
+    expect(openLesson(units, new Set(), "u9")).toEqual({ unit: "u1", lesson: "l1" });
+  });
+
+  it("con todo hecho, o sin unidades, no hay ninguna", () => {
+    expect(openLesson(units, new Set(["u1/l1", "u1/l2", "u2/l1", "u3/l1"]))).toBeNull();
+    expect(openLesson([], new Set())).toBeNull();
   });
 });

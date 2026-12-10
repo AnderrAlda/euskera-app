@@ -3,7 +3,6 @@
 // al usuario en una unidad del camino con el evento `placement`. Quien no quiere hacerla empieza desde el principio.
 import { placementAnswer, placementStart, placementUnit, type PlacementState } from "@euskera/core";
 import type { Cefr } from "@euskera/schema";
-import { router } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -14,6 +13,7 @@ import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
 import { loadAnswers } from "./answers";
+import { useStartFirstLesson } from "./firstLesson";
 import { PLACEMENT_ITEMS } from "./placementItems";
 
 const RESULT: Record<Cefr, string> = {
@@ -26,6 +26,7 @@ const RESULT: Record<Cefr, string> = {
 export function PlacementScreen() {
   const { record } = useProgress();
   const pack = usePack();
+  const startFirstLesson = useStartFirstLesson();
   const [state, setState] = useState<PlacementState | null>(null);
   const [choice, setChoice] = useState<number>();
   const [asked, setAsked] = useState(0);
@@ -49,7 +50,7 @@ export function PlacementScreen() {
     setFailed(false);
     try {
       if (unit) await record({ type: "placement", cefr, unit });
-      router.replace("/");
+      startFirstLesson(unit || null);
     } catch {
       // Sin guardar, el camino empezaría desde el principio: se queda aquí para reintentar.
       setFailed(true);
@@ -66,7 +67,7 @@ export function PlacementScreen() {
         </Text>
         <Actions>
           <Button testID="start" label="Hacer la prueba" onPress={() => show(placementStart(loadAnswers()?.level ?? "algo"))} />
-          <Button testID="skip" label="Empezar desde el principio" variant="secondary" onPress={() => router.replace("/")} />
+          <Button testID="skip" label="Empezar desde el principio" variant="secondary" onPress={() => startFirstLesson()} />
         </Actions>
       </Screen>
     );
@@ -92,7 +93,7 @@ export function PlacementScreen() {
           </Text>
         )}
         <Actions>
-          <Button testID="go" label="Ir al camino" disabled={saving} onPress={() => void finish(state.cefr)} />
+          <Button testID="go" label="Empezar a aprender" disabled={saving} onPress={() => void finish(state.cefr)} />
         </Actions>
       </Screen>
     );
