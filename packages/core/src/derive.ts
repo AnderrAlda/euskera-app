@@ -1,4 +1,5 @@
 import type { Instant, LocalDay, ProgressEvent } from "./events";
+import { achievements, bestStreak } from "./achievements";
 import { chests } from "./chests";
 import { lessonXp, lives, settleCoins, streak } from "./rewards";
 import { quests } from "./quests";
@@ -13,9 +14,11 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
     events.filter((e) => (e.type !== "quest_claim" || validClaims.has(e.id)) && (e.type !== "chest_open" || validChests.has(e.id))),
   );
   const wrongs = events.filter((e) => e.type === "answer").filter((e) => e.verdict === "wrong");
+  const earned = lessonXp(lessons, items("xp_boost"), now);
+  const live = streak(lessons, items("shield"), items("streak_repair"), today);
   return {
-    ...lessonXp(lessons, items("xp_boost"), now),
-    ...streak(lessons, items("shield"), items("streak_repair"), today),
+    ...earned,
+    ...live,
     coins,
     voided,
     chestsOpened,
@@ -25,6 +28,12 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
     srs: srs(events),
     lessonsDone: new Set(lessons.map((e) => e.lesson)) as ReadonlySet<string>,
     placement: latestPlacement(events),
+    achievements: achievements({
+      lessons: lessons.length,
+      perfect: lessons.filter((l) => l.perfect).length,
+      xp: earned.xp,
+      bestStreak: Math.max(bestStreak(lessons, today), live.streak),
+    }),
   };
 }
 

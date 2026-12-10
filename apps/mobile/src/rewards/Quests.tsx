@@ -26,7 +26,7 @@ export function questTitle({ kind, target }: Pick<Quest, "kind" | "target">) {
 
 const coinsText = (n: number) => plural(n, "moneda", "monedas");
 
-function Bar({ value, max, label }: { value: number; max: number; label: string }) {
+export function Bar({ value, max, label }: { value: number; max: number; label: string }) {
   const { colors } = useTheme();
   return (
     <View
