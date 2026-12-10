@@ -39,4 +39,10 @@ test("tras fallar unas palabras, el repaso inteligente las trae y se pueden prac
   await page.getByTestId("continue").click();
   await page.getByTestId("quit").click();
   await expect(page.getByTestId("practice-smart")).toBeVisible();
+
+  // La práctica personalizada también se abre, aquí entrando directamente por su dirección.
+  await page.goto("/practica/personal");
+  await expect(page.getByTestId("quit")).toBeVisible();
+  await expect(page.getByTestId("check")).toBeVisible();
+  await expect(page.getByTestId("practice-empty")).toHaveCount(0);
 });

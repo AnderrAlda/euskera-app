@@ -1,5 +1,6 @@
 // La pestaña de práctica (P27): cada modo enseña cuántas preguntas tiene hoy su sesión y la abre.
 import { router } from "expo-router";
+import { useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { usePack } from "../../course/updates";
@@ -13,12 +14,13 @@ import { space } from "../../ui/tokens";
 export default function Practica() {
   const { srs } = useProgress();
   const pack = usePack();
+  const sizes = useMemo(() => MODES.map((mode) => (pack ? practiceFor(pack, srs, mode).length : 0)), [pack, srs]);
   return (
     <SafeAreaView style={styles.flex} edges={["top"]}>
       <ScrollView contentContainerStyle={styles.screen}>
         <Text variant="title" accessibilityRole="header">Práctica</Text>
-        {MODES.map((mode) => {
-          const size = pack ? practiceFor(pack, srs, mode).length : 0;
+        {MODES.map((mode, i) => {
+          const size = sizes[i];
           const { title, detail, empty } = PRACTICE[mode];
           return (
             <Card key={mode} testID={`practice-${mode}`}>
@@ -29,7 +31,6 @@ export default function Practica() {
                   <Button
                     testID={`start-${mode}`}
                     label={`Empezar · ${size} ${size === 1 ? "pregunta" : "preguntas"}`}
-                    accessibilityLabel={`Empezar ${title.toLowerCase()}, ${size} ${size === 1 ? "pregunta" : "preguntas"}`}
                     onPress={() => router.push(`/practica/${mode}`)}
                   />
                 ) : (

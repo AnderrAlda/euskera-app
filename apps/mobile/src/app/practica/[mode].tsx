@@ -29,7 +29,7 @@ export default function Practica() {
       </SafeAreaView>
     );
   }
-  return <LessonScreen pack={pack} practice={plan} />;
+  return <LessonScreen key={`${pack.version}/${mode}`} pack={pack} practice={plan} />;
 }
 
 const styles = StyleSheet.create({ center: { flex: 1, justifyContent: "center", padding: space.xl } });
