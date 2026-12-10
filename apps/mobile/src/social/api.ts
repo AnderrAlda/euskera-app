@@ -1,6 +1,7 @@
 // Amigos en Supabase (roadmap P48): perfil público, buscar, seguir e invitar. Sin React Native: se prueba en vivo en Node.
 // Quién ve qué lo decide el servidor (RLS y permisos por columna); aquí solo se piden las columnas públicas.
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Gesture } from "./cheers";
 import { namePattern, PUBLIC_COLUMNS, type PublicProfile, type Summary } from "./profile";
 
 const SEARCH_LIMIT = 20;
@@ -49,3 +50,37 @@ export async function byInvite(sb: SupabaseClient, code: string): Promise<Public
   const id = ok(await sb.rpc("profile_by_invite", { code })) as string | null;
   return id ? profile(sb, id) : null;
 }
+
+export type ReceivedCheer = {
+  gesture: Gesture;
+  occasion: string;
+  created_at: string;
+  sender: Pick<PublicProfile, "id" | "display_name" | "avatar"> | null;
+};
+
+const RECEIVED_LIMIT = 20;
+
+/** Felicitar a quien sigues por un logro suyo (P50). Felicitar dos veces el mismo logro no es un error: no hace nada. */
+export async function cheer(sb: SupabaseClient, to: string, gesture: Gesture, occasion: string) {
+  const { error } = await sb.from("cheers").insert({ recipient: to, gesture, occasion });
+  if (error && (error as { code?: string }).code !== "23505") throw error;
+}
+
+/** Los logros que `me` ya ha felicitado, por amigo. */
+export async function sentCheers(sb: SupabaseClient, me: string): Promise<Map<string, Set<string>>> {
+  const rows = ok(await sb.from("cheers").select("recipient,occasion").eq("sender", me)) as { recipient: string; occasion: string }[];
+  const sent = new Map<string, Set<string>>();
+  for (const r of rows) sent.set(r.recipient, (sent.get(r.recipient) ?? new Set()).add(r.occasion));
+  return sent;
+}
+
+/** Las últimas felicitaciones que ha recibido `me`, de la más reciente a la más antigua. */
+export const receivedCheers = async (sb: SupabaseClient, me: string) =>
+  ok(
+    await sb
+      .from("cheers")
+      .select("gesture,occasion,created_at,sender:profiles!cheers_sender_fkey(id,display_name,avatar)")
+      .eq("recipient", me)
+      .order("created_at", { ascending: false })
+      .limit(RECEIVED_LIMIT),
+  ) as unknown as ReceivedCheer[];

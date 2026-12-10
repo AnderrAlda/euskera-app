@@ -170,18 +170,20 @@ export function DataSection({ account }: { account: SignedIn | null }) {
       let profile: AccountData | null = null;
       let server: Awaited<ReturnType<typeof serverEvents>> = [];
       if (sb && account) {
-        const [{ data, error }, inviteCode, follows] = await Promise.all([
+        const [{ data, error }, inviteCode, follows, cheers] = await Promise.all([
           sb.from("profiles").select(PUBLIC_COLUMNS).eq("id", account.id).maybeSingle<PublicProfile>(),
           myInviteCode(sb),
           sb.from("follows").select("follower,followee,created_at"), // RLS: solo los de esta cuenta
+          sb.from("cheers").select("sender,recipient,gesture,occasion,created_at"), // RLS: las mandadas y las recibidas
         ]);
         if (error) throw error;
         if (follows.error) throw follows.error;
+        if (cheers.error) throw cheers.error;
         profile = {
           email: account.email,
           displayName: data?.display_name ?? null,
           avatar: (data?.avatar as AvatarId | null) ?? null,
-          social: { profile: data, inviteCode, follows: follows.data },
+          social: { profile: data, inviteCode, follows: follows.data, cheers: cheers.data },
         };
         server = await serverEvents(supabaseRemote(sb, account.id));
       }

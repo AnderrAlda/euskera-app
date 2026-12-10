@@ -24,7 +24,7 @@ export type AccountData = {
   displayName: string | null;
   avatar: AvatarId | null;
   /** P48: el perfil público tal cual, el código de invitación y los seguimientos en los que aparece la cuenta. */
-  social?: { profile: Record<string, unknown> | null; inviteCode: string | null; follows: Record<string, unknown>[] };
+  social?: { profile: Record<string, unknown> | null; inviteCode: string | null; follows: Record<string, unknown>[]; cheers: Record<string, unknown>[] };
 };
 
 export type Export = {

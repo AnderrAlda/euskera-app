@@ -4,7 +4,8 @@ import { expect, type Page } from "@playwright/test";
 export const EMAIL = "ane@example.eus";
 export const CODE = "123456";
 
-export async function fakeAuth(page: Page) {
+/** `id`: la cuenta con la que se entra (por defecto, Ane). */
+export async function fakeAuth(page: Page, id = "00000000-0000-4000-8000-000000000041") {
   const sent: string[] = [];
   await page.route("**/supabase/auth/v1/otp", async (route) => {
     const body = route.request().postDataJSON();
@@ -22,7 +23,7 @@ export async function fakeAuth(page: Page) {
         token_type: "bearer",
         expires_in: 3600,
         refresh_token: "e2e-refresh",
-        user: { id: "00000000-0000-4000-8000-000000000041", aud: "authenticated", email, app_metadata: {}, user_metadata: {}, created_at: "2026-12-10T00:00:00Z" },
+        user: { id, aud: "authenticated", email, app_metadata: {}, user_metadata: {}, created_at: "2026-12-10T00:00:00Z" },
       },
     });
   });
@@ -74,7 +75,7 @@ export function fakeProgressServer() {
   return server;
 }
 
-/** public.profiles de la cuenta de prueba, sus seguimientos y código de invitación (P48) y la función delete_account. */
+/** public.profiles de la cuenta de prueba, sus seguimientos y código de invitación (P48), sus felicitaciones (P50) y la función delete_account. */
 export async function fakeProfileServer(page: Page) {
   const state = { profile: { display_name: null as string | null, avatar: null as string | null }, patches: [] as unknown[], deleted: false };
   await page.route("**/supabase/rest/v1/profiles**", async (route) => {
@@ -92,6 +93,11 @@ export async function fakeProfileServer(page: Page) {
   await page.route("**/supabase/rest/v1/follows**", (route) =>
     route.fulfill({
       json: [{ follower: "00000000-0000-4000-8000-000000000041", followee: "00000000-0000-4000-8000-000000000042", created_at: "2026-12-10T10:00:00Z" }],
+    }),
+  );
+  await page.route("**/supabase/rest/v1/cheers**", (route) =>
+    route.fulfill({
+      json: [{ sender: "00000000-0000-4000-8000-000000000042", recipient: "00000000-0000-4000-8000-000000000041", gesture: "aupa", occasion: "racha:3", created_at: "2026-12-11T10:00:00Z" }],
     }),
   );
   await page.route("**/supabase/rest/v1/rpc/delete_account", async (route) => {
