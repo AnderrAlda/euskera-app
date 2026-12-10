@@ -4,8 +4,7 @@ import { derive, eventId, instant, nextChangeAt, sinceReset, type EventBody, typ
 import { randomUUID } from "expo-crypto";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { wipe as wipeLog } from "../account/data";
-import { append, localDay, migrate, readAll } from "./log";
+import { append, localDay, migrate, readAll, wipe as wipeLog } from "./log";
 import { useSync } from "./useSync";
 
 type Progress = ReturnType<typeof derive> & {

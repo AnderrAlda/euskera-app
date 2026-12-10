@@ -2,7 +2,6 @@
 // Sin React Native ni Supabase: se prueba en Node.
 import type { ProgressEvent } from "@euskera/core";
 import type { Answers } from "../onboarding/answers";
-import { write, type Db } from "../progress/log";
 import { BATCH, toRow, type Remote, type Row } from "../progress/sync";
 
 /** Los avatares que admite public.profiles.avatar (supabase/migrations/20261210000200_account_data.sql). */
@@ -60,9 +59,3 @@ export function buildExport(input: {
     events,
   };
 }
-
-/** Borra el progreso de este dispositivo. Solo al borrar la cuenta (ADR 0005); en serie con las demás escrituras. */
-export const wipe = (db: Db) =>
-  write(db, async () => {
-    await db.execAsync("DELETE FROM events; DELETE FROM synced; DELETE FROM sync_cursor");
-  });

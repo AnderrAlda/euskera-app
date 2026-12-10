@@ -4,7 +4,7 @@
 // Un evento va a una sola cuenta: lo hecho sin sesión se lo queda la primera que sincroniza, y lo que ya está en una
 // cuenta (subido o bajado) no se sube nunca a otra aunque entre en el mismo dispositivo.
 import { eventId, instant, type LocalDay, type ProgressEvent } from "@euskera/core";
-import { write, type Db } from "./log";
+import { wipeCount, Wiped, write, type Db } from "./log";
 
 /** Un evento como fila de `public.progress_events`: `at` en ISO y el resto del cuerpo en `body`. */
 export type Row = { id: string; day: string; at: string; type: string; body: Record<string, unknown> };
@@ -50,8 +50,15 @@ export async function pending(db: Db, limit = BATCH): Promise<ProgressEvent[]> {
   return rows.map((r) => JSON.parse(r.body) as ProgressEvent);
 }
 
-const markSynced = (db: Db, user: string, ids: readonly string[]) =>
+/** Escribe en serie, salvo si el registro se ha borrado desde `epoch` (al borrar la cuenta): entonces lanza Wiped. */
+const writeSince = (db: Db, epoch: number, task: () => Promise<void>) =>
   write(db, async () => {
+    if (wipeCount(db) !== epoch) throw new Wiped("registro borrado durante la sincronización");
+    await task();
+  });
+
+const markSynced = (db: Db, user: string, ids: readonly string[], epoch: number) =>
+  writeSince(db, epoch, async () => {
     for (const id of ids) await db.runAsync("INSERT OR IGNORE INTO synced (id, user) VALUES (?, ?)", id, user);
   });
 
@@ -59,16 +66,16 @@ const markSynced = (db: Db, user: string, ids: readonly string[]) =>
  * Sube una tanda. Si el servidor rechaza alguna fila, prueba una a una: las rechazadas se quedan en el dispositivo
  * (cuentan en él) pero se marcan para no bloquear la cola. Los demás errores (red, sesión) se propagan.
  */
-async function push(db: Db, user: string, remote: Remote, batch: ProgressEvent[]): Promise<void> {
+async function push(db: Db, user: string, remote: Remote, batch: ProgressEvent[], epoch: number): Promise<void> {
   try {
     await remote.push(batch.map(toRow));
   } catch (e) {
     if (!(e instanceof Rejected || e instanceof RangeError)) throw e; // RangeError: `at` no es una fecha válida
-    if (batch.length === 1) return markSynced(db, user, [batch[0]!.id]);
-    for (const one of batch) await push(db, user, remote, [one]);
+    if (batch.length === 1) return markSynced(db, user, [batch[0]!.id], epoch);
+    for (const one of batch) await push(db, user, remote, [one], epoch);
     return;
   }
-  await markSynced(db, user, batch.map((e) => e.id));
+  await markSynced(db, user, batch.map((e) => e.id), epoch);
 }
 
 /**
@@ -76,7 +83,8 @@ async function push(db: Db, user: string, remote: Remote, batch: ProgressEvent[]
  * Devuelve los eventos que el dispositivo no tenía. Es idempotente: repetirla, o cortarla a medias, no duplica nada.
  */
 export async function syncOnce(db: Db, user: string, remote: Remote): Promise<ProgressEvent[]> {
-  for (let batch = await pending(db); batch.length; batch = await pending(db)) await push(db, user, remote, batch);
+  const epoch = wipeCount(db);
+  for (let batch = await pending(db); batch.length; batch = await pending(db)) await push(db, user, remote, batch, epoch);
 
   const cursor = await db.getFirstAsync<{ received_at: string }>(
     "SELECT received_at FROM sync_cursor WHERE user = ? AND types = ?",
@@ -89,7 +97,7 @@ export async function syncOnce(db: Db, user: string, remote: Remote): Promise<Pr
     const rows = await remote.pull(since, offset, BATCH);
     if (!rows.length) break;
     const latest = Math.max(...rows.map((r) => Date.parse(r.received_at)), cursor ? Date.parse(cursor.received_at) : 0);
-    await write(db, async () => {
+    await writeSince(db, epoch, async () => {
       for (const r of rows) {
         const e = fromRow(r);
         if (!e) continue;

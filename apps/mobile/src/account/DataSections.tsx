@@ -6,6 +6,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Platform, Share, StyleSheet, View } from "react-native";
 import { forgetAnswers, loadAnswers, saveAnswers, subscribe, type Answers } from "../onboarding/answers";
 import { REASON_OPTIONS } from "../onboarding/OnboardingScreen";
+import { refreshReminders } from "../notify/notifications";
+import { saveReminder } from "../notify/reminder";
+import { localDay } from "../progress/log";
 import { useProgress } from "../progress/ProgressProvider";
 import { supabaseRemote } from "../progress/remote";
 import { Button } from "../ui/Button";
@@ -15,7 +18,6 @@ import { space } from "../ui/tokens";
 import { supabase } from "./client";
 import { AVATARS, buildExport, cleanName, isName, NAME_MAX, serverEvents, type AccountData, type AvatarId } from "./data";
 import { Field } from "./Field";
-import { localDay } from "../progress/log";
 
 type SignedIn = { id: string; email: string };
 
@@ -183,11 +185,16 @@ export function DataSection({ account }: { account: SignedIn | null }) {
       if (!sb) return;
       const { error } = await sb.rpc("delete_account");
       if (error) throw error;
-      // La cuenta ya no existe: se cierra la sesión de este dispositivo y se borra lo que queda en él.
-      await sb.auth.signOut({ scope: "local" }).catch(() => {});
-      await wipe();
-      forgetAnswers();
-      router.replace("/bienvenida");
+      // La cuenta ya no existe: pase lo que pase, se limpia este dispositivo y se vuelve a la bienvenida.
+      try {
+        await sb.auth.signOut({ scope: "local" }).catch(() => {});
+        await wipe();
+      } finally {
+        forgetAnswers();
+        saveReminder(null);
+        void refreshReminders(); // sin hora guardada, cancela los avisos programados
+        router.replace("/bienvenida");
+      }
     });
 
   return (

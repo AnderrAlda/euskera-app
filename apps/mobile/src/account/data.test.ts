@@ -4,10 +4,10 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { append, migrate, readAll } from "../progress/log";
+import { append, migrate, readAll, wipe, Wiped } from "../progress/log";
 import { open } from "../progress/sqlite.testing";
 import { syncOnce, toRow, type Remote, type ServerRow } from "../progress/sync";
-import { AVATARS, buildExport, cleanName, isName, serverEvents, wipe } from "./data";
+import { AVATARS, buildExport, cleanName, isName, serverEvents } from "./data";
 
 const day = parseLocalDay("2026-12-10");
 const answer = (id: string, at: number): ProgressEvent => ({ id: eventId(id), day, at: instant(at), type: "answer", verdict: "correct", words: ["kafe"], tags: [] });
@@ -80,5 +80,30 @@ describe("perfil (P43)", () => {
   });
   it("los avatares son los que admite el servidor", () => {
     expect(AVATARS.map((a) => a.id)).toEqual(["ardia", "behia", "arranoa", "katua", "txakurra", "zuhaitza"]);
+  });
+});
+
+describe("borrar mientras sincroniza (P43)", () => {
+  it("una ronda que bajaba antes del borrado no vuelve a escribir en el dispositivo", async () => {
+    const db = await device();
+    await append(db, [answer("a", 1)]);
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const remote: Remote = {
+      push: async () => {},
+      pull: async (since, offset) => {
+        if (offset > 0) return [];
+        await gate;
+        return [{ ...toRow(answer("de-la-cuenta", 2)), received_at: new Date(5000).toISOString() }];
+      },
+    };
+    const round = syncOnce(db, "u1", remote);
+    await new Promise((r) => setTimeout(r, 20));
+    await wipe(db);
+    release();
+    await expect(round).rejects.toBeInstanceOf(Wiped);
+    expect(await readAll(db)).toEqual([]);
+    expect(await db.getAllAsync("SELECT * FROM synced")).toEqual([]);
+    expect(await db.getAllAsync("SELECT * FROM sync_cursor")).toEqual([]);
   });
 });
