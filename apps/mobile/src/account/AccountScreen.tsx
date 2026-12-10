@@ -117,6 +117,7 @@ function SignIn() {
         autoComplete="one-time-code"
         textContentType="oneTimeCode"
         maxLength={CODE_LENGTH}
+        autoFocus
         onSubmitEditing={() => isCode(code) && void verify()}
         placeholder={"0".repeat(CODE_LENGTH)}
       />
