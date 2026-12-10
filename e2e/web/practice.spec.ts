@@ -46,3 +46,46 @@ test("tras fallar unas palabras, el repaso inteligente las trae y se pueden prac
   await expect(page.getByTestId("check")).toBeVisible();
   await expect(page.getByTestId("practice-empty")).toHaveCount(0);
 });
+
+// Práctica de errores y de gramática (roadmap P28): quien falla el ergativo recibe una sesión de ergativo.
+test("tras fallar el ergativo, la práctica de errores lo agrupa y la de gramática ofrece su módulo", async ({ page }) => {
+  const shot = shooter(page);
+  await skipOnboarding(page);
+
+  await page.goto("/practica");
+  await expect(page.getByTestId("empty-errors")).toBeVisible();
+  await expect(page.getByTestId("empty-grammar-ergative")).toBeVisible();
+
+  // «Ni kafe bat nahi dut»: falta la -k del ergativo.
+  await page.goto("/");
+  await page.getByTestId("lesson-u_a1_01/l1").click();
+  await buildTiles(page, ["ni", "kafe", "bat", "nahi", "dut"]);
+  await page.getByTestId("check").click();
+  await expect(page.getByTestId("verdict")).toHaveText("No es correcto");
+  await page.getByTestId("continue").click();
+  await page.getByTestId("quit").click();
+
+  // Los fallos salen agrupados por gramática.
+  await page.getByRole("tab", { name: "Práctica" }).click();
+  await expect(page.getByTestId("mistakes-ergative")).toHaveText(/Ergativo .* · 1 fallo$/);
+  await expect(page.getByTestId("start-errors")).toBeVisible();
+  // El módulo de ergativo tiene sesión; el de orden de la frase, aún no.
+  await expect(page.getByTestId("start-grammar-ergative")).toBeVisible();
+  await expect(page.getByTestId("empty-grammar-word_order")).toBeVisible();
+  await shot("42-practica-errores-gramatica");
+
+  // La sesión de errores es de ergativo: vuelve la frase fallada.
+  await page.getByTestId("start-errors").click();
+  await expect(page.getByTestId("bank").locator('[data-testid="tile-ni"]').first()).toBeVisible();
+  await buildTiles(page, ["nik", "kafe", "bat", "nahi", "dut"]);
+  await page.getByTestId("check").click();
+  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  await shot("43-sesion-errores-ergativo");
+  await page.getByTestId("continue").click();
+  await page.getByTestId("quit").click();
+
+  // El módulo de ergativo también la trae.
+  await page.getByTestId("start-grammar-ergative").click();
+  await expect(page.getByTestId("bank").locator('[data-testid="tile-nik"]').first()).toBeVisible();
+  await shot("44-sesion-gramatica-ergativo");
+});

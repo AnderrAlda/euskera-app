@@ -146,8 +146,10 @@ describe("práctica de errores y de gramática: el generador con foco en etiquet
     expect(session(log, personal, undefined, grammarFocus("word_order"))).toEqual([]);
   });
 
-  it("lo nunca practicado no entra aunque tenga la etiqueta", () => {
+  it("lo nunca practicado no entra aunque tenga la etiqueta, ni una frase de la que solo se conoce alguna palabra", () => {
     expect(session([answer("2027-01-10", "wrong", ["agur"])], personal, undefined, grammarFocus("ergative"))).toEqual([]);
+    const someWords = [answer("2027-01-10", "wrong", ["kafe", "dut"], ["aux_nor_nork"])]; // «nik» aún no se ha visto
+    expect(session(someWords, personal, undefined, grammarFocus("ergative"))).toEqual([]);
   });
 
   it("los módulos cubren ergativo, auxiliares, casos y orden sin repetir etiquetas", () => {

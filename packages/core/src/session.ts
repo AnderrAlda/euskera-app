@@ -68,7 +68,7 @@ type Input = {
   weights: PracticeWeights;
   keep?: (e: Exercise) => boolean; // los que la app sabe mostrar
   size?: number;
-  /** Solo entran los ejercicios con alguna de estas etiquetas, ya practicados aunque no toque repasarlos; van primero los de más peso. */
+  /** Solo entran los ejercicios con alguna de estas etiquetas cuyas palabras ya se han visto, aunque no toque repasarlos; van primero los de más peso. */
   focus?: ReadonlyMap<GrammarTag, number>;
 };
 
@@ -92,15 +92,14 @@ export function practiceSession({ units, sentences, words, cards, today, weights
         ];
         const weight = focus ? Math.max(0, ...tags.map((t) => focus.get(t) ?? 0)) : 1;
         if (weight <= 0) return;
-        let practicedBefore = false;
         let score = 0;
         for (const [key, factor] of items) {
           const card = cards.get(key);
-          if (!card) continue;
-          practicedBefore = true;
-          score = Math.max(score, factor * itemScore(card, today, weights));
+          if (card) score = Math.max(score, factor * itemScore(card, today, weights));
         }
-        if (focus ? !practicedBefore : score <= 0) return;
+        // Con foco entra todo lo ya visto aunque no toque repasarlo: visto = conocer ya todas sus palabras.
+        const seenBefore = lemmas.length > 0 && lemmas.every((l) => cards.has(`word:${l}`));
+        if (focus ? !seenBefore : score <= 0) return;
         if (sentence !== null) seen.add(sentence);
         scored.push({ p: { exercise, unit: unit.id, lesson: lesson.id, index }, weight, score });
       });
