@@ -79,5 +79,7 @@ test("«Ahora no» termina el onboarding sin recordatorio", async ({ page }) => 
   await expect(page.getByTestId("onboarding-reminder")).toBeVisible();
   await page.getByTestId("skip").click();
   await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café");
+  await page.getByTestId("quit").click();
+  await expect(page.getByTestId("section-A1")).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("euskera.reminder.v1"))).toBeNull();
 });

@@ -5,10 +5,15 @@ import { buildTiles, passRest } from "./l1";
 
 test("de la bienvenida al resumen de la primera lección sin pedir ningún dato", async ({ page }) => {
   const shot = (name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png`, fullPage: true });
+  // Ningún campo de correo, contraseña ni nombre en ninguna pantalla del recorrido.
+  const noPersonalData = () =>
+    expect(page.locator('input[type="email"], input[type="password"], input[autocomplete]')).toHaveCount(0);
   await page.goto("/");
   await expect(page.getByTestId("onboarding-welcome")).toBeVisible();
+  await noPersonalData();
   await page.getByTestId("next").click();
   for (const o of ["trabajo", "5", "cero", "cafe"]) {
+    await noPersonalData();
     await page.getByTestId(`option-${o}`).click();
     await page.getByTestId("next").click();
   }
@@ -16,6 +21,7 @@ test("de la bienvenida al resumen de la primera lección sin pedir ningún dato"
   // Sin camino ni formulario de cuenta: directo a la primera lección, la del bar.
   await expect(page).toHaveURL(/\/leccion\/u_a1_01\/l1$/);
   await expect(page.getByTestId("prompt")).toHaveText("Yo quiero un café");
+  await noPersonalData();
   await shot("21-primera-leccion");
   await buildTiles(page, ["nik", "kafe", "bat", "nahi", "dut"]);
   await page.getByTestId("check").click();
@@ -32,8 +38,7 @@ test("de la bienvenida al resumen de la primera lección sin pedir ningún dato"
 
   await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 100 %");
   await shot("22-primera-leccion-resumen");
-  // En todo el recorrido no hubo un campo de correo, contraseña ni nombre.
-  await expect(page.locator('input[type="email"], input[type="password"], input[autocomplete]')).toHaveCount(0);
+  await noPersonalData();
 
   await page.getByTestId("finish").click();
   await expect(page.getByTestId("lesson-u_a1_01/l1-status")).toHaveText("hecha");

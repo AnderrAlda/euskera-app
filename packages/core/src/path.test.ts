@@ -74,6 +74,10 @@ describe("openLesson", () => {
     expect(openLesson(units, new Set(), "u3")).toEqual({ unit: "u3", lesson: "l1" });
   });
 
+  it("si la unidad colocada no está en el paquete, no salta nada", () => {
+    expect(openLesson(units, new Set(), "u9")).toEqual({ unit: "u1", lesson: "l1" });
+  });
+
   it("con todo hecho, o sin unidades, no hay ninguna", () => {
     expect(openLesson(units, new Set(["u1/l1", "u1/l2", "u2/l1", "u3/l1"]))).toBeNull();
     expect(openLesson([], new Set())).toBeNull();

@@ -74,7 +74,8 @@ export function OnboardingScreen() {
       AccessibilityInfo.announceForAccessibility(`Paso ${to + 1} de ${STEPS}. ${title(to)}`);
   };
 
-  // Con hora, se pide el permiso tras la explicación (el diálogo del sistema sale ya sobre el camino); sin ella,
+  // Con hora, se pide el permiso tras la explicación (el diálogo del sistema sale ya sobre la
+  // primera lección, antes de su primer ejercicio); sin ella,
   // no se pide nada.
   const finish = (withReminder: boolean) => {
     saveAnswers(answers as Answers); // el último paso solo se alcanza con todo respondido

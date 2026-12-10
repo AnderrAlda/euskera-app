@@ -34,7 +34,7 @@ export function coursePath(units: readonly Unit[], done: ReadonlySet<string>, pl
         situation: u.situation,
         lessons: u.lessons.map((l) => {
           const key = lessonKey(u.id, l.id);
-          return { key, kind: l.kind, status: status(u.id, key) };
+          return { id: l.id, key, kind: l.kind, status: status(u.id, key) };
         }),
       })),
   }));
@@ -46,6 +46,6 @@ export type CoursePath = ReturnType<typeof coursePath>;
 export function openLesson(units: readonly Unit[], done: ReadonlySet<string>, placedAt: string | null = null) {
   for (const section of coursePath(units, done, placedAt))
     for (const u of section.units)
-      for (const l of u.lessons) if (l.status === "open") return { unit: u.id, lesson: l.key.slice(u.id.length + 1) };
+      for (const l of u.lessons) if (l.status === "open") return { unit: u.id, lesson: l.id };
   return null;
 }
