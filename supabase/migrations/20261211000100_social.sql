@@ -8,7 +8,8 @@
 --
 -- El resumen (racha, XP, nivel, insignias) lo calcula la app desde el registro (ADR 0005) y lo publica el propio usuario:
 -- es para enseñarlo, no para competir. Las ligas (P49) calculan la XP en el servidor y no se fían de esto.
--- Ocultar el perfil llega con P55.
+-- Cualquiera con una cuenta puede recorrer todos los perfiles públicos (es una búsqueda abierta). Ocultar el perfil llega
+-- con P55, que conviene tener antes de publicar la app; también bloquear, denunciar perfiles y topar los seguimientos.
 
 alter table public.profiles
   add column streak int not null default 0 check (streak between 0 and 100000),
@@ -19,8 +20,11 @@ alter table public.profiles
     check (cardinality(badges) <= 30 and octet_length(array_to_string(badges, '|')) <= 600),
   -- Solo si el usuario quiere mostrarlo; null = no se muestra.
   add column reason text check (reason in ('trabajo', 'familia', 'vivir', 'identidad')),
-  -- Para el enlace de invitación. 48 bits al azar: no se adivina, pero tampoco da permisos, solo lleva a un perfil público.
+  -- Para el enlace de invitación (48 bits al azar). No protege nada: lleva a un perfil que cualquiera con sesión ya puede buscar.
   add column invite_code text not null unique default substr(replace(gen_random_uuid()::text, '-', ''), 1, 12);
+
+comment on column public.profiles.xp is 'Declarado por el propio usuario para su perfil público. No sirve para ligas ni premios (P49 calcula la XP desde progress_events).';
+comment on column public.profiles.streak is 'Declarado por el propio usuario para su perfil público. No sirve para ligas ni premios.';
 
 revoke select on public.profiles from authenticated;
 grant select (id, display_name, avatar, streak, xp, cefr, level_score, badges, reason) on public.profiles to authenticated;

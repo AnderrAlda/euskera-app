@@ -70,7 +70,13 @@ test("con cuenta: edita el perfil, exporta lo del servidor y borra la cuenta y l
   await shot(page, "47-cuenta-perfil");
 
   const data = await download(page);
-  expect(data.account).toEqual({ email: EMAIL, displayName: "Ane", avatar: "katua" });
+  expect(data.account).toMatchObject({ email: EMAIL, displayName: "Ane", avatar: "katua" });
+  // P48: lo social también sale (perfil público, código de invitación y seguimientos).
+  expect(data.account.social).toEqual({
+    profile: { display_name: "Ane", avatar: "katua" },
+    inviteCode: "ane000000041",
+    follows: [{ follower: "00000000-0000-4000-8000-000000000041", followee: "00000000-0000-4000-8000-000000000042", created_at: "2026-12-10T10:00:00Z" }],
+  });
   const ids = data.events.map((e: { id: string }) => e.id);
   expect(ids[0]).toBe("otro-dispositivo");
   expect(new Set(ids)).toEqual(new Set(server.rows.map((r) => r.id)));
