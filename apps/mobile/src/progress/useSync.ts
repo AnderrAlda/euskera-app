@@ -27,9 +27,10 @@ export function useSync(db: Db, ready: boolean, onPulled: (events: ProgressEvent
       kick.current = () => {};
       user = session?.user.id;
       if (!user) return;
-      const remote = supabaseRemote(sb, user);
+      const account = user;
+      const remote = supabaseRemote(sb, account);
       const syncer = createSyncer(async () => {
-        const fresh = await syncOnce(db, user!, remote);
+        const fresh = await syncOnce(db, account, remote);
         if (fresh.length) pulled.current(fresh);
       });
       stop = syncer.stop;
