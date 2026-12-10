@@ -20,6 +20,7 @@ El tono y lo que no se escribe están en [docs/contenido.md](../docs/contenido.m
 
 - `ortografia.yaml`: palabras batua correctas que el diccionario no conoce (`allow`), cada una con su motivo.
 - `validador.yaml`: expresiones que no pueden aparecer en el texto de una frase (`on: eu`) o en el que se sintetiza (`on: audio`).
+  Las que salen de reportes de usuarios siguen [docs/reportes.md](../docs/reportes.md).
   Cada regla lleva `triggers`, casos que debe detener, y opcionalmente `passes`, casos que debe dejar pasar. Si una regla no detiene sus casos, la compilación falla.
 
 Todo el texto de las frases lleva audio. Si una frase necesita cifras o siglas, escríbelas en `eu` y da en `spoken` la forma hablada con letras.
