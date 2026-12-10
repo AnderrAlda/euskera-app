@@ -1,6 +1,6 @@
 import { tokenHint, tokenSegments } from "@euskera/core";
 import type { Token } from "@euskera/schema";
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { GRAMMAR } from "../course/guide";
 import { useTheme } from "../ui/theme";
@@ -9,8 +9,12 @@ import { radius, space } from "../ui/tokens";
 
 type Props = { instruction: string; text: string; eu: boolean; tokens?: readonly Token[] };
 
+/** Si la lección enseña las pistas de las palabras; la maestría (P24) las quita. */
+export const Hints = createContext(true);
+
 /** Enunciado común: la instrucción en castellano y la frase de partida. Con `tokens`, cada palabra se toca para ver su pista. */
-export function Prompt({ instruction, text, eu, tokens }: Props) {
+export function Prompt({ instruction, text, eu, tokens: all }: Props) {
+  const tokens = useContext(Hints) ? all : undefined;
   return (
     <View style={styles.prompt}>
       <Text variant="label" color="textMuted">{instruction}</Text>
