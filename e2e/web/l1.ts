@@ -45,3 +45,19 @@ export async function passRest(page: Page, shot?: (name: string) => Promise<unkn
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
 }
+
+/** La l1 entera, desde la lección abierta hasta pulsar «Terminar». */
+export async function passFirstLesson(page: Page) {
+  await buildTiles(page, ["nik", "kafe", "bat", "nahi", "dut"]);
+  await page.getByTestId("check").click();
+  await page.getByTestId("continue").click();
+  await page.getByTestId("answer-input").fill("Hoy voy al monte");
+  await page.getByTestId("check").click();
+  await page.getByTestId("continue").click();
+  await page.getByTestId("option-0").click();
+  await page.getByTestId("check").click();
+  await page.getByTestId("continue").click();
+  await passRest(page);
+  await page.getByTestId("continue").click();
+  await page.getByTestId("finish").click();
+}
