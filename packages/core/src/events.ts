@@ -22,7 +22,9 @@ export type EventBody =
   // Reclamar el premio de la misión `quest` del día `questDay`; `coins` es el premio que vio el usuario.
   | { type: "quest_claim"; quest: string; questDay: LocalDay; coins: number }
   // Resultado de la prueba de nivel (P22): el nivel MCER y la unidad del camino donde empieza. Vale la última.
-  | { type: "placement"; cefr: Cefr; unit: string };
+  | { type: "placement"; cefr: Cefr; unit: string }
+  // Abrir un cofre del camino (P36): `chest` es «unit:<unidad>»; `coins`, el premio que vio el usuario.
+  | { type: "chest_open"; chest: string; coins: number };
 
 /** Un ejercicio concreto: la versión del paquete, la lección (lessonKey) y su posición en `lesson.exercises`. */
 export type ExerciseRef = { version: string; lesson: string; index: number };

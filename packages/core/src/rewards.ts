@@ -1,4 +1,5 @@
 // Recompensas del registro (roadmap P33): monedas, XP, vidas y racha. Todos los números están en RULES.
+import { lessonChest } from "./chests";
 import { addDays, instant, type EventId, type Instant, type LocalDay, type ProgressEvent, type ShopItem } from "./events";
 
 export const RULES = {
@@ -31,15 +32,16 @@ const canonical = (a: ProgressEvent, b: ProgressEvent) => (a.day < b.day ? -1 : 
 
 /**
  * Un gasto que dejaría el saldo negativo se anula: no descuenta ni concede el objeto.
- * Los reclamos de misiones que lleguen aquí suman su premio: quien llama deja fuera los no válidos.
+ * Los reclamos de misiones y los cofres que lleguen aquí suman su premio: quien llama deja fuera los no válidos.
+ * Una lección perfecta suma además su cofre.
  */
 export function settleCoins(events: readonly ProgressEvent[]) {
   let coins = 0;
   const granted: Spend[] = [];
   const voided: EventId[] = [];
-  for (const e of events.filter((e) => e.type === "lesson_done" || e.type === "spend" || e.type === "quest_claim").sort(canonical)) {
-    if (e.type === "lesson_done") coins += RULES.LESSON_COINS + (e.perfect ? RULES.PERFECT_COINS : 0);
-    else if (e.type === "quest_claim") coins += e.coins;
+  for (const e of events.filter((e) => e.type === "lesson_done" || e.type === "spend" || e.type === "quest_claim" || e.type === "chest_open").sort(canonical)) {
+    if (e.type === "lesson_done") coins += RULES.LESSON_COINS + (e.perfect ? RULES.PERFECT_COINS : 0) + (lessonChest(e) ?? 0);
+    else if (e.type === "quest_claim" || e.type === "chest_open") coins += e.coins;
     else if (e.coins > coins) voided.push(e.id);
     else {
       coins -= e.coins;
@@ -52,15 +54,25 @@ export function settleCoins(events: readonly ProgressEvent[]) {
 
 const comboXp = (combo: number) => RULES.COMBO_XP.find((t) => combo >= t.combo)?.xp ?? 0;
 
+/** El desglose de lo que da una lección, para el resumen; `boosted` si terminó con el potenciador activo. */
+export function lessonReward(l: Pick<Lesson, "xp" | "perfect" | "combo">, boosted: boolean) {
+  const perfect = l.perfect ? RULES.PERFECT_XP : 0;
+  const combo = comboXp(l.combo);
+  const multiplier = boosted ? RULES.BOOST_MULTIPLIER : 1;
+  return {
+    base: l.xp,
+    perfect,
+    combo,
+    multiplier,
+    xp: (l.xp + perfect + combo) * multiplier,
+    coins: RULES.LESSON_COINS + (l.perfect ? RULES.PERFECT_COINS : 0),
+  };
+}
+
 /** Los potenciadores no se acumulan: dentro de una o varias ventanas, el XP se multiplica una vez. */
 export function lessonXp(lessons: readonly Lesson[], boosts: readonly Spend[], now: Instant) {
   const boosted = (at: Instant) => boosts.some((b) => b.at <= at && at < b.at + RULES.BOOST_MS);
-  const xp = lessons.reduce(
-    (sum, l) =>
-      sum +
-      (l.xp + (l.perfect ? RULES.PERFECT_XP : 0) + comboXp(l.combo)) * (boosted(l.at) ? RULES.BOOST_MULTIPLIER : 1),
-    0,
-  );
+  const xp = lessons.reduce((sum, l) => sum + lessonReward(l, boosted(l.at)).xp, 0);
   const end = Math.max(...boosts.map((b) => b.at + RULES.BOOST_MS));
   return { xp, boostUntil: end > now ? instant(end) : null };
 }
