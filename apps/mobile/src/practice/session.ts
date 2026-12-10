@@ -25,7 +25,7 @@ const KEYS = [...MODES, ...MODULES];
 
 export const isKey = (k: unknown): k is PracticeKey => KEYS.includes(k as PracticeKey);
 
-const module = (title: string, detail: string) => ({ title, detail, empty: "Aún no has practicado esto en las lecciones." });
+const grammarEntry = (title: string, detail: string) => ({ title, detail, empty: "Aún no has practicado esto en las lecciones." });
 
 export const PRACTICE: Record<PracticeKey, { title: string; detail: string; empty: string }> = {
   smart: {
@@ -40,13 +40,13 @@ export const PRACTICE: Record<PracticeKey, { title: string; detail: string; empt
   },
   errors: {
     title: "Tus errores",
-    detail: "Lo que más fallas, agrupado por gramática: empieza por lo que más se te resiste.",
+    detail: "La gramática que más fallas: practica frases con ella, empezando por lo que más se te resiste.",
     empty: "Aún no has fallado nada de gramática.",
   },
-  "grammar-ergative": module("Ergativo", "Quien hace la acción lleva -k: «Nik kafea nahi dut»."),
-  "grammar-auxiliaries": module("Auxiliares", "Nor, nor-nork, nor-nori y nor-nori-nork: «naiz», «dut», «zait», «diot»."),
-  "grammar-cases": module("Casos", "Dónde (-n), a dónde (-ra), de dónde (-tik), a quién (-ri), de quién (-ren)."),
-  "grammar-word_order": module("Orden de la frase", "Lo importante va justo antes del verbo."),
+  "grammar-ergative": grammarEntry("Ergativo", "Quien hace la acción lleva -k: «Nik kafea nahi dut»."),
+  "grammar-auxiliaries": grammarEntry("Auxiliares", "Nor, nor-nork, nor-nori y nor-nori-nork: «naiz», «dut», «zait», «diot»."),
+  "grammar-cases": grammarEntry("Casos", "Dónde (-n), a dónde (-ra), de dónde (-tik), a quién (-ri), de quién (-ren)."),
+  "grammar-word_order": grammarEntry("Orden de la frase", "Lo importante va justo antes del verbo."),
 };
 
 type Progress = Pick<ReturnType<typeof useProgress>, "srs" | "events">;
