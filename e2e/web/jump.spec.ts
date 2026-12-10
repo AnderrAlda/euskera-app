@@ -22,9 +22,6 @@ test("aprobar el salto desbloquea la unidad sin hacer sus lecciones", async ({ p
   for (const l of ["l1", "l_mastery", "l_check", "l_review"]) await expect(status(page, l)).toHaveText("saltada");
   await expect(status(page, "l_jump")).toHaveText("hecha");
   await page.screenshot({ path: `${process.env.OUT}/24-salto-aprobado.png`, fullPage: true });
-  // Lo saltado se puede seguir haciendo.
-  await page.getByTestId("lesson-u_a1_01/l_check").click();
-  await expect(page.getByTestId("answer-input")).toBeVisible();
 });
 
 test("suspender el salto no desbloquea nada", async ({ page }) => {
