@@ -77,7 +77,7 @@ select throws_ok(
 -- Jon usa un id que ya existe en la cuenta de Ane: no choca con el de ella.
 set local request.jwt.claims = '{"sub": "b0000000-0000-0000-0000-000000000002", "role": "authenticated"}';
 select is((select count(*)::int from public.progress_events), 0, 'Jon no ve los eventos de Ane');
-select is((select count(*)::int from public.profiles), 1, 'Jon solo ve su perfil');
+select throws_ok($$ select created_at from public.profiles $$, '42501', null, 'Jon solo ve lo público de los perfiles (P48)');
 update public.profiles set display_name = 'Pirata' where id = 'a0000000-0000-0000-0000-000000000001';
 select lives_ok(
   $$ insert into public.progress_events (id, day, at, type, body)

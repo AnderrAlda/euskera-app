@@ -15,6 +15,8 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
+import { myInviteCode } from "../social/api";
+import { PUBLIC_COLUMNS, type PublicProfile } from "../social/profile";
 import { supabase } from "./client";
 import { AVATARS, buildExport, cleanName, isName, NAME_MAX, serverEvents, type AccountData, type AvatarId } from "./data";
 import { Field } from "./Field";
@@ -168,9 +170,19 @@ export function DataSection({ account }: { account: SignedIn | null }) {
       let profile: AccountData | null = null;
       let server: Awaited<ReturnType<typeof serverEvents>> = [];
       if (sb && account) {
-        const { data, error } = await sb.from("profiles").select("display_name,avatar").eq("id", account.id).maybeSingle();
+        const [{ data, error }, inviteCode, follows] = await Promise.all([
+          sb.from("profiles").select(PUBLIC_COLUMNS).eq("id", account.id).maybeSingle<PublicProfile>(),
+          myInviteCode(sb),
+          sb.from("follows").select("follower,followee,created_at"), // RLS: solo los de esta cuenta
+        ]);
         if (error) throw error;
-        profile = { email: account.email, displayName: data?.display_name ?? null, avatar: data?.avatar ?? null };
+        if (follows.error) throw follows.error;
+        profile = {
+          email: account.email,
+          displayName: data?.display_name ?? null,
+          avatar: (data?.avatar as AvatarId | null) ?? null,
+          social: { profile: data, inviteCode, follows: follows.data },
+        };
         server = await serverEvents(supabaseRemote(sb, account.id));
       }
       const at = new Date();

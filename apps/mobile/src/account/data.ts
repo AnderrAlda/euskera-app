@@ -19,7 +19,13 @@ export const NAME_MAX = 40;
 export const cleanName = (raw: string) => raw.trim();
 export const isName = (name: string) => name.length >= 1 && name.length <= NAME_MAX;
 
-export type AccountData = { email: string; displayName: string | null; avatar: AvatarId | null };
+export type AccountData = {
+  email: string;
+  displayName: string | null;
+  avatar: AvatarId | null;
+  /** P48: el perfil público tal cual, el código de invitación y los seguimientos en los que aparece la cuenta. */
+  social?: { profile: Record<string, unknown> | null; inviteCode: string | null; follows: Record<string, unknown>[] };
+};
 
 export type Export = {
   format: "euskera-app/export@1";
