@@ -72,6 +72,7 @@ test("tras fallar el ergativo, la práctica de errores lo agrupa y la de gramát
   // El módulo de ergativo tiene sesión; el de orden de la frase, aún no.
   await expect(page.getByTestId("start-grammar-ergative")).toBeVisible();
   await expect(page.getByTestId("empty-grammar-word_order")).toBeVisible();
+  await page.getByTestId("practice-errors").scrollIntoViewIfNeeded();
   await shot("42-practica-errores-gramatica");
 
   // La sesión de errores es de ergativo: vuelve la frase fallada.
