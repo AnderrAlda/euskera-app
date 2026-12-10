@@ -45,6 +45,8 @@ test("una lección perfecta muestra su bonus y abre un cofre", async ({ page }) 
 
   // Las monedas del cofre ya están en el saldo, y el de la unidad sigue esperando.
   await page.getByTestId("finish").click();
+  // «finish» vuelve con router.back(): hay que esperar a que llegue, o ese back() tardío deshace el goto("/tienda").
+  await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId("lesson-u_a1_01/l1-status")).toHaveText("hecha");
   await expect(page.getByTestId("chest-u_a1_01-status")).toHaveText("Cofre: termina la unidad para abrirlo");
   await page.goto("/tienda");
