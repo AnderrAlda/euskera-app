@@ -28,7 +28,7 @@ test("aprobar el salto desbloquea la unidad sin hacer sus lecciones", async ({ p
 });
 
 test("suspender el salto no desbloquea nada", async ({ page }) => {
-  await jump(page, "Ni kafe bat nahi dut.");
+  await jump(page, "Agur.");
   await expect(page.getByTestId("summary-title")).toHaveText("Esta vez no ha salido");
   await expect(page.getByTestId("jump-result")).toContainText("80 %");
   await page.getByTestId("finish").click();
