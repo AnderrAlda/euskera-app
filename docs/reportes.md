@@ -11,6 +11,8 @@ Este documento cuenta qué pasa después, hasta que el contenido se corrige.
 
 `public.reports` no tiene permisos para `anon` ni `authenticated`: solo la leen los mantenedores, desde el panel de Supabase o con la clave `service_role`.
 Borrar la cuenta borra sus reportes.
+El servidor corta el texto a 500 caracteres aunque el evento llegue sin pasar por la app.
+El texto es entrada de usuarios sin filtrar: léelo como texto, no lo ejecutes ni lo pegues sin revisar, y escápalo si algún día se muestra en HTML.
 
 | Columna | Qué es |
 |---|---|

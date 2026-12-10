@@ -44,10 +44,11 @@ begin
   values (
     new.user_id,
     new.id,
-    case when jsonb_typeof(ex -> 'version') = 'string' then ex ->> 'version' end,
-    case when jsonb_typeof(ex -> 'lesson') = 'string' then ex ->> 'lesson' end,
+    case when jsonb_typeof(ex -> 'version') = 'string' then left(ex ->> 'version', 100) end,
+    case when jsonb_typeof(ex -> 'lesson') = 'string' then left(ex ->> 'lesson', 100) end,
     case when jsonb_typeof(ex -> 'index') = 'number' and ex ->> 'index' ~ '^[0-9]{1,9}$' then (ex ->> 'index')::int end,
-    coalesce(new.body ->> 'text', ''),
+    -- REPORT_MAX de packages/core: el cliente ya recorta, pero el evento puede llegar a mano.
+    left(coalesce(new.body ->> 'text', ''), 500),
     new.at
   )
   on conflict (user_id, event_id) do nothing;

@@ -1,7 +1,7 @@
 -- P47: los eventos report que sube la app aparecen en public.reports, que solo leen los mantenedores.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(11);
+select plan(12);
 
 insert into auth.users (id, email) values
   ('a0000000-0000-0000-0000-000000000001', 'ane@test.local');
@@ -28,7 +28,11 @@ select throws_ok(
 -- Un cuerpo raro no bloquea la sincronización: el reporte entra con lo que se pueda leer.
 select lives_ok(
   $$ insert into public.progress_events (id, day, at, type, body) values
-       ('r2', '2026-12-10', now(), 'report', '{"exercise": {"index": "tres"}, "text": 7}') $$,
+       ('r2', '2026-12-10', now(), 'report', '{"exercise": {"index": "tres"}, "text": 7}'),
+       ('r3', '2026-12-10', now(), 'report', '{"exercise": [], "text": null}'),
+       ('r4', '2026-12-10', now(), 'report', jsonb_build_object('exercise', jsonb_build_object('index', -1, 'version', 5), 'text', repeat('x', 600))),
+       ('r5', '2026-12-10', now(), 'report', '{"exercise": {"index": 1e20, "lesson": null}}'),
+       ('r6', '2026-12-10', now(), 'report', '{"exercise": {"index": 2.5}}') $$,
   'un reporte con un cuerpo inesperado no falla');
 reset role;
 
@@ -41,7 +45,13 @@ select results_eq(
   $$ select pack_version, lesson, exercise_index, text from public.reports where event_id = 'r2' $$,
   $$ values (null::text, null::text, null::int, '7') $$,
   'del cuerpo inesperado guarda lo que puede');
-select is((select count(*)::int from public.reports), 2, 'solo los eventos report entran');
+select results_eq(
+  $$ select event_id, pack_version, lesson, exercise_index, char_length(text) from public.reports
+       where event_id in ('r3', 'r4', 'r5', 'r6') order by event_id $$,
+  $$ values ('r3', null::text, null::text, null::int, 0), ('r4', null, null, null, 500),
+            ('r5', null, null, null, 0), ('r6', null, null, null, 0) $$,
+  'índices negativos, enormes o decimales no se guardan y el texto se corta a 500');
+select is((select count(*)::int from public.reports), 6, 'solo los eventos report entran');
 
 select lives_ok(
   $$ update public.reports set status = 'confirmado', rule = 'signos-de-apertura' where event_id = 'r1' $$,
