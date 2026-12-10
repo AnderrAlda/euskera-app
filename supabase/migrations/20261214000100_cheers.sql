@@ -4,6 +4,7 @@
 -- Quién puede mandarla: solo en tu nombre, solo a alguien a quien sigues y solo por un logro que está en su perfil
 -- público (una racha de las marcadas o una de sus insignias). Una vez por logro: no sirve para mandar spam.
 -- El perfil lo declara su dueño (P48), así que esto comprueba que el logro se ve, no que se ganara.
+-- Quien la recibe puede quitarla. Seguir no pide permiso (P48): bloquear a alguien llega con P55.
 
 create table public.cheers (
   sender uuid not null default auth.uid() references public.profiles (id) on delete cascade,
@@ -21,7 +22,7 @@ comment on table public.cheers is 'Felicitaciones entre amigos. Las ven quien la
 create index cheers_recipient on public.cheers (recipient, created_at desc);
 
 alter table public.cheers enable row level security;
-grant select on public.cheers to authenticated;
+grant select, delete on public.cheers to authenticated;
 grant insert (recipient, gesture, occasion) on public.cheers to authenticated;
 
 create policy "felicitaciones: ver las mías" on public.cheers
@@ -43,3 +44,7 @@ create policy "felicitar: a quien sigo, por un logro suyo" on public.cheers
         end
     )
   );
+
+create policy "quitar una felicitación recibida" on public.cheers
+  for delete to authenticated
+  using (recipient = (select auth.uid()));

@@ -1,6 +1,7 @@
 // Felicitar a los amigos (roadmap P50). Sin React Native ni Supabase: se prueba en Node.
 // Un logro (`occasion`) sale del perfil público del amigo: la racha marcada más alta que lleva o una de sus insignias.
-// El servidor (supabase/migrations/20261214000100_cheers.sql) acepta los mismos y una felicitación por logro.
+// El servidor (supabase/migrations/20261214000100_cheers.sql) acepta cualquier racha marcada que lleve (aquí solo se
+// propone la más alta) o una de sus insignias, y una felicitación por logro.
 import type { PublicProfile } from "./profile";
 
 /** Los gestos de ánimo; sus nombres están en ui/nombres.ts (`gestos`). */

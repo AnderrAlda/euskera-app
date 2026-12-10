@@ -1,7 +1,7 @@
 -- P50: quién puede felicitar a quién, por qué y quién lo ve.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(13);
+select plan(18);
 
 insert into auth.users (id, email) values
   ('a0000000-0000-0000-0000-000000000001', 'ane@test.local'),
@@ -15,6 +15,9 @@ insert into public.follows (follower, followee) values
 
 set local role anon;
 select throws_ok($$ select * from public.cheers $$, '42501', null, 'anon no lee felicitaciones');
+select throws_ok(
+  $$ insert into public.cheers (recipient, gesture, occasion) values ('b0000000-0000-0000-0000-000000000002', 'aupa', 'racha:7') $$,
+  '42501', null, 'ni felicita');
 reset role;
 
 set local role authenticated;
@@ -46,6 +49,9 @@ select throws_ok(
 select throws_ok(
   $$ update public.cheers set gesture = 'aupa' $$,
   '42501', null, 'no cambia una felicitación');
+select is((select count(*)::int from public.cheers where sender = auth.uid()), 2, 'Ane ve las que ha mandado');
+delete from public.cheers;
+select is((select count(*)::int from public.cheers), 2, 'y no puede borrar las que ha mandado');
 
 -- Miren no sigue a Jon: ni felicita ni ve las de Ane.
 set local request.jwt.claims = '{"sub": "c0000000-0000-0000-0000-000000000003", "role": "authenticated"}';
@@ -60,6 +66,8 @@ select is(
   (select array_agg(gesture || ' ' || occasion order by gesture) from public.cheers where recipient = auth.uid()),
   '{"aupa insignia:Txinparta","zorionak racha:7"}'::text[],
   'Jon recibe las dos felicitaciones de Ane');
+select lives_ok($$ delete from public.cheers where occasion = 'racha:7' $$, 'Jon quita una');
+select is((select count(*)::int from public.cheers), 1, 'y queda la otra');
 reset role;
 
 select * from finish();

@@ -33,6 +33,11 @@ async function fakeServer(page: Page, me: string, cheers: Cheer[]) {
       cheers.push({ sender: me, ...body, created_at: new Date().toISOString() });
       return route.fulfill({ status: 201, body: "" });
     }
+    if (req.method() === "DELETE") {
+      const [r, snd, o] = [eq(route, "recipient"), eq(route, "sender"), eq(route, "occasion")];
+      cheers.splice(cheers.findIndex((c) => c.recipient === r && c.sender === snd && c.occasion === o), 1);
+      return route.fulfill({ status: 204, body: "" });
+    }
     const sender = eq(route, "sender");
     if (sender) return route.fulfill({ json: cheers.filter((c) => c.sender === sender).map(({ recipient, occasion }) => ({ recipient, occasion })) });
     const recipient = eq(route, "recipient");
@@ -52,7 +57,7 @@ async function open(page: Page, me: string, cheers: Cheer[]) {
 
 const shot = (page: Page, name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png`, fullPage: true });
 
-test("Ane felicita a Jon por su racha y Jon recibe la felicitación", async ({ page, browser, baseURL }) => {
+test("Ane felicita a Jon por su racha y Jon recibe la felicitación y puede quitarla", async ({ page, browser, baseURL }) => {
   const cheers: Cheer[] = [];
   await open(page, ANE, cheers);
   await expect(page.getByTestId(`occasion-${JON}`)).toHaveText("Jon ha conseguido su racha de 7 días. Felicítale:");
@@ -74,5 +79,10 @@ test("Ane felicita a Jon por su racha y Jon recibe la felicitación", async ({ p
   await expect(jon.getByTestId("cheer-received-0")).toHaveText("Ane te dice 💪 Aupa! por la insignia Txinparta.");
   await expect(jon.getByTestId("cheer-received-1")).toHaveText("Ane te dice 🎉 Zorionak! por tu racha de 7 días.");
   await shot(jon, "p50-jon-recibe");
+  // Jon puede quitar una.
+  await jon.getByTestId("dismiss-cheer-0").click();
+  await expect(jon.getByTestId("cheer-received-0")).toHaveText("Ane te dice 🎉 Zorionak! por tu racha de 7 días.");
+  await expect(jon.getByTestId("cheer-received-1")).toHaveCount(0);
+  expect(cheers.map((c) => c.occasion)).toEqual(["racha:7"]);
   await other.close();
 });

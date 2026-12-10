@@ -4,7 +4,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { cheer, follow, publishSummary, receivedCheers, sentCheers } from "./api";
+import { cheer, dismissCheer, follow, publishSummary, receivedCheers, sentCheers } from "./api";
 import { nextOccasion } from "./cheers";
 
 const url = process.env.SUPABASE_URL;
@@ -26,7 +26,7 @@ async function account(name: string) {
 }
 
 describe.skipIf(!service)("felicitar en vivo (P50)", () => {
-  it("A felicita a B por su racha, una sola vez; B lo recibe y nadie más lo ve", async () => {
+  it("A felicita a B por su racha, una sola vez; B lo recibe, nadie más lo ve y solo B lo quita", async () => {
     const ane = await account("Ane");
     const jon = await account("Jon");
     const miren = await account("Miren");
@@ -49,5 +49,11 @@ describe.skipIf(!service)("felicitar en vivo (P50)", () => {
     ]);
     expect(await receivedCheers(miren.sb, jon.user)).toEqual([]);
     expect((await miren.sb.from("cheers").select("*")).data).toEqual([]);
+
+    // Quien la manda no la borra; quien la recibe, sí.
+    await dismissCheer(ane.sb, jon.user, ane.user, "racha:7");
+    expect(await receivedCheers(jon.sb, jon.user)).toHaveLength(1);
+    await dismissCheer(jon.sb, jon.user, ane.user, "racha:7");
+    expect(await receivedCheers(jon.sb, jon.user)).toEqual([]);
   });
 });

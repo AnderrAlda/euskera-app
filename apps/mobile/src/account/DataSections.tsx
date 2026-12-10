@@ -174,7 +174,7 @@ export function DataSection({ account }: { account: SignedIn | null }) {
           sb.from("profiles").select(PUBLIC_COLUMNS).eq("id", account.id).maybeSingle<PublicProfile>(),
           myInviteCode(sb),
           sb.from("follows").select("follower,followee,created_at"), // RLS: solo los de esta cuenta
-          sb.from("cheers").select("sender,recipient,gesture,occasion,created_at"), // RLS: las mandadas y las recibidas
+          sb.from("cheers").select("sender,recipient,gesture,occasion,created_at").order("created_at"), // RLS: las mandadas y las recibidas
         ]);
         if (error) throw error;
         if (follows.error) throw follows.error;

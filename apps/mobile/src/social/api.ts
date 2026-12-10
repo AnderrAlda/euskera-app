@@ -84,3 +84,7 @@ export const receivedCheers = async (sb: SupabaseClient, me: string) =>
       .order("created_at", { ascending: false })
       .limit(RECEIVED_LIMIT),
   ) as unknown as ReceivedCheer[];
+
+/** Quitar una felicitación recibida. */
+export const dismissCheer = async (sb: SupabaseClient, me: string, sender: string, occasion: string) =>
+  ok(await sb.from("cheers").delete().eq("recipient", me).eq("sender", sender).eq("occasion", occasion));
