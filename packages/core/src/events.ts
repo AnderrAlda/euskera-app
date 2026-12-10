@@ -17,8 +17,9 @@ export type EventBody =
   | { type: "answer"; verdict: Verdict["kind"]; words: string[]; tags: GrammarTag[] }
   // `coins` es el precio que vio el usuario, congelado en el evento.
   | { type: "spend"; item: ShopItem; coins: number }
-  // Un ejercicio que el usuario cree incorrecto; no cambia el progreso.
-  | { type: "report"; exercise: ExerciseRef; text: string }
+  // Un ejercicio que el usuario cree incorrecto, o un mensaje de la ayuda (P82: con `topic` y sin `exercise`;
+  // sin `topic` es «contenido»). No cambia el progreso.
+  | { type: "report"; exercise?: ExerciseRef; topic?: ReportTopic; text: string }
   // Reclamar el premio de la misión `quest` del día `questDay`; `coins` es el premio que vio el usuario.
   | { type: "quest_claim"; quest: string; questDay: LocalDay; coins: number }
   // Resultado de la prueba de nivel (P22): el nivel MCER y la unidad del camino donde empieza. Vale la última.
@@ -27,6 +28,10 @@ export type EventBody =
   | { type: "chest_open"; chest: string; coins: number }
   // Reiniciar el progreso (P43): lo anterior sigue en el registro (ADR 0005), pero no cuenta para nada.
   | { type: "reset" };
+
+/** De qué trata un reporte; la tabla public.reports admite estos mismos (migración de P82). */
+export const REPORT_TOPICS = ["contenido", "app", "cuenta", "idea", "otro"] as const;
+export type ReportTopic = (typeof REPORT_TOPICS)[number];
 
 /** Un ejercicio concreto: la versión del paquete, la lección (lessonKey) y su posición en `lesson.exercises`. */
 export type ExerciseRef = { version: string; lesson: string; index: number };

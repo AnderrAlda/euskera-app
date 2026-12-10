@@ -1,7 +1,7 @@
 // Ejecutor de lecciones (ARCHITECTURE, «Una lección»): la máquina de estados es un reductor puro.
 // La pantalla despacha acciones, corrige con `grade` y registra los eventos; aquí no hay efectos.
 import type { Exercise, GrammarTag, Lesson, Sentence, Unit, Word } from "@euskera/schema";
-import type { EventBody, ExerciseRef, Instant, ProgressEvent } from "./events";
+import type { EventBody, ExerciseRef, Instant, ProgressEvent, ReportTopic } from "./events";
 import { expand, type Verdict } from "./grade";
 import { RULES } from "./rewards";
 
@@ -132,10 +132,15 @@ export function reportEvent(exercise: ExerciseRef, text: string): Extract<EventB
   return { type: "report", exercise, text: text.trim().slice(0, REPORT_MAX) };
 }
 
+/** Un mensaje del formulario de la ayuda (P82): entra como reporte, con su tema y sin ejercicio. */
+export function supportEvent(topic: ReportTopic, text: string): Extract<EventBody, { type: "report" }> {
+  return { type: "report", topic, text: text.trim().slice(0, REPORT_MAX) };
+}
+
 /** Si el registro ya tiene un reporte de ese ejercicio. */
 export const isReported = (events: readonly ProgressEvent[], ref: ExerciseRef) =>
   events.some(
-    (e) => e.type === "report" && e.exercise.version === ref.version && e.exercise.lesson === ref.lesson && e.exercise.index === ref.index,
+    (e) => e.type === "report" && e.exercise?.version === ref.version && e.exercise.lesson === ref.lesson && e.exercise.index === ref.index,
   );
 
 /** Lo que practica una respuesta: los lemas y las etiquetas de la frase, sin repetir. */
