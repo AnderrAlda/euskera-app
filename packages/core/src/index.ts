@@ -19,6 +19,7 @@ export {
   gradeChoice,
   isReported,
   JUMP_PASS,
+  exercisePractice,
   lessonDone,
   lessonPlan,
   lessonReducer,
@@ -45,4 +46,5 @@ export { placementAnswer, placementStart, placementUnit, type PlacementState } f
 export { badgeFor, claimQuest, dailyQuests, RULES_QUESTS, type Badge, type Quest, type QuestKind } from "./quests";
 export { RULES } from "./rewards";
 export { type ItemKey, type SrsCard } from "./srs";
+export { practiceSession, practiceWeights, SESSION_SIZE, type PracticeMode, type PracticeReason, type PracticeWeights } from "./session";
 export { buy, nextChangeAt, SHOP, shopBlock, type ShopBlock, type Wallet } from "./shop";

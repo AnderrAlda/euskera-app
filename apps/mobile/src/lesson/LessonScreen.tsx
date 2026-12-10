@@ -2,7 +2,9 @@
 // y el `lesson_done` al final. El XP del resumen sale del estado derivado, no de un contador propio.
 // Tras responder explica el fallo o enseña la otra forma; al final, la revisión agrupa los fallos (P19).
 // Tipos (P24): la maestría va sin pistas, el repaso de unidad sale de `lessonPlan` y un salto suspendido no se registra.
+// Práctica (P27): la misma pantalla con una sesión ya generada; sus respuestas cuentan, pero no es una lección hecha.
 import {
+  exercisePractice,
   instant,
   isReported,
   lessonDone,
@@ -11,11 +13,11 @@ import {
   lessonReducer,
   lessonStart,
   lessonSummary,
-  practiced,
   reportEvent,
   reviewGroups,
   showsHints,
   type LessonAction,
+  type PlannedExercise,
   type Verdict,
 } from "@euskera/core";
 import type { Exercise, Lesson, Pack } from "@euskera/schema";
@@ -35,22 +37,29 @@ import { space } from "../ui/tokens";
 import { Shop } from "../rewards/Shop";
 import { Report } from "./Report";
 
-type Props = { pack: Pack; unitId: string; lesson: Lesson };
+type Props = { pack: Pack } & ({ unitId: string; lesson: Lesson } | { practice: PlannedExercise[] });
 
 // La respuesta esperada está en el idioma al que se traduce; así el lector de pantalla la lee con su voz.
 const answersInEu = (e: Exercise) => ("to" in e ? e.to === "eu" : e.kind === "fill_blank" || e.kind === "complete_dialogue");
 
-export function LessonScreen({ pack, unitId, lesson }: Props) {
+export function LessonScreen(props: Props) {
+  const { pack } = props;
+  const lesson = "lesson" in props ? props.lesson : null;
+  const kind = lesson?.kind ?? "lesson";
   const progress = useProgress();
   const sentences = useMemo(() => new Map(pack.sentences.map((s) => [s.id as string, s])), [pack]);
   // El plan se fija al abrir: lo que se responde durante la lección no reordena el repaso.
-  const [plan] = useState(() => lessonPlan(pack.units.find((u) => u.id === unitId)!, lesson, sentences, progress.events, playable));
+  const [plan] = useState(() =>
+    "lesson" in props
+      ? lessonPlan(pack.units.find((u) => u.id === props.unitId)!, props.lesson, sentences, progress.events, playable)
+      : props.practice,
+  );
   const exercises = useMemo(() => plan.map((p) => p.exercise), [plan]);
   const words = useMemo(() => new Map(pack.words.map((w) => [w.id as string, w])), [pack]);
   const characters = useMemo(() => new Map(pack.characters.map((c) => [c.id as string, c])), [pack]);
   // El contenido viene incluido en la app: la lección está cargada desde el primer render.
   const [state, dispatch] = useReducer(lessonReducer, null, () =>
-    lessonReducer(lessonStart, { type: "loaded", kind: lesson.kind, total: exercises.length, lives: progress.lives, at: instant(Date.now()) }),
+    lessonReducer(lessonStart, { type: "loaded", kind, total: exercises.length, lives: progress.lives, at: instant(Date.now()) }),
   );
   const [xpBefore] = useState(progress.xp);
   const [saving, setSaving] = useState(false);
@@ -79,18 +88,10 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
   const answer = (verdict: Verdict) =>
     guarded(async () => {
       if (state.status !== "asking") return;
-      const exercise = exercises[state.index];
       // Lo practicado: la frase del ejercicio, el turno que se completa o las palabras emparejadas.
-      const sentence =
-        "sentence" in exercise ? sentences.get(exercise.sentence)
-        : exercise.kind === "complete_dialogue" ? sentences.get(exercise.turns[exercise.blankTurn])
-        : undefined;
-      const seen =
-        sentence ? practiced(sentence)
-        : exercise.kind === "match_pairs" ? { words: exercise.words.map((w) => words.get(w)!.lemma), tags: [] }
-        : { words: [], tags: [] };
+      const seen = exercisePractice(exercises[state.index], sentences, words);
       dispatch({ type: "answer", verdict });
-      await progress.record({ type: "answer", verdict: verdict.kind, ...seen });
+      await progress.record({ type: "answer", verdict: verdict.kind, words: seen.words, tags: seen.tags });
     });
 
   const next = () =>
@@ -98,7 +99,7 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
       const action: LessonAction = { type: "continue", lives: progress.lives, at: instant(Date.now()) };
       const after = lessonReducer(state, action);
       if (after === state) return;
-      const done = after.status === "summary" && lessonDone(after, lessonKey(unitId, lesson.id));
+      const done = "unitId" in props && after.status === "summary" && lessonDone(after, lessonKey(props.unitId, props.lesson.id));
       if (done) await progress.record(done);
       dispatch(action);
     });
@@ -113,9 +114,9 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
       <SafeAreaView style={styles.flex}>
         <ScrollView contentContainerStyle={styles.summary}>
           <Text testID="summary-title" variant="title" accessibilityRole="header">
-            {lesson.kind !== "jump_test" ? "¡Lección terminada!" : passed ? "¡Salto aprobado!" : "Esta vez no ha salido"}
+            {!lesson ? "¡Práctica terminada!" : kind !== "jump_test" ? "¡Lección terminada!" : passed ? "¡Salto aprobado!" : "Esta vez no ha salido"}
           </Text>
-          {lesson.kind === "jump_test" && (
+          {kind === "jump_test" && (
             <Text testID="jump-result" color="textMuted">
               {passed
                 ? "Las lecciones de esta unidad y de las anteriores quedan saltadas: puedes seguir adelante."
@@ -172,7 +173,7 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
 
   const verdict = "verdict" in state ? state.verdict : null;
   const current = exercises[state.index];
-  const ref = { version: pack.version, lesson: lessonKey(unitId, plan[state.index].lesson), index: plan[state.index].index };
+  const ref = { version: pack.version, lesson: lessonKey(plan[state.index].unit, plan[state.index].lesson), index: plan[state.index].index };
   const report = (text: string) => guarded(() => progress.record(reportEvent(ref, text)));
   // La nota cultural de la frase sale tras responder, para no dar pistas antes.
   const note = verdict && "sentence" in current ? sentences.get(current.sentence)?.note : undefined;
@@ -188,7 +189,7 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
       </View>
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <View key={state.index} style={styles.exercise}>
-          <Hints.Provider value={showsHints(lesson.kind)}>
+          <Hints.Provider value={showsHints(kind)}>
             <ExerciseView exercise={current} sentences={sentences} words={words} characters={characters} locked={verdict !== null} onAnswer={answer} />
           </Hints.Provider>
         </View>
