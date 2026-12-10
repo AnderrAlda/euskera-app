@@ -15,25 +15,32 @@ export {
 export { bankTiles, gap, gradeBlank, gradeTiles, matchPairs, matchVerdict, shuffled, type Pair } from "./exercises";
 export { expand, grade, type Verdict } from "./grade";
 export {
+  allowedMisses,
   gradeChoice,
   isReported,
+  JUMP_PASS,
   lessonDone,
+  lessonPlan,
   lessonReducer,
   lessonSummary,
   practiced,
   REPORT_MAX,
   reportEvent,
+  REVIEW_SIZE,
   reviewGroups,
+  showsHints,
   shown,
   start as lessonStart,
   type FinishedLesson,
+  type LessonKind,
   type LessonAction,
   type LessonState,
   type Miss,
+  type PlannedExercise,
   type ReviewGroup,
 } from "./lesson";
 export { tokenHint, tokenSegments, type Hint, type Segment } from "./hint";
-export { coursePath, lessonKey, openLesson, type CoursePath, type LessonStatus } from "./path";
+export { coursePath, isRequired, lessonKey, openLesson, type CoursePath, type LessonStatus } from "./path";
 export { placementAnswer, placementStart, placementUnit, type PlacementState } from "./placement";
 export { badgeFor, claimQuest, dailyQuests, RULES_QUESTS, type Badge, type Quest, type QuestKind } from "./quests";
 export { RULES } from "./rewards";

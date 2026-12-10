@@ -3,11 +3,15 @@ import { describe, expect, it } from "vitest";
 import { coursePath, lessonKey, openLesson } from "./path";
 
 const exercises = [{ kind: "speak", sentence: "s_x" }];
+// «l1» es una lección normal; «mastery:m», una lección del tipo `mastery` con id «m».
 const unit = (id: string, cefr: Cefr, lessons: string[]) =>
   Unit.parse({
     id, cefr, situation: "s", title: `t_${id}`,
     guide: { body: "b", keySentences: [], grammar: [] },
-    lessons: lessons.map((l) => ({ id: l, kind: "lesson", newWords: [], exercises })),
+    lessons: lessons.map((l) => {
+      const [kind, lid] = l.includes(":") ? l.split(":") : ["lesson", l];
+      return { id: lid, kind, newWords: [], exercises };
+    }),
   });
 
 const statuses = (path: ReturnType<typeof coursePath>) =>
@@ -81,5 +85,49 @@ describe("openLesson", () => {
   it("con todo hecho, o sin unidades, no hay ninguna", () => {
     expect(openLesson(units, new Set(["u1/l1", "u1/l2", "u2/l1", "u3/l1"]))).toBeNull();
     expect(openLesson([], new Set())).toBeNull();
+  });
+});
+
+describe("coursePath con los otros tipos de lección (P24)", () => {
+  const units = [
+    unit("u1", "A1", ["l1", "mastery:m", "checkpoint:c", "unit_review:r", "jump_test:j"]),
+    unit("u2", "A1", ["jump_test:j", "l1"]),
+    unit("u3", "A2", ["l1"]),
+  ];
+
+  it("el punto de control es obligatorio y sigue el orden; la maestría y el repaso esperan a lo obligatorio anterior", () => {
+    expect(statuses(coursePath(units, new Set()))).toEqual([
+      "u1/l1:open", "u1/m:locked", "u1/c:locked", "u1/r:locked", "u1/j:open", "u2/j:open", "u2/l1:locked", "u3/l1:locked",
+    ]);
+    // Tras l1: se abre el punto de control y, sin bloquear nada, la maestría.
+    expect(statuses(coursePath(units, new Set(["u1/l1"])))).toEqual([
+      "u1/l1:done", "u1/m:open", "u1/c:open", "u1/r:locked", "u1/j:open", "u2/j:open", "u2/l1:locked", "u3/l1:locked",
+    ]);
+    // La maestría y el repaso son opcionales: con el punto de control hecho se abre la unidad siguiente.
+    expect(statuses(coursePath(units, new Set(["u1/l1", "u1/c"])))).toEqual([
+      "u1/l1:done", "u1/m:open", "u1/c:done", "u1/r:open", "u1/j:open", "u2/j:open", "u2/l1:open", "u3/l1:locked",
+    ]);
+  });
+
+  it("la lección abierta es la obligatoria, nunca un salto ni un repaso", () => {
+    expect(openLesson(units, new Set())).toEqual({ unit: "u1", lesson: "l1" });
+    expect(openLesson(units, new Set(["u1/l1", "u1/c"]))).toEqual({ unit: "u2", lesson: "l1" });
+  });
+
+  it("aprobar un salto deja saltadas, sin hacerlas, las lecciones de su unidad y de las anteriores", () => {
+    expect(statuses(coursePath(units, new Set(["u2/j"])))).toEqual([
+      "u1/l1:skipped", "u1/m:skipped", "u1/c:skipped", "u1/r:skipped", "u1/j:skipped", "u2/j:done", "u2/l1:skipped", "u3/l1:open",
+    ]);
+    expect(openLesson(units, new Set(["u2/j"]))).toEqual({ unit: "u3", lesson: "l1" });
+    // Lo hecho sigue hecho; vale el salto o la colocación que llegue más lejos.
+    expect(statuses(coursePath(units, new Set(["u1/l1", "u1/j"]), "u3"))).toEqual([
+      "u1/l1:done", "u1/m:skipped", "u1/c:skipped", "u1/r:skipped", "u1/j:done", "u2/j:skipped", "u2/l1:skipped", "u3/l1:open",
+    ]);
+    expect(statuses(coursePath(units, new Set(["u2/j"]), "u2"))[6]).toBe("u2/l1:skipped");
+  });
+
+  it("un `lesson_done` de una lección normal no salta nada aunque se llame como un salto", () => {
+    const plain = [unit("u1", "A1", ["j", "l2"]), unit("u2", "A1", ["l1"])];
+    expect(statuses(coursePath(plain, new Set(["u1/j"])))).toEqual(["u1/j:done", "u1/l2:open", "u2/l1:locked"]);
   });
 });
