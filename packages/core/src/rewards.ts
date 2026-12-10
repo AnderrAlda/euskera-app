@@ -69,10 +69,12 @@ export function lessonReward(l: Pick<Lesson, "xp" | "perfect" | "combo">, booste
   };
 }
 
+/** Si una lección terminada en `at` cae dentro de la ventana de algún potenciador. */
+export const isBoosted = (at: Instant, boosts: readonly Spend[]) => boosts.some((b) => b.at <= at && at < b.at + RULES.BOOST_MS);
+
 /** Los potenciadores no se acumulan: dentro de una o varias ventanas, el XP se multiplica una vez. */
 export function lessonXp(lessons: readonly Lesson[], boosts: readonly Spend[], now: Instant) {
-  const boosted = (at: Instant) => boosts.some((b) => b.at <= at && at < b.at + RULES.BOOST_MS);
-  const xp = lessons.reduce((sum, l) => sum + lessonReward(l, boosted(l.at)).xp, 0);
+  const xp = lessons.reduce((sum, l) => sum + lessonReward(l, isBoosted(l.at, boosts)).xp, 0);
   const end = Math.max(...boosts.map((b) => b.at + RULES.BOOST_MS));
   return { xp, boostUntil: end > now ? instant(end) : null };
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { chestCoins, chests, lessonChest, openChest, RULES_CHESTS, unitChest } from "./chests";
 import { derive } from "./derive";
 import { eventId, instant, parseLocalDay, type EventBody, type ProgressEvent } from "./events";
-import { lessonReward, RULES } from "./rewards";
+import { isBoosted, lessonReward, RULES } from "./rewards";
 
 const day = parseLocalDay("2026-12-10");
 let n = 0;
@@ -40,24 +40,41 @@ describe("cofres", () => {
     // Las opcionales (maestría, repaso) no hacen falta.
     const optional = { id: "u1", lessons: [{ kind: "lesson" as const, status: "done" as const }, { kind: "mastery" as const, status: "open" as const }] };
     expect(unitChest(optional, new Map()).status).toBe("ready");
+    // Hecha una y saltado el resto (prueba de nivel o salto): ya no se pueden hacer, así que el cofre se abre.
+    expect(unitChest(u(["done", "skipped"]), new Map()).status).toBe("ready");
+    // Sin ninguna obligatoria hecha no hay cofre; el salto de unidad (opcional) no cuenta.
+    expect(unitChest({ id: "u1", lessons: [{ kind: "jump_test", status: "done" }] }, new Map()).status).toBe("locked");
   });
 
   it("abrir un cofre del camino congela el premio en el evento; cuenta el primero y nunca más del máximo", () => {
     const body = openChest("u1", "semilla");
     expect(body).toEqual({ type: "chest_open", chest: "unit:u1", coins: chestCoins("semilla") });
+    const done = (unit: string) => ev({ type: "lesson_done", lesson: `${unit}/l1`, xp: RULES.LESSON_XP, perfect: false, combo: 0 });
+    const lessons = [done("u1"), done("u2"), done("u3")];
     const first = ev({ type: "chest_open", chest: "unit:u1", coins: 20 });
     const twice = ev({ type: "chest_open", chest: "unit:u1", coins: 30 });
     const greedy = ev({ type: "chest_open", chest: "unit:u2", coins: Math.max(...RULES_CHESTS.COINS) + 1 });
-    const { opened, valid } = chests([twice, greedy, first]);
+    const offTable = ev({ type: "chest_open", chest: "unit:u3", coins: 7 });
+    const unknown = ev({ type: "chest_open", chest: "unit:fantasma", coins: 20 });
+    const { opened, valid } = chests([twice, greedy, ...lessons, offTable, unknown, first]);
     expect([...valid]).toEqual([first.id]);
     expect(opened).toEqual(new Map([["unit:u1", 20]]));
-    const state = derive([first, twice, greedy], day, instant(1e6));
-    expect(state.coins).toBe(20);
+    const state = derive([first, twice, greedy, offTable, unknown, ...lessons], day, instant(1e6));
+    expect(state.coins).toBe(RULES.LESSON_COINS * 3 + 20);
     expect(state.chestsOpened.get("unit:u1")).toBe(20);
   });
 });
 
 describe("recompensa de una lección", () => {
+  it("el potenciador vale para las lecciones terminadas dentro de su ventana, no antes ni después", () => {
+    const boost = ev({ type: "spend", item: "xp_boost", coins: RULES.PRICES.xp_boost }, 1000);
+    const { boosts } = derive([...Array.from({ length: 4 }, () => lesson(false)), boost], day, instant(1e6));
+    expect(boosts.map((b) => b.id)).toEqual([boost.id]);
+    expect(isBoosted(instant(999), boosts)).toBe(false);
+    expect(isBoosted(instant(1000), boosts)).toBe(true);
+    expect(isBoosted(instant(1000 + RULES.BOOST_MS), boosts)).toBe(false);
+  });
+
   it("desglosa la base, el bonus de lección perfecta, el de combo y el potenciador", () => {
     const l = { xp: RULES.LESSON_XP, perfect: true, combo: 10 };
     expect(lessonReward(l, false)).toEqual({

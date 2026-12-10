@@ -9,8 +9,6 @@ export const RULES_CHESTS = {
   COINS: [5, 10, 15, 20, 30],
 } as const;
 
-const MAX_COINS = Math.max(...RULES_CHESTS.COINS);
-
 /** El premio de un cofre: siempre el mismo para la misma semilla, en cualquier dispositivo. */
 export const chestCoins = (seed: string): number => RULES_CHESTS.COINS[pick(`chest:${seed}`, RULES_CHESTS.COINS.length)]!;
 
@@ -26,22 +24,28 @@ export function unitChest(
 ): { status: ChestStatus; coins: number | null } {
   const coins = opened.get(`unit:${unit.id}`);
   if (coins !== undefined) return { status: "opened", coins };
-  const done = unit.lessons.filter((l) => isRequired(l.kind)).every((l) => l.status === "done");
-  return { status: done ? "ready" : "locked", coins: null };
+  const required = unit.lessons.filter((l) => isRequired(l.kind));
+  const ready = required.some((l) => l.status === "done") && required.every((l) => l.status === "done" || l.status === "skipped");
+  return { status: ready ? "ready" : "locked", coins: null };
 }
 
 /** El evento que abre el cofre de la unidad; el premio queda congelado en él. */
 export const openChest = (unit: string, seed: string): EventBody => ({ type: "chest_open", chest: `unit:${unit}`, coins: chestCoins(seed) });
 
-/** Vale el primer evento de cada cofre en orden canónico, y solo si su premio no pasa del máximo de la tabla. */
+/**
+ * Vale el primer evento de cada cofre en orden canónico, solo si su premio es uno de la tabla y la unidad tiene alguna
+ * lección hecha: un evento manipulado no abre cofres de unidades que no existen ni inventa premios.
+ */
 export function chests(events: readonly ProgressEvent[]) {
+  const units = new Set(events.flatMap((e) => (e.type === "lesson_done" ? [`unit:${e.lesson.split("/")[0]}`] : [])));
+  const prizes: readonly number[] = RULES_CHESTS.COINS;
   const opened = new Map<string, number>();
   const valid = new Set<EventId>();
   const opens = events
     .filter((e) => e.type === "chest_open")
     .sort((a, b) => (a.day !== b.day ? (a.day < b.day ? -1 : 1) : a.at - b.at || (a.id < b.id ? -1 : 1)));
   for (const e of opens) {
-    if (opened.has(e.chest) || !Number.isInteger(e.coins) || e.coins < 0 || e.coins > MAX_COINS) continue;
+    if (opened.has(e.chest) || !units.has(e.chest) || !prizes.includes(e.coins)) continue;
     opened.set(e.chest, e.coins);
     valid.add(e.id);
   }

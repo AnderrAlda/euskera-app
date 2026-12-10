@@ -6,6 +6,7 @@
 import {
   exercisePractice,
   instant,
+  isBoosted,
   isReported,
   lessonChest,
   lessonDone,
@@ -142,7 +143,7 @@ export function LessonScreen(props: Props) {
           </View>
           {finished && (
             <RewardBreakdown
-              reward={lessonReward(finished, progress.boostUntil !== null && finished.at < progress.boostUntil)}
+              reward={lessonReward(finished, isBoosted(finished.at, progress.boosts))}
               combo={finished.combo}
             />
           )}

@@ -16,7 +16,7 @@ type Reward = ReturnType<typeof lessonReward>;
 /** La base, los bonus y el potenciador que forman el XP de la lección, y las monedas. */
 export function RewardBreakdown({ reward, combo }: { reward: Reward; combo: number }) {
   return (
-    <View testID="reward" style={styles.rows} accessible>
+    <View testID="reward" style={styles.rows}>
       <Row testID="reward-base" label="Lección terminada" value={`+${reward.base} XP`} />
       {reward.perfect > 0 && <Row testID="reward-perfect" label="Bonus de lección perfecta" value={`+${reward.perfect} XP`} />}
       {reward.combo > 0 && <Row testID="reward-combo" label={`Bonus de combo (${combo} seguidas)`} value={`+${reward.combo} XP`} />}

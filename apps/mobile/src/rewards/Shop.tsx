@@ -23,8 +23,6 @@ const BLOCKED: Record<Exclude<ShopBlock, "coins">, string> = {
   active: "Ya tienes uno activo.",
 };
 
-
-
 export function Shop() {
   const progress = useProgress();
   const [bought, setBought] = useState<ShopItem | null>(null);

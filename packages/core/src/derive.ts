@@ -19,6 +19,7 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
     coins,
     voided,
     chestsOpened,
+    boosts: items("xp_boost"),
     ...lives(wrongs, items("lives_refill"), now),
     ...questState,
     srs: srs(events),
