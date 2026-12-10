@@ -81,8 +81,10 @@ test("tras fallar el ergativo, la práctica de errores lo agrupa y la de gramát
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
   await shot("43-sesion-errores-ergativo");
+  // Solo se ha visto una frase con ergativo: la sesión es de una pregunta y acaba en el resumen.
   await page.getByTestId("continue").click();
-  await page.getByTestId("quit").click();
+  await expect(page.getByTestId("summary-title")).toHaveText("¡Práctica terminada!");
+  await page.getByTestId("finish").click();
 
   // El módulo de ergativo también la trae.
   await page.getByTestId("start-grammar-ergative").click();
