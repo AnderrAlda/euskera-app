@@ -7,10 +7,12 @@ import {
   exercisePractice,
   instant,
   isReported,
+  lessonChest,
   lessonDone,
   lessonKey,
   lessonPlan,
   lessonReducer,
+  lessonReward,
   lessonStart,
   lessonSummary,
   reportEvent,
@@ -18,6 +20,7 @@ import {
   showsHints,
   type LessonAction,
   type PlannedExercise,
+  type ProgressEvent,
   type Verdict,
 } from "@euskera/core";
 import type { Exercise, Lesson, Pack } from "@euskera/schema";
@@ -34,6 +37,7 @@ import { Card } from "../ui/Card";
 import { ProgressBar } from "../ui/ProgressBar";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
+import { LessonChest, RewardBreakdown } from "../rewards/Chest";
 import { Shop } from "../rewards/Shop";
 import { Report } from "./Report";
 
@@ -62,6 +66,14 @@ export function LessonScreen(props: Props) {
     lessonReducer(lessonStart, { type: "loaded", kind, total: exercises.length, lives: progress.lives, at: instant(Date.now()) }),
   );
   const [xpBefore] = useState(progress.xp);
+  const [startedAt] = useState(() => Date.now());
+  // El lesson_done que esta lección acaba de registrar (la práctica y los saltos suspendidos no tienen).
+  const key = "unitId" in props ? lessonKey(props.unitId, props.lesson.id) : null;
+  const finished = useMemo(() => {
+    const own = progress.events.filter((e) => e.type === "lesson_done" && e.lesson === key && e.at >= startedAt);
+    return (own.at(-1) as Extract<ProgressEvent, { type: "lesson_done" }> | undefined) ?? null;
+  }, [key, progress.events, startedAt]);
+  const chest = finished && lessonChest(finished);
   const [saving, setSaving] = useState(false);
   // Cerrojo síncrono: un doble toque llega antes del re-render que deshabilita el botón,
   // y cada respuesta y cada lección deben quedar en el registro una sola vez.
@@ -128,6 +140,13 @@ export function LessonScreen(props: Props) {
             <Text testID="summary-accuracy">{`Precisión: ${Math.round(accuracy * 100)} %`}</Text>
             <Text testID="summary-time">{`Tiempo: ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`}</Text>
           </View>
+          {finished && (
+            <RewardBreakdown
+              reward={lessonReward(finished, progress.boostUntil !== null && finished.at < progress.boostUntil)}
+              combo={finished.combo}
+            />
+          )}
+          {chest !== null && <LessonChest coins={chest} />}
           {groups.length > 0 && (
             <View testID="review" style={styles.stats}>
               <Text variant="heading" accessibilityRole="header">Repasa tus fallos</Text>

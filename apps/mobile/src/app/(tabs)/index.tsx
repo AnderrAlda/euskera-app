@@ -1,6 +1,6 @@
 // El camino: secciones A1-B2 con sus unidades y lecciones. Lo hecho, lo abierto y lo bloqueado
 // lo calcula @euskera/core a partir del registro de progreso; aquí solo se pinta.
-import { coursePath, type LessonStatus } from "@euskera/core";
+import { coursePath, RULES, unitChest, type LessonStatus } from "@euskera/core";
 import { router } from "expo-router";
 import { useMemo } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
@@ -9,6 +9,7 @@ import { bundled } from "../../course/bundled";
 import { lessonLabels, STATUS } from "../../course/labels";
 import { usePack } from "../../course/updates";
 import { useProgress } from "../../progress/ProgressProvider";
+import { UnitChest } from "../../rewards/Chest";
 import { Button } from "../../ui/Button";
 import { Card } from "../../ui/Card";
 import { Text } from "../../ui/Text";
@@ -16,7 +17,7 @@ import { useTheme } from "../../ui/theme";
 import { radius, space } from "../../ui/tokens";
 
 export default function Camino() {
-  const { lessonsDone, placement } = useProgress();
+  const { lessonsDone, placement, chestsOpened, boostUntil } = useProgress();
   const placedAt = placement?.unit ?? null;
   const pack = usePack();
   const path = useMemo(() => (pack ? coursePath(pack.units, lessonsDone, placedAt) : null), [pack, lessonsDone, placedAt]);
@@ -36,6 +37,11 @@ export default function Camino() {
     <SafeAreaView style={styles.flex} edges={["top"]}>
       <ScrollView contentContainerStyle={styles.screen}>
         <Text variant="title" accessibilityRole="header">Camino</Text>
+        {boostUntil && (
+          <Text testID="boost-active" color="success">
+            {`Potenciador activo: XP ×${RULES.BOOST_MULTIPLIER} hasta las ${new Date(boostUntil).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })}`}
+          </Text>
+        )}
         {path.map((section) => (
           <View key={section.cefr} testID={`section-${section.cefr}`} style={styles.section}>
             <Text variant="heading" accessibilityRole="header">{`Nivel ${section.cefr}`}</Text>
@@ -66,6 +72,7 @@ export default function Camino() {
                       />
                     ))}
                   </View>
+                  <UnitChest unit={unit.id} title={unit.title} {...unitChest(unit, chestsOpened)} />
                 </Card>
               );
             })}
