@@ -282,6 +282,19 @@
       //   "sender_name": "Admin"
       // },
 
+      // Plantillas en castellano con el código de 6 cifras (P41). signInWithOtp manda «magic_link» si la cuenta
+      // existe y «confirmation» si la crea: las dos llevan el mismo código y ningún enlace.
+      "template": {
+        "magic_link": {
+          "subject": "Tu código para entrar en Euskera",
+          "content_path": "./supabase/templates/codigo.html"
+        },
+        "confirmation": {
+          "subject": "Tu código para crear tu cuenta de Euskera",
+          "content_path": "./supabase/templates/codigo.html"
+        }
+      },
+
       // Uncomment to customize email template
       // "template": {
       //   "invite": {

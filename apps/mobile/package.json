@@ -5,6 +5,7 @@
   "dependencies": {
     "@euskera/core": "*",
     "@euskera/schema": "*",
+    "@supabase/supabase-js": "^2.120.0",
     "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",
