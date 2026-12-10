@@ -269,7 +269,7 @@
       // Number of characters used in the email OTP.
       "otp_length": 6,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
-      "otp_expiry": 3600,
+      "otp_expiry": 600,
 
       // Use a production-ready SMTP server
       // "smtp": {
@@ -281,6 +281,19 @@
       //   "admin_email": "admin@email.com",
       //   "sender_name": "Admin"
       // },
+
+      // Plantillas en castellano con el código de 6 cifras (P41). signInWithOtp manda «magic_link» si la cuenta
+      // existe y «confirmation» si la crea: las dos llevan el mismo código y ningún enlace.
+      "template": {
+        "magic_link": {
+          "subject": "Tu código para entrar en Euskera",
+          "content_path": "./supabase/templates/codigo.html"
+        },
+        "confirmation": {
+          "subject": "Tu código para crear tu cuenta de Euskera",
+          "content_path": "./supabase/templates/codigo.html"
+        }
+      },
 
       // Uncomment to customize email template
       // "template": {

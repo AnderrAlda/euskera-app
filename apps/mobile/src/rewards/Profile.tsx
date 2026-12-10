@@ -1,10 +1,13 @@
 // Perfil local (roadmap P38): racha, XP, puntuación de nivel con su equivalencia orientativa en MCER y logros.
 // Todo sale del registro vía @euskera/core; aquí solo se pinta.
 import { coursePath, levelScore, type Achievement } from "@euskera/core";
+import { router } from "expo-router";
 import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
+import { useAccount } from "../account/useAccount";
 import { usePack } from "../course/updates";
 import { useProgress } from "../progress/ProgressProvider";
+import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
@@ -32,11 +35,35 @@ export function Profile() {
           )}
         </View>
       </Card>
+      <AccountCard />
       <Text variant="heading" accessibilityRole="header">Logros</Text>
       {achievements.map((a) => (
         <AchievementCard key={a.id} a={a} />
       ))}
     </View>
+  );
+}
+
+// Acceso a la cuenta (P41). Sin servidor configurado no se ofrece.
+function AccountCard() {
+  const account = useAccount();
+  if (account.status === "loading" || account.status === "unavailable") return null;
+  const signedIn = account.status === "signed-in";
+  return (
+    <Card testID="account-card">
+      <View style={styles.item}>
+        <Text variant="heading" accessibilityRole="header">Cuenta</Text>
+        <Text testID="account-status">
+          {signedIn ? `Has entrado como ${account.email}` : "Crea una cuenta para no perder tu progreso si cambias de móvil."}
+        </Text>
+        <Button
+          testID="open-account"
+          label={signedIn ? "Ver tu cuenta" : "Crear cuenta o entrar"}
+          variant={signedIn ? "secondary" : "primary"}
+          onPress={() => router.push("/cuenta")}
+        />
+      </View>
+    </Card>
   );
 }
 
