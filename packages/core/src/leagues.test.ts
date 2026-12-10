@@ -35,12 +35,17 @@ describe("weeklyXp", () => {
     expect(weeklyXp(log, MON)).toBe(10);
   });
 
-  it("dobla con un potenciador pagado y no con uno sin monedas", () => {
-    // Tres lecciones dan 30 monedas: no llegan al precio del potenciador (40).
-    const poor = [lesson("a", "2026-12-08"), lesson("b", "2026-12-08", 10, 1), boost("x", "2026-12-09"), lesson("c", "2026-12-09")];
-    expect(weeklyXp(poor, MON)).toBe(30);
-    const rich = [...["a", "b", "c", "d"].map((id, i) => lesson(id, "2026-12-01", 10, i)), boost("x", "2026-12-09"), lesson("e", "2026-12-09")];
-    expect(weeklyXp(rich, MON)).toBe(20);
+  it("dobla con un potenciador, también el del domingo anterior, sin acumularlos", () => {
+    const sunday = { ...boost("x", "2026-12-06"), at: instant(Date.parse("2026-12-06T23:55:00Z")) };
+    const early = { ...lesson("a", "2026-12-07"), at: instant(Date.parse("2026-12-07T00:05:00Z")) };
+    expect(weeklyXp([sunday, early, lesson("b", "2026-12-08")], MON)).toBe(30);
+    expect(weeklyXp([boost("y", "2026-12-09"), boost("z", "2026-12-09"), lesson("c", "2026-12-09")], MON)).toBe(20);
+  });
+
+  it("no comprueba el saldo: un potenciador sin monedas, que derive anula, aquí cuenta", () => {
+    const poor = [boost("x", "2026-12-09"), lesson("c", "2026-12-09")];
+    expect(weeklyXp(poor, MON)).toBe(20);
+    expect(derive(poor, day("2026-12-09"), noon("2026-12-09")).xp).toBe(10);
   });
 
   it("todas las semanas suman la XP total de derive", () => {

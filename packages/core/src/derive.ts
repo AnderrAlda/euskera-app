@@ -9,7 +9,7 @@ import { srs } from "./srs";
 export const counted = (log: readonly ProgressEvent[]) => sinceReset([...new Map(log.map((e) => [e.id, e])).values()]);
 
 /** Monedas y objetos concedidos: solo cuentan los reclamos y cofres válidos. */
-export function economy(events: readonly ProgressEvent[], today: LocalDay) {
+function economy(events: readonly ProgressEvent[], today: LocalDay) {
   const { validClaims, ...questState } = quests(events, today);
   const { opened: chestsOpened, valid: validChests } = chests(events);
   const settled = settleCoins(

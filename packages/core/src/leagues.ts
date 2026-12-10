@@ -1,6 +1,6 @@
 // Ligas semanales (roadmap P49). El servidor las calcula con este módulo a partir de los eventos (ADR 0002 y 0005),
 // nunca a partir de un total que envíe el cliente. Los nombres de las ligas viven en la app (ui/nombres.ts).
-import { counted, economy } from "./derive";
+import { counted } from "./derive";
 import { addDays, instant, type LocalDay, type ProgressEvent } from "./events";
 import { lessonXp } from "./rewards";
 
@@ -23,9 +23,10 @@ export function weekOf(day: LocalDay): LocalDay {
 }
 
 /**
- * La XP que ganó un usuario en la semana que empieza en `week`, con las mismas reglas que `derive`
- * (duplicados, reinicio, potenciadores válidos). De las respuestas solo hace falta `verdict` y solo
- * en los días con reclamos de misiones: el servidor puede mandar solo esas.
+ * La XP que ganó un usuario en la semana que empieza en `week`, con las reglas de `derive` (duplicados, reinicio,
+ * potenciadores que no se acumulan). Basta con los eventos de la semana y del día anterior (un potenciador del
+ * domingo por la noche alcanza al lunes). No comprueba el saldo de cada potenciador, que exigiría un año de
+ * eventos por grupo: un gasto anulado por `derive` (doble gasto sin monedas) aquí sí cuenta.
  */
 export function weeklyXp(log: readonly ProgressEvent[], week: LocalDay): number {
   const events = counted(log);
@@ -33,9 +34,8 @@ export function weeklyXp(log: readonly ProgressEvent[], week: LocalDay): number 
   const lessons = events.filter(
     (e): e is Extract<ProgressEvent, { type: "lesson_done" }> => e.type === "lesson_done" && e.day >= week && e.day <= end,
   );
-  if (lessons.length === 0) return 0;
-  const { items } = economy(events, end);
-  return lessonXp(lessons, items("xp_boost"), instant(0)).xp;
+  const boosts = events.filter((e): e is Extract<ProgressEvent, { type: "spend" }> => e.type === "spend" && e.item === "xp_boost");
+  return lessonXp(lessons, boosts, instant(0)).xp;
 }
 
 export type Standing = { user: string; xp: number };
