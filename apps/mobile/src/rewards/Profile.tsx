@@ -1,25 +1,22 @@
 // Perfil local (roadmap P38): racha, XP, puntuación de nivel con su equivalencia orientativa en MCER y logros.
 // Todo sale del registro vía @euskera/core; aquí solo se pinta.
-import { coursePath, levelScore, type Achievement } from "@euskera/core";
+import type { Achievement } from "@euskera/core";
 import { router } from "expo-router";
-import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import { useAccount } from "../account/useAccount";
-import { usePack } from "../course/updates";
 import { useProgress } from "../progress/ProgressProvider";
+import { usePublishSummary } from "../social/usePublishSummary";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
 import { Bar } from "./Quests";
+import { useLevel } from "./useLevel";
 
 export function Profile() {
-  const { streak, xp, achievements, lessonsDone, placement } = useProgress();
-  const pack = usePack();
-  const level = useMemo(
-    () => pack && levelScore(coursePath(pack.units, lessonsDone, placement?.unit ?? null), placement?.cefr ?? null),
-    [pack, lessonsDone, placement],
-  );
+  const { streak, xp, achievements } = useProgress();
+  const level = useLevel();
+  usePublishSummary();
   return (
     <View testID="profile" style={styles.list}>
       <Card>
@@ -56,6 +53,7 @@ function AccountCard() {
         <Text testID="account-status">
           {signedIn ? `Has entrado como ${account.email}` : "Crea una cuenta para no perder tu progreso si cambias de móvil."}
         </Text>
+        {signedIn && <Button testID="open-friends" label="Amigos" onPress={() => router.push("/amigos")} />}
         <Button
           testID="open-account"
           label={signedIn ? "Ver tu cuenta" : "Crear cuenta o entrar"}
