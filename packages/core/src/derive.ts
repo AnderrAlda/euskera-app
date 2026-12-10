@@ -1,4 +1,4 @@
-import type { Instant, LocalDay, ProgressEvent } from "./events";
+import { sinceReset, type Instant, type LocalDay, type ProgressEvent } from "./events";
 import { achievements, bestStreak } from "./achievements";
 import { chests } from "./chests";
 import { lessonXp, lives, settleCoins, streak } from "./rewards";
@@ -6,7 +6,7 @@ import { quests } from "./quests";
 import { srs } from "./srs";
 
 export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Instant) {
-  const events = [...new Map(log.map((e) => [e.id, e])).values()];
+  const events = sinceReset([...new Map(log.map((e) => [e.id, e])).values()]);
   const lessons = events.filter((e) => e.type === "lesson_done");
   const { validClaims, ...questState } = quests(events, today);
   const { opened: chestsOpened, valid: validChests } = chests(events);

@@ -26,7 +26,7 @@ export const PULL_MARGIN_MS = 10 * 60_000;
 
 // Los tipos que esta versión entiende; los de una versión más nueva no se bajan.
 const KNOWN: Record<ProgressEvent["type"], true> = {
-  lesson_done: true, answer: true, spend: true, report: true, quest_claim: true, placement: true, chest_open: true,
+  lesson_done: true, answer: true, spend: true, report: true, quest_claim: true, placement: true, chest_open: true, reset: true,
 };
 // El cursor guarda con qué tipos se bajó: si una versión nueva entiende más, vuelve a bajarlo todo una vez.
 const TYPES = Object.keys(KNOWN).sort().join(",");

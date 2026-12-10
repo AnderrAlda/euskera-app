@@ -24,12 +24,23 @@ export type EventBody =
   // Resultado de la prueba de nivel (P22): el nivel MCER y la unidad del camino donde empieza. Vale la última.
   | { type: "placement"; cefr: Cefr; unit: string }
   // Abrir un cofre del camino (P36): `chest` es «unit:<unidad>»; `coins`, el premio que vio el usuario.
-  | { type: "chest_open"; chest: string; coins: number };
+  | { type: "chest_open"; chest: string; coins: number }
+  // Reiniciar el progreso (P43): lo anterior sigue en el registro (ADR 0005), pero no cuenta para nada.
+  | { type: "reset" };
 
 /** Un ejercicio concreto: la versión del paquete, la lección (lessonKey) y su posición en `lesson.exercises`. */
 export type ExerciseRef = { version: string; lesson: string; index: number };
 
 export type ProgressEvent = { id: EventId; day: LocalDay; at: Instant } & EventBody;
+
+/** Lo que cuenta: los eventos posteriores al último reinicio (por instante; a igualdad, por id). Sin reinicio, todo. */
+export function sinceReset<E extends ProgressEvent>(events: readonly E[]): readonly E[] {
+  let last: E | null = null;
+  for (const e of events) if (e.type === "reset" && (!last || after(e, last))) last = e;
+  return last ? events.filter((e) => after(e, last)) : events;
+}
+
+const after = (a: ProgressEvent, b: ProgressEvent) => a.at > b.at || (a.at === b.at && a.id > b.id);
 
 export const eventId = (s: string) => s as EventId;
 export const instant = (ms: number) => ms as Instant;

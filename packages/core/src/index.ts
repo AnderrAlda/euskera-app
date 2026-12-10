@@ -6,6 +6,7 @@ export {
   eventId,
   instant,
   parseLocalDay,
+  sinceReset,
   type EventBody,
   type EventId,
   type ExerciseRef,
