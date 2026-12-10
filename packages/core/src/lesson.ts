@@ -1,6 +1,6 @@
 // Ejecutor de lecciones (ARCHITECTURE, «Una lección»): la máquina de estados es un reductor puro.
 // La pantalla despacha acciones, corrige con `grade` y registra los eventos; aquí no hay efectos.
-import type { Exercise, GrammarTag, Lesson, Sentence, Unit } from "@euskera/schema";
+import type { Exercise, GrammarTag, Lesson, Sentence, Unit, Word } from "@euskera/schema";
 import type { EventBody, ExerciseRef, Instant, ProgressEvent } from "./events";
 import { expand, type Verdict } from "./grade";
 import { RULES } from "./rewards";
@@ -161,14 +161,27 @@ export function gradeChoice(options: readonly Option[], chosen: number): Verdict
   return pick.why ? { kind: "wrong", why: pick.why, best } : { kind: "wrong", best };
 }
 
-/** Un ejercicio de la lección en curso; `lesson` e `index` dicen de dónde sale (para reportarlo). */
-export type PlannedExercise = { exercise: Exercise; lesson: string; index: number };
+/** Un ejercicio de la lección en curso; `unit`, `lesson` e `index` dicen de dónde sale (para reportarlo). */
+export type PlannedExercise = { exercise: Exercise; unit: string; lesson: string; index: number };
 
 /** Las preguntas de un repaso de unidad. */
 export const REVIEW_SIZE = 8;
 
-const sentenceOf = (e: Exercise) =>
+const sentenceOf = (e: Exercise): string | null =>
   "sentence" in e ? e.sentence : e.kind === "complete_dialogue" ? e.turns[e.blankTurn] : null;
+
+/** Lo que practica un ejercicio: la frase que pregunta (o el turno que se completa) o las palabras que empareja. */
+export function exercisePractice(
+  e: Exercise,
+  sentences: ReadonlyMap<string, Sentence>,
+  words: ReadonlyMap<string, Word>,
+): { words: string[]; tags: GrammarTag[]; sentence: string | null } {
+  const sentence = sentenceOf(e);
+  const s = sentence === null ? undefined : sentences.get(sentence);
+  if (s) return { ...practiced(s), sentence };
+  if (e.kind === "match_pairs") return { words: e.words.flatMap((w) => words.get(w)?.lemma ?? []), tags: [], sentence: null };
+  return { words: [], tags: [], sentence };
+}
 
 const wordsKey = (words: readonly string[]) => [...new Set(words)].sort().join(" ");
 
@@ -184,7 +197,7 @@ export function lessonPlan(
   events: readonly ProgressEvent[],
   keep: (e: Exercise) => boolean = () => true, // los que la app sabe mostrar
 ): PlannedExercise[] {
-  const own = lesson.exercises.map((exercise, index) => ({ exercise, lesson: lesson.id, index })).filter((p) => keep(p.exercise));
+  const own = lesson.exercises.map((exercise, index) => ({ exercise, unit: unit.id, lesson: lesson.id, index })).filter((p) => keep(p.exercise));
   if (lesson.kind !== "unit_review") return own;
 
   const misses = new Map<string, number>();
@@ -203,7 +216,7 @@ export function lessonPlan(
     ...own,
     ...unit.lessons
       .filter((l) => l.kind === "lesson" || l.kind === "checkpoint")
-      .flatMap((l) => l.exercises.map((exercise, index) => ({ exercise, lesson: l.id, index })))
+      .flatMap((l) => l.exercises.map((exercise, index) => ({ exercise, unit: unit.id, lesson: l.id, index })))
       .filter((p) => keep(p.exercise)),
   ];
   const seen = new Set<string>();
