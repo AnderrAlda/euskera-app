@@ -1,12 +1,9 @@
-import { sinceReset, type Instant, type LocalDay, type ProgressEvent } from "./events";
+import { counted, type Instant, type LocalDay, type ProgressEvent } from "./events";
 import { achievements, bestStreak } from "./achievements";
 import { chests } from "./chests";
 import { lessonXp, lives, settleCoins, streak } from "./rewards";
 import { quests } from "./quests";
 import { srs } from "./srs";
-
-/** Sin duplicados (por id) y desde el último reinicio: lo que cuenta del registro. */
-export const counted = (log: readonly ProgressEvent[]) => sinceReset([...new Map(log.map((e) => [e.id, e])).values()]);
 
 /** Monedas y objetos concedidos: solo cuentan los reclamos y cofres válidos. */
 function economy(events: readonly ProgressEvent[], today: LocalDay) {

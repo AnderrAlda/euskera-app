@@ -1,7 +1,6 @@
 // Ligas semanales (roadmap P49). El servidor las calcula con este módulo a partir de los eventos (ADR 0002 y 0005),
 // nunca a partir de un total que envíe el cliente. Los nombres de las ligas viven en la app (ui/nombres.ts).
-import { counted } from "./derive";
-import { addDays, instant, type LocalDay, type ProgressEvent } from "./events";
+import { addDays, counted, instant, type LocalDay, type ProgressEvent } from "./events";
 import { lessonXp } from "./rewards";
 
 export const LEAGUE_RULES = {

@@ -8,4 +8,8 @@ export const nombres = {
   moneda: "Monedas",
   cofre: "Cofre",
   liga: "Liga",
+  torneo: "Torneo de élite",
 } as const;
+
+/** Las ligas de menor a mayor (montes de Euskal Herria por altura); la última es el torneo de élite. */
+export const ligas = ["Jaizkibel", "Larrun", "Anboto", "Gorbeia", "Aizkorri", "Orhi", "Hiru Erregeen Mahaia"] as const;
