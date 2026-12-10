@@ -1,17 +1,20 @@
 // Pantalla de la lección: pinta el estado del reductor de @euskera/core, registra un `answer` por respuesta
 // y el `lesson_done` al final. El XP del resumen sale del estado derivado, no de un contador propio.
 // Tras responder explica el fallo o enseña la otra forma; al final, la revisión agrupa los fallos (P19).
+// Tipos (P24): la maestría va sin pistas, el repaso de unidad sale de `lessonPlan` y un salto suspendido no se registra.
 import {
   instant,
   isReported,
   lessonDone,
   lessonKey,
+  lessonPlan,
   lessonReducer,
   lessonStart,
   lessonSummary,
   practiced,
   reportEvent,
   reviewGroups,
+  showsHints,
   type LessonAction,
   type Verdict,
 } from "@euskera/core";
@@ -22,6 +25,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { GRAMMAR } from "../course/guide";
 import { ExerciseView, playable } from "../exercises";
+import { Hints } from "../exercises/Prompt";
 import { useProgress } from "../progress/ProgressProvider";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
@@ -38,13 +42,15 @@ const answersInEu = (e: Exercise) => ("to" in e ? e.to === "eu" : e.kind === "fi
 
 export function LessonScreen({ pack, unitId, lesson }: Props) {
   const progress = useProgress();
-  const exercises = useMemo(() => lesson.exercises.filter(playable), [lesson]);
   const sentences = useMemo(() => new Map(pack.sentences.map((s) => [s.id as string, s])), [pack]);
+  // El plan se fija al abrir: lo que se responde durante la lección no reordena el repaso.
+  const [plan] = useState(() => lessonPlan(pack.units.find((u) => u.id === unitId)!, lesson, sentences, progress.events, playable));
+  const exercises = useMemo(() => plan.map((p) => p.exercise), [plan]);
   const words = useMemo(() => new Map(pack.words.map((w) => [w.id as string, w])), [pack]);
   const characters = useMemo(() => new Map(pack.characters.map((c) => [c.id as string, c])), [pack]);
   // El contenido viene incluido en la app: la lección está cargada desde el primer render.
   const [state, dispatch] = useReducer(lessonReducer, null, () =>
-    lessonReducer(lessonStart, { type: "loaded", total: exercises.length, lives: progress.lives, at: instant(Date.now()) }),
+    lessonReducer(lessonStart, { type: "loaded", kind: lesson.kind, total: exercises.length, lives: progress.lives, at: instant(Date.now()) }),
   );
   const [xpBefore] = useState(progress.xp);
   const [saving, setSaving] = useState(false);
@@ -92,20 +98,30 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
       const action: LessonAction = { type: "continue", lives: progress.lives, at: instant(Date.now()) };
       const after = lessonReducer(state, action);
       if (after === state) return;
-      if (after.status === "summary") await progress.record(lessonDone(after, lessonKey(unitId, lesson.id)));
+      const done = after.status === "summary" && lessonDone(after, lessonKey(unitId, lesson.id));
+      if (done) await progress.record(done);
       dispatch(action);
     });
 
   const quit = () => !busy.current && dispatch({ type: "quit" });
 
   if (state.status === "summary" || state.status === "done") {
-    const { accuracy, ms } = lessonSummary(state);
+    const { accuracy, ms, passed } = lessonSummary(state);
     const seconds = Math.round(ms / 1000);
     const groups = reviewGroups(state.misses);
     return (
       <SafeAreaView style={styles.flex}>
         <ScrollView contentContainerStyle={styles.summary}>
-          <Text variant="title" accessibilityRole="header">¡Lección terminada!</Text>
+          <Text testID="summary-title" variant="title" accessibilityRole="header">
+            {lesson.kind !== "jump_test" ? "¡Lección terminada!" : passed ? "¡Salto aprobado!" : "Esta vez no ha salido"}
+          </Text>
+          {lesson.kind === "jump_test" && (
+            <Text testID="jump-result" color="textMuted">
+              {passed
+                ? "Las lecciones de esta unidad y de las anteriores quedan saltadas: puedes seguir adelante."
+                : "Para saltar hay que acertar el 80 %. Sigue con las lecciones o vuelve a intentarlo cuando quieras."}
+            </Text>
+          )}
           <View style={styles.stats} accessible>
             <Text testID="summary-xp" variant="heading">{`+${progress.xp - xpBefore} XP`}</Text>
             <Text testID="summary-accuracy">{`Precisión: ${Math.round(accuracy * 100)} %`}</Text>
@@ -156,7 +172,7 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
 
   const verdict = "verdict" in state ? state.verdict : null;
   const current = exercises[state.index];
-  const ref = { version: pack.version, lesson: lessonKey(unitId, lesson.id), index: lesson.exercises.indexOf(current) };
+  const ref = { version: pack.version, lesson: lessonKey(unitId, plan[state.index].lesson), index: plan[state.index].index };
   const report = (text: string) => guarded(() => progress.record(reportEvent(ref, text)));
   // La nota cultural de la frase sale tras responder, para no dar pistas antes.
   const note = verdict && "sentence" in current ? sentences.get(current.sentence)?.note : undefined;
@@ -172,7 +188,9 @@ export function LessonScreen({ pack, unitId, lesson }: Props) {
       </View>
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <View key={state.index} style={styles.exercise}>
-          <ExerciseView exercise={current} sentences={sentences} words={words} characters={characters} locked={verdict !== null} onAnswer={answer} />
+          <Hints.Provider value={showsHints(lesson.kind)}>
+            <ExerciseView exercise={current} sentences={sentences} words={words} characters={characters} locked={verdict !== null} onAnswer={answer} />
+          </Hints.Provider>
         </View>
         {/* La región viva existe siempre: el lector anuncia lo que entra en ella, no lo que se monta ya lleno. */}
         <View testID="feedback" accessibilityLiveRegion="polite" aria-live="polite" style={styles.feedback}>
