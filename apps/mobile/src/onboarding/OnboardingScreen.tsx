@@ -53,6 +53,9 @@ const QUESTIONS = [
   } satisfies Question<"level">,
 ] as const;
 
+/** Los motivos con su texto, también para cambiarlo después en la cuenta (P43). */
+export const REASON_OPTIONS = QUESTIONS[0].options;
+
 const REMINDER_STEP = QUESTIONS.length + 1;
 const STEPS = QUESTIONS.length + 2; // la bienvenida, una pantalla por pregunta y el recordatorio
 const REMINDER_TITLE = "¿Te avisamos cada día?";

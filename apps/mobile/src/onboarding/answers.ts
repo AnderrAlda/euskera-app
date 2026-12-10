@@ -13,7 +13,7 @@ export type Answers = {
   level: (typeof LEVELS)[number];
 };
 
-type KeyValue = Pick<DeviceStorage, "getItem" | "setItem">;
+type KeyValue = Pick<DeviceStorage, "getItem" | "setItem"> & Partial<Pick<DeviceStorage, "removeItem">>;
 
 const KEY = "euskera.onboarding.v1";
 // Si no se pudo guardar, lo respondido vale para esta sesión: el usuario llega al camino y no entra en bucle.
@@ -56,6 +56,17 @@ export function saveAnswers(answers: Answers, storage: KeyValue | undefined = de
   }
   for (const l of listeners) l();
   return saved;
+}
+
+/** Olvida las respuestas (al borrar la cuenta): la app vuelve a la bienvenida. */
+export function forgetAnswers(storage: KeyValue | undefined = device()): void {
+  session = null;
+  try {
+    storage?.removeItem?.(KEY);
+  } catch {
+    // sin almacenamiento no había nada guardado
+  }
+  for (const l of listeners) l();
 }
 
 /** Solo para tests: olvida las respuestas de la sesión. */

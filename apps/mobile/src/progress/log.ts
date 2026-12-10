@@ -40,6 +40,20 @@ export function write(db: Db, task: () => Promise<void>): Promise<void> {
   return next;
 }
 
+// Cuántas veces se ha borrado el registro de esta conexión: una sincronización empezada antes no escribe después.
+const wipes = new WeakMap<Db, number>();
+export const wipeCount = (db: Db) => wipes.get(db) ?? 0;
+
+/** El registro se borró mientras una tarea que empezó antes seguía en marcha. */
+export class Wiped extends Error {}
+
+/** Borra el progreso de este dispositivo. Solo al borrar la cuenta (ADR 0005); en serie con las demás escrituras. */
+export const wipe = (db: Db) =>
+  write(db, async () => {
+    wipes.set(db, wipeCount(db) + 1);
+    await db.execAsync("DELETE FROM events; DELETE FROM synced; DELETE FROM sync_cursor");
+  });
+
 export function append(db: Db, events: readonly ProgressEvent[]): Promise<void> {
   return write(db, async () => {
     for (const e of events)

@@ -1,15 +1,20 @@
 // Dueño del registro de progreso: abre SQLite, carga los eventos y deriva el estado con @euskera/core.
 // El estado derivado solo vive en memoria; se recalcula del registro cada vez que cambia.
-import { derive, eventId, instant, nextChangeAt, type EventBody, type ProgressEvent } from "@euskera/core";
+import { derive, eventId, instant, nextChangeAt, sinceReset, type EventBody, type ProgressEvent } from "@euskera/core";
 import { randomUUID } from "expo-crypto";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { append, localDay, migrate, readAll } from "./log";
+import { append, localDay, migrate, readAll, wipe as wipeLog } from "./log";
 import { useSync } from "./useSync";
 
 type Progress = ReturnType<typeof derive> & {
+  /** Los eventos que cuentan: los posteriores al último reinicio. */
   events: readonly ProgressEvent[];
+  /** El registro completo, para exportarlo. */
+  log: readonly ProgressEvent[];
   record(event: EventBody): Promise<void>;
+  /** Borra el progreso de este dispositivo (solo al borrar la cuenta, ADR 0005). */
+  wipe(): Promise<void>;
 };
 
 const ProgressContext = createContext<Progress | null>(null);
@@ -50,7 +55,14 @@ function Loaded({ children }: { children: ReactNode }) {
     },
     [db, sync],
   );
-  const derived = useMemo(() => events && derive(events, today, now), [events, today, now]);
+  const wipe = useCallback(async () => {
+    await wipeLog(db);
+    setEvents([]);
+    setNow(instant(Date.now()));
+  }, [db]);
+  // Tras un reinicio (P43) solo cuenta lo posterior; el registro completo sigue en SQLite y en la cuenta.
+  const current = useMemo(() => events && sinceReset(events), [events]);
+  const derived = useMemo(() => current && derive(current, today, now), [current, today, now]);
   // Las vidas se regeneran, el potenciador caduca y el día cambia sin que llegue un evento: se vuelve a derivar cuando toca.
   const due = derived && Math.min(nextChangeAt(derived) ?? Infinity, nextMidnight(now));
   useEffect(() => {
@@ -58,7 +70,7 @@ function Loaded({ children }: { children: ReactNode }) {
     const timer = setTimeout(() => setNow(instant(Date.now())), Math.max(0, due - Date.now()) + 1000);
     return () => clearTimeout(timer);
   }, [due]);
-  const value = useMemo(() => derived && { ...derived, events: events!, record }, [derived, events, record]);
+  const value = useMemo(() => derived && { ...derived, events: current!, log: events!, record, wipe }, [derived, current, events, record, wipe]);
 
   if (!value) return null;
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

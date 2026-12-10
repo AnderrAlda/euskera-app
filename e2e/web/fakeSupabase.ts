@@ -73,3 +73,24 @@ export function fakeProgressServer() {
   };
   return server;
 }
+
+/** public.profiles de la cuenta de prueba y la función delete_account. */
+export async function fakeProfileServer(page: Page) {
+  const state = { profile: { display_name: null as string | null, avatar: null as string | null }, patches: [] as unknown[], deleted: false };
+  await page.route("**/supabase/rest/v1/profiles**", async (route) => {
+    const req = route.request();
+    if (req.method() === "PATCH") {
+      const body = req.postDataJSON();
+      state.patches.push(body);
+      Object.assign(state.profile, body);
+      return route.fulfill({ status: 204, body: "" });
+    }
+    const object = (req.headers()["accept"] ?? "").includes("vnd.pgrst.object");
+    return route.fulfill({ json: object ? state.profile : [state.profile] });
+  });
+  await page.route("**/supabase/rest/v1/rpc/delete_account", async (route) => {
+    state.deleted = true;
+    await route.fulfill({ status: 204, body: "" });
+  });
+  return state;
+}

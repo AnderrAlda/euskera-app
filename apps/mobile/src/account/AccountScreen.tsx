@@ -3,15 +3,16 @@
 // registro local de eventos (ADR 0005), que sigue igual al entrar y al salir; la sincronización (P42) lo sube.
 import { router } from "expo-router";
 import { useRef, useState } from "react";
-import { ScrollView, StyleSheet, TextInput, View, type TextInputProps } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useProgress } from "../progress/ProgressProvider";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
-import { useTheme } from "../ui/theme";
-import { radius, space, type } from "../ui/tokens";
+import { space } from "../ui/tokens";
 import { supabase } from "./client";
+import { DataSection, LearningSection, ProfileEditor } from "./DataSections";
+import { Field } from "./Field";
 import { authErrorText, CODE_LENGTH, cleanCode, cleanEmail, isCode, isEmail } from "./form";
 import { useAccount } from "./useAccount";
 
@@ -30,6 +31,9 @@ export function AccountScreen() {
         )}
         {account.status === "signed-out" && <SignIn />}
         {account.status === "signed-in" && <SignedIn email={account.email} />}
+        {account.status === "signed-in" && <ProfileEditor account={account} />}
+        {account.status !== "loading" && <LearningSection />}
+        {account.status !== "loading" && <DataSection account={account.status === "signed-in" ? account : null} />}
         <Button testID="back" label="Volver" variant="secondary" onPress={back} />
       </ScrollView>
     </SafeAreaView>
@@ -177,21 +181,8 @@ function SignedIn({ email }: { email: string }) {
   );
 }
 
-function Field(props: TextInputProps) {
-  const { colors } = useTheme();
-  return (
-    <TextInput
-      autoCorrect={false}
-      placeholderTextColor={colors.textMuted}
-      {...props}
-      style={[styles.input, type.body, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]}
-    />
-  );
-}
-
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   screen: { padding: space.xl, gap: space.lg },
   list: { gap: space.md },
-  input: { borderWidth: 2, borderRadius: radius.md, padding: space.lg },
 });
