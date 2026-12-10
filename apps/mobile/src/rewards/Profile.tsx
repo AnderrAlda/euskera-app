@@ -33,6 +33,7 @@ export function Profile() {
         </View>
       </Card>
       <AccountCard />
+      <Button testID="open-help" label="Ayuda y contacto" variant="secondary" onPress={() => router.push("/ayuda")} />
       <Text variant="heading" accessibilityRole="header">Logros</Text>
       {achievements.map((a) => (
         <AchievementCard key={a.id} a={a} />

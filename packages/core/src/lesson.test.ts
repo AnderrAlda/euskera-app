@@ -1,8 +1,8 @@
 import { Sentence, Unit } from "@euskera/schema";
 import { describe, expect, it } from "vitest";
-import { eventId, instant, parseLocalDay } from "./events";
+import { eventId, instant, parseLocalDay, REPORT_TOPICS } from "./events";
 import type { Verdict } from "./grade";
-import { allowedMisses, gradeChoice, lessonDone, lessonPlan, showsHints, lessonReducer, lessonSummary, isReported, practiced, REPORT_MAX, reportEvent, reviewGroups, shown, start, type LessonKind, type LessonState } from "./lesson";
+import { allowedMisses, gradeChoice, lessonDone, lessonPlan, showsHints, lessonReducer, lessonSummary, isReported, practiced, REPORT_MAX, reportEvent, supportEvent, reviewGroups, shown, start, type LessonKind, type LessonState } from "./lesson";
 import { RULES } from "./rewards";
 
 const correct: Verdict = { kind: "correct" };
@@ -285,5 +285,21 @@ describe("isReported", () => {
   it("solo cuenta el reporte del mismo ejercicio en la misma versión", () => {
     expect(isReported([at(ref)], ref)).toBe(true);
     expect(isReported([at({ ...ref, index: 1 }), at({ ...ref, version: "2" })], ref)).toBe(false);
+  });
+  it("un mensaje de la ayuda no marca ningún ejercicio", () => {
+    const msg = { ...supportEvent("contenido", "x"), id: eventId("m"), day: parseLocalDay("2026-01-01"), at: t0 };
+    expect(isReported([msg], ref)).toBe(false);
+  });
+});
+
+describe("supportEvent", () => {
+  it("registra el tema y el texto sin espacios de más, sin ejercicio", () => {
+    expect(supportEvent("app", "  No suena el audio \n")).toEqual({ type: "report", topic: "app", text: "No suena el audio" });
+  });
+  it("recorta un texto demasiado largo", () => {
+    expect(supportEvent("otro", "a".repeat(2000)).text).toHaveLength(REPORT_MAX);
+  });
+  it("los temas son los que acepta la tabla de reportes, empezando por los fallos de contenido", () => {
+    expect(REPORT_TOPICS).toEqual(["contenido", "app", "cuenta", "idea", "otro"]);
   });
 });

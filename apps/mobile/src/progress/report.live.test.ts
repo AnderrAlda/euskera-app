@@ -1,7 +1,7 @@
 /// <reference types="node" />
 // Prueba en vivo contra Supabase local (no corre en CI): un reporte hecho en la app llega a public.reports (P47).
 // SUPABASE_URL=… SUPABASE_ANON_KEY=… SUPABASE_SERVICE_ROLE_KEY=… npx vitest run src/progress/report.live
-import { eventId, instant, parseLocalDay, reportEvent, type ProgressEvent } from "@euskera/core";
+import { eventId, instant, parseLocalDay, reportEvent, supportEvent, type ProgressEvent } from "@euskera/core";
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { mkdtempSync } from "node:fs";
@@ -38,14 +38,26 @@ describe.skipIf(!service)("reportes en vivo", () => {
       day: parseLocalDay("2026-12-10"),
       at: instant(Date.parse("2026-12-10T10:00:00Z")),
     } as ProgressEvent;
-    await append(db, [report]);
+    // Lo que guarda help/HelpScreen.tsx (P82): un fallo de contenido escrito desde la ayuda.
+    const help = {
+      ...supportEvent("contenido", "En la lección 2 «Egun on» sale sin tilde de cierre"),
+      id: eventId(randomUUID()),
+      day: parseLocalDay("2026-12-12"),
+      at: instant(Date.parse("2026-12-12T09:00:00Z")),
+    } as ProgressEvent;
+    await append(db, [report, help]);
     await syncOnce(db, user, supabaseRemote(sb, user));
     await syncOnce(db, user, supabaseRemote(sb, user)); // reenviar no duplica
 
-    const rows = await admin.from("reports").select("event_id, pack_version, lesson, exercise_index, text, status").eq("user_id", user);
+    const rows = await admin
+      .from("reports")
+      .select("event_id, topic, pack_version, lesson, exercise_index, text, status")
+      .eq("user_id", user)
+      .order("reported_at");
     expect(rows.error).toBeNull();
     expect(rows.data).toEqual([
-      { event_id: report.id, pack_version: "abc123", lesson: "u_a1_01/l1", exercise_index: 3, text: "«Kafe bat» también debería valer", status: "nuevo" },
+      { event_id: report.id, topic: "contenido", pack_version: "abc123", lesson: "u_a1_01/l1", exercise_index: 3, text: "«Kafe bat» también debería valer", status: "nuevo" },
+      { event_id: help.id, topic: "contenido", pack_version: null, lesson: null, exercise_index: null, text: "En la lección 2 «Egun on» sale sin tilde de cierre", status: "nuevo" },
     ]);
     console.log("public.reports:", JSON.stringify(rows.data));
 
