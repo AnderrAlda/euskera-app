@@ -89,7 +89,7 @@ export const FAKE_DUELS = { duels: [DUEL], duelAnswers: [DUEL_ANSWER] };
 
 /** public.profiles de la cuenta de prueba, sus seguimientos y código de invitación (P48), sus felicitaciones (P50), sus duelos (P52) y la función delete_account. */
 export async function fakeProfileServer(page: Page) {
-  const state = { profile: { display_name: null as string | null, avatar: null as string | null }, patches: [] as unknown[], deleted: false };
+  const state = { profile: { display_name: null as string | null, avatar: null as string | null, hidden: false, leagues: true }, patches: [] as unknown[], deleted: false };
   await page.route("**/supabase/rest/v1/profiles**", async (route) => {
     const req = route.request();
     if (req.method() === "PATCH") {

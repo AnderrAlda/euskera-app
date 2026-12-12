@@ -1,4 +1,5 @@
 // La liga de la semana (roadmap P49): la clasificación del grupo con el usuario en su puesto.
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { AVATARS } from "../account/data";
@@ -52,6 +53,11 @@ function Standings() {
             {league.standings.map((r) => <Row key={r.id} r={r} />)}
           </View>
         </>
+      ) : league.optedOut ? (
+        <View style={styles.list}>
+          <Text testID="league-opted-out">Has salido de las ligas. Puedes volver cuando quieras desde Privacidad.</Text>
+          <Button testID="open-privacy" label="Privacidad" variant="secondary" onPress={() => router.push("/privacidad")} />
+        </View>
       ) : (
         <Text testID="league-not-joined">Termina una lección esta semana para entrar en la liga.</Text>
       )}

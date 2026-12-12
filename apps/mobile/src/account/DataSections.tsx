@@ -171,7 +171,7 @@ export function DataSection({ account }: { account: SignedIn | null }) {
       let server: Awaited<ReturnType<typeof serverEvents>> = [];
       if (sb && account) {
         const [{ data, error }, inviteCode, follows, cheers, duels, duelAnswers] = await Promise.all([
-          sb.from("profiles").select(PUBLIC_COLUMNS).eq("id", account.id).maybeSingle<PublicProfile>(),
+          sb.from("profiles").select(`${PUBLIC_COLUMNS},hidden,leagues`).eq("id", account.id).maybeSingle<PublicProfile>(),
           myInviteCode(sb),
           sb.from("follows").select("follower,followee,created_at"), // RLS: solo los de esta cuenta
           sb.from("cheers").select("sender,recipient,gesture,occasion,created_at").order("created_at"), // RLS: las mandadas y las recibidas
