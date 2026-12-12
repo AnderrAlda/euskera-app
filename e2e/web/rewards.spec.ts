@@ -51,6 +51,8 @@ async function answerUntilSummary(page: Page) {
     if (await page.getByTestId("check").isVisible()) await page.getByTestId("check").click();
     await expect(page.getByTestId("verdict")).toBeVisible();
     await page.getByTestId("continue").click();
+    // La pregunta respondida sigue en pantalla (bloqueada) hasta que se va el veredicto.
+    await expect(page.getByTestId("verdict")).toBeHidden();
   }
   await expect(page.getByTestId("summary-title")).toHaveText("¡Práctica terminada!");
 }
