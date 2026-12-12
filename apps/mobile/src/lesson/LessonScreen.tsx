@@ -70,7 +70,8 @@ export function LessonScreen(props: Props) {
     lessonReducer(lessonStart, { type: "loaded", kind, total: exercises.length, lives: livesNow, at: instant(Date.now()) }),
   );
   const [xpBefore] = useState(progress.xp);
-  const [livesBefore] = useState(progress.lives);
+  // Si el practice_done de esta práctica devolvió una vida (no la regeneración por tiempo ni una recarga).
+  const [lifeBack, setLifeBack] = useState(false);
   const [startedAt] = useState(() => Date.now());
   // El lesson_done que esta lección acaba de registrar (la práctica y los saltos suspendidos no tienen).
   const key = "unitId" in props ? lessonKey(props.unitId, props.lesson.id) : null;
@@ -120,6 +121,8 @@ export function LessonScreen(props: Props) {
         // Un salto suspendido no deja lesson_done; una práctica terminada deja practice_done.
         const done = "unitId" in props ? lessonDone(after, lessonKey(props.unitId, props.lesson.id)) : ({ type: "practice_done" } as const);
         if (done) await progress.record(done);
+        // `progress` es el de este render: las vidas de antes del practice_done.
+        if (!lesson) setLifeBack(progress.lives < RULES.MAX_LIVES);
       }
       dispatch(action);
     });
@@ -155,9 +158,7 @@ export function LessonScreen(props: Props) {
             />
           )}
           {chest !== null && <LessonChest coins={chest} />}
-          {!lesson && progress.lives > livesBefore && (
-            <Text testID="summary-life" accessibilityLabel="Has recuperado una vida">{"+1 ♥ Has recuperado una vida"}</Text>
-          )}
+          {lifeBack && <Text testID="summary-life">{"+1 ♥ Has recuperado una vida"}</Text>}
           {groups.length > 0 && (
             <View testID="review" style={styles.stats}>
               <Text variant="heading" accessibilityRole="header">Repasa tus fallos</Text>
