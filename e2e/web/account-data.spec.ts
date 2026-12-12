@@ -73,7 +73,8 @@ test("con cuenta: edita el perfil, exporta lo del servidor y borra la cuenta y l
   expect(data.account).toMatchObject({ email: EMAIL, displayName: "Ane", avatar: "katua" });
   // P48: lo social también sale (perfil público, código de invitación y seguimientos), y las felicitaciones (P50).
   expect(data.account.social).toEqual({
-    profile: { display_name: "Ane", avatar: "katua", hidden: false, leagues: true }, // P54: con los ajustes de privacidad
+    profile: { display_name: "Ane", avatar: "katua" },
+    privacy: { hidden: false, leagues: true }, // P54
     inviteCode: "ane000000041",
     follows: [{ follower: "00000000-0000-4000-8000-000000000041", followee: "00000000-0000-4000-8000-000000000042", created_at: "2026-12-10T10:00:00Z" }],
     cheers: [{ sender: "00000000-0000-4000-8000-000000000042", recipient: "00000000-0000-4000-8000-000000000041", gesture: "aupa", occasion: "racha:3", created_at: "2026-12-11T10:00:00Z" }],

@@ -41,7 +41,7 @@ describe.skipIf(!service)("privacidad social en vivo (P54)", () => {
     const code = await myInviteCode(jon.sb);
 
     expect((await search(ane.sb, ane.user, `Jon ${tag}`)).map((p) => p.id)).toEqual([jon.user]);
-    expect(await privacy(jon.sb, jon.user)).toEqual({ hidden: false, leagues: true });
+    expect(await privacy(jon.sb)).toEqual({ hidden: false, leagues: true });
 
     await setPrivacy(jon.sb, jon.user, { hidden: true });
     expect(await search(ane.sb, ane.user, `Jon ${tag}`)).toEqual([]);
@@ -51,7 +51,8 @@ describe.skipIf(!service)("privacidad social en vivo (P54)", () => {
     expect((await profile(jon.sb, jon.user))?.display_name).toBe(`Jon ${tag}`); // su dueño sí se ve
     // Ane no puede volverlo visible.
     await ane.sb.from("profiles").update({ hidden: false }).eq("id", jon.user);
-    expect(await privacy(jon.sb, jon.user)).toEqual({ hidden: true, leagues: true });
+    expect(await privacy(jon.sb)).toEqual({ hidden: true, leagues: true });
+    expect((await ane.sb.from("profiles").select("leagues")).error?.code).toBe("42501"); // ni quién salió de las ligas
 
     // En la liga, un perfil oculto compite sin nombre.
     for (const p of [ane, jon]) {

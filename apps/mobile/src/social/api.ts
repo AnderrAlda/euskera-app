@@ -92,8 +92,8 @@ export const dismissCheer = async (sb: SupabaseClient, me: string, sender: strin
 /** Ajustes de privacidad (P54): ocultar el perfil y participar en las ligas. Solo los lee y los cambia su dueño. */
 export type Privacy = { hidden: boolean; leagues: boolean };
 
-export const privacy = async (sb: SupabaseClient, me: string): Promise<Privacy | null> =>
-  ok(await sb.from("profiles").select("hidden,leagues").eq("id", me).maybeSingle<Privacy>());
+export const privacy = async (sb: SupabaseClient): Promise<Privacy | null> =>
+  ok(await sb.rpc("my_privacy").maybeSingle<Privacy>());
 
 export const setPrivacy = async (sb: SupabaseClient, me: string, change: Partial<Privacy>) =>
   ok(await sb.from("profiles").update(change).eq("id", me));

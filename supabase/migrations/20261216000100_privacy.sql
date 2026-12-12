@@ -3,15 +3,30 @@
 -- - hidden: un perfil oculto solo lo ve su dueño. No sale en las búsquedas, ni por el enlace de invitación, ni en la
 --   lista de amigos de quien lo seguía, ni en duelos y felicitaciones (la app muestra «Sin nombre» o «Alguien»).
 --   Sus seguimientos siguen ahí: al volver a mostrarlo, todo vuelve como estaba.
--- - leagues: fuera de las ligas no se entra en ningún grupo. Al salir se deja la plaza de los grupos aún abiertos
---   (el resto del grupo deja de verle); los grupos ya cerrados no cambian. Al volver, se entra la siguiente vez que se
+-- - leagues: fuera de las ligas no se entra en ningún grupo. Al salir se deja la plaza de la semana en curso
+--   (el resto del grupo deja de verle); las semanas pasadas no cambian. Al volver, se entra la siguiente vez que se
 --   termina una lección, en la liga que tocaba.
 
 alter table public.profiles
   add column hidden boolean not null default false,
   add column leagues boolean not null default true;
 
-grant select (hidden, leagues), update (hidden, leagues) on public.profiles to authenticated;
+-- Solo se cambian; para leerlos, my_privacy(). Con permiso de lectura por columna, cualquiera vería quién salió de las ligas.
+grant update (hidden, leagues) on public.profiles to authenticated;
+
+-- Los ajustes de privacidad de quien llama.
+create function public.my_privacy()
+returns table (hidden boolean, leagues boolean)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select p.hidden, p.leagues from public.profiles p where p.id = auth.uid();
+$$;
+
+revoke all on function public.my_privacy() from public, anon, authenticated;
+grant execute on function public.my_privacy() to authenticated;
 
 drop policy "perfiles: leer lo público" on public.profiles;
 create policy "perfiles: leer lo público" on public.profiles
@@ -39,7 +54,10 @@ as $$
 begin
   delete from public.league_members m
   using public.league_groups g
-  where m.user_id = new.id and g.id = m.group_id and g.settled_at is null;
+  where m.user_id = new.id and g.id = m.group_id and g.settled_at is null
+    -- Solo la semana en curso (lunes UTC, como la función liga): una semana pasada aún sin cerrar (el cierre es
+    -- perezoso) se reparte con él dentro, para que no pierda su ascenso o descenso.
+    and m.week >= date_trunc('week', now() at time zone 'utc')::date;
   return new;
 end;
 $$;

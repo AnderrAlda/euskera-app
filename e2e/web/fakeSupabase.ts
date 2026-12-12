@@ -98,8 +98,15 @@ export async function fakeProfileServer(page: Page) {
       Object.assign(state.profile, body);
       return route.fulfill({ status: 204, body: "" });
     }
+    const { display_name, avatar } = state.profile; // P54: hidden y leagues no se leen de la tabla, sino con my_privacy()
+    const profile = { display_name, avatar };
     const object = (req.headers()["accept"] ?? "").includes("vnd.pgrst.object");
-    return route.fulfill({ json: object ? state.profile : [state.profile] });
+    return route.fulfill({ json: object ? profile : [profile] });
+  });
+  await page.route("**/supabase/rest/v1/rpc/my_privacy", (route) => {
+    const row = { hidden: state.profile.hidden, leagues: state.profile.leagues };
+    const object = (route.request().headers()["accept"] ?? "").includes("vnd.pgrst.object");
+    return route.fulfill({ json: object ? row : [row] });
   });
   await page.route("**/supabase/rest/v1/rpc/my_invite_code", (route) => route.fulfill({ json: "ane000000041" }));
   await page.route("**/supabase/rest/v1/follows**", (route) =>

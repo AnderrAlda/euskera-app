@@ -27,7 +27,7 @@ function Settings({ me }: { me: string }) {
   const [status, setStatus] = useState<{ text: string; error?: boolean } | null>(null);
   useEffect(() => {
     const sb = supabase();
-    if (sb) privacy(sb, me).then((p) => setState(p ?? { hidden: false, leagues: true }), () => setStatus({ text: "No se han podido cargar tus ajustes. Revisa la conexión.", error: true }));
+    if (sb) privacy(sb).then((p) => setState(p ?? { hidden: false, leagues: true }), () => setStatus({ text: "No se han podido cargar tus ajustes. Revisa la conexión.", error: true }));
   }, [me]);
   if (!state) return status ? <Status {...status} /> : <Text color="textMuted">Cargando…</Text>;
 
