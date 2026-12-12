@@ -146,10 +146,18 @@ test("con cuenta: sube su foto de perfil recortada y pequeña, la usa y al borra
   await page.getByTestId("name-input").scrollIntoViewIfNeeded();
   await shot(page, "133-foto-perfil");
 
+  // Borrar la foto: primero el perfil deja de usarla y después se va del bucket.
+  await page.getByTestId("delete-photo").click();
+  await expect(page.getByTestId("profile-status")).toHaveText("Foto borrada.");
+  expect(profiles.patches.at(-1)).toEqual({ avatar: null });
+  expect(profiles.photo).toBeNull();
+  await expect(page.getByTestId("choose-photo")).toHaveText("Subir una foto");
+  await expect(page.getByTestId("avatar-argazkia")).toHaveCount(0);
+
   await page.getByTestId("delete-account").click();
   await page.getByTestId("delete-yes").click();
   await expect(page).toHaveURL(/\/bienvenida$/);
-  expect(profiles.removed).toEqual(["00000000-0000-4000-8000-000000000041/avatar.jpg"]);
+  expect(profiles.removed).toEqual(["00000000-0000-4000-8000-000000000041/avatar.jpg", "00000000-0000-4000-8000-000000000041/avatar.jpg"]);
   expect(profiles.deleted).toBe(true);
   expect(profiles.deletedWithPhoto).toBe(false);
 });

@@ -85,15 +85,16 @@ export function ProfileEditor({ account }: { account: SignedIn }) {
       setAvatar(PHOTO);
       return "Foto subida. Guarda el perfil para usarla.";
     });
-  // Quitarla la borra del servidor; si era el avatar, el perfil se queda sin avatar.
+  // Quitarla la borra del servidor. Si era el avatar, primero el perfil se queda sin avatar: si después falla
+  // el borrado, nadie ve un avatar vacío y se puede reintentar.
   const deletePhoto = () =>
     photoTask(async (sb) => {
-      await removePhoto(sb, account.id);
       if (avatar === PHOTO) {
         const { error } = await sb.from("profiles").update({ avatar: null }).eq("id", account.id);
         if (error) throw error;
         setAvatar(null);
       }
+      await removePhoto(sb, account.id);
       return "Foto borrada.";
     });
   return (

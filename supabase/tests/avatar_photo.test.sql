@@ -1,13 +1,13 @@
 -- #133: foto de perfil. Las políticas del bucket `avatars` y que borrar la cuenta no deje la foto huérfana.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(16);
+select plan(18);
 
 insert into auth.users (id, email) values
   ('a0000000-0000-0000-0000-000000000001', 'ane@test.local'),
   ('b0000000-0000-0000-0000-000000000002', 'jon@test.local'),
   ('c0000000-0000-0000-0000-000000000003', 'miren@test.local');
-update public.profiles set hidden = true where id = 'c0000000-0000-0000-0000-000000000003';
+update public.profiles set hidden = true, avatar = 'argazkia' where id = 'c0000000-0000-0000-0000-000000000003';
 -- La foto de Miren (perfil oculto) la sube ella antes de esconderse; aquí la pone el dueño de la base.
 insert into storage.objects (bucket_id, name, owner_id)
 values ('avatars', 'c0000000-0000-0000-0000-000000000003/avatar.jpg', 'c0000000-0000-0000-0000-000000000003');
@@ -28,6 +28,16 @@ select throws_ok(
 select throws_ok(
   $$ insert into storage.objects (bucket_id, name) values ('avatars', 'a0000000-0000-0000-0000-000000000001') $$,
   '42501', null, 'ni fuera de su carpeta');
+select is(
+  (select count(*)::int from storage.objects where name = 'a0000000-0000-0000-0000-000000000001/avatar.jpg'), 1,
+  've su foto aunque aún no sea su avatar');
+
+set local request.jwt.claims = '{"sub": "b0000000-0000-0000-0000-000000000002", "role": "authenticated"}';
+select is(
+  (select count(*)::int from storage.objects where name = 'a0000000-0000-0000-0000-000000000001/avatar.jpg'), 0,
+  'otro no ve una foto que no es el avatar');
+
+set local request.jwt.claims = '{"sub": "a0000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 select lives_ok(
   $$ update public.profiles set avatar = 'argazkia' where id = auth.uid() $$,
   'elige su foto como avatar');

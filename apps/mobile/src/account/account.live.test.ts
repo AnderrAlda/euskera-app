@@ -78,6 +78,7 @@ describe.skipIf(!service)("cuenta en vivo (P43)", () => {
     const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 0xff, 0xd9]);
     await uploadPhoto(ane.sb, ane.user, jpeg);
     await uploadPhoto(ane.sb, ane.user, jpeg); // upsert: cambiarla sobrescribe
+    expect(await photoUrl(jon.sb, ane.user)).toBeNull(); // mientras no sea su avatar, solo la ve ella
     expect((await ane.sb.from("profiles").update({ avatar: "argazkia" }).eq("id", ane.user)).error).toBeNull();
     // Jon no puede escribir en la carpeta de Ane ni subir otra cosa en la suya.
     expect((await jon.sb.storage.from("avatars").upload(photoPath(ane.user), jpeg, { contentType: "image/jpeg", upsert: true })).error).not.toBeNull();
