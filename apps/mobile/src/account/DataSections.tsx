@@ -15,7 +15,7 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
-import { myInviteCode } from "../social/api";
+import { myInviteCode, privacy } from "../social/api";
 import { PUBLIC_COLUMNS, type PublicProfile } from "../social/profile";
 import { supabase } from "./client";
 import { AVATARS, buildExport, cleanName, isName, NAME_MAX, serverEvents, type AccountData, type AvatarId } from "./data";
@@ -170,8 +170,9 @@ export function DataSection({ account }: { account: SignedIn | null }) {
       let profile: AccountData | null = null;
       let server: Awaited<ReturnType<typeof serverEvents>> = [];
       if (sb && account) {
-        const [{ data, error }, inviteCode, follows, cheers, duels, duelAnswers] = await Promise.all([
+        const [{ data, error }, privacySettings, inviteCode, follows, cheers, duels, duelAnswers] = await Promise.all([
           sb.from("profiles").select(PUBLIC_COLUMNS).eq("id", account.id).maybeSingle<PublicProfile>(),
+          privacy(sb), // P54
           myInviteCode(sb),
           sb.from("follows").select("follower,followee,created_at"), // RLS: solo los de esta cuenta
           sb.from("cheers").select("sender,recipient,gesture,occasion,created_at").order("created_at"), // RLS: las mandadas y las recibidas
@@ -187,7 +188,7 @@ export function DataSection({ account }: { account: SignedIn | null }) {
           email: account.email,
           displayName: data?.display_name ?? null,
           avatar: (data?.avatar as AvatarId | null) ?? null,
-          social: { profile: data, inviteCode, follows: follows.data, cheers: cheers.data, duels: duels.data, duelAnswers: duelAnswers.data },
+          social: { profile: data, privacy: privacySettings, inviteCode, follows: follows.data, cheers: cheers.data, duels: duels.data, duelAnswers: duelAnswers.data },
         };
         server = await serverEvents(supabaseRemote(sb, account.id));
       }

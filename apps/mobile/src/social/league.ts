@@ -5,7 +5,8 @@ import { ligas, nombres } from "../ui/nombres";
 
 export type LeagueRow = { id: string; name: string | null; avatar: string | null; xp: number; rank: number; zone: "up" | "down" | "stay"; me: boolean };
 export type LastWeek = { week: string; tier: number; rank: number; next: number };
-export type League = { week: string; tier: number; joined: boolean; standings: LeagueRow[]; last: LastWeek | null };
+/** `optedOut`: ha salido de las ligas en Privacidad (P54). */
+export type League = { week: string; tier: number; joined: boolean; optedOut?: boolean; standings: LeagueRow[]; last: LastWeek | null };
 
 export async function fetchLeague(sb: SupabaseClient): Promise<League> {
   const { data, error } = await sb.functions.invoke<League>("liga", { method: "POST" });

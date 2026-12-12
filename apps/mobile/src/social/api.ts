@@ -88,3 +88,12 @@ export const receivedCheers = async (sb: SupabaseClient, me: string) =>
 /** Quitar una felicitación recibida. */
 export const dismissCheer = async (sb: SupabaseClient, me: string, sender: string, occasion: string) =>
   ok(await sb.from("cheers").delete().eq("recipient", me).eq("sender", sender).eq("occasion", occasion));
+
+/** Ajustes de privacidad (P54): ocultar el perfil y participar en las ligas. Solo los lee y los cambia su dueño. */
+export type Privacy = { hidden: boolean; leagues: boolean };
+
+export const privacy = async (sb: SupabaseClient): Promise<Privacy | null> =>
+  ok(await sb.rpc("my_privacy").maybeSingle<Privacy>());
+
+export const setPrivacy = async (sb: SupabaseClient, me: string, change: Partial<Privacy>) =>
+  ok(await sb.from("profiles").update(change).eq("id", me));

@@ -1,6 +1,6 @@
 // Liga semanal del usuario (roadmap P49, ADR 0002). La llama la app con la sesión del usuario.
 // 1. Si su última semana de liga sigue abierta, la cierra: ascensos y descensos para todo su grupo.
-// 2. Al terminar su primera lección de la semana entra en un grupo de su liga.
+// 2. Al terminar su primera lección de la semana entra en un grupo de su liga, salvo que haya salido de las ligas (P54).
 // 3. Devuelve la clasificación de su grupo con la XP calculada desde progress_events con packages/core.
 // Las tablas de ligas solo se tocan aquí, con service_role; nunca se usa un total que envíe el cliente.
 // La semana cambia el lunes a las 00:00 UTC; la XP cuenta por el día local de cada evento.
@@ -20,11 +20,11 @@ function ok<T>({ data, error }: { data: T | null; error: unknown }): T {
   return data as T;
 }
 
-type Member = { user_id: string; profiles: { display_name: string | null; avatar: string | null } | null };
+type Member = { user_id: string; profiles: { display_name: string | null; avatar: string | null; hidden: boolean } | null };
 type Outcome = { user: string; xp: number; rank: number; next: number };
 
 const members = async (db: SupabaseClient, group: number) =>
-  ok(await db.from("league_members").select("user_id, profiles(display_name, avatar)").eq("group_id", group)) as unknown as Member[];
+  ok(await db.from("league_members").select("user_id, profiles(display_name, avatar, hidden)").eq("group_id", group)) as unknown as Member[];
 
 /** XP de la semana de cada miembro y el reparto que saldría si la semana acabara ahora. */
 async function standings(db: SupabaseClient, users: string[], week: string, tier: number): Promise<Outcome[]> {
@@ -52,6 +52,10 @@ async function lastLeague(db: SupabaseClient, me: string, week: string) {
   return { week: past.week, tier: past.league_groups.tier, rank: past.rank ?? 0, next: past.next_tier ?? past.league_groups.tier };
 }
 
+/** Si ha salido de las ligas (P54), no entra en ningún grupo; al salir, la base ya le quitó de los abiertos. */
+const inLeagues = async (db: SupabaseClient, me: string) =>
+  (ok(await db.from("profiles").select("leagues").eq("id", me).maybeSingle()) as { leagues: boolean } | null)?.leagues ?? true;
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   try {
@@ -70,18 +74,21 @@ Deno.serve(async (req) => {
     ) as { group_id: number; league_groups: { tier: number } } | null;
     let group = current?.group_id ?? null;
     if (current) tier = current.league_groups.tier;
+    else if (!(await inLeagues(db, me))) return json({ week, tier, joined: false, optedOut: true, standings: [], last });
     else {
       const { count, error } = await db.from("progress_events").select("id", { count: "exact", head: true })
         .eq("user_id", me).eq("type", "lesson_done").gte("day", week).lte("day", addDays(week, 6));
       if (error) throw error;
-      if (count) group = ok(await db.rpc("league_join", { p_user: me, p_week: week, p_tier: tier, p_size: LEAGUE_RULES.GROUP_SIZE })) as number;
+      // null si ha salido de las ligas justo ahora (P54).
+      if (count) group = ok(await db.rpc("league_join", { p_user: me, p_week: week, p_tier: tier, p_size: LEAGUE_RULES.GROUP_SIZE })) as number | null;
     }
     if (group === null) return json({ week, tier, joined: false, standings: [], last });
 
     const people = await members(db, group);
     const outcome = await standings(db, people.map((m) => m.user_id), week, tier);
     ok(await db.rpc("league_scores", { p_group: group, p_scores: rows(outcome) }));
-    const profile = new Map(people.map((m) => [m.user_id, m.profiles]));
+    // Un perfil oculto (P54) sigue compitiendo, pero el resto del grupo no ve su nombre ni su avatar.
+    const profile = new Map(people.map((m) => [m.user_id, m.profiles?.hidden && m.user_id !== me ? null : m.profiles]));
     return json({
       week,
       tier,

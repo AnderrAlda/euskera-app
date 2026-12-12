@@ -89,7 +89,7 @@ export const FAKE_DUELS = { duels: [DUEL], duelAnswers: [DUEL_ANSWER] };
 
 /** public.profiles de la cuenta de prueba, sus seguimientos y código de invitación (P48), sus felicitaciones (P50), sus duelos (P52) y la función delete_account. */
 export async function fakeProfileServer(page: Page) {
-  const state = { profile: { display_name: null as string | null, avatar: null as string | null }, patches: [] as unknown[], deleted: false };
+  const state = { profile: { display_name: null as string | null, avatar: null as string | null, hidden: false, leagues: true }, patches: [] as unknown[], deleted: false };
   await page.route("**/supabase/rest/v1/profiles**", async (route) => {
     const req = route.request();
     if (req.method() === "PATCH") {
@@ -98,8 +98,15 @@ export async function fakeProfileServer(page: Page) {
       Object.assign(state.profile, body);
       return route.fulfill({ status: 204, body: "" });
     }
+    const { display_name, avatar } = state.profile; // P54: hidden y leagues no se leen de la tabla, sino con my_privacy()
+    const profile = { display_name, avatar };
     const object = (req.headers()["accept"] ?? "").includes("vnd.pgrst.object");
-    return route.fulfill({ json: object ? state.profile : [state.profile] });
+    return route.fulfill({ json: object ? profile : [profile] });
+  });
+  await page.route("**/supabase/rest/v1/rpc/my_privacy", (route) => {
+    const row = { hidden: state.profile.hidden, leagues: state.profile.leagues };
+    const object = (route.request().headers()["accept"] ?? "").includes("vnd.pgrst.object");
+    return route.fulfill({ json: object ? row : [row] });
   });
   await page.route("**/supabase/rest/v1/rpc/my_invite_code", (route) => route.fulfill({ json: "ane000000041" }));
   await page.route("**/supabase/rest/v1/follows**", (route) =>
