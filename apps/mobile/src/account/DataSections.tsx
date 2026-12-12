@@ -3,7 +3,7 @@
 // Borrar la cuenta borra en el servidor (delete_account, en cascada) y después el progreso de este dispositivo.
 import { router } from "expo-router";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Platform, Share, StyleSheet, View } from "react-native";
+import { Image, Platform, Share, StyleSheet, View } from "react-native";
 import { forgetAnswers, loadAnswers, saveAnswers, subscribe, type Answers } from "../onboarding/answers";
 import { REASON_OPTIONS } from "../onboarding/OnboardingScreen";
 import { refreshReminders } from "../notify/notifications";
@@ -19,7 +19,10 @@ import { myInviteCode, privacy } from "../social/api";
 import { PUBLIC_COLUMNS, type PublicProfile } from "../social/profile";
 import { supabase } from "./client";
 import { AVATARS, buildExport, cleanName, isName, NAME_MAX, serverEvents, type AccountData, type AvatarId } from "./data";
+import { Avatar, usePhotoUrl } from "./Avatar";
 import { Field } from "./Field";
+import { pickPhoto } from "./pickPhoto";
+import { PHOTO, removePhoto, uploadPhoto } from "./photo";
 
 type SignedIn = { id: string; email: string };
 
@@ -30,12 +33,15 @@ const Status = ({ id, text, error }: { id: string; text: string | null; error?: 
     </Text>
   ) : null;
 
-/** Nombre y avatar de la cuenta (public.profiles). */
+/** Nombre y avatar de la cuenta (public.profiles); el avatar puede ser la foto propia (#133). */
 export function ProfileEditor({ account }: { account: SignedIn }) {
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState<AvatarId | null>(null);
   const [status, setStatus] = useState<{ text: string; error?: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
+  // Cada subida o borrado de la foto vuelve a pedir su URL.
+  const [photoVersion, setPhotoVersion] = useState(0);
+  const photo = usePhotoUrl(account.id, photoVersion);
   useEffect(() => {
     supabase()
       ?.from("profiles")
@@ -57,6 +63,40 @@ export function ProfileEditor({ account }: { account: SignedIn }) {
     setBusy(false);
     setStatus(error ? { text: "No se ha podido guardar. Inténtalo de nuevo.", error: true } : { text: "Guardado." });
   };
+  const photoTask = async (task: (sb: NonNullable<ReturnType<typeof supabase>>) => Promise<string | null>) => {
+    const sb = supabase();
+    if (!sb || busy) return;
+    setBusy(true);
+    setStatus(null);
+    try {
+      const done = await task(sb);
+      if (done) setStatus({ text: done });
+    } catch {
+      setStatus({ text: "No se ha podido cambiar la foto. Inténtalo de nuevo.", error: true });
+    }
+    setPhotoVersion((v) => v + 1);
+    setBusy(false);
+  };
+  const choosePhoto = () =>
+    photoTask(async (sb) => {
+      const jpeg = await pickPhoto();
+      if (!jpeg) return null;
+      await uploadPhoto(sb, account.id, jpeg);
+      setAvatar(PHOTO);
+      return "Foto subida. Guarda el perfil para usarla.";
+    });
+  // Quitarla la borra del servidor. Si era el avatar, primero el perfil se queda sin avatar: si después falla
+  // el borrado, nadie ve un avatar vacío y se puede reintentar.
+  const deletePhoto = () =>
+    photoTask(async (sb) => {
+      if (avatar === PHOTO) {
+        const { error } = await sb.from("profiles").update({ avatar: null }).eq("id", account.id);
+        if (error) throw error;
+        setAvatar(null);
+      }
+      await removePhoto(sb, account.id);
+      return "Foto borrada.";
+    });
   return (
     <View style={styles.list}>
       <Text variant="heading" accessibilityRole="header">Tu perfil</Text>
@@ -74,7 +114,18 @@ export function ProfileEditor({ account }: { account: SignedIn }) {
         placeholder="Cómo quieres que te vean"
       />
       <Text variant="label">Avatar</Text>
+      <View style={styles.row}>
+        <Avatar id={account.id} avatar={avatar} size={64} testID="profile-avatar" />
+        <Button testID="choose-photo" label={photo ? "Cambiar la foto" : "Subir una foto"} variant="secondary" disabled={busy} onPress={() => void choosePhoto()} />
+      </View>
       <View style={styles.grid} accessibilityRole="radiogroup" aria-label="Avatar">
+        {photo && (
+          <View style={styles.cell}>
+            <Card testID="avatar-argazkia" selected={avatar === PHOTO} onPress={() => (setAvatar(PHOTO), setStatus(null))}>
+              <Image source={{ uri: photo }} accessibilityLabel="Tu foto" style={styles.thumb} />
+            </Card>
+          </View>
+        )}
         {AVATARS.map((a) => (
           <View key={a.id} style={styles.cell}>
             <Card testID={`avatar-${a.id}`} selected={avatar === a.id} onPress={() => (setAvatar(a.id), setStatus(null))}>
@@ -83,6 +134,7 @@ export function ProfileEditor({ account }: { account: SignedIn }) {
           </View>
         ))}
       </View>
+      {photo && <Button testID="delete-photo" label="Borrar la foto" variant="secondary" disabled={busy} onPress={() => void deletePhoto()} />}
       <Status id="profile-status" text={status?.text ?? null} error={status?.error} />
       <Button testID="save-profile" label="Guardar perfil" disabled={busy || !isName(clean)} onPress={() => void save()} />
     </View>
@@ -202,6 +254,8 @@ export function DataSection({ account }: { account: SignedIn | null }) {
     once(async () => {
       const sb = supabase();
       if (!sb) return;
+      // La foto no se va en cascada: se borra antes y, si no se puede, la cuenta sigue (delete_account se negaría).
+      if (account) await removePhoto(sb, account.id);
       const { error } = await sb.rpc("delete_account");
       if (error) throw error;
       // La cuenta ya no existe: pase lo que pase, se limpia este dispositivo y se vuelve a la bienvenida.
@@ -259,4 +313,6 @@ const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
   cell: { width: 72 },
   center: { textAlign: "center" },
+  row: { flexDirection: "row", alignItems: "center", gap: space.md },
+  thumb: { width: 40, height: 40, borderRadius: 20, alignSelf: "center" },
 });

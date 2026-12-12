@@ -13,6 +13,7 @@ import { supabaseRemote } from "../progress/remote";
 import { open } from "../progress/sqlite.testing";
 import { syncOnce } from "../progress/sync";
 import { buildExport, serverEvents } from "./data";
+import { photoPath, photoUrl, removePhoto, uploadPhoto } from "./photo";
 
 const url = process.env.SUPABASE_URL;
 const anon = process.env.SUPABASE_ANON_KEY;
@@ -69,5 +70,36 @@ describe.skipIf(!service)("cuenta en vivo (P43)", () => {
     expect((await ane.admin.auth.admin.getUserById(ane.user)).data.user).toBeNull();
     expect(await count("progress_events", "user_id", jon.user)).toBe(1);
     expect(await count("profiles", "id", jon.user)).toBe(1);
+  });
+
+  it("#133: la foto se sube a su carpeta, la ven otros, y borrar la cuenta exige y hace desaparecer la foto del bucket", async () => {
+    const ane = await account();
+    const jon = await account();
+    const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 0xff, 0xd9]);
+    await uploadPhoto(ane.sb, ane.user, jpeg);
+    await uploadPhoto(ane.sb, ane.user, jpeg); // upsert: cambiarla sobrescribe
+    expect(await photoUrl(jon.sb, ane.user)).toBeNull(); // mientras no sea su avatar, solo la ve ella
+    expect((await ane.sb.from("profiles").update({ avatar: "argazkia" }).eq("id", ane.user)).error).toBeNull();
+    // Jon no puede escribir en la carpeta de Ane ni subir otra cosa en la suya.
+    expect((await jon.sb.storage.from("avatars").upload(photoPath(ane.user), jpeg, { contentType: "image/jpeg", upsert: true })).error).not.toBeNull();
+    expect((await jon.sb.storage.from("avatars").upload(`${jon.user}/otra.jpg`, jpeg, { contentType: "image/jpeg" })).error).not.toBeNull();
+    expect((await jon.sb.storage.from("avatars").upload(`${jon.user}/avatar.jpg`, new Uint8Array([1]), { contentType: "image/png" })).error).not.toBeNull();
+    // Jon ve la foto de Ane (perfil visible); sin sesión, no.
+    const seen = await photoUrl(jon.sb, ane.user);
+    expect(seen).toBeTruthy();
+    expect(new Uint8Array(await (await fetch(seen!)).arrayBuffer())).toEqual(jpeg);
+    const nobody = createClient(url!, anon!, { auth: { persistSession: false } });
+    expect((await nobody.storage.from("avatars").createSignedUrl(photoPath(ane.user), 60)).error).not.toBeNull();
+    // Si Jon intenta borrarla, no pasa nada.
+    await removePhoto(jon.sb, ane.user);
+    const list = async () => (await ane.admin.storage.from("avatars").list(ane.user)).data!.map((o) => o.name);
+    expect(await list()).toEqual(["avatar.jpg"]);
+
+    // Con la foto dentro, la cuenta no se borra; tras borrarla (lo que hace la app), sí, y el bucket queda vacío.
+    expect((await ane.sb.rpc("delete_account")).error?.message).toBe("borra antes la foto de perfil");
+    await removePhoto(ane.sb, ane.user);
+    expect((await ane.sb.rpc("delete_account")).error).toBeNull();
+    expect(await list()).toEqual([]);
+    expect((await ane.admin.auth.admin.getUserById(ane.user)).data.user).toBeNull();
   });
 });

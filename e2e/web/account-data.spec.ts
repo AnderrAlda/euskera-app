@@ -90,6 +90,74 @@ test("con cuenta: edita el perfil, exporta lo del servidor y borra la cuenta y l
   await page.getByTestId("delete-yes").click();
   await expect(page).toHaveURL(/\/bienvenida$/);
   expect(profiles.deleted).toBe(true);
+  expect(profiles.removed).toEqual(["00000000-0000-4000-8000-000000000041/avatar.jpg"]); // #133: la foto, antes
   expect(await page.evaluate(() => localStorage.getItem("euskera.onboarding.v1"))).toBeNull();
   await shot(page, "49-tras-borrar");
+});
+
+/** Ancho y alto de un JPEG (marcador SOF). */
+function jpegSize(b: Buffer) {
+  expect([b[0], b[1]]).toEqual([0xff, 0xd8]);
+  for (let i = 2; i < b.length; ) {
+    const marker = b[i + 1];
+    if (marker >= 0xc0 && marker <= 0xc3) return { height: b.readUInt16BE(i + 5), width: b.readUInt16BE(i + 7) };
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  throw new Error("JPEG sin SOF");
+}
+
+test("con cuenta: sube su foto de perfil recortada y pequeña, la usa y al borrar la cuenta se borra antes (#133)", async ({ page }) => {
+  await fakeAuth(page);
+  const profiles = await fakeProfileServer(page);
+  await skipOnboarding(page);
+  await signIn(page);
+  await expect(page.getByTestId("choose-photo")).toHaveText("Subir una foto");
+  await expect(page.getByTestId("avatar-argazkia")).toHaveCount(0);
+
+  // Una foto apaisada de 900 × 600: se sube cuadrada, de 512 px y en JPEG.
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 900;
+    c.height = 600;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#c0392b";
+    g.fillRect(0, 0, 900, 600);
+    g.fillStyle = "#f1c40f";
+    g.beginPath();
+    g.arc(450, 300, 200, 0, 2 * Math.PI);
+    g.fill();
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.getByTestId("choose-photo").click()]);
+  await chooser.setFiles({ name: "ni.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
+  await expect(page.getByTestId("profile-status")).toHaveText("Foto subida. Guarda el perfil para usarla.");
+  expect(profiles.uploads).toEqual([{ path: "00000000-0000-4000-8000-000000000041/avatar.jpg", upsert: "true" }]);
+  expect(jpegSize(profiles.photo!)).toEqual({ width: 512, height: 512 });
+
+  await expect(page.getByTestId("avatar-argazkia")).toBeVisible();
+  await expect(page.getByTestId("choose-photo")).toHaveText("Cambiar la foto");
+  await page.getByTestId("name-input").fill("Ane");
+  await page.getByTestId("save-profile").click();
+  await expect(page.getByTestId("profile-status")).toHaveText("Guardado.");
+  expect(profiles.patches).toEqual([{ display_name: "Ane", avatar: "argazkia" }]);
+  const img = page.getByTestId("profile-avatar");
+  await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate((el) => (el.querySelector("img") ?? (el as HTMLImageElement)).naturalWidth)).toBe(512);
+  await page.getByTestId("name-input").scrollIntoViewIfNeeded();
+  await shot(page, "133-foto-perfil");
+
+  // Borrar la foto: primero el perfil deja de usarla y después se va del bucket.
+  await page.getByTestId("delete-photo").click();
+  await expect(page.getByTestId("profile-status")).toHaveText("Foto borrada.");
+  expect(profiles.patches.at(-1)).toEqual({ avatar: null });
+  expect(profiles.photo).toBeNull();
+  await expect(page.getByTestId("choose-photo")).toHaveText("Subir una foto");
+  await expect(page.getByTestId("avatar-argazkia")).toHaveCount(0);
+
+  await page.getByTestId("delete-account").click();
+  await page.getByTestId("delete-yes").click();
+  await expect(page).toHaveURL(/\/bienvenida$/);
+  expect(profiles.removed).toEqual(["00000000-0000-4000-8000-000000000041/avatar.jpg", "00000000-0000-4000-8000-000000000041/avatar.jpg"]);
+  expect(profiles.deleted).toBe(true);
+  expect(profiles.deletedWithPhoto).toBe(false);
 });
