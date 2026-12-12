@@ -42,12 +42,18 @@ export async function loadDuel(sb: SupabaseClient, id: string): Promise<{ duel: 
 export const answer = async (sb: SupabaseClient, duel: string, q: number, choice: number, ms: number): Promise<boolean> =>
   (ok(await sb.from("duel_answers").insert({ duel, q, choice, ms }).select("correct").single()) as { correct: boolean }).correct;
 
-/** Avisa de cada cambio del duelo o de sus respuestas. `onStatus(true)` cuando el canal está en marcha. */
+/**
+ * Avisa de cada cambio del duelo o de sus respuestas. `onStatus(true)` cuando llegan los cambios: no con el estado
+ * SUBSCRIBED del canal, que llega antes, sino con el aviso de sistema de postgres_changes; `onStatus(false)` si se cae.
+ */
 export function watchDuel(sb: SupabaseClient, id: string, onChange: () => void, onStatus: (live: boolean) => void) {
   const channel = sb
     .channel(`duel:${id}`)
     .on("postgres_changes", { event: "*", schema: "public", table: "duels", filter: `id=eq.${id}` }, onChange)
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "duel_answers", filter: `duel=eq.${id}` }, onChange)
-    .subscribe((status) => onStatus(status === "SUBSCRIBED"));
+    .on("system", {}, (m: { extension?: string; status?: string }) => {
+      if (m.extension === "postgres_changes") onStatus(m.status === "ok");
+    })
+    .subscribe((status) => status !== "SUBSCRIBED" && onStatus(false));
   return () => void sb.removeChannel(channel);
 }
