@@ -32,7 +32,8 @@ test("ocultar el perfil y salir de las ligas", async ({ page }) => {
   await leagues.click();
   await expect(leagues).not.toBeChecked();
   await expect(page.getByTestId("privacy-status")).toHaveText("Guardado.");
-  expect(profile.patches).toEqual([{ hidden: true }, { leagues: false }]);
+  // Solo los cambios de privacidad (la app también publica el resumen del perfil, P48).
+  expect(profile.patches.filter((p) => "hidden" in (p as object) || "leagues" in (p as object))).toEqual([{ hidden: true }, { leagues: false }]);
   await shot(page, "privacidad");
 
   // Al volver a entrar, lo guardado sigue ahí.
