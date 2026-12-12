@@ -5,7 +5,8 @@
 -- Quién responde: el retado acepta o rechaza; nadie más cambia el estado. Una vez aceptado, cada uno responde por sí
 -- mismo una vez a cada pregunta. Quién ve qué: un duelo y sus respuestas los ven sus dos participantes, nadie más.
 -- El servidor corrige (un disparador compara la opción con la clave), así que nadie se apunta un acierto que no es.
--- Límite conocido: la clave va en el duelo y quien reta la conoce; es un juego entre amigos (anti-trampas: P55).
+-- Límite conocido: la clave va en el duelo, la leen los dos y la escribe quien reta (podría poner una clave falsa);
+-- es un juego entre amigos. Contrastar las preguntas con el paquete en el servidor queda para anti-trampas (P55).
 -- Tiempo real: las dos tablas están en la publicación supabase_realtime; Realtime aplica estas mismas políticas.
 
 create table public.duels (
@@ -39,13 +40,15 @@ create table public.duel_answers (
 
 comment on table public.duel_answers is 'Respuestas de un duelo, una por persona y pregunta. Las corrige el servidor; las ven los dos participantes.';
 
--- Las preguntas deben ser utilizables: texto, de 2 a 6 opciones y una clave dentro de ellas.
+-- Las preguntas deben ser utilizables: textos cortos, de 2 a 6 opciones de texto y una clave dentro de ellas.
 create function public.duel_questions_ok(qs jsonb) returns boolean
 language sql immutable set search_path = '' as $$
   select coalesce(bool_and(coalesce(
     jsonb_typeof(x -> 'prompt') = 'string'
     and jsonb_typeof(x -> 'options') = 'array'
+    and length(x ->> 'prompt') between 1 and 200
     and jsonb_array_length(x -> 'options') between 2 and 6
+    and (select bool_and(jsonb_typeof(o) = 'string' and length(o #>> '{}') between 1 and 200) from jsonb_array_elements(x -> 'options') o)
     and jsonb_typeof(x -> 'answer') = 'number'
     and (x ->> 'answer')::numeric in (0, 1, 2, 3, 4, 5)
     and (x ->> 'answer')::int < jsonb_array_length(x -> 'options'),

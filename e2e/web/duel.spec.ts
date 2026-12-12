@@ -35,9 +35,9 @@ async function fakeServer(page: Page, me: string, db: Db) {
     const req = route.request();
     const mine = db.duels.filter((d) => me === d.challenger || me === d.opponent);
     if (req.method() === "POST") {
-      const body = req.postDataJSON();
-      db.duels.push({ ...body, challenger: me, status: "pending", created_at: new Date().toISOString() });
-      return route.fulfill({ status: 201, body: "" });
+      const id = `00000000-0000-4000-8000-${String(db.duels.length + 1).padStart(12, "0")}`;
+      db.duels.push({ ...req.postDataJSON(), id, challenger: me, status: "pending", created_at: new Date().toISOString() });
+      return route.fulfill({ status: 201, json: { id } });
     }
     if (req.method() === "PATCH") {
       const d = mine.find((x) => x.id === eq(route, "id"));

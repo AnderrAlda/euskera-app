@@ -129,7 +129,9 @@ function useDuel(id: string) {
       if (on) reload(); // lo que pasó mientras el canal se abría
     });
   }, [id, reload]);
+  // Sin nada que esperar (no existe, rechazado o terminado) no se relee.
   const over =
+    (state && !state.duel) ||
     state?.duel?.status === "declined" ||
     (state?.duel &&
       score(state.duel, state.answers, state.duel.challenger).done);
@@ -144,6 +146,7 @@ function useDuel(id: string) {
 function Game({ me, id }: { me: string; id: string }) {
   const { state, setState, error, reload } = useDuel(id);
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false);
   const [failed, setFailed] = useState<string | null>(null);
   const [last, setLast] = useState<{ correct: boolean; answer: string } | null>(
     null,
@@ -224,7 +227,8 @@ function Game({ me, id }: { me: string; id: string }) {
   const total = duel.questions.length;
   const pick = async (choice: number) => {
     const sb = supabase();
-    if (!sb || busy || q === null) return;
+    if (!sb || sending.current || q === null) return;
+    sending.current = true; // un doble toque no manda dos respuestas
     setBusy(true);
     setFailed(null);
     const ms = Math.min(now() - shownAt.current, 600000);
@@ -236,13 +240,14 @@ function Game({ me, id }: { me: string; id: string }) {
         (st) =>
           st && {
             ...st,
-            answers: [...st.answers, { player: me, q, correct, ms }],
+            answers: mergeAnswers(st.answers, [{ player: me, q, correct, ms }]),
           },
       );
     } catch {
       setFailed("No se ha podido mandar la respuesta. Inténtalo de nuevo.");
       reload();
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   };

@@ -1,7 +1,7 @@
 -- P52: quién reta a quién, quién acepta, quién responde, quién lo ve y que el servidor corrige.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(29);
 
 insert into auth.users (id, email) values
   ('a0000000-0000-0000-0000-000000000001', 'ane@test.local'),
@@ -35,6 +35,12 @@ select throws_ok(
   $$ insert into public.duels (opponent, questions) values ('b0000000-0000-0000-0000-000000000002', '[{"prompt":"x","options":["a","b"],"answer":0}, 5]') $$,
   '23514', null, 'y cada pregunta tiene que ser una pregunta');
 select throws_ok(
+  $$ insert into public.duels (opponent, questions) values ('b0000000-0000-0000-0000-000000000002', '[{"prompt":"x","options":[1,{}],"answer":0}]') $$,
+  '23514', null, 'las opciones son textos');
+select throws_ok(
+  $$ insert into public.duels (opponent, questions) values ('b0000000-0000-0000-0000-000000000002', jsonb_build_array(jsonb_build_object('prompt', repeat('x', 201), 'options', '["a","b"]'::jsonb, 'answer', 0))) $$,
+  '23514', null, 'y cortos');
+select throws_ok(
   $$ insert into public.duels (challenger, opponent, questions) values ('b0000000-0000-0000-0000-000000000002', 'a0000000-0000-0000-0000-000000000001', '[{"prompt":"etxea","options":["casa","perro"],"answer":0},{"prompt":"txakurra","options":["casa","perro"],"answer":1}]') $$,
   '42501', null, 'no reta en nombre de otro');
 select throws_ok(
@@ -51,6 +57,7 @@ select throws_ok(
   '42501', null, 'ni responde en él');
 
 set local request.jwt.claims = '{"sub": "b0000000-0000-0000-0000-000000000002", "role": "authenticated"}';
+select is((select status from public.duels), 'pending', 'Miren no ha podido aceptarlo');
 select throws_ok(
   $$ update public.duels set questions = '[]' $$,
   '42501', null, 'Jon no cambia las preguntas');
@@ -81,6 +88,13 @@ select lives_ok(
   $$ insert into public.duel_answers (duel, q, choice, ms) values ('d0000000-0000-0000-0000-000000000001', 0, 0, 700) $$,
   'Ane responde');
 select is((select count(*)::int from public.duel_answers), 3, 'y ve las respuestas de los dos');
+
+-- Con el duelo ya en marcha, Miren sigue fuera: ni lo ve, ni ve sus respuestas, ni responde, ni toca nada.
+set local request.jwt.claims = '{"sub": "c0000000-0000-0000-0000-000000000003", "role": "authenticated"}';
+select is((select count(*)::int from public.duels) + (select count(*)::int from public.duel_answers), 0, 'Miren no ve el duelo activo ni sus respuestas');
+select throws_ok(
+  $$ insert into public.duel_answers (duel, q, choice, ms) values ('d0000000-0000-0000-0000-000000000001', 1, 1, 900) $$,
+  '42501', null, 'ni responde en él ya activo');
 reset role;
 
 select * from finish();

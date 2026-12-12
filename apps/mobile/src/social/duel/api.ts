@@ -18,9 +18,7 @@ function ok<T>({ data, error }: { data: T | null; error: unknown }): T {
 
 /** Reta a `opponent` (alguien a quien sigues). Devuelve el id del duelo. Un reto pendiente por pareja: 23505. */
 export async function challenge(sb: SupabaseClient, opponent: string, questions: Question[]): Promise<string> {
-  const id = crypto.randomUUID();
-  ok(await sb.from("duels").insert({ id, opponent, questions }));
-  return id;
+  return (ok(await sb.from("duels").insert({ opponent, questions }).select("id").single()) as { id: string }).id;
 }
 
 /** Los duelos en los que estoy, del más nuevo al más viejo. */
