@@ -1,5 +1,5 @@
 // Pantalla de la lección: pinta el estado del reductor de @euskera/core, registra un `answer` por respuesta
-// y el `lesson_done` al final. El XP del resumen sale del estado derivado, no de un contador propio.
+// y el `lesson_done` al final (en práctica, `practice_done`, que devuelve una vida). El XP del resumen sale del estado derivado, no de un contador propio.
 // Tras responder explica el fallo o enseña la otra forma; al final, la revisión agrupa los fallos (P19).
 // Tipos (P24): la maestría va sin pistas, el repaso de unidad sale de `lessonPlan` y un salto suspendido no se registra.
 // Práctica (P27): la misma pantalla con una sesión ya generada; sus respuestas cuentan, pero no es una lección hecha.
@@ -18,6 +18,7 @@ import {
   lessonSummary,
   reportEvent,
   reviewGroups,
+  RULES,
   showsHints,
   type LessonAction,
   type PlannedExercise,
@@ -52,6 +53,8 @@ export function LessonScreen(props: Props) {
   const lesson = "lesson" in props ? props.lesson : null;
   const kind = lesson?.kind ?? "lesson";
   const progress = useProgress();
+  // La práctica se puede hacer sin vidas: sus fallos no cuestan ninguna (#126).
+  const livesNow = lesson ? progress.lives : RULES.MAX_LIVES;
   const sentences = useMemo(() => new Map(pack.sentences.map((s) => [s.id as string, s])), [pack]);
   // El plan se fija al abrir: lo que se responde durante la lección no reordena el repaso.
   const [plan] = useState(() =>
@@ -64,9 +67,10 @@ export function LessonScreen(props: Props) {
   const characters = useMemo(() => new Map(pack.characters.map((c) => [c.id as string, c])), [pack]);
   // El contenido viene incluido en la app: la lección está cargada desde el primer render.
   const [state, dispatch] = useReducer(lessonReducer, null, () =>
-    lessonReducer(lessonStart, { type: "loaded", kind, total: exercises.length, lives: progress.lives, at: instant(Date.now()) }),
+    lessonReducer(lessonStart, { type: "loaded", kind, total: exercises.length, lives: livesNow, at: instant(Date.now()) }),
   );
   const [xpBefore] = useState(progress.xp);
+  const [livesBefore] = useState(progress.lives);
   const [startedAt] = useState(() => Date.now());
   // El lesson_done que esta lección acaba de registrar (la práctica y los saltos suspendidos no tienen).
   const key = "unitId" in props ? lessonKey(props.unitId, props.lesson.id) : null;
@@ -104,16 +108,19 @@ export function LessonScreen(props: Props) {
       // Lo practicado: la frase del ejercicio, el turno que se completa o las palabras emparejadas.
       const seen = exercisePractice(exercises[state.index], sentences, words);
       dispatch({ type: "answer", verdict });
-      await progress.record({ type: "answer", verdict: verdict.kind, words: seen.words, tags: seen.tags });
+      await progress.record({ type: "answer", verdict: verdict.kind, words: seen.words, tags: seen.tags, ...(lesson ? {} : { practice: true }) });
     });
 
   const next = () =>
     guarded(async () => {
-      const action: LessonAction = { type: "continue", lives: progress.lives, at: instant(Date.now()) };
+      const action: LessonAction = { type: "continue", lives: livesNow, at: instant(Date.now()) };
       const after = lessonReducer(state, action);
       if (after === state) return;
-      const done = "unitId" in props && after.status === "summary" && lessonDone(after, lessonKey(props.unitId, props.lesson.id));
-      if (done) await progress.record(done);
+      if (after.status === "summary") {
+        // Un salto suspendido no deja lesson_done; una práctica terminada deja practice_done.
+        const done = "unitId" in props ? lessonDone(after, lessonKey(props.unitId, props.lesson.id)) : ({ type: "practice_done" } as const);
+        if (done) await progress.record(done);
+      }
       dispatch(action);
     });
 
@@ -148,6 +155,9 @@ export function LessonScreen(props: Props) {
             />
           )}
           {chest !== null && <LessonChest coins={chest} />}
+          {!lesson && progress.lives > livesBefore && (
+            <Text testID="summary-life" accessibilityLabel="Has recuperado una vida">{"+1 ♥ Has recuperado una vida"}</Text>
+          )}
           {groups.length > 0 && (
             <View testID="review" style={styles.stats}>
               <Text variant="heading" accessibilityRole="header">Repasa tus fallos</Text>
@@ -180,8 +190,13 @@ export function LessonScreen(props: Props) {
           <Text testID="out-of-lives" variant="title" accessibilityRole="header">
             {progress.lives === 0 ? "Te has quedado sin vidas" : "Ya tienes vidas"}
           </Text>
-          {at && progress.lives === 0 && <Text color="textMuted">{`Recuperas una a las ${at}, o recárgalas en la tienda.`}</Text>}
+          {at && progress.lives === 0 && (
+            <Text color="textMuted">{`Recuperas una a las ${at}. También vuelve una al terminar una práctica, o recárgalas en la tienda.`}</Text>
+          )}
           <Button testID="resume" label="Seguir con la lección" disabled={progress.lives === 0} onPress={() => dispatch({ type: "recover" })} />
+          {progress.lives === 0 && (
+            <Button testID="practice-for-life" variant="secondary" label="Practicar para recuperar una vida" onPress={() => router.push("/practica/personal")} />
+          )}
           <Button testID="quit" variant="secondary" label="Salir" onPress={quit} />
           <Shop />
         </ScrollView>

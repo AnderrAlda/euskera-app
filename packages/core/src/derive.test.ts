@@ -229,6 +229,21 @@ describe("vidas", () => {
     });
   });
 
+  it("una práctica terminada devuelve una vida, sin pasar del máximo", () => {
+    const done = (id: string, at: Instant): ProgressEvent => ({ id: eventId(id), day: day("2026-12-05"), at, type: "practice_done" });
+    expect(derive5([...fails(3), done("p", instant(t + 4 * MIN))], instant(t + 5 * MIN))).toMatchObject({
+      lives: 3,
+      nextLifeAt: t + 5 * HOUR,
+    });
+    expect(derive5([...fails(1), done("p", instant(t + 4 * MIN))], instant(t + 5 * MIN))).toMatchObject({ lives: 5, nextLifeAt: null });
+    expect(derive5([done("p", instant(t - MIN)), ...fails(1)], instant(t + 5 * MIN))).toMatchObject({ lives: 4 });
+  });
+
+  it("los fallos en práctica no cuestan vidas", () => {
+    const practiced = fails(3).map((e) => ({ ...e, practice: true }) as ProgressEvent);
+    expect(derive5(practiced, instant(t + 5 * MIN))).toMatchObject({ lives: 5, nextLifeAt: null });
+  });
+
   it("una recarga anulada no devuelve vidas", () => {
     const refill = spend("r", "2026-12-05", "lives_refill", 10, instant(t + 8 * MIN));
     expect(derive5([...fails(7), refill], instant(t + 10 * MIN))).toMatchObject({ lives: 0, voided: ["r"] });

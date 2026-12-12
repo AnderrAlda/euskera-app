@@ -14,7 +14,8 @@ export type EventBody =
   // `xp` es el XP base; `combo` es la racha de aciertos seguidos más larga de la lección.
   | { type: "lesson_done"; lesson: string /* lessonKey(unidad, lección): «u_a1_01/l1» */; xp: number; perfect: boolean; combo: number }
   // Las palabras (por lema) y las etiquetas que practicó la respuesta; el veredicto vale para todas.
-  | { type: "answer"; verdict: Verdict["kind"]; words: string[]; tags: GrammarTag[] }
+  // `practice`: la respuesta es de una sesión de práctica (P27/P28), donde fallar no cuesta vidas.
+  | { type: "answer"; verdict: Verdict["kind"]; words: string[]; tags: GrammarTag[]; practice?: true }
   // `coins` es el precio que vio el usuario, congelado en el evento.
   | { type: "spend"; item: ShopItem; coins: number }
   // Un ejercicio que el usuario cree incorrecto, o un mensaje de la ayuda (P82: con `topic` y sin `exercise`;
@@ -26,6 +27,8 @@ export type EventBody =
   | { type: "placement"; cefr: Cefr; unit: string }
   // Abrir un cofre del camino (P36): `chest` es «unit:<unidad>»; `coins`, el premio que vio el usuario.
   | { type: "chest_open"; chest: string; coins: number }
+  // Terminar una sesión de práctica: devuelve una vida (#126).
+  | { type: "practice_done" }
   // Reiniciar el progreso (P43): lo anterior sigue en el registro (ADR 0005), pero no cuenta para nada.
   | { type: "reset" };
 
