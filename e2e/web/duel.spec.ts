@@ -82,7 +82,10 @@ async function play(page: Page, db: Db, right: boolean) {
   const prompt = await page.getByTestId("duel-prompt").textContent();
   const q = db.duels[0].questions.find((x) => x.prompt === prompt)!;
   const choice = right ? q.answer : (q.answer + 1) % q.options.length;
+  const before = await page.getByTestId("duel-me").textContent();
   await page.getByTestId(`duel-option-${choice}`).click();
+  // El aviso de la respuesta anterior puede decir lo mismo: se espera a que cuente esta.
+  await expect(page.getByTestId("duel-me")).not.toHaveText(before!);
   await expect(page.getByTestId("duel-feedback")).toHaveText(right ? "¡Bien!" : `Era «${q.options[q.answer]}».`);
 }
 
