@@ -57,6 +57,7 @@ function AccountCard() {
         </Text>
         {signedIn && <Button testID="open-friends" label="Amigos" onPress={() => router.push("/amigos")} />}
         {signedIn && <Button testID="open-league" label={nombres.liga} variant="secondary" onPress={() => router.push("/liga")} />}
+        {signedIn && <Button testID="open-duels" label={`${nombres.duelo}s`} variant="secondary" onPress={() => router.push("/duelo")} />}
         <Button
           testID="open-account"
           label={signedIn ? "Ver tu cuenta" : "Crear cuenta o entrar"}
