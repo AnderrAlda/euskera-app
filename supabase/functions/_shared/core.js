@@ -14,6 +14,8 @@ var addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 864e5).t
 var RULES = {
   MAX_LIVES: 5,
   LIFE_REGEN_MS: 5 * 36e5,
+  PRACTICE_LIVES: 1,
+  // vidas que devuelve una sesión de práctica terminada
   LESSON_XP: 10,
   // XP base de una lección terminada (va en el evento lesson_done)
   LESSON_COINS: 10,
