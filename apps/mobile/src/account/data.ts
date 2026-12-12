@@ -13,7 +13,7 @@ export const AVATARS = [
   { id: "txakurra", emoji: "🐶", label: "Perro" },
   { id: "zuhaitza", emoji: "🌳", label: "Árbol" },
 ] as const;
-export type AvatarId = (typeof AVATARS)[number]["id"];
+export type AvatarId = (typeof AVATARS)[number]["id"] | "argazkia"; // argazkia = la foto propia (#133, photo.ts)
 
 export const NAME_MAX = 40;
 export const cleanName = (raw: string) => raw.trim();

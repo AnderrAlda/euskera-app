@@ -89,7 +89,8 @@ export const FAKE_DUELS = { duels: [DUEL], duelAnswers: [DUEL_ANSWER] };
 
 /** public.profiles de la cuenta de prueba, sus seguimientos y código de invitación (P48), sus felicitaciones (P50), sus duelos (P52) y la función delete_account. */
 export async function fakeProfileServer(page: Page) {
-  const state = { profile: { display_name: null as string | null, avatar: null as string | null, hidden: false, leagues: true }, patches: [] as unknown[], deleted: false };
+  const state = { profile: { display_name: null as string | null, avatar: null as string | null, hidden: false, leagues: true }, patches: [] as unknown[], deleted: false,
+    photo: null as Buffer | null, uploads: [] as { path: string; upsert?: string }[], removed: [] as string[], signed: 0, deletedWithPhoto: false };
   await page.route("**/supabase/rest/v1/profiles**", async (route) => {
     const req = route.request();
     if (req.method() === "PATCH") {
@@ -121,7 +122,26 @@ export async function fakeProfileServer(page: Page) {
   );
   await page.route("**/supabase/rest/v1/duels**", (route) => route.fulfill({ json: [DUEL] }));
   await page.route("**/supabase/rest/v1/duel_answers**", (route) => route.fulfill({ json: [DUEL_ANSWER] }));
+  // #133: el bucket avatars de Storage. Una sola foto; la URL firmada sirve sus bytes.
+  await page.route("**/supabase/storage/v1/object/sign/avatars/**", async (route) => {
+    const req = route.request();
+    if (req.method() === "GET") return route.fulfill({ body: state.photo ?? Buffer.alloc(0), contentType: "image/jpeg" });
+    if (!state.photo) return route.fulfill({ status: 400, json: { statusCode: "404", error: "not_found", message: "Object not found" } });
+    const path = new URL(req.url()).pathname.split("/storage/v1")[1];
+    return route.fulfill({ json: { signedURL: `${path}?token=t${++state.signed}` } });
+  });
+  await page.route("**/supabase/storage/v1/object/avatars/**", async (route) => {
+    state.photo = route.request().postDataBuffer();
+    state.uploads.push({ path: new URL(route.request().url()).pathname.split("/avatars/")[1], upsert: route.request().headers()["x-upsert"] });
+    return route.fulfill({ json: { Key: "avatars/x", Id: "x" } });
+  });
+  await page.route("**/supabase/storage/v1/object/avatars", async (route) => {
+    state.removed.push(...(route.request().postDataJSON().prefixes as string[]));
+    state.photo = null;
+    return route.fulfill({ json: [] });
+  });
   await page.route("**/supabase/rest/v1/rpc/delete_account", async (route) => {
+    state.deletedWithPhoto = state.photo !== null;
     state.deleted = true;
     await route.fulfill({ status: 204, body: "" });
   });

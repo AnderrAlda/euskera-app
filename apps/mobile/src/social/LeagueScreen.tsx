@@ -2,7 +2,7 @@
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { AVATARS } from "../account/data";
+import { Avatar } from "../account/Avatar";
 import { supabase } from "../account/client";
 import { useAccount } from "../account/useAccount";
 import { Button } from "../ui/Button";
@@ -66,13 +66,12 @@ function Standings() {
 }
 
 function Row({ r }: { r: LeagueRow }) {
-  const avatar = AVATARS.find((a) => a.id === r.avatar);
   const mark = r.zone === "up" ? "▲" : r.zone === "down" ? "▼" : " ";
   return (
     <Card testID={r.me ? "league-me" : `league-row-${r.rank}`} selected={r.me}>
       <View accessible accessibilityLabel={rowLabel(r)} style={styles.row}>
         <Text variant="heading" style={styles.rank}>{`${r.rank}`}</Text>
-        {avatar && <Text>{avatar.emoji}</Text>}
+        <Avatar id={r.id} avatar={r.avatar} size={24} />
         <Text style={styles.name} variant={r.me ? "heading" : "body"}>{r.me ? "Tú" : (r.name ?? "Sin nombre")}</Text>
         <Text>{`${r.xp} XP`}</Text>
         <Text color={r.zone === "down" ? "danger" : "success"}>{mark}</Text>
