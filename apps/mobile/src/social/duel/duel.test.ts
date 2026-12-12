@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import pack from "../../course/packs/A1.json";
-import { DUEL_OPTIONS, DUEL_SIZE, duelQuestions, nextQuestion, score, type Answer } from "./duel";
+import { DUEL_OPTIONS, DUEL_SIZE, duelQuestions, mergeAnswers, nextQuestion, score, type Answer } from "./duel";
 
 const seeded = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 const duel = { challenger: "ane", opponent: "jon", questions: duelQuestions(pack as never, seeded(7)) };
@@ -44,5 +44,12 @@ describe("duelos (P52)", () => {
     expect(nextQuestion(duel, [], "ane")).toBe(0);
     expect(nextQuestion(duel, [ans("ane", 0, true, 1), ans("jon", 1, true, 1)], "ane")).toBe(1);
     expect(nextQuestion(duel, [0, 1, 2, 3, 4].map((q) => ans("ane", q, true, 1)), "ane")).toBeNull();
+  });
+
+  it("una relectura vieja no quita una respuesta ya mandada", () => {
+    const local = [ans("ane", 0, true, 1), ans("ane", 1, false, 2)];
+    const stale = [ans("ane", 0, true, 1), ans("jon", 0, true, 3)];
+    expect(mergeAnswers(local, stale)).toHaveLength(3);
+    expect(nextQuestion(duel, mergeAnswers(local, stale), "ane")).toBe(2);
   });
 });

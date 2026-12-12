@@ -76,3 +76,10 @@ export function nextQuestion(duel: Pick<Duel, "questions">, answers: readonly An
   const i = duel.questions.findIndex((_, q) => !done.has(q));
   return i < 0 ? null : i;
 }
+
+/** Une dos listas de respuestas sin repetir (una por persona y pregunta). */
+export function mergeAnswers(a: readonly Answer[], b: readonly Answer[]): Answer[] {
+  const key = (x: Answer) => `${x.player}:${x.q}`;
+  const seen = new Set(b.map(key));
+  return [...b, ...a.filter((x) => !seen.has(key(x)))];
+}
