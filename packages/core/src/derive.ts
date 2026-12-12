@@ -23,7 +23,7 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
     voided,
     chestsOpened,
     boosts: items("xp_boost"),
-    ...lives(wrongs, items("lives_refill"), now),
+    ...lives(wrongs, items("lives_refill"), events.filter((e) => e.type === "practice_done"), now),
     ...questState,
     srs: srs(events),
     lessonsDone: new Set(lessons.map((e) => e.lesson)) as ReadonlySet<string>,

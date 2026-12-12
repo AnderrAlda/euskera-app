@@ -13,6 +13,50 @@ async function expectWrong(page: Page, lives: number) {
   await expect(page.getByTestId("lives")).toHaveText(`♥ ${lives}`);
 }
 
+/** Cinco fallos en la lección 1: el último deja sin vidas. */
+async function loseAllLives(page: Page) {
+  await page.goto("/");
+  await page.getByTestId("lesson-u_a1_01/l1").click();
+  await buildTiles(page, ["ni", "kafe", "bat", "nahi", "dut"]);
+  await expectWrong(page, 4);
+  await page.getByTestId("continue").click();
+  await page.getByTestId("answer-input").fill("Mañana como pan");
+  await expectWrong(page, 3);
+  await page.getByTestId("continue").click();
+  await page.getByTestId("option-1").click();
+  await expectWrong(page, 2);
+  await page.getByTestId("continue").click();
+  await page.getByTestId("option-1").click();
+  await expectWrong(page, 1);
+  await page.getByTestId("continue").click();
+  await matchAll(page, ["etxe", "mendi", "kafe", "ogi"]);
+  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  await page.getByTestId("continue").click();
+  await page.getByTestId("option-1").click();
+  await expectWrong(page, 0);
+  await page.getByTestId("continue").click();
+}
+
+/** Responde lo que salga (un intento por pregunta, acierte o no) hasta el resumen de la sesión. */
+async function answerUntilSummary(page: Page) {
+  for (let i = 0; i < 20 && !(await page.getByTestId("summary-title").isVisible()); i++) {
+    const pairs = page.locator('[data-testid^="pair-eu-"]');
+    if (await page.getByTestId("answer-input").isVisible()) await page.getByTestId("answer-input").fill("ez dakit");
+    else if (await page.getByTestId("bank").isVisible()) await page.getByTestId("bank").locator('[data-testid^="tile-"]').first().click();
+    else if (await page.getByTestId("option-0").isVisible()) await page.getByTestId("option-0").click();
+    else if (await pairs.count()) {
+      const ids = await pairs.evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")!.slice("pair-eu-".length)));
+      await matchAll(page, ids);
+    }
+    if (await page.getByTestId("check").isVisible()) await page.getByTestId("check").click();
+    await expect(page.getByTestId("verdict")).toBeVisible();
+    await page.getByTestId("continue").click();
+    // La pregunta respondida sigue en pantalla (bloqueada) hasta que se va el veredicto.
+    await expect(page.getByTestId("verdict")).toBeHidden();
+  }
+  await expect(page.getByTestId("summary-title")).toHaveText("¡Práctica terminada!");
+}
+
 test("sin vidas a mitad de lección, se recargan en la tienda y la lección sigue", async ({ page }) => {
   const shot = shooter(page);
   await skipOnboarding(page);
@@ -36,27 +80,7 @@ test("sin vidas a mitad de lección, se recargan en la tienda y la lección sigu
   await expect(page.getByTestId("buy-xp_boost")).toBeEnabled();
   await shot("24-tienda");
 
-  // Cinco fallos en la lección 1: el último deja sin vidas.
-  await page.goto("/");
-  await page.getByTestId("lesson-u_a1_01/l1").click();
-  await buildTiles(page, ["ni", "kafe", "bat", "nahi", "dut"]);
-  await expectWrong(page, 4);
-  await page.getByTestId("continue").click();
-  await page.getByTestId("answer-input").fill("Mañana como pan");
-  await expectWrong(page, 3);
-  await page.getByTestId("continue").click();
-  await page.getByTestId("option-1").click();
-  await expectWrong(page, 2);
-  await page.getByTestId("continue").click();
-  await page.getByTestId("option-1").click();
-  await expectWrong(page, 1);
-  await page.getByTestId("continue").click();
-  await matchAll(page, ["etxe", "mendi", "kafe", "ogi"]);
-  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
-  await page.getByTestId("continue").click();
-  await page.getByTestId("option-1").click();
-  await expectWrong(page, 0);
-  await page.getByTestId("continue").click();
+  await loseAllLives(page);
 
   // Sin vidas: la lección ofrece la tienda o salir; seguir está bloqueado hasta recargar.
   await expect(page.getByTestId("out-of-lives")).toHaveText("Te has quedado sin vidas");
@@ -78,4 +102,27 @@ test("sin vidas a mitad de lección, se recargan en la tienda y la lección sigu
   await page.getByTestId("option-0").click();
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+});
+
+// Las vidas se recuperan con práctica (#126): la práctica se hace sin vidas, sus fallos no cuestan y al terminarla vuelve una.
+test("sin vidas, una práctica terminada devuelve una vida y la lección sigue", async ({ page }) => {
+  const shot = shooter(page);
+  await skipOnboarding(page);
+  await loseAllLives(page);
+
+  await expect(page.getByTestId("out-of-lives")).toHaveText("Te has quedado sin vidas");
+  await shot("27-sin-vidas-practica");
+  await page.getByTestId("practice-for-life").click();
+
+  // Con 0 vidas la práctica se abre y se puede responder; fallar no deja sin vidas a mitad.
+  await expect(page.getByTestId("lives")).toHaveText("♥ 0");
+  await answerUntilSummary(page);
+  await expect(page.getByTestId("summary-life")).toHaveText("+1 ♥ Has recuperado una vida");
+  await shot("28-practica-devuelve-vida");
+  await page.getByTestId("finish").click();
+
+  // De vuelta en la lección, con una vida para seguir.
+  await expect(page.getByTestId("out-of-lives")).toHaveText("Ya tienes vidas");
+  await page.getByTestId("resume").click();
+  await expect(page.getByTestId("lives")).toHaveText("♥ 1");
 });

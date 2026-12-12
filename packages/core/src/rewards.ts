@@ -5,6 +5,7 @@ import { addDays, instant, type EventId, type Instant, type LocalDay, type Progr
 export const RULES = {
   MAX_LIVES: 5,
   LIFE_REGEN_MS: 5 * 3_600_000,
+  PRACTICE_LIVES: 1, // vidas que devuelve una sesión de práctica terminada
   LESSON_XP: 10, // XP base de una lección terminada (va en el evento lesson_done)
   LESSON_COINS: 10,
   PERFECT_XP: 5,
@@ -25,6 +26,7 @@ export const RULES = {
 type Lesson = Extract<ProgressEvent, { type: "lesson_done" }>;
 type Spend = Extract<ProgressEvent, { type: "spend" }>;
 type Answer = Extract<ProgressEvent, { type: "answer" }>;
+type PracticeDone = Extract<ProgressEvent, { type: "practice_done" }>;
 
 const byTime = (a: ProgressEvent, b: ProgressEvent) => a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 // Orden canónico del ADR 0005: el mismo en todos los dispositivos, sea cual sea el orden de llegada.
@@ -79,8 +81,11 @@ export function lessonXp(lessons: readonly Lesson[], boosts: readonly Spend[], n
   return { xp, boostUntil: end > now ? instant(end) : null };
 }
 
-/** Cada fallo cuesta una vida; se recupera una por cada LIFE_REGEN_MS completo y una recarga las llena. */
-export function lives(wrongs: readonly Answer[], refills: readonly Spend[], now: Instant) {
+/**
+ * Cada fallo de lección cuesta una vida (los de práctica, no); se recupera una por cada LIFE_REGEN_MS completo,
+ * una práctica terminada devuelve PRACTICE_LIVES y una recarga las llena.
+ */
+export function lives(wrongs: readonly Answer[], refills: readonly Spend[], practices: readonly PracticeDone[], now: Instant) {
   let lives: number = RULES.MAX_LIVES;
   let since = 0;
   const regenerate = (at: number) => {
@@ -91,9 +96,11 @@ export function lives(wrongs: readonly Answer[], refills: readonly Spend[], now:
     }
     if (lives === RULES.MAX_LIVES) since = at;
   };
-  for (const e of [...wrongs, ...refills].sort(byTime)) {
+  for (const e of [...wrongs.filter((w) => !w.practice), ...refills, ...practices].sort(byTime)) {
     regenerate(e.at);
-    lives = e.type === "spend" ? RULES.MAX_LIVES : Math.max(0, lives - 1);
+    if (e.type === "spend") lives = RULES.MAX_LIVES;
+    else if (e.type === "practice_done") lives = Math.min(RULES.MAX_LIVES, lives + RULES.PRACTICE_LIVES);
+    else lives = Math.max(0, lives - 1);
   }
   regenerate(now);
   return { lives, nextLifeAt: lives < RULES.MAX_LIVES ? instant(since + RULES.LIFE_REGEN_MS) : null };

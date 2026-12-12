@@ -9,7 +9,11 @@ test("tras fallar unas palabras, el repaso inteligente las trae y se pueden prac
   const shot = shooter(page);
   await skipOnboarding(page);
 
-  // Sin nada practicado, no hay sesión.
+  // Sin nada practicado, no hay sesión; una sesión vacía tiene salida.
+  await page.goto("/practica/smart");
+  await expect(page.getByTestId("practice-empty")).toHaveText("Hoy no tienes nada pendiente de repaso.");
+  await page.getByTestId("practice-back").click();
+  await expect(page.getByTestId("practice-empty")).toHaveCount(0);
   await page.goto("/practica");
   await expect(page.getByTestId("empty-smart")).toBeVisible();
   await expect(page.getByTestId("empty-personal")).toBeVisible();

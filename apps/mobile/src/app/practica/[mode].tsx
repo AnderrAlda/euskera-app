@@ -1,5 +1,5 @@
 // /practica/<sesión> (smart, personal, errors, grammar-<módulo>): la sesión se genera al abrir y no cambia mientras se responde.
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -7,6 +7,7 @@ import { usePinnedPack } from "../../course/updates";
 import { LessonScreen } from "../../lesson/LessonScreen";
 import { isKey, MODES, MODULES, PRACTICE, practiceFor } from "../../practice/session";
 import { useProgress } from "../../progress/ProgressProvider";
+import { Button } from "../../ui/Button";
 import { Text } from "../../ui/Text";
 import { space } from "../../ui/tokens";
 
@@ -26,10 +27,11 @@ export default function Practica() {
         <Text testID="practice-empty" variant="heading" accessibilityRole="alert">
           {isKey(mode) ? PRACTICE[mode].empty : "Esta práctica no existe."}
         </Text>
+        <Button testID="practice-back" variant="secondary" label="Volver" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} />
       </SafeAreaView>
     );
   }
   return <LessonScreen key={`${pack.version}/${mode}`} pack={pack} practice={plan} />;
 }
 
-const styles = StyleSheet.create({ center: { flex: 1, justifyContent: "center", padding: space.xl } });
+const styles = StyleSheet.create({ center: { flex: 1, justifyContent: "center", gap: space.lg, padding: space.xl } });
