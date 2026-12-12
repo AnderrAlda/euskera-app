@@ -170,20 +170,24 @@ export function DataSection({ account }: { account: SignedIn | null }) {
       let profile: AccountData | null = null;
       let server: Awaited<ReturnType<typeof serverEvents>> = [];
       if (sb && account) {
-        const [{ data, error }, inviteCode, follows, cheers] = await Promise.all([
+        const [{ data, error }, inviteCode, follows, cheers, duels, duelAnswers] = await Promise.all([
           sb.from("profiles").select(PUBLIC_COLUMNS).eq("id", account.id).maybeSingle<PublicProfile>(),
           myInviteCode(sb),
           sb.from("follows").select("follower,followee,created_at"), // RLS: solo los de esta cuenta
           sb.from("cheers").select("sender,recipient,gesture,occasion,created_at").order("created_at"), // RLS: las mandadas y las recibidas
+          sb.from("duels").select("id,challenger,opponent,questions,status,created_at,started_at").order("created_at"), // RLS: en los que estoy
+          sb.from("duel_answers").select("duel,player,q,choice,correct,ms,created_at").order("created_at"),
         ]);
         if (error) throw error;
         if (follows.error) throw follows.error;
         if (cheers.error) throw cheers.error;
+        if (duels.error) throw duels.error;
+        if (duelAnswers.error) throw duelAnswers.error;
         profile = {
           email: account.email,
           displayName: data?.display_name ?? null,
           avatar: (data?.avatar as AvatarId | null) ?? null,
-          social: { profile: data, inviteCode, follows: follows.data, cheers: cheers.data },
+          social: { profile: data, inviteCode, follows: follows.data, cheers: cheers.data, duels: duels.data, duelAnswers: duelAnswers.data },
         };
         server = await serverEvents(supabaseRemote(sb, account.id));
       }

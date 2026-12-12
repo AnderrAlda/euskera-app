@@ -9,6 +9,7 @@ export const nombres = {
   cofre: "Cofre",
   liga: "Liga",
   torneo: "Torneo de élite",
+  duelo: "Duelo",
 } as const;
 
 /** Las ligas de menor a mayor (montes de Euskal Herria por altura); la última es el torneo de élite. */
