@@ -14,6 +14,7 @@ import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
 import { CheerFriend, ReceivedCheers, useSentCheers } from "./Cheers";
+import { ChallengeButton } from "./duel/ChallengeButton";
 import { follow, following, myInviteCode, profile, search, setReason, unfollow } from "./api";
 import { inviteLink, inviteMessage, SEARCH_MIN, type PublicProfile } from "./profile";
 import { ProfileCard, profileName } from "./ProfileCard";
@@ -109,6 +110,7 @@ function Friends({ me }: { me: string }) {
       {f.list.map((p) => (
         <ProfileCard key={p.id} p={p} testID={`friend-${p.id}`}>
           <CheerFriend p={p} c={c} />
+          <ChallengeButton p={p} />
           <FollowButton p={p} f={f} />
         </ProfileCard>
       ))}

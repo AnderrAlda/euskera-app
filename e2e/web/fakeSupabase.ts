@@ -75,7 +75,19 @@ export function fakeProgressServer() {
   return server;
 }
 
-/** public.profiles de la cuenta de prueba, sus seguimientos y código de invitación (P48), sus felicitaciones (P50) y la función delete_account. */
+const DUEL = {
+  id: "00000000-0000-4000-8000-0000000000d1",
+  challenger: "00000000-0000-4000-8000-000000000041",
+  opponent: "00000000-0000-4000-8000-000000000042",
+  questions: [{ prompt: "kaixo", options: ["hola", "adiós"], answer: 0 }],
+  status: "active",
+  created_at: "2026-12-11T11:00:00Z",
+  started_at: "2026-12-11T11:01:00Z",
+};
+const DUEL_ANSWER = { duel: DUEL.id, player: DUEL.challenger, q: 0, choice: 0, correct: true, ms: 1200, created_at: "2026-12-11T11:01:02Z" };
+export const FAKE_DUELS = { duels: [DUEL], duelAnswers: [DUEL_ANSWER] };
+
+/** public.profiles de la cuenta de prueba, sus seguimientos y código de invitación (P48), sus felicitaciones (P50), sus duelos (P52) y la función delete_account. */
 export async function fakeProfileServer(page: Page) {
   const state = { profile: { display_name: null as string | null, avatar: null as string | null }, patches: [] as unknown[], deleted: false };
   await page.route("**/supabase/rest/v1/profiles**", async (route) => {
@@ -100,6 +112,8 @@ export async function fakeProfileServer(page: Page) {
       json: [{ sender: "00000000-0000-4000-8000-000000000042", recipient: "00000000-0000-4000-8000-000000000041", gesture: "aupa", occasion: "racha:3", created_at: "2026-12-11T10:00:00Z" }],
     }),
   );
+  await page.route("**/supabase/rest/v1/duels**", (route) => route.fulfill({ json: [DUEL] }));
+  await page.route("**/supabase/rest/v1/duel_answers**", (route) => route.fulfill({ json: [DUEL_ANSWER] }));
   await page.route("**/supabase/rest/v1/rpc/delete_account", async (route) => {
     state.deleted = true;
     await route.fulfill({ status: 204, body: "" });

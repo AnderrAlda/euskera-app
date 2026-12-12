@@ -2,7 +2,7 @@
 // page.route; el borrado real lo prueban supabase/tests/account_data.test.sql y account.live.test.ts.
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { EMAIL, fakeAuth, fakeProfileServer, fakeProgressServer, signIn } from "./fakeSupabase";
+import { EMAIL, FAKE_DUELS, fakeAuth, fakeProfileServer, fakeProgressServer, signIn } from "./fakeSupabase";
 import { passFirstLesson } from "./l1";
 import { skipOnboarding } from "./onboarded";
 
@@ -77,6 +77,7 @@ test("con cuenta: edita el perfil, exporta lo del servidor y borra la cuenta y l
     inviteCode: "ane000000041",
     follows: [{ follower: "00000000-0000-4000-8000-000000000041", followee: "00000000-0000-4000-8000-000000000042", created_at: "2026-12-10T10:00:00Z" }],
     cheers: [{ sender: "00000000-0000-4000-8000-000000000042", recipient: "00000000-0000-4000-8000-000000000041", gesture: "aupa", occasion: "racha:3", created_at: "2026-12-11T10:00:00Z" }],
+    ...FAKE_DUELS, // P52
   });
   const ids = data.events.map((e: { id: string }) => e.id);
   expect(ids[0]).toBe("otro-dispositivo");
