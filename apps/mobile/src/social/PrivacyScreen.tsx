@@ -85,7 +85,6 @@ function Toggle(p: { testID: string; label: string; value: boolean; text: string
           <Switch
             testID={p.testID}
             accessibilityLabel={p.label}
-            accessibilityRole="switch"
             value={p.value}
             onValueChange={p.onChange}
             trackColor={{ false: colors.track, true: colors.primary }}
