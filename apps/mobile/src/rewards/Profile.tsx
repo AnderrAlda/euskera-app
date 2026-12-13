@@ -11,15 +11,22 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
+import { AvatarFigure } from "./avatar/AvatarFigure";
 import { Bar } from "./Quests";
 import { useLevel } from "./useLevel";
 
 export function Profile() {
-  const { streak, xp, achievements } = useProgress();
+  const { streak, xp, achievements, avatar } = useProgress();
   const level = useLevel();
   usePublishSummary();
   return (
     <View testID="profile" style={styles.list}>
+      <Card>
+        <View style={styles.item}>
+          <AvatarFigure testID="profile-avatar" outfit={avatar.outfit} size={140} />
+          <Button testID="open-avatar" label="Cambiar tu avatar" variant="secondary" onPress={() => router.push("/avatar")} />
+        </View>
+      </Card>
       <Card>
         <View style={styles.item}>
           <Text testID="profile-streak">{`${nombres.racha}: ${streak} ${streak === 1 ? "día" : "días"}`}</Text>
