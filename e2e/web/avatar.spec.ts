@@ -27,6 +27,8 @@ test("cambiar dos prendas del avatar y verlas tras reiniciar", async ({ page }) 
   // Lo de pago no se puede llevar sin comprarlo; lo gratis, sí.
   await expect(page.getByTestId("wear-betaurrekoak")).toHaveCount(0);
   await expect(page.getByTestId("buy-neoprenoa")).toBeDisabled();
+  const neoprene = AVATAR_PIECES.find((p) => p.id === "neoprenoa")!.price;
+  await expect(page.getByTestId("piece-neoprenoa")).toContainText(`Te faltan ${neoprene - lessons * RULES.LESSON_COINS} txanpon.`);
   await page.getByTestId("wear-jertsea").click();
   await expect(page.getByTestId("wear-jertsea")).toHaveAttribute("aria-checked", "true");
   await expect(page.getByTestId("avatar-preview").getByTestId("avatar-piece-jertsea")).toBeVisible();

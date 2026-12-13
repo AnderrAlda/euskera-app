@@ -1,7 +1,7 @@
 // Editor del avatar (P39): elegir qué lleva en cada hueco y comprar prendas con moneda.
 // Lo que se tiene y lo que se lleva sale del registro (`derive().avatar`); cada cambio es un evento `outfit`.
 import { AVATAR_PIECES, buyPiece, wear, type AvatarPieceId, type AvatarSlot, type Outfit } from "@euskera/core";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useProgress } from "../../progress/ProgressProvider";
 import { SocialFrame } from "../../social/FriendsScreen";
@@ -21,6 +21,11 @@ export function AvatarScreen() {
   // Cerrojo síncrono: un doble toque no registra dos compras.
   const busy = useRef(false);
   const [saving, setSaving] = useState(false);
+  // Lo último que se escribió: dos cambios seguidos, antes de que llegue el estado derivado, no se pisan.
+  const latest = useRef(outfit);
+  useEffect(() => {
+    latest.current = outfit;
+  }, [outfit]);
 
   async function run(task: () => Promise<void>) {
     if (busy.current) return;
@@ -36,8 +41,10 @@ export function AvatarScreen() {
 
   const put = (slot: AvatarSlot, id: string | null, name: string) =>
     run(async () => {
-      if (outfit[slot] === id) return;
-      await progress.record(wear({ ...outfit, [slot]: id } as Outfit));
+      if (latest.current[slot] === id) return;
+      const next = { ...latest.current, [slot]: id } as Outfit;
+      await progress.record(wear(next));
+      latest.current = next;
       setSaid(`Ahora llevas: ${name}.`);
     });
   const purchase = (id: AvatarPieceId) =>

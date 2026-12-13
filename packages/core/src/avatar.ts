@@ -49,10 +49,12 @@ export function avatar(events: readonly ProgressEvent[], bought: readonly Spend[
   for (const s of bought) if (s.item.startsWith("avatar:") && piece(s.item.slice(7))) owned.add(s.item.slice(7));
 
   let last: Wear | null = null;
-  for (const e of events) if (e.type === "outfit" && (!last || e.at > last.at || (e.at === last.at && e.id > last.id))) last = e;
+  // Un `outfit` malformado (llegado así del servidor) no cuenta: no tapa a los anteriores.
+  const valid = (e: ProgressEvent): e is Wear => e.type === "outfit" && typeof e.wear === "object" && e.wear !== null;
+  for (const e of events) if (valid(e) && (!last || e.at > last.at || (e.at === last.at && e.id > last.id))) last = e;
 
   const pick = (slot: AvatarSlot) => {
-    const id = (last?.wear as Partial<Outfit> | undefined)?.[slot];
+    const id = last?.wear[slot];
     return owned.has(id as string) && piece(id)?.slot === slot ? (id as string) : DEFAULT_OUTFIT[slot];
   };
   const outfit: Outfit = { head: pick("head"), top: pick("top") ?? DEFAULT_OUTFIT.top, extra: pick("extra") };

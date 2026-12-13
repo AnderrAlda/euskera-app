@@ -48,6 +48,19 @@ describe("avatar (P39)", () => {
     expect(a.outfit).toEqual(DEFAULT_OUTFIT);
   });
 
+  it("un outfit malformado no tapa al último válido", () => {
+    const bad = [{ type: "outfit", wear: null }, { type: "outfit", wear: "jertsea" }, { type: "outfit" }] as unknown as EventBody[];
+    const a = avatar([ev(wear({ ...DEFAULT_OUTFIT, top: "jertsea" })), ...bad.map((b) => ev(b))]);
+    expect(a.outfit).toEqual({ ...DEFAULT_OUTFIT, top: "jertsea" });
+  });
+
+  it("un reinicio quita lo comprado y lo elegido", () => {
+    const events = [...coins(10), ev(buyPiece("betaurrekoak")), ev(wear({ ...DEFAULT_OUTFIT, extra: "betaurrekoak" })), ev({ type: "reset" })];
+    const d = derive(events, day, instant(10_000));
+    expect(d.avatar.owned.has("betaurrekoak")).toBe(false);
+    expect(d.avatar.outfit).toEqual(DEFAULT_OUTFIT);
+  });
+
   it("el orden de llegada no cambia el resultado (ADR 0005)", () => {
     const events = [ev(wear({ ...DEFAULT_OUTFIT, top: "jertsea" })), ev(wear({ ...DEFAULT_OUTFIT, head: "txanoa" }))];
     expect(avatar([...events].reverse()).outfit).toEqual(avatar(events).outfit);
