@@ -8,7 +8,13 @@ export type Phase = "esquema" | "integridad" | "pedagogia" | "linguistica" | "co
 /** Carpeta de content/ con el elenco recurrente; no es un nivel y entra en todos. */
 export const CAST_DIR = "characters";
 
-/** Un YAML ya leído. `level` es el nombre de la carpeta de primer nivel tal como está escrito (un MCER o CAST_DIR). */
+/** Carpeta de content/ con las ilustraciones (un SVG por imagen, `<id>.svg`); no es un nivel y la comparten todos. */
+export const IMAGES_DIR = "images";
+
+/** Una ilustración ya validada: su id sale del nombre del archivo. */
+export type Image = { id: string; file: string; svg: string };
+
+/** Un YAML ya leído (o un SVG de IMAGES_DIR, con el texto en `data`). `level` es el nombre de la carpeta de primer nivel tal como está escrito (un MCER o CAST_DIR). */
 export type SourceFile = { file: string; level: string; data: unknown };
 
 export const COLLECTIONS = [
@@ -20,7 +26,7 @@ export type Collection = (typeof COLLECTIONS)[number];
 /** Un elemento con el archivo y la ruta donde vive, para señalarlo en los errores. */
 export type Located<T> = { value: T; file: string; path: Path };
 
-export type Corpus = { level: Cefr } & { [K in Collection]: Located<Pack[K][number]>[] };
+export type Corpus = { level: Cefr; images: ReadonlyMap<string, Image> } & { [K in Collection]: Located<Pack[K][number]>[] };
 
 export type BuildResult =
   | { ok: true; packs: { level: Cefr; version: string; pack: Pack }[] }

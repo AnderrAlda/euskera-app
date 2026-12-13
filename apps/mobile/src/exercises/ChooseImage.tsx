@@ -3,6 +3,7 @@ import { gradeChoice } from "@euskera/core";
 import type { Word } from "@euskera/schema";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
+import { SvgXml } from "react-native-svg";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
@@ -10,10 +11,7 @@ import { space } from "../ui/tokens";
 import { Prompt } from "./Prompt";
 import type { ExerciseProps } from "./types";
 
-// Pictogramas provisionales hasta que P70 traiga las ilustraciones propias del paquete.
-const PICTOS: Record<string, string> = { img_etxe: "🏠", img_mendi: "⛰️", img_kafe: "☕", img_ogi: "🍞" };
-
-export function ChooseImage({ exercise, words, locked, onAnswer }: ExerciseProps<"choose_image">) {
+export function ChooseImage({ exercise, words, images, locked, onAnswer }: ExerciseProps<"choose_image">) {
   const [choice, setChoice] = useState<number | null>(null);
   const word = words.get(exercise.word)!;
   const options = exercise.options.map((id) => words.get(id)!);
@@ -26,7 +24,7 @@ export function ChooseImage({ exercise, words, locked, onAnswer }: ExerciseProps
         {options.map((w, i) => (
           <View key={w.id} style={styles.cell}>
             <Card testID={`option-${i}`} selected={choice === i} onPress={locked ? undefined : () => setChoice(i)}>
-              <Picture word={w} />
+              <Picture word={w} svg={w.image && images.get(w.image)} />
             </Card>
           </View>
         ))}
@@ -38,20 +36,24 @@ export function ChooseImage({ exercise, words, locked, onAnswer }: ExerciseProps
   );
 }
 
-/** La imagen de la palabra con su significado en castellano debajo, que es también lo que oye el lector de pantalla. */
-function Picture({ word }: { word: Word }) {
-  const picto = word.image && PICTOS[word.image];
+/** La ilustración de la palabra con su significado en castellano debajo, que es también lo que oye el lector de pantalla. */
+function Picture({ word, svg }: { word: Word; svg?: string }) {
   return (
     <View style={styles.picture} aria-label={word.gloss}>
-      {picto ? <Text style={styles.picto} aria-hidden>{picto}</Text> : null}
+      {svg ? (
+        <View testID={`illustration-${word.image}`} aria-hidden>
+          <SvgXml xml={svg} width={ILLUSTRATION} height={ILLUSTRATION} />
+        </View>
+      ) : null}
       <Text variant="body" aria-hidden>{word.gloss}</Text>
     </View>
   );
 }
 
+const ILLUSTRATION = 96;
+
 const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", gap: space.md },
   cell: { flexGrow: 1, flexBasis: 120 },
   picture: { alignItems: "center", gap: space.sm },
-  picto: { fontSize: 48, lineHeight: 60 },
 });

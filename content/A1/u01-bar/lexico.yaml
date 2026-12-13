@@ -4,7 +4,7 @@ words:
   - { id: mendi, lemma: mendi, gloss: monte, pos: noun, forms: { abs: mendia, alla: mendira }, image: img_mendi }
   - { id: kafe, lemma: kafe, gloss: café, pos: noun, image: img_kafe }
   - { id: ogi, lemma: ogi, gloss: pan, pos: noun, image: img_ogi }
-  - { id: koadrila, lemma: koadrila, gloss: cuadrilla, pos: noun }
+  - { id: koadrila, lemma: koadrila, gloss: cuadrilla, pos: noun, image: img_koadrila }
   - { id: gaur, lemma: gaur, gloss: hoy, pos: adv }
 sentences:
   - id: s_gaur_mendira

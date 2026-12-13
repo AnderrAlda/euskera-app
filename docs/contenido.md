@@ -40,6 +40,20 @@ Reglas para el elenco:
 - No: boinas, aizkolaris y harrijasotzailes como chiste, «el vasco bruto y comilón», apellidos como broma, rivalidades entre territorios como gracia.
 - Euskal Herria es diversa: gente que llegó de fuera, euskaldunberris, pueblos y ciudades. El elenco lo refleja y el contenido también.
 
+## Ilustraciones
+
+Las ilustraciones de `choose_image`, `say_image`, las tarjetas y las escenas son propias y siguen la marca Urrats ([docs/marca](marca/README.md)): el mismo trazo que Pottok.
+
+- Dibujo plano de formas sencillas, sin degradados, sombras, texto ni letras: una palabra, un objeto o un lugar reconocible a 96 px.
+- Contorno `#1c1b19` de 3 unidades con uniones y puntas redondeadas, en un lienzo cuadrado `viewBox="0 0 120 120"`.
+- Paleta de tierra y monte: crema `#fffdf9`, piedra `#ddd5c6`, madera `#6b4a33` y `#8a5a3c`, teja `#a4502a` y `#8c3b12`, musgo `#5d7a5a` y `#8a9a7b`, y el azul de la marca `#16506e` como acento. Nada del verde de Duolingo.
+- Objetos y lugares de la vida diaria vasca como son: el caserío (`img_etxe`), el monte con su buzón de cumbre (`img_mendi`), el café, el pan, la cuadrilla. Las personas, sin rasgos de caricatura y con tonos de piel variados.
+- Lo mismo que en el texto: ni txapelas ni aizkolaris como chiste, ni marcas ni bares reales.
+
+El pipeline solo acepta un SVG de formas: `svg`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline` y `polygon`, con atributos de geometría, relleno, trazo, opacidad y `transform`. Los valores van entre comillas dobles. Sin texto, comentarios, imágenes enlazadas, estilos, scripts, `url(...)`, DOCTYPE, declaración `<?xml?>` ni entidades, y como mucho 8 KiB por archivo (`packages/schema/src/svg.ts`). El esquema `Pack` aplica la misma comprobación a los paquetes que llegan por red, y la app los pinta con `react-native-svg`.
+
+Un vistazo al lote: [`marca/capturas/ilustraciones.png`](marca/capturas/ilustraciones.png).
+
 ## Lo que no se escribe
 
 - Política partidista, terrorismo y violencia, religión como tema, sexo explícito, drogas presentadas como gracia.

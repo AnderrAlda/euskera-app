@@ -14,6 +14,13 @@ Cada personaje es adulto (`age` ≥ 18) y lleva oficio (`job`), dónde vive (`ho
 Un `speaker` o `character` que no está en el elenco ni en su nivel hace fallar la compilación.
 El tono y lo que no se escribe están en [docs/contenido.md](../docs/contenido.md).
 
+## Ilustraciones (`content/images/`)
+
+`content/images/` no es un nivel: guarda una ilustración por archivo, `<id>.svg`, y el nombre del archivo es el id que usan `image` (palabras) y `background` (escenas).
+Cada paquete lleva dentro solo las ilustraciones que usan sus palabras y escenas.
+La compilación falla si una palabra o escena apunta a una imagen que no existe, si una opción de `choose_image` o la palabra de `say_image` no tiene `image`, o si un SVG se sale del subconjunto permitido.
+El estilo y el subconjunto de SVG están en [docs/contenido.md](../docs/contenido.md#ilustraciones).
+
 ## Reglas lingüísticas (`content/rules/`)
 
 `content/rules/` no es un nivel: guarda las reglas del validador como datos.

@@ -66,6 +66,7 @@ export function LessonScreen(props: Props) {
   const exercises = useMemo(() => plan.map((p) => p.exercise), [plan]);
   const words = useMemo(() => new Map(pack.words.map((w) => [w.id as string, w])), [pack]);
   const characters = useMemo(() => new Map(pack.characters.map((c) => [c.id as string, c])), [pack]);
+  const images = useMemo(() => new Map(Object.entries(pack.images ?? {})), [pack]);
   // El contenido viene incluido en la app: la lección está cargada desde el primer render.
   const [state, dispatch] = useReducer(lessonReducer, null, () =>
     lessonReducer(lessonStart, { type: "loaded", kind, total: exercises.length, lives: livesNow, at: instant(Date.now()) }),
@@ -227,7 +228,7 @@ export function LessonScreen(props: Props) {
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <View key={state.index} style={styles.exercise}>
           <Hints.Provider value={showsHints(kind)}>
-            <ExerciseView exercise={current} sentences={sentences} words={words} characters={characters} locked={verdict !== null} onAnswer={answer} />
+            <ExerciseView exercise={current} sentences={sentences} words={words} characters={characters} images={images} locked={verdict !== null} onAnswer={answer} />
           </Hints.Provider>
         </View>
         {/* La región viva existe siempre: el lector anuncia lo que entra en ella, no lo que se monta ya lleno. */}
