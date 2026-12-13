@@ -3,6 +3,7 @@ import { Tabs } from "expo-router/js-tabs";
 import { useSyncExternalStore } from "react";
 import { hasOnboarded, subscribe } from "../../onboarding/answers";
 import { useTheme } from "../../ui/theme";
+import { fontFamily } from "../../ui/tokens";
 
 export default function TabsLayout() {
   const { colors } = useTheme();
@@ -17,6 +18,7 @@ export default function TabsLayout() {
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
+        tabBarLabelStyle: { fontFamily },
         tabBarIcon: () => null,
         sceneStyle: { backgroundColor: colors.bg },
       }}

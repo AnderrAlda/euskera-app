@@ -1,6 +1,6 @@
 // Genera el icono, la pantalla de arranque, el favicon y la mascota de la app a partir de urrats.svg (P11).
-// Rasteriza con el Chromium de Playwright, así que va dentro del cerrojo de lo pesado:
-//   flock /home/ander/fabrica/pesado.lock node docs/marca/iconos.mjs
+// Rasteriza con el Chromium de Playwright:
+//   node docs/marca/iconos.mjs
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 

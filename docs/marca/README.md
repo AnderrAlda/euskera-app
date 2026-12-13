@@ -1,5 +1,7 @@
 # Marca: tres propuestas
 
+**Elegida: Urrats** (operador, 2026-12-13, #18). La app la aplica desde P11: `ui/tokens.ts`, `ui/nombres.ts`, `ui/Mascota.tsx`, la tipografía (`ui/fonts.ts`) y el icono y la pantalla de arranque, que genera `iconos.mjs` a partir de `urrats.svg`. Capturas de la app con la marca: [claro](capturas/app-claro.png) y [oscuro](capturas/app-oscuro.png).
+
 Tres propuestas de nombre, mascota, paleta, tipografía y nombres de mecánicas, todas con raíz vasca. El operador elige una en P11 (#18), o pide cambios a una de ellas.
 
 Los datos de cada propuesta están en [`propuestas.json`](propuestas.json). Las capturas son la pantalla `/muestra` de la app real con los colores y los nombres de cada propuesta, en claro y en oscuro.
@@ -74,8 +76,16 @@ Esta búsqueda no sustituye a una comprobación de marcas registradas (EUIPO y O
 
 ## Rehacer las capturas
 
-`capturas.mjs` escribe los colores y los nombres de cada propuesta en `apps/mobile/src/ui/tokens.ts` y `nombres.ts`, pasa el test de contraste, exporta la app a web y fotografía `/muestra`. Al terminar, devuelve los dos archivos a su estado de `HEAD`. La tipografía todavía no está en la app, así que el script la carga desde Google Fonts solo para la captura.
+`capturas.mjs` escribe los colores y los nombres de cada propuesta en `apps/mobile/src/ui/tokens.ts` y `nombres.ts`, pasa el test de contraste, exporta la app a web y fotografía `/muestra`. Al terminar, devuelve los dos archivos a su estado de `HEAD`. La tipografía de las otras propuestas no está en la app, así que el script la carga desde Google Fonts solo para la captura.
 
 ```sh
 node docs/marca/capturas.mjs
+```
+
+## Regenerar el icono y la mascota
+
+`iconos.mjs` rasteriza `urrats.svg` con el Chromium de Playwright y escribe en `apps/mobile/assets/images/` el icono, el favicon, la pantalla de arranque, el icono adaptable de Android (fondo, dibujo y monocromo) y `pottok.png`, la mascota de la app.
+
+```sh
+node docs/marca/iconos.mjs
 ```
