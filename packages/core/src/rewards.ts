@@ -51,7 +51,7 @@ export function settleCoins(events: readonly ProgressEvent[]) {
     }
   }
   const items = (item: ShopItem) => granted.filter((s) => s.item === item);
-  return { coins, voided, items };
+  return { coins, voided, items, granted };
 }
 
 const comboXp = (combo: number) => RULES.COMBO_XP.find((t) => combo >= t.combo)?.xp ?? 0;

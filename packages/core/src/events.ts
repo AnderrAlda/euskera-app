@@ -8,6 +8,8 @@ export type EventId = string & { readonly __brand: "EventId" };
 export type Instant = number & { readonly __brand: "Instant" };
 
 export type ShopItem = "shield" | "streak_repair" | "xp_boost" | "lives_refill";
+/** Una prenda del avatar (P39): `avatar:<id>` del catálogo de avatar.ts. */
+export type AvatarPiece = `avatar:${string}`;
 
 /** Lo que el dispositivo registra; `id`, `day` y `at` los pone el registro al guardarlo. */
 export type EventBody =
@@ -17,7 +19,7 @@ export type EventBody =
   // `practice`: la respuesta es de una sesión de práctica (P27/P28), donde fallar no cuesta vidas.
   | { type: "answer"; verdict: Verdict["kind"]; words: string[]; tags: GrammarTag[]; practice?: true }
   // `coins` es el precio que vio el usuario, congelado en el evento.
-  | { type: "spend"; item: ShopItem; coins: number }
+  | { type: "spend"; item: ShopItem | AvatarPiece; coins: number }
   // Un ejercicio que el usuario cree incorrecto, o un mensaje de la ayuda (P82: con `topic` y sin `exercise`;
   // sin `topic` es «contenido»). No cambia el progreso.
   | { type: "report"; exercise?: ExerciseRef; topic?: ReportTopic; text: string }
@@ -29,6 +31,8 @@ export type EventBody =
   | { type: "chest_open"; chest: string; coins: number }
   // Terminar una sesión de práctica: devuelve una vida (#126).
   | { type: "practice_done" }
+  // Vestir al avatar (P39): lo que se lleva en cada hueco. Vale el último; lo que no se tiene se ignora.
+  | { type: "outfit"; wear: { head: string | null; top: string; extra: string | null } }
   // Reiniciar el progreso (P43): lo anterior sigue en el registro (ADR 0005), pero no cuenta para nada.
   | { type: "reset" };
 
