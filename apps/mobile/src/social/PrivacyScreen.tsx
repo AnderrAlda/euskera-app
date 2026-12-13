@@ -10,6 +10,7 @@ import { useTheme } from "../ui/theme";
 import { space } from "../ui/tokens";
 import { privacy, setPrivacy, type Privacy } from "./api";
 import { NeedsAccount, SocialFrame } from "./FriendsScreen";
+import { nombres } from "../ui/nombres";
 
 export function PrivacyScreen() {
   const account = useAccount();
@@ -56,18 +57,18 @@ function Settings({ me }: { me: string }) {
         text={
           state.hidden
             ? "Nadie te encuentra en las búsquedas ni por tu enlace, y quien te sigue deja de verte. Tú sigues viendo a tus amigos."
-            : "Cualquiera con cuenta puede encontrarte por tu nombre y ver tu racha, tu XP y tus insignias."
+            : `Cualquiera con cuenta puede encontrarte por tu nombre y ver tu ${nombres.racha}, tus ${nombres.xp} y tus insignias.`
         }
       />
       <Toggle
         testID="privacy-leagues"
-        label="Participar en las ligas"
+        label={`Participar en ${nombres.liga}`}
         value={state.leagues}
         onChange={(v) => void change("leagues", v)}
         text={
           state.leagues
-            ? "Entras en la liga de la semana al terminar tu primera lección."
-            : "No entras en ninguna liga y dejas tu plaza en la de esta semana. Puedes volver cuando quieras."
+            ? `Entras en ${nombres.liga} de la semana al terminar tu primera lección.`
+            : `No entras en ${nombres.liga} y dejas tu plaza de esta semana. Puedes volver cuando quieras.`
         }
       />
       {status && <Status {...status} />}

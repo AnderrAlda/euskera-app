@@ -1,15 +1,24 @@
-// Nombres de trabajo de las mecánicas visibles. P11 sustituye solo este archivo.
+// Nombres de las mecánicas visibles: marca Urrats (P11, docs/marca). Toda la UI los toma de aquí.
+// Son nombres propios en euskera: con mayúscula como etiqueta ("Bidea: 6 días") y en las cantidades,
+// la raíz invariable tras el número ("10 urrats", "3 arnas"), que en euskera no cambia en plural.
 export const nombres = {
-  mascota: "Tu guía",
-  xp: "Puntos de práctica",
-  racha: "Racha",
-  protectorDeRacha: "Protector de racha",
-  vidas: "Vidas",
-  moneda: "Monedas",
-  cofre: "Cofre",
-  liga: "Liga",
+  mascota: "Pottok",
+  xp: "Urratsak",
+  racha: "Bidea",
+  protectorDeRacha: "Aterkia",
+  vidas: "Arnasak",
+  moneda: "Txanponak",
+  cofre: "Motxila",
+  liga: "Gailurra",
   torneo: "Torneo de élite",
   duelo: "Duelo",
+} as const;
+
+/** Una cantidad de XP, vidas o monedas: el número y la raíz en euskera. */
+export const cuenta = {
+  xp: (n: number) => `${n} urrats`,
+  vidas: (n: number) => `${n} arnas`,
+  moneda: (n: number) => `${n} txanpon`,
 } as const;
 
 /** Las ligas de menor a mayor (montes de Euskal Herria por altura); la última es el torneo de élite. */
@@ -21,3 +30,7 @@ export const gestos = {
   zorionak: { nombre: "Zorionak!", emoji: "🎉" },
   txapeldun: { nombre: "Txapeldun!", emoji: "🏆" },
 } as const;
+
+/** Qué cuenta un logro (P38): `core` lo dice con los nombres de trabajo; la app pone los de la marca. */
+const LOGROS: Record<string, string> = { streak: `Mejor ${nombres.racha} en días`, xp: `${nombres.xp} ganados` };
+export const achievementWhat = (a: { id: string; what: string }) => LOGROS[a.id] ?? a.what;

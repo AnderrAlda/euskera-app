@@ -9,17 +9,18 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
+import { cuenta, nombres } from "../ui/nombres";
 
 const ITEMS: Record<ShopItem, { name: string; what: string }> = {
-  lives_refill: { name: "Recargar vidas", what: `Vuelves a tener ${RULES.MAX_LIVES} vidas.` },
-  shield: { name: "Protector de racha", what: "Guarda tu racha un día que no practiques." },
-  xp_boost: { name: "Potenciador de XP", what: `XP doble durante ${RULES.BOOST_MS / 60_000} minutos.` },
-  streak_repair: { name: "Recuperar la racha", what: "Recupera una racha perdida hace poco." },
+  lives_refill: { name: `Recargar ${nombres.vidas}`, what: `Vuelves a tener ${cuenta.vidas(RULES.MAX_LIVES)}.` },
+  shield: { name: nombres.protectorDeRacha, what: `Guarda tu ${nombres.racha} un día que no practiques.` },
+  xp_boost: { name: `Potenciador de ${nombres.xp}`, what: `${nombres.xp} dobles durante ${RULES.BOOST_MS / 60_000} minutos.` },
+  streak_repair: { name: `Recuperar tu ${nombres.racha}`, what: `Recupera tu ${nombres.racha} si lo cortaste hace poco.` },
 };
 
 const BLOCKED: Record<Exclude<ShopBlock, "coins">, string> = {
-  full: "Ya tienes todas las vidas.",
-  max: `Ya tienes ${RULES.MAX_SHIELDS} protectores, el máximo.`,
+  full: `Ya tienes todas las ${nombres.vidas}.`,
+  max: `Ya tienes ${RULES.MAX_SHIELDS} ${nombres.protectorDeRacha}, el máximo.`,
   active: "Ya tienes uno activo.",
 };
 
@@ -48,11 +49,11 @@ export function Shop() {
       <View
         style={styles.wallet}
         accessible
-        accessibilityLabel={`${coinsText(progress.coins)}, ${progress.lives} vidas, ${progress.shields} protectores`}
+        accessibilityLabel={`${coinsText(progress.coins)}, ${cuenta.vidas(progress.lives)}, ${progress.shields} ${nombres.protectorDeRacha}`}
       >
         <Text testID="coins" variant="heading">{coinsText(progress.coins)}</Text>
-        <Text testID="shop-lives" accessibilityLabel={`${progress.lives} vidas`}>{`♥ ${progress.lives}`}</Text>
-        <Text testID="shields" color="textMuted">{`Protectores: ${progress.shields}`}</Text>
+        <Text testID="shop-lives" accessibilityLabel={cuenta.vidas(progress.lives)}>{`♥ ${progress.lives}`}</Text>
+        <Text testID="shields" color="textMuted">{`${nombres.protectorDeRacha}: ${progress.shields}`}</Text>
       </View>
       {SHOP.map(({ item, price }) => {
         const block = shopBlock(progress, item);
@@ -76,7 +77,7 @@ export function Shop() {
       })}
       {/* Región viva siempre montada: el lector anuncia la compra cuando entra. */}
       <View accessibilityLiveRegion="polite" aria-live="polite">
-        {bought && <Text testID="bought" color="success">{`Comprado: ${ITEMS[bought].name.toLowerCase()}.`}</Text>}
+        {bought && <Text testID="bought" color="success">{`Comprado: ${ITEMS[bought].name}.`}</Text>}
       </View>
     </View>
   );

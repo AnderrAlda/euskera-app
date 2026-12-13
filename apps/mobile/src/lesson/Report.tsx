@@ -6,7 +6,7 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { useTheme } from "../ui/theme";
-import { radius, space, type } from "../ui/tokens";
+import { fontFamily, radius, space, type } from "../ui/tokens";
 
 type Props = {
   reported: boolean;
@@ -80,6 +80,7 @@ const styles = StyleSheet.create({
   form: { gap: space.md },
   input: {
     minHeight: 88,
+    fontFamily,
     borderWidth: 2,
     borderRadius: radius.md,
     padding: space.md,

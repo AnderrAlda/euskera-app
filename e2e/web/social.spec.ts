@@ -64,7 +64,7 @@ test("A sigue a B desde su enlace de invitación y lo ve en sus amigos", async (
   await signIn(page);
   await page.goto(`/amigo?c=${JON_CODE}`);
   await expect(page.getByTestId("invite-title")).toHaveText("Jon te invita a aprender juntos.");
-  await expect(page.getByTestId("invited-profile-stats")).toHaveText("Racha: 6 días · XP: 340");
+  await expect(page.getByTestId("invited-profile-stats")).toHaveText("Bidea: 6 días · Urratsak: 340");
   await expect(page.getByTestId("invited-profile")).toContainText("Nivel orientativo A1 · puntuación 160");
   await expect(page.getByTestId("invited-profile")).toContainText("Aprende euskera por: Familia");
   await page.getByTestId(`follow-${JON}`).click();
@@ -73,7 +73,7 @@ test("A sigue a B desde su enlace de invitación y lo ve en sus amigos", async (
   await shot(page, "p48-sigue-desde-enlace");
 
   await page.getByTestId("open-friends").click();
-  await expect(page.getByTestId(`friend-${JON}-stats`)).toHaveText("Racha: 6 días · XP: 340");
+  await expect(page.getByTestId(`friend-${JON}-stats`)).toHaveText("Bidea: 6 días · Urratsak: 340");
   await expect(page.getByTestId("invite-link")).toHaveText(/\/amigo\?c=ane000000041$/);
   // Publica su propio resumen y muestra su motivo si quiere.
   await expect.poll(() => server.patches.some((p) => "xp" in p && "badges" in p)).toBe(true);

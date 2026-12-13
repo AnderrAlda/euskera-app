@@ -17,7 +17,7 @@ test("hace la primera lección, crea la cuenta con el código del correo y conse
 
   await page.goto("/perfil");
   const xp = (await page.getByTestId("profile-xp").textContent())!;
-  expect(xp).toMatch(/^XP: [1-9]\d*$/);
+  expect(xp).toMatch(/^Urratsak: [1-9]\d*$/);
   await expect(page.getByTestId("account-status")).toHaveText(/Crea una cuenta/);
   await page.getByTestId("account-card").scrollIntoViewIfNeeded();
   await shot("41-perfil-sin-cuenta");
@@ -41,7 +41,7 @@ test("hace la primera lección, crea la cuenta con el código del correo y conse
   await page.getByTestId("code-input").fill(CODE);
   await page.getByTestId("verify").click();
   await expect(page.getByTestId("signed-in")).toHaveText(`Has entrado como ${EMAIL}`);
-  await expect(page.getByTestId("account-progress")).toContainText(`${xp.slice(4)} XP`);
+  await expect(page.getByTestId("account-progress")).toContainText(`${xp.slice("Urratsak: ".length)} urrats`);
   await shot("43-cuenta-dentro");
 
   // La sesión se conserva al reiniciar, y el perfil mantiene el XP.

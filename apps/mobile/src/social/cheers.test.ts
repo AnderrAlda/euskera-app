@@ -24,8 +24,8 @@ describe("felicitar (P50)", () => {
   });
 
   it("cuenta el logro en palabras", () => {
-    expect(occasionLabel("racha:7")).toBe("su racha de 7 días");
-    expect(occasionLabel("racha:30", "tu")).toBe("tu racha de 30 días");
+    expect(occasionLabel("racha:7")).toBe("su Bidea de 7 días");
+    expect(occasionLabel("racha:30", "tu")).toBe("tu Bidea de 30 días");
     expect(occasionLabel("insignia:Txinparta")).toBe("la insignia Txinparta");
     expect(occasionLabel("otra:cosa")).toBe("un logro");
   });

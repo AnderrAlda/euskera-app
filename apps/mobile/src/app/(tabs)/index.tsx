@@ -15,6 +15,7 @@ import { Card } from "../../ui/Card";
 import { Text } from "../../ui/Text";
 import { useTheme } from "../../ui/theme";
 import { radius, space } from "../../ui/tokens";
+import { nombres } from "../../ui/nombres";
 
 export default function Camino() {
   const { lessonsDone, placement, chestsOpened, boostUntil } = useProgress();
@@ -39,7 +40,7 @@ export default function Camino() {
         <Text variant="title" accessibilityRole="header">Camino</Text>
         {boostUntil && (
           <Text testID="boost-active" color="success">
-            {`Potenciador activo: XP ×${RULES.BOOST_MULTIPLIER} hasta las ${new Date(boostUntil).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })}`}
+            {`Potenciador activo: ${nombres.xp} ×${RULES.BOOST_MULTIPLIER} hasta las ${new Date(boostUntil).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })}`}
           </Text>
         )}
         {path.map((section) => (

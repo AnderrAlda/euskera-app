@@ -68,13 +68,13 @@ test("sin vidas a mitad de lección, se recargan en la tienda y la lección sigu
   await page.getByTestId("option-Kaixo").click();
   for (let i = 1; i <= lessons; i++) {
     await page.getByTestId("check").click();
-    await expect(page.getByTestId("progress")).toContainText(`${i * 10} XP`);
+    await expect(page.getByTestId("progress")).toContainText(`Urratsak: ${i * 10}`);
   }
 
   // La tienda: saldo derivado, recarga bloqueada con las vidas llenas.
   await page.goto("/tienda");
-  await expect(page.getByTestId("coins")).toHaveText(`${coins} monedas`);
-  await expect(page.getByTestId("blocked-lives_refill")).toHaveText("Ya tienes todas las vidas.");
+  await expect(page.getByTestId("coins")).toHaveText(`${coins} txanpon`);
+  await expect(page.getByTestId("blocked-lives_refill")).toHaveText("Ya tienes todas las Arnasak.");
   await expect(page.getByTestId("buy-lives_refill")).toBeDisabled();
   await expect(page.getByTestId("blocked-xp_boost")).toHaveCount(0);
   await expect(page.getByTestId("buy-xp_boost")).toBeEnabled();
@@ -83,16 +83,16 @@ test("sin vidas a mitad de lección, se recargan en la tienda y la lección sigu
   await loseAllLives(page);
 
   // Sin vidas: la lección ofrece la tienda o salir; seguir está bloqueado hasta recargar.
-  await expect(page.getByTestId("out-of-lives")).toHaveText("Te has quedado sin vidas");
+  await expect(page.getByTestId("out-of-lives")).toHaveText("Te has quedado sin Arnasak");
   await expect(page.getByTestId("resume")).toBeDisabled();
   await expect(page.getByTestId("quit")).toBeEnabled();
   await shot("25-sin-vidas");
   await page.getByTestId("buy-lives_refill").dblclick();
-  await expect(page.getByTestId("bought")).toHaveText("Comprado: recargar vidas.");
+  await expect(page.getByTestId("bought")).toHaveText("Comprado: Recargar Arnasak.");
   await expect(page.getByTestId("shop-lives")).toHaveText(`♥ ${RULES.MAX_LIVES}`);
   // Un doble toque es una sola compra: el saldo baja una vez, aunque alcanzaba para dos.
-  await expect(page.getByTestId("coins")).toHaveText(`${coins - RULES.PRICES.lives_refill} monedas`);
-  await expect(page.getByTestId("out-of-lives")).toHaveText("Ya tienes vidas");
+  await expect(page.getByTestId("coins")).toHaveText(`${coins - RULES.PRICES.lives_refill} txanpon`);
+  await expect(page.getByTestId("out-of-lives")).toHaveText("Ya tienes Arnasak");
   await expect(page.getByTestId("resume")).toBeEnabled();
   await shot("26-vidas-recargadas");
 
@@ -110,19 +110,19 @@ test("sin vidas, una práctica terminada devuelve una vida y la lección sigue",
   await skipOnboarding(page);
   await loseAllLives(page);
 
-  await expect(page.getByTestId("out-of-lives")).toHaveText("Te has quedado sin vidas");
+  await expect(page.getByTestId("out-of-lives")).toHaveText("Te has quedado sin Arnasak");
   await shot("27-sin-vidas-practica");
   await page.getByTestId("practice-for-life").click();
 
   // Con 0 vidas la práctica se abre y se puede responder; fallar no deja sin vidas a mitad.
   await expect(page.getByTestId("lives")).toHaveText("♥ 0");
   await answerUntilSummary(page);
-  await expect(page.getByTestId("summary-life")).toHaveText("+1 ♥ Has recuperado una vida");
+  await expect(page.getByTestId("summary-life")).toHaveText("♥ +1 arnas: la práctica te devuelve el aliento");
   await shot("28-practica-devuelve-vida");
   await page.getByTestId("finish").click();
 
   // De vuelta en la lección, con una vida para seguir.
-  await expect(page.getByTestId("out-of-lives")).toHaveText("Ya tienes vidas");
+  await expect(page.getByTestId("out-of-lives")).toHaveText("Ya tienes Arnasak");
   await page.getByTestId("resume").click();
   await expect(page.getByTestId("lives")).toHaveText("♥ 1");
 });

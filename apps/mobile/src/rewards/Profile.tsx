@@ -6,7 +6,7 @@ import { StyleSheet, View } from "react-native";
 import { useAccount } from "../account/useAccount";
 import { useProgress } from "../progress/ProgressProvider";
 import { usePublishSummary } from "../social/usePublishSummary";
-import { nombres } from "../ui/nombres";
+import { achievementWhat, nombres } from "../ui/nombres";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
@@ -22,8 +22,8 @@ export function Profile() {
     <View testID="profile" style={styles.list}>
       <Card>
         <View style={styles.item}>
-          <Text testID="profile-streak">{`Racha: ${streak} ${streak === 1 ? "día" : "días"}`}</Text>
-          <Text testID="profile-xp">{`XP: ${xp}`}</Text>
+          <Text testID="profile-streak">{`${nombres.racha}: ${streak} ${streak === 1 ? "día" : "días"}`}</Text>
+          <Text testID="profile-xp">{`${nombres.xp}: ${xp}`}</Text>
           {level && (
             <>
               <Text testID="level-cefr" variant="heading">{`Nivel orientativo ${level.cefr}`}</Text>
@@ -75,7 +75,7 @@ function AchievementCard({ a }: { a: Achievement }) {
   return (
     <Card testID={`achievement-${a.id}`}>
       <View style={styles.item}>
-        <Text variant="label">{a.what}</Text>
+        <Text variant="label">{achievementWhat(a)}</Text>
         {last ? (
           <Text testID={`achievement-${a.id}-earned`} color="success">
             {"Insignias: "}
@@ -86,7 +86,7 @@ function AchievementCard({ a }: { a: Achievement }) {
         )}
         {a.next ? (
           <>
-            <Bar value={a.value} max={a.next.at} label={`${a.what}: hacia la siguiente insignia`} />
+            <Bar value={a.value} max={a.next.at} label={`${achievementWhat(a)}: hacia la siguiente insignia`} />
             <Text testID={`achievement-${a.id}-progress`} color="textMuted">{`${a.value} / ${a.next.at} para la siguiente`}</Text>
           </>
         ) : (

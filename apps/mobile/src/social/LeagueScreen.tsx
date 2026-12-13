@@ -11,12 +11,13 @@ import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
 import { NeedsAccount, SocialFrame } from "./FriendsScreen";
 import { daysLeft, fetchLeague, lastWeekText, leagueName, rowLabel, type League, type LeagueRow } from "./league";
+import { cuenta, nombres } from "../ui/nombres";
 
 export function LeagueScreen() {
   const account = useAccount();
   const me = account.status === "signed-in" ? account.id : null;
   return (
-    <SocialFrame title="Liga de la semana">
+    <SocialFrame title={`${nombres.liga} de la semana`}>
       <NeedsAccount status={account.status} />
       {me && <Standings />}
     </SocialFrame>
@@ -29,7 +30,7 @@ function Standings() {
   const [version, setVersion] = useState(0);
   useEffect(() => {
     const sb = supabase();
-    if (sb) fetchLeague(sb).then((l) => (setLeague(l), setError(null)), () => setError("No se ha podido cargar la liga. Revisa la conexión."));
+    if (sb) fetchLeague(sb).then((l) => (setLeague(l), setError(null)), () => setError(`No se ha podido cargar ${nombres.liga}. Revisa la conexión.`));
   }, [version]);
   if (error)
     return (
@@ -38,7 +39,7 @@ function Standings() {
         <Button testID="league-retry" label="Reintentar" variant="secondary" onPress={() => setVersion((v) => v + 1)} />
       </View>
     );
-  if (!league) return <Text color="textMuted">Cargando la liga…</Text>;
+  if (!league) return <Text color="textMuted">Cargando {nombres.liga}…</Text>;
   const today = new Date().toISOString().slice(0, 10);
   const left = daysLeft(league.week, today);
   const last = lastWeekText(league.last, league.week);
@@ -55,11 +56,11 @@ function Standings() {
         </>
       ) : league.optedOut ? (
         <View style={styles.list}>
-          <Text testID="league-opted-out">Has salido de las ligas. Puedes volver cuando quieras desde Privacidad.</Text>
+          <Text testID="league-opted-out">Has salido de {nombres.liga}. Puedes volver cuando quieras desde Privacidad.</Text>
           <Button testID="open-privacy" label="Privacidad" variant="secondary" onPress={() => router.push("/privacidad")} />
         </View>
       ) : (
-        <Text testID="league-not-joined">Termina una lección esta semana para entrar en la liga.</Text>
+        <Text testID="league-not-joined">Termina una lección esta semana para entrar en {nombres.liga}.</Text>
       )}
     </View>
   );
@@ -73,7 +74,7 @@ function Row({ r }: { r: LeagueRow }) {
         <Text variant="heading" style={styles.rank}>{`${r.rank}`}</Text>
         <Avatar id={r.id} avatar={r.avatar} size={24} />
         <Text style={styles.name} variant={r.me ? "heading" : "body"}>{r.me ? "Tú" : (r.name ?? "Sin nombre")}</Text>
-        <Text>{`${r.xp} XP`}</Text>
+        <Text>{cuenta.xp(r.xp)}</Text>
         <Text color={r.zone === "down" ? "danger" : "success"}>{mark}</Text>
       </View>
     </Card>

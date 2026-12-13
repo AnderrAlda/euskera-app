@@ -15,33 +15,33 @@ export type ColorToken =
 
 export type Palette = Record<ColorToken, string>;
 
-// Paleta provisional (P11 la sustituye). Azul "itsaso", éxito verdeazulado, nada de verde vivo.
+// Marca Urrats (P11, docs/marca): azul pizarra sobre papel crudo. El verde solo es "correcto", y azulado.
 export const colors: Record<Scheme, Palette> = {
   light: {
-    bg: "#faf6ef",
-    surface: "#ffffff",
-    border: "#7a7468",
-    text: "#1b1a17",
-    textMuted: "#5c574e",
-    primary: "#0b4f8a",
+    bg: "#f4efe6",
+    surface: "#fffdf9",
+    border: "#7b7366",
+    text: "#1c1b19",
+    textMuted: "#59544b",
+    primary: "#16506e",
     onPrimary: "#ffffff",
-    success: "#0b6e78",
-    danger: "#b3261e",
-    track: "#ddd7ca",
-    focus: "#0b4f8a",
+    success: "#1e6b57",
+    danger: "#a63a20",
+    track: "#ddd5c6",
+    focus: "#16506e",
   },
   dark: {
-    bg: "#14120f",
-    surface: "#211e1a",
-    border: "#8a8477",
-    text: "#f3eee6",
-    textMuted: "#b8b0a3",
-    primary: "#6fb0f0",
-    onPrimary: "#0a1a2b",
-    success: "#4cc9d4",
-    danger: "#ff8a80",
-    track: "#3d3830",
-    focus: "#8cc4f7",
+    bg: "#11161a",
+    surface: "#1b2227",
+    border: "#7d8a93",
+    text: "#eef2f4",
+    textMuted: "#aab6bd",
+    primary: "#7cc0e0",
+    onPrimary: "#08202c",
+    success: "#6fcfb4",
+    danger: "#ff9b85",
+    track: "#2f3a41",
+    focus: "#9ad0ea",
   },
 };
 
@@ -63,6 +63,9 @@ export const contrastPairs: readonly { fg: ColorToken; bg: ColorToken; min: 4.5 
   { fg: "focus", bg: "bg", min: 3 },
   { fg: "focus", bg: "surface", min: 3 },
 ];
+
+/** Atkinson Hyperlegible Next (OFL 1.1), cargada en el layout raíz con sus pesos 400, 600 y 700. */
+export const fontFamily = "AtkinsonHyperlegibleNext";
 
 export type TypeVariant = "title" | "heading" | "body" | "label" | "caption";
 

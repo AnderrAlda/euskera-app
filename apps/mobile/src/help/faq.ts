@@ -1,6 +1,7 @@
 // Preguntas frecuentes del centro de ayuda (roadmap P82). En castellano, tuteando y con el tono de docs/contenido.md.
 // Las cifras salen de las reglas de @euskera/core para que la ayuda no se quede atrás si cambian.
 import { RULES, type ReportTopic } from "@euskera/core";
+import { nombres } from "../ui/nombres";
 
 export type Faq = { id: string; q: string; a: string };
 
@@ -9,13 +10,13 @@ const hours = RULES.LIFE_REGEN_MS / 3_600_000;
 export const FAQ: readonly Faq[] = [
   {
     id: "vidas",
-    q: "¿Cómo funcionan las vidas?",
-    a: `Tienes ${RULES.MAX_LIVES}. Cada fallo en una lección cuesta una y recuperas una cada ${hours} horas. Si te quedas sin ninguna, en la tienda puedes rellenarlas con monedas.`,
+    q: `¿Cómo funcionan las ${nombres.vidas}?`,
+    a: `Tienes ${RULES.MAX_LIVES}. Cada fallo en una lección cuesta una y recuperas una cada ${hours} horas. Si te quedas sin ninguna, en la tienda puedes rellenarlas con ${nombres.moneda}.`,
   },
   {
     id: "racha",
-    q: "¿Qué cuenta para la racha?",
-    a: `Terminar al menos una lección al día, según la hora de tu móvil. Un protector salva un día sin practicar; puedes llevar hasta ${RULES.MAX_SHIELDS}.`,
+    q: `¿Qué cuenta para tu ${nombres.racha}?`,
+    a: `Terminar al menos una lección al día, según la hora de tu móvil. El ${nombres.protectorDeRacha} salva un día sin practicar; puedes llevar hasta ${RULES.MAX_SHIELDS}.`,
   },
   {
     id: "nivel",

@@ -60,9 +60,9 @@ const shot = (page: Page, name: string) => page.screenshot({ path: `${process.en
 test("Ane felicita a Jon por su racha y Jon recibe la felicitación y puede quitarla", async ({ page, browser, baseURL }) => {
   const cheers: Cheer[] = [];
   await open(page, ANE, cheers);
-  await expect(page.getByTestId(`occasion-${JON}`)).toHaveText("Jon ha conseguido su racha de 7 días. Felicítale:");
+  await expect(page.getByTestId(`occasion-${JON}`)).toHaveText("Jon ha conseguido su Bidea de 7 días. Felicítale:");
   await page.getByTestId(`cheer-${JON}-zorionak`).click();
-  await expect(page.getByTestId(`cheered-${JON}`)).toHaveText("Has felicitado a Jon por su racha de 7 días: 🎉 Zorionak!");
+  await expect(page.getByTestId(`cheered-${JON}`)).toHaveText("Has felicitado a Jon por su Bidea de 7 días: 🎉 Zorionak!");
   expect(cheers).toMatchObject([{ sender: ANE, recipient: JON, gesture: "zorionak", occasion: "racha:7" }]);
   // Luego toca el siguiente logro; la racha ya felicitada no vuelve aunque recargue.
   await expect(page.getByTestId(`occasion-${JON}`)).toHaveText("Jon ha conseguido la insignia Txinparta. Felicítale:");
@@ -77,11 +77,11 @@ test("Ane felicita a Jon por su racha y Jon recibe la felicitación y puede quit
   const jon = await other.newPage();
   await open(jon, JON, cheers);
   await expect(jon.getByTestId("cheer-received-0")).toHaveText("Ane te dice 💪 Aupa! por la insignia Txinparta.");
-  await expect(jon.getByTestId("cheer-received-1")).toHaveText("Ane te dice 🎉 Zorionak! por tu racha de 7 días.");
+  await expect(jon.getByTestId("cheer-received-1")).toHaveText("Ane te dice 🎉 Zorionak! por tu Bidea de 7 días.");
   await shot(jon, "p50-jon-recibe");
   // Jon puede quitar una.
   await jon.getByTestId("dismiss-cheer-0").click();
-  await expect(jon.getByTestId("cheer-received-0")).toHaveText("Ane te dice 🎉 Zorionak! por tu racha de 7 días.");
+  await expect(jon.getByTestId("cheer-received-0")).toHaveText("Ane te dice 🎉 Zorionak! por tu Bidea de 7 días.");
   await expect(jon.getByTestId("cheer-received-1")).toHaveCount(0);
   expect(cheers.map((c) => c.occasion)).toEqual(["racha:7"]);
   await other.close();

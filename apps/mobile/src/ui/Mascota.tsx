@@ -1,29 +1,19 @@
-// Mascota provisional: una figura neutra hasta que P11 aplique la marca elegida (Pottok, Triku o Beltxi).
-// Solo cambia este dibujo; quien la usa no depende de su forma.
-import { StyleSheet, View } from "react-native";
+// Pottok, la pottoka de la marca Urrats (P11). El dibujo sale de docs/marca/urrats.svg (docs/marca/iconos.mjs):
+// un medallón de papel que se lee igual en claro y en oscuro. Quien la usa no depende de su forma.
+import { Image } from "react-native";
 import { nombres } from "./nombres";
-import { useTheme } from "./theme";
+
+const pottok = require("../../assets/images/pottok.png");
 
 export function Mascota({ size = 120 }: { size?: number }) {
-  const { colors } = useTheme();
-  const eye = size * 0.12;
   return (
-    <View
+    <Image
       testID="mascota"
+      source={pottok}
       accessible
       accessibilityRole="image"
       accessibilityLabel={nombres.mascota}
-      style={[styles.body, { width: size, height: size, borderRadius: size / 2, backgroundColor: colors.primary }]}
-    >
-      <View style={[styles.eyes, { gap: size * 0.18, marginTop: -size * 0.08 }]}>
-        <View style={{ width: eye, height: eye, borderRadius: eye / 2, backgroundColor: colors.onPrimary }} />
-        <View style={{ width: eye, height: eye, borderRadius: eye / 2, backgroundColor: colors.onPrimary }} />
-      </View>
-    </View>
+      style={{ width: size, height: size, alignSelf: "center" }}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  body: { alignItems: "center", justifyContent: "center", alignSelf: "center" },
-  eyes: { flexDirection: "row" },
-});
