@@ -26,6 +26,9 @@ async function pickFirst(page: Page) {
 export async function passRest(page: Page, shot?: (name: string) => Promise<unknown>) {
   await expect(page.getByText("Elige la imagen")).toBeVisible();
   await expect(page.getByTestId("prompt")).toHaveText("kafe");
+  // Cada opción enseña su ilustración propia del paquete (P70), dibujada como SVG.
+  for (const [i, img] of ["img_kafe", "img_ogi", "img_etxe"].entries())
+    await expect(page.getByTestId(`option-${i}`).getByTestId(`illustration-${img}`).locator("svg path").first()).toBeVisible();
   await page.getByTestId("option-0").click();
   await shot?.("19-elegir-imagen");
   await page.getByTestId("check").click();

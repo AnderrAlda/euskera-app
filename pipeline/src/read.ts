@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { parse } from "yaml";
-import type { Issue, SourceFile } from "./types";
+import { IMAGES_DIR, type Issue, type SourceFile } from "./types";
 
 export type ReadResult = { files: SourceFile[]; rules: SourceFile[]; issues: Issue[] };
 
@@ -20,22 +20,28 @@ export function parseSource(file: string, level: string, text: string): SourceFi
 
 const isYaml = (name: string) => /\.ya?ml$/.test(name);
 
-function walk(dir: string): string[] {
+function walk(dir: string, wanted: (name: string) => boolean): string[] {
   return readdirSync(dir, { withFileTypes: true })
     .sort((a, b) => (a.name < b.name ? -1 : 1))
-    .flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : isYaml(e.name) ? [join(dir, e.name)] : []));
+    .flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name), wanted) : wanted(e.name) ? [join(dir, e.name)] : []));
 }
 
 /**
  * Lee `<root>/content/<nivel>/**\/*.yaml`, `content/characters/` (el elenco, con `level` = "characters")
- * y `content/rules/**\/*.yaml` en orden de ruta. Lo que cuelga directo de content/ se ignora.
+ * `content/rules/**\/*.yaml` y todo lo que hay en `content/images/` (el texto tal cual; la fase de esquema
+ * exige que sea un SVG) en orden de ruta. Lo que cuelga directo de content/ se ignora.
  */
 export function readContent(root: string): ReadResult {
   const content = join(root, "content");
   const result: ReadResult = { files: [], rules: [], issues: [] };
   const dirs = readdirSync(content, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
   for (const dir of dirs) {
-    for (const path of walk(join(content, dir))) {
+    if (dir === IMAGES_DIR) {
+      for (const path of walk(join(content, dir), (name) => !name.startsWith(".")))
+        result.files.push({ file: relative(root, path), level: dir, data: readFileSync(path, "utf8") });
+      continue;
+    }
+    for (const path of walk(join(content, dir), isYaml)) {
       const parsed = parseSource(relative(root, path), dir, readFileSync(path, "utf8"));
       if (!("data" in parsed)) result.issues.push(parsed);
       else (dir === RULES_DIR ? result.rules : result.files).push(parsed);

@@ -8,11 +8,14 @@ class Level {
   sentences = new Map<string, Sentence>();
   conversations = new Map<string, Conversation>();
   words: Set<string>;
+  /** Palabras con ilustración: elegir la imagen y decir la palabra de la imagen solo valen con ellas. */
+  illustrated: Set<string>;
   characters: Set<string>;
   units: Set<string>;
 
   constructor(readonly corpus: Corpus) {
     this.words = new Set(corpus.words.map((l) => l.value.id));
+    this.illustrated = new Set(corpus.words.filter((l) => l.value.image).map((l) => l.value.id));
     this.characters = new Set(corpus.characters.map((l) => l.value.id));
     this.units = new Set(corpus.units.map((l) => l.value.id));
     for (const { value } of corpus.sentences) this.sentences.set(value.id, value);
@@ -35,6 +38,12 @@ class Level {
         return s;
       },
       word: exists(this.words, "la palabra"),
+      illustrated: (id, sub) => {
+        if (exists(this.words, "la palabra")(id, sub) && !this.illustrated.has(id)) problem(sub, `la palabra «${id}» no tiene ilustración (image)`);
+      },
+      image: (id, sub) => {
+        if (!this.corpus.images.has(id)) problem(sub, `la imagen «${id}» no existe: falta content/images/${id}.svg`);
+      },
       character: exists(this.characters, "el personaje"),
       unit: exists(this.units, "la unidad"),
     };
@@ -45,6 +54,8 @@ type Reporter = {
   problem: (sub: Path, message: string) => void;
   sentence: (id: string, sub: Path) => Sentence | undefined;
   word: (id: string, sub: Path) => boolean;
+  illustrated: (id: string, sub: Path) => void;
+  image: (id: string, sub: Path) => void;
   character: (id: string, sub: Path) => boolean;
   unit: (id: string, sub: Path) => boolean;
 };
@@ -60,7 +71,7 @@ const exerciseChecks: { [K in Exercise["kind"]]: Check<K> } = {
     // Sin la palabra entre las opciones no hay respuesta correcta; una opción repetida se vería dos veces.
     if (!e.options.includes(e.word)) r.problem([...at, "options"], `las opciones no incluyen la palabra «${e.word}»`);
     e.options.forEach((w, i) => {
-      r.word(w, [...at, "options", i]);
+      r.illustrated(w, [...at, "options", i]);
       if (e.options.indexOf(w) < i) r.problem([...at, "options", i], `la opción «${w}» está repetida en el ejercicio`);
     });
   },
@@ -83,7 +94,7 @@ const exerciseChecks: { [K in Exercise["kind"]]: Check<K> } = {
   listen_type: (e, at, r) => void r.sentence(e.sentence, [...at, "sentence"]),
   listen_choose: (e, at, r) => void r.sentence(e.sentence, [...at, "sentence"]),
   speak: (e, at, r) => void r.sentence(e.sentence, [...at, "sentence"]),
-  say_image: (e, at, r) => void r.word(e.word, [...at, "word"]),
+  say_image: (e, at, r) => r.illustrated(e.word, [...at, "word"]),
   read_answer: () => {},
 };
 
@@ -118,6 +129,8 @@ export function checkLevel(corpus: Corpus): Issue[] {
     [c.calls, "la llamada"], [c.scenes, "la escena"], [c.exams, "el examen"],
   ] as [Located<{ id: string }>[], string][]) checkUnique(items, idOf, noun, lv.issues, ["id"]);
   checkCefr([...c.units, ...c.stories, ...c.episodes, ...c.conversations, ...c.grammar, ...c.placement], lv);
+
+  for (const loc of c.words) if (loc.value.image) lv.at(loc).image(loc.value.image, ["image"]);
 
   for (const loc of c.sentences) {
     const r = lv.at(loc);
@@ -174,6 +187,7 @@ export function checkLevel(corpus: Corpus): Issue[] {
 
   for (const loc of c.scenes) {
     const r = lv.at(loc);
+    r.image(loc.value.background, ["background"]);
     loc.value.hotspots.forEach((h, i) => {
       r.character(h.character, ["hotspots", i, "character"]);
       if (!lv.conversations.has(h.conversation))

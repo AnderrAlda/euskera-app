@@ -6,6 +6,8 @@ export type ExerciseProps<K extends Exercise["kind"]> = {
   sentences: ReadonlyMap<string, Sentence>;
   words: ReadonlyMap<string, Word>;
   characters: ReadonlyMap<string, Character>;
+  /** Ilustraciones del paquete: id de imagen → SVG. */
+  images: ReadonlyMap<string, string>;
   /** Ya respondido: el ejercicio se queda a la vista, pero no admite otra respuesta. */
   locked: boolean;
   onAnswer: (verdict: Verdict) => void;

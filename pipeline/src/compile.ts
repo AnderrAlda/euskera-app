@@ -6,7 +6,11 @@ import { COLLECTIONS, type Corpus, type Issue, type PhaseResult } from "./types"
 type Compiled = { level: Corpus["level"]; version: string; pack: Pack };
 
 export function compile(corpus: Corpus): PhaseResult<Compiled> {
-  const body = Object.fromEntries(COLLECTIONS.map((k) => [k, corpus[k].map((l) => l.value)]));
+  const collections = Object.fromEntries(COLLECTIONS.map((k) => [k, corpus[k].map((l) => l.value)]));
+  // Solo viajan las ilustraciones que el nivel usa, en orden de id para que la versión no dependa del disco.
+  const used = new Set<string>([...corpus.words.flatMap((w) => w.value.image ?? []), ...corpus.scenes.map((s) => s.value.background)]);
+  const images = Object.fromEntries([...used].sort().map((id) => [id, corpus.images.get(id)!.svg]));
+  const body = { ...collections, images };
   // La versión sale del contenido: el mismo contenido da siempre la misma versión.
   const version = createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 12);
   const parsed = Pack.safeParse({ version, ...body });

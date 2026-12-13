@@ -58,6 +58,16 @@ describe("contenido real", () => {
     for (const c of cast("A1")) expect(c).toMatchObject({ age: expect.any(Number), job: expect.any(String), home: expect.any(String), speech: expect.any(String) });
   });
 
+  it("el paquete lleva las ilustraciones que usan sus palabras", () => {
+    const r = build(real, language);
+    if (!r.ok) throw new Error(JSON.stringify(r.issues));
+    const { words, images = {} } = r.packs[0].pack;
+    const used = words.flatMap((w) => w.image ?? []);
+    expect(used.length).toBeGreaterThanOrEqual(4);
+    expect(Object.keys(images).sort()).toEqual([...new Set(used)].sort());
+    for (const svg of Object.values(images)) expect(svg).toMatch(/^<svg [^>]*viewBox="0 0 120 120"/);
+  });
+
   it("la versión es estable y cambia con el contenido", () => {
     const version = (files: SourceFile[]) => {
       const r = build(files, language);
@@ -112,6 +122,20 @@ describe("fase esquema", () => {
     const r = failure(mutate("elenco.yaml", (d) => (d.words = [])));
     expect(r.phase).toBe("esquema");
     expect(r.issues).toEqual([expect.objectContaining({ file: elenco, path: [] })]);
+  });
+
+  it("una ilustración con un script falla antes de llegar al paquete", () => {
+    const files = structuredClone(real);
+    const svg = files.find((f) => f.file.endsWith("images/img_ogi.svg"))!;
+    svg.data = String(svg.data).replace("</svg>", '<script>alert(1)</script></svg>');
+    const r = failure(files);
+    expect(r.phase).toBe("esquema");
+    expect(r.issues).toEqual([{ file: svg.file, path: [], message: "el elemento <script> no está permitido" }]);
+  });
+
+  it("un fragmento YAML no puede traer imágenes: salen de content/images", () => {
+    const r = failure(mutate("lexico.yaml", (d) => (d.images = { img_x: "<svg/>" })));
+    expect(r.phase).toBe("esquema");
   });
 
   it("una carpeta que no es un nivel MCER falla", () => {
@@ -184,6 +208,22 @@ describe("fase integridad", () => {
     const r = failure(files);
     expect(r.phase).toBe("integridad");
     expect(r.issues[0]).toMatchObject({ file: lexico, path: ["characters", 0, "id"] });
+  });
+
+  it("una palabra con una imagen que falta señala la palabra", () => {
+    const r = failure(real.filter((f) => !f.file.endsWith("images/img_kafe.svg")));
+    expect(r.phase).toBe("integridad");
+    expect(r.issues).toEqual([
+      { file: lexico, path: ["words", 2, "image"], message: expect.stringContaining("content/images/img_kafe.svg") },
+    ]);
+  });
+
+  it("elegir la imagen con una opción sin ilustración señala la opción", () => {
+    const r = failure(mutate("unidad.yaml", (d) => (d.units[0].lessons[0].exercises[3].options = ["kafe", "gaur"])));
+    expect(r.phase).toBe("integridad");
+    expect(r.issues).toEqual([
+      { file: unidad, path: ["units", 0, "lessons", 0, "exercises", 3, "options", 1], message: expect.stringContaining("«gaur» no tiene ilustración") },
+    ]);
   });
 
   it("una palabra repetida señala la segunda aparición", () => {

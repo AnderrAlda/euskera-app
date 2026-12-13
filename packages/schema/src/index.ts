@@ -121,6 +121,8 @@ export const Pack = z.object({
   units: z.array(Unit), stories: z.array(Story), episodes: z.array(AudioEpisode),
   conversations: z.array(Conversation), calls: z.array(CharacterCall), scenes: z.array(WorldScene),
   grammar: z.array(GrammarModule), placement: z.array(PlacementItem), exams: z.array(ExamSet),
+  /** Ilustraciones que usa el paquete: id → SVG (subconjunto de formas que valida el pipeline). Opcional: los paquetes de antes no las traen. */
+  images: z.record(z.string(), z.string()).optional(),
 });
 
 export type WordId = z.infer<typeof WordId>;
