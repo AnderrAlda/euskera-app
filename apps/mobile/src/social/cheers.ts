@@ -3,6 +3,7 @@
 // El servidor (supabase/migrations/20261214000100_cheers.sql) acepta cualquier racha marcada que lleve (aquí solo se
 // propone la más alta) o una de sus insignias, y una felicitación por logro.
 import type { PublicProfile } from "./profile";
+import { nombres } from "../ui/nombres";
 
 /** Los gestos de ánimo; sus nombres están en ui/nombres.ts (`gestos`). */
 export const GESTURES = ["aupa", "zorionak", "txapeldun"] as const;
@@ -26,7 +27,7 @@ export const nextOccasion = (p: Pick<PublicProfile, "streak" | "badges">, sent: 
 
 export function occasionLabel(occasion: string, whose: "su" | "tu" = "su"): string {
   const [kind, value] = [occasion.slice(0, occasion.indexOf(":")), occasion.slice(occasion.indexOf(":") + 1)];
-  if (kind === "racha") return `${whose} racha de ${value} días`;
+  if (kind === "racha") return `${whose} ${nombres.racha} de ${value} días`;
   if (kind === "insignia") return `la insignia ${value}`;
   return "un logro";
 }

@@ -20,7 +20,7 @@ export default function Muestra() {
       <Text>Texto de cuerpo en castellano. Se escala con el tamaño de letra del sistema y se reparte en varias líneas sin cortarse.</Text>
       <Text variant="caption" color="textMuted">Texto secundario para apoyos y aclaraciones.</Text>
 
-      <Text variant="heading">Euskera</Text>
+      <Text variant="heading">Urrats</Text>
       <Text eu>Egun on, zer moduz zaude?</Text>
       <Text eu variant="label">Eskerrik asko!</Text>
 

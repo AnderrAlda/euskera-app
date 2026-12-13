@@ -2,6 +2,7 @@
 // Lo público vive en public.profiles (supabase/migrations/20261211000100_social.sql); la app calcula el resumen
 // desde el registro (ADR 0005) y lo publica el propio usuario.
 import type { Cefr } from "@euskera/schema";
+import { nombres } from "../ui/nombres";
 
 /** Las columnas que cualquiera con sesión puede leer de un perfil. */
 export const PUBLIC_COLUMNS = "id,display_name,avatar,streak,xp,cefr,level_score,badges,reason";
@@ -45,4 +46,4 @@ export function namePattern(query: string): string | null {
 export const inviteLink = (base: string, code: string) => `${base.replace(/\/+$/, "")}/amigo?c=${encodeURIComponent(code)}`;
 
 export const inviteMessage = (link: string) =>
-  `Estoy aprendiendo euskera con frases de la vida de aquí. Ikasi nirekin! Sígueme y vemos quién mantiene la racha: ${link}`;
+  `Estoy aprendiendo euskera con frases de la vida de aquí. Ikasi nirekin! Sígueme y vemos quién mantiene su ${nombres.racha}: ${link}`;

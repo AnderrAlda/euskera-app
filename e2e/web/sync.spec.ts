@@ -31,8 +31,8 @@ test("practica sin red en un navegador y el otro ve el mismo XP y la misma racha
   await page.goto("/perfil");
   const xp = (await page.getByTestId("profile-xp").textContent())!;
   const streak = (await page.getByTestId("profile-streak").textContent())!;
-  expect(xp).toMatch(/^XP: [1-9]\d*$/);
-  expect(streak).toBe("Racha: 1 día");
+  expect(xp).toMatch(/^Urratsak: [1-9]\d*$/);
+  expect(streak).toBe("Bidea: 1 día");
   await page.screenshot({ path: `${out}/44-sync-navegador-1.png` });
 
   // Segundo navegador, sin progreso: al entrar con la misma cuenta baja los eventos.
@@ -42,7 +42,7 @@ test("practica sin red en un navegador y el otro ve el mismo XP y la misma racha
   await server.attach(page2);
   await skipOnboarding(page2);
   await page2.goto("/perfil");
-  await expect(page2.getByTestId("profile-xp")).toHaveText("XP: 0");
+  await expect(page2.getByTestId("profile-xp")).toHaveText("Urratsak: 0");
   await signIn(page2);
   await page2.goto("/perfil");
   await expect(page2.getByTestId("profile-xp")).toHaveText(xp);

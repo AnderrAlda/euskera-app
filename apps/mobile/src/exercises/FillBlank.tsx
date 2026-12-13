@@ -7,7 +7,7 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { useTheme } from "../ui/theme";
-import { radius, space, type } from "../ui/tokens";
+import { fontFamily, radius, space, type } from "../ui/tokens";
 import { Prompt } from "./Prompt";
 import type { ExerciseProps } from "./types";
 
@@ -53,5 +53,5 @@ export function FillBlank({ exercise, sentences, locked, onAnswer }: ExercisePro
 }
 
 const styles = StyleSheet.create({
-  input: { minHeight: 48, borderWidth: 2, borderRadius: radius.md, paddingHorizontal: space.lg },
+  input: { minHeight: 48, borderWidth: 2, borderRadius: radius.md, paddingHorizontal: space.lg, fontFamily },
 });

@@ -1,7 +1,7 @@
 // La liga semanal en la app (roadmap P49). La calcula la función edge `liga` en el servidor; aquí solo se pide y se cuenta.
 import { addDays, ELITE_TIER, parseLocalDay } from "@euskera/core";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ligas, nombres } from "../ui/nombres";
+import { cuenta, ligas, nombres } from "../ui/nombres";
 
 export type LeagueRow = { id: string; name: string | null; avatar: string | null; xp: number; rank: number; zone: "up" | "down" | "stay"; me: boolean };
 export type LastWeek = { week: string; tier: number; rank: number; next: number };
@@ -22,10 +22,10 @@ export const daysLeft = (week: string, today: string) =>
 
 const ZONE = { up: ", zona de ascenso", down: ", zona de descenso", stay: "" } as const;
 
-export const rowLabel = (r: LeagueRow) => `Puesto ${r.rank}, ${r.me ? "tú" : (r.name ?? "Sin nombre")}, ${r.xp} XP${ZONE[r.zone]}`;
+export const rowLabel = (r: LeagueRow) => `Puesto ${r.rank}, ${r.me ? "tú" : (r.name ?? "Sin nombre")}, ${cuenta.xp(r.xp)}${ZONE[r.zone]}`;
 
 export function lastWeekText(last: LastWeek | null, week: string) {
   if (!last || addDays(parseLocalDay(last.week), 7) !== week) return null;
-  const move = last.next > last.tier ? `subes a la ${leagueName(last.next)}` : last.next < last.tier ? `bajas a la ${leagueName(last.next)}` : "sigues en ella";
-  return `La semana pasada quedaste ${last.rank}.º en la ${leagueName(last.tier)} y ${move}.`;
+  const move = last.next > last.tier ? `subes a ${leagueName(last.next)}` : last.next < last.tier ? `bajas a ${leagueName(last.next)}` : "sigues en ella";
+  return `La semana pasada quedaste ${last.rank}.º en ${leagueName(last.tier)} y ${move}.`;
 }

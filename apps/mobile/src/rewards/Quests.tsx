@@ -8,6 +8,7 @@ import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { useTheme } from "../ui/theme";
 import { radius, space } from "../ui/tokens";
+import { cuenta } from "../ui/nombres";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -24,7 +25,7 @@ export function questTitle({ kind, target }: Pick<Quest, "kind" | "target">) {
   }
 }
 
-const coinsText = (n: number) => plural(n, "moneda", "monedas");
+const coinsText = cuenta.moneda;
 
 export function Bar({ value, max, label }: { value: number; max: number; label: string }) {
   const { colors } = useTheme();

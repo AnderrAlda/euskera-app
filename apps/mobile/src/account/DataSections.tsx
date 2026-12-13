@@ -23,6 +23,7 @@ import { Avatar, usePhotoUrl } from "./Avatar";
 import { Field } from "./Field";
 import { pickPhoto } from "./pickPhoto";
 import { PHOTO, removePhoto, uploadPhoto } from "./photo";
+import { nombres } from "../ui/nombres";
 
 type SignedIn = { id: string; email: string };
 
@@ -179,7 +180,7 @@ export function LearningSection() {
       ) : (
         <Card testID="reset-confirm">
           <View style={styles.list}>
-            <Text>Empezarás desde la primera lección, con el XP, la racha, las monedas y los logros a cero. No se puede deshacer.</Text>
+            <Text>Empezarás desde la primera lección, con {nombres.xp}, {nombres.racha}, {nombres.moneda} y los logros a cero. No se puede deshacer.</Text>
             <Button testID="reset-yes" label="Sí, empezar de cero" onPress={() => void reset()} />
             <Button testID="reset-no" label="Cancelar" variant="secondary" onPress={() => setConfirm(false)} />
           </View>

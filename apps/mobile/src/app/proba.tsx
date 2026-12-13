@@ -9,6 +9,7 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
+import { nombres } from "../ui/nombres";
 
 const OPTIONS = ["Agur", "Kaixo", "Eskerrik asko"] as const;
 
@@ -33,7 +34,7 @@ export default function Proba() {
   return (
     <View style={styles.screen}>
       <Text testID="progress" variant="caption" color="textMuted">
-        {`${xp} XP · racha de ${streak} ${streak === 1 ? "día" : "días"}`}
+        {`${nombres.xp}: ${xp} · ${nombres.racha}: ${streak} ${streak === 1 ? "día" : "días"}`}
       </Text>
       <Text variant="title" eu accessibilityRole="header">
         Nola esaten da «hola» euskaraz?

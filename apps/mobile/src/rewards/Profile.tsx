@@ -22,8 +22,8 @@ export function Profile() {
     <View testID="profile" style={styles.list}>
       <Card>
         <View style={styles.item}>
-          <Text testID="profile-streak">{`Racha: ${streak} ${streak === 1 ? "día" : "días"}`}</Text>
-          <Text testID="profile-xp">{`XP: ${xp}`}</Text>
+          <Text testID="profile-streak">{`${nombres.racha}: ${streak} ${streak === 1 ? "día" : "días"}`}</Text>
+          <Text testID="profile-xp">{`${nombres.xp}: ${xp}`}</Text>
           {level && (
             <>
               <Text testID="level-cefr" variant="heading">{`Nivel orientativo ${level.cefr}`}</Text>

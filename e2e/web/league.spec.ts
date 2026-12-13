@@ -58,7 +58,7 @@ test("la liga de la semana con el usuario en su puesto", async ({ page }) => {
   // Aún sin lecciones esta semana: no está en ningún grupo.
   await page.goto("/perfil");
   await page.getByTestId("open-league").click();
-  await expect(page.getByTestId("league-name")).toHaveText("Liga Jaizkibel");
+  await expect(page.getByTestId("league-name")).toHaveText("Gailurra Jaizkibel");
   await expect(page.getByTestId("league-not-joined")).toBeVisible();
 
   // Con un error se puede reintentar.
@@ -69,14 +69,14 @@ test("la liga de la semana con el usuario en su puesto", async ({ page }) => {
   league.fail = false;
   await page.getByTestId("league-retry").click();
 
-  await expect(page.getByTestId("league-name")).toHaveText("Liga Larrun");
-  await expect(page.getByTestId("league-last")).toHaveText("La semana pasada quedaste 2.º en la Liga Jaizkibel y subes a la Liga Larrun.");
+  await expect(page.getByTestId("league-name")).toHaveText("Gailurra Larrun");
+  await expect(page.getByTestId("league-last")).toHaveText("La semana pasada quedaste 2.º en Gailurra Jaizkibel y subes a Gailurra Larrun.");
   await expect(page.getByText(/^Quedan \d días?\./)).toBeVisible();
   const me = page.getByTestId("league-me");
   await expect(me).toContainText("Tú");
-  await expect(me).toContainText("240 XP");
-  await expect(me.getByLabel("Puesto 4, tú, 240 XP, zona de ascenso")).toBeVisible();
-  await expect(page.getByTestId("league-row-12").getByLabel("Puesto 12, Maite, 80 XP, zona de descenso")).toBeVisible();
+  await expect(me).toContainText("240 urrats");
+  await expect(me.getByLabel("Puesto 4, tú, 240 urrats, zona de ascenso")).toBeVisible();
+  await expect(page.getByTestId("league-row-12").getByLabel("Puesto 12, Maite, 80 urrats, zona de descenso")).toBeVisible();
   await expect(page.getByTestId("league-row-1")).toContainText("Itziar");
   await me.scrollIntoViewIfNeeded();
   await shot(page, "p49-liga");

@@ -64,7 +64,7 @@ test("una lección de principio a fin con un fallo y un acierto", async ({ page 
   ];
   const events = bodies.map((b, i) => ({ ...b, id: eventId(`e${i}`), day, at: instant(i) }));
   const { xp } = derive(events, day, instant(1));
-  await expect(page.getByTestId("summary-xp")).toHaveText(`+${xp} XP`);
+  await expect(page.getByTestId("summary-xp")).toHaveText(`+${xp} urrats`);
   await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 88 %");
   await expect(page.getByTestId("summary-time")).toHaveText(/^Tiempo: \d+:\d\d$/);
   await shot("09-leccion-resumen");

@@ -8,8 +8,9 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
+import { cuenta, nombres } from "../ui/nombres";
 
-export const coinsText = (n: number) => `${n} ${n === 1 ? "moneda" : "monedas"}`;
+export const coinsText = cuenta.moneda;
 
 type Reward = ReturnType<typeof lessonReward>;
 
@@ -17,11 +18,11 @@ type Reward = ReturnType<typeof lessonReward>;
 export function RewardBreakdown({ reward, combo }: { reward: Reward; combo: number }) {
   return (
     <View testID="reward" style={styles.rows}>
-      <Row testID="reward-base" label="Lección terminada" value={`+${reward.base} XP`} />
-      {reward.perfect > 0 && <Row testID="reward-perfect" label="Bonus de lección perfecta" value={`+${reward.perfect} XP`} />}
-      {reward.combo > 0 && <Row testID="reward-combo" label={`Bonus de combo (${combo} seguidas)`} value={`+${reward.combo} XP`} />}
+      <Row testID="reward-base" label="Lección terminada" value={`+${cuenta.xp(reward.base)}`} />
+      {reward.perfect > 0 && <Row testID="reward-perfect" label="Bonus de lección perfecta" value={`+${cuenta.xp(reward.perfect)}`} />}
+      {reward.combo > 0 && <Row testID="reward-combo" label={`Bonus de combo (${combo} seguidas)`} value={`+${cuenta.xp(reward.combo)}`} />}
       {reward.multiplier > 1 && <Row testID="reward-boost" label="Potenciador activo" value={`×${reward.multiplier}`} />}
-      <Row testID="reward-coins" label="Monedas" value={`+${reward.coins}`} />
+      <Row testID="reward-coins" label={nombres.moneda} value={`+${reward.coins}`} />
     </View>
   );
 }
@@ -41,8 +42,8 @@ export function LessonChest({ coins }: { coins: number }) {
   return (
     <Card testID="lesson-chest">
       <View style={styles.rows}>
-        <Text variant="label" accessibilityRole="header">Cofre de lección perfecta</Text>
-        {!open && <Button testID="open-lesson-chest" label="Abrir cofre" onPress={() => setOpen(true)} />}
+        <Text variant="label" accessibilityRole="header">{`${nombres.cofre} de lección perfecta`}</Text>
+        {!open && <Button testID="open-lesson-chest" label={`Abrir ${nombres.cofre}`} onPress={() => setOpen(true)} />}
         {/* Región viva siempre montada: el lector anuncia el premio al abrir. */}
         <View accessibilityLiveRegion="polite" aria-live="polite">
           {open && <Text testID="lesson-chest-coins" variant="heading" color="success">{`+${coinsText(coins)}`}</Text>}
@@ -74,8 +75,8 @@ export function UnitChest({ unit, title, status, coins }: { unit: string; title:
       {status === "ready" && (
         <Button
           testID={`open-chest-${unit}`}
-          label="Abrir cofre"
-          accessibilityLabel={`Abrir el cofre de la unidad: ${title}`}
+          label={`Abrir ${nombres.cofre}`}
+          accessibilityLabel={`Abrir ${nombres.cofre} de la unidad: ${title}`}
           disabled={saving}
           onPress={open}
         />
@@ -84,7 +85,7 @@ export function UnitChest({ unit, title, status, coins }: { unit: string; title:
       <View accessibilityLiveRegion="polite" aria-live="polite">
         {status !== "ready" && (
           <Text testID={`chest-${unit}-status`} color={status === "opened" ? "success" : "textMuted"}>
-            {status === "opened" ? `Cofre abierto: +${coinsText(coins!)}` : "Cofre: termina la unidad para abrirlo"}
+            {status === "opened" ? `${nombres.cofre} abierta: +${coinsText(coins!)}` : `${nombres.cofre}: termina la unidad para abrirla`}
           </Text>
         )}
       </View>

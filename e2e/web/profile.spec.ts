@@ -47,7 +47,7 @@ test("el perfil muestra el nivel orientativo A2 y los logros ganados", async ({ 
   await page.goto("/perfil");
   await expect(page.getByTestId("level-cefr")).toHaveText("Nivel orientativo A2");
   await expect(page.getByTestId("level-score")).toHaveText("Puntuación de nivel: 100");
-  await expect(page.getByTestId("profile-streak")).toHaveText("Racha: 1 día");
+  await expect(page.getByTestId("profile-streak")).toHaveText("Bidea: 1 día");
   await expect(page.getByTestId("achievement-lessons-earned")).toHaveText(`Insignias: ${tier("lessons", 0).name}`);
   await expect(page.getByTestId("achievement-lessons-progress")).toHaveText(`1 / ${tier("lessons", 1).at} para la siguiente`);
   await expect(page.getByTestId("achievement-perfect-earned")).toHaveText(`Insignias: ${tier("perfect", 0).name}`);

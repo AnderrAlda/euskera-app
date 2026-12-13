@@ -23,5 +23,5 @@ appId: eus.euskera.app
     text: "Zuzena!"
 - assertVisible:
     id: "progress"
-    text: "10 XP · racha de 1 día"
+    text: "Urratsak: 10 · Bidea: 1 día"
 - takeScreenshot: 03-correcta

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { StyleSheet, TextInput } from "react-native";
 import { Button } from "../ui/Button";
 import { useTheme } from "../ui/theme";
-import { radius, space, type } from "../ui/tokens";
+import { fontFamily, radius, space, type } from "../ui/tokens";
 import { Prompt } from "./Prompt";
 import { TranslateBank } from "./TranslateBank";
 import type { ExerciseProps } from "./types";
@@ -50,5 +50,5 @@ function TranslateType({ exercise, sentences, locked, onAnswer }: ExerciseProps<
 }
 
 const styles = StyleSheet.create({
-  input: { minHeight: 96, borderWidth: 2, borderRadius: radius.md, padding: space.lg, textAlignVertical: "top" },
+  input: { minHeight: 96, borderWidth: 2, borderRadius: radius.md, padding: space.lg, textAlignVertical: "top", fontFamily },
 });

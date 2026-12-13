@@ -15,6 +15,7 @@ import { DataSection, LearningSection, ProfileEditor } from "./DataSections";
 import { Field } from "./Field";
 import { authErrorText, CODE_LENGTH, cleanCode, cleanEmail, isCode, isEmail } from "./form";
 import { useAccount } from "./useAccount";
+import { cuenta, nombres } from "../ui/nombres";
 
 const back = () => (router.canGoBack() ? router.back() : router.replace("/perfil"));
 
@@ -167,7 +168,7 @@ function SignedIn({ email }: { email: string }) {
       <Card>
         <View style={styles.list}>
           <Text testID="signed-in" variant="heading">{`Has entrado como ${email}`}</Text>
-          <Text testID="account-progress">{`Tu progreso sigue contigo: ${xp} XP y ${streak} ${streak === 1 ? "día" : "días"} de racha.`}</Text>
+          <Text testID="account-progress">{`Tu progreso sigue contigo: ${cuenta.xp(xp)} y ${streak} ${streak === 1 ? "día" : "días"} de ${nombres.racha}.`}</Text>
         </View>
       </Card>
       <Text color="textMuted">Al cerrar sesión, tu progreso sigue guardado en este dispositivo.</Text>

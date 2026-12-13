@@ -19,7 +19,7 @@ test("sin cuenta: cambia el motivo, reinicia el progreso y exporta todos los eve
   await page.goto("/leccion/u_a1_01/l1");
   await passFirstLesson(page);
   await page.goto("/perfil");
-  await expect(page.getByTestId("profile-xp")).toHaveText(/^XP: [1-9]\d*$/);
+  await expect(page.getByTestId("profile-xp")).toHaveText(/^Urratsak: [1-9]\d*$/);
 
   await page.goto("/cuenta");
   await expect(page.getByTestId("reason-vivir")).toHaveAttribute("aria-checked", "true");
@@ -43,7 +43,7 @@ test("sin cuenta: cambia el motivo, reinicia el progreso y exporta todos los eve
   await expect(page.getByTestId("data-status")).toHaveText("Tus datos están en el archivo descargado.");
 
   await page.goto("/perfil");
-  await expect(page.getByTestId("profile-xp")).toHaveText("XP: 0");
+  await expect(page.getByTestId("profile-xp")).toHaveText("Urratsak: 0");
   await page.goto("/");
   await expect(page.getByTestId("lesson-u_a1_01/l1-status")).toHaveText("abierta");
 });

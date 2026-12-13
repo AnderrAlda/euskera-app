@@ -9,7 +9,7 @@ test("una lección perfecta muestra su bonus y abre un cofre", async ({ page }) 
   const shot = (name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png`, fullPage: true });
   await skipOnboarding(page);
   await page.goto("/");
-  await expect(page.getByTestId("chest-u_a1_01-status")).toHaveText("Cofre: termina la unidad para abrirlo");
+  await expect(page.getByTestId("chest-u_a1_01-status")).toHaveText("Motxila: termina la unidad para abrirla");
   await page.getByTestId("lesson-u_a1_01/l1").click();
 
   await buildTiles(page, ["nik", "kafe", "bat", "nahi", "dut"]);
@@ -27,11 +27,11 @@ test("una lección perfecta muestra su bonus y abre un cofre", async ({ page }) 
   // Sin fallos: bonus de lección perfecta y de combo (8 seguidas), y el total suma el desglose.
   const combo = RULES.COMBO_XP.find((t) => 8 >= t.combo)!.xp;
   await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 100 %");
-  await expect(page.getByTestId("reward-base")).toContainText(`+${RULES.LESSON_XP} XP`);
-  await expect(page.getByTestId("reward-perfect")).toContainText(`Bonus de lección perfecta+${RULES.PERFECT_XP} XP`);
-  await expect(page.getByTestId("reward-combo")).toContainText(`Bonus de combo (8 seguidas)+${combo} XP`);
+  await expect(page.getByTestId("reward-base")).toContainText(`+${RULES.LESSON_XP} urrats`);
+  await expect(page.getByTestId("reward-perfect")).toContainText(`Bonus de lección perfecta+${RULES.PERFECT_XP} urrats`);
+  await expect(page.getByTestId("reward-combo")).toContainText(`Bonus de combo (8 seguidas)+${combo} urrats`);
   await expect(page.getByTestId("reward-boost")).toHaveCount(0);
-  await expect(page.getByTestId("summary-xp")).toHaveText(`+${RULES.LESSON_XP + RULES.PERFECT_XP + combo} XP`);
+  await expect(page.getByTestId("summary-xp")).toHaveText(`+${RULES.LESSON_XP + RULES.PERFECT_XP + combo} urrats`);
   await expect(page.getByTestId("reward-coins")).toContainText(`+${RULES.LESSON_COINS + RULES.PERFECT_COINS}`);
 
   // El cofre: cerrado hasta tocarlo; dentro, un premio de la tabla.
@@ -39,7 +39,7 @@ test("una lección perfecta muestra su bonus y abre un cofre", async ({ page }) 
   await page.getByTestId("open-lesson-chest").click();
   await expect(page.getByTestId("open-lesson-chest")).toHaveCount(0);
   const text = await page.getByTestId("lesson-chest-coins").textContent();
-  const chest = Number(/^\+(\d+) monedas$/.exec(text ?? "")?.[1]);
+  const chest = Number(/^\+(\d+) txanpon$/.exec(text ?? "")?.[1]);
   expect(RULES_CHESTS.COINS).toContain(chest);
   await shot("36-cofre-leccion-perfecta");
 
@@ -48,7 +48,7 @@ test("una lección perfecta muestra su bonus y abre un cofre", async ({ page }) 
   // «finish» vuelve con router.back(): hay que esperar a que llegue, o ese back() tardío deshace el goto("/tienda").
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId("lesson-u_a1_01/l1-status")).toHaveText("hecha");
-  await expect(page.getByTestId("chest-u_a1_01-status")).toHaveText("Cofre: termina la unidad para abrirlo");
+  await expect(page.getByTestId("chest-u_a1_01-status")).toHaveText("Motxila: termina la unidad para abrirla");
   await page.goto("/tienda");
-  await expect(page.getByTestId("coins")).toHaveText(`${RULES.LESSON_COINS + RULES.PERFECT_COINS + chest} monedas`);
+  await expect(page.getByTestId("coins")).toHaveText(`${RULES.LESSON_COINS + RULES.PERFECT_COINS + chest} txanpon`);
 });

@@ -42,6 +42,7 @@ import { space } from "../ui/tokens";
 import { LessonChest, RewardBreakdown } from "../rewards/Chest";
 import { Shop } from "../rewards/Shop";
 import { Report } from "./Report";
+import { cuenta, nombres } from "../ui/nombres";
 
 type Props = { pack: Pack } & ({ unitId: string; lesson: Lesson } | { practice: PlannedExercise[] });
 
@@ -147,7 +148,7 @@ export function LessonScreen(props: Props) {
             </Text>
           )}
           <View style={styles.stats} accessible>
-            <Text testID="summary-xp" variant="heading">{`+${progress.xp - xpBefore} XP`}</Text>
+            <Text testID="summary-xp" variant="heading">{`+${cuenta.xp(progress.xp - xpBefore)}`}</Text>
             <Text testID="summary-accuracy">{`Precisión: ${Math.round(accuracy * 100)} %`}</Text>
             <Text testID="summary-time">{`Tiempo: ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`}</Text>
           </View>
@@ -158,7 +159,7 @@ export function LessonScreen(props: Props) {
             />
           )}
           {chest !== null && <LessonChest coins={chest} />}
-          {lifeBack && <Text testID="summary-life">{"+1 ♥ Has recuperado una vida"}</Text>}
+          {lifeBack && <Text testID="summary-life">{`♥ +${cuenta.vidas(1)}: la práctica te devuelve el aliento`}</Text>}
           {groups.length > 0 && (
             <View testID="review" style={styles.stats}>
               <Text variant="heading" accessibilityRole="header">Repasa tus fallos</Text>
@@ -189,14 +190,14 @@ export function LessonScreen(props: Props) {
       <SafeAreaView style={styles.flex}>
         <ScrollView contentContainerStyle={styles.summary}>
           <Text testID="out-of-lives" variant="title" accessibilityRole="header">
-            {progress.lives === 0 ? "Te has quedado sin vidas" : "Ya tienes vidas"}
+            {progress.lives === 0 ? `Te has quedado sin ${nombres.vidas}` : `Ya tienes ${nombres.vidas}`}
           </Text>
           {at && progress.lives === 0 && (
             <Text color="textMuted">{`Recuperas una a las ${at}. También vuelve una al terminar una práctica, o recárgalas en la tienda.`}</Text>
           )}
           <Button testID="resume" label="Seguir con la lección" disabled={progress.lives === 0} onPress={() => dispatch({ type: "recover" })} />
           {progress.lives === 0 && (
-            <Button testID="practice-for-life" variant="secondary" label="Practicar para recuperar una vida" onPress={() => router.push("/practica/personal")} />
+            <Button testID="practice-for-life" variant="secondary" label={`Practicar para recuperar ${nombres.vidas}`} onPress={() => router.push("/practica/personal")} />
           )}
           <Button testID="quit" variant="secondary" label="Salir" onPress={quit} />
           <Shop />
@@ -221,7 +222,7 @@ export function LessonScreen(props: Props) {
         <View style={styles.flex}>
           <ProgressBar value={state.index / state.total} accessibilityLabel={`Pregunta ${state.index + 1} de ${state.total}`} />
         </View>
-        <Text testID="lives" accessibilityLabel={`${progress.lives} vidas`}>{`♥ ${progress.lives}`}</Text>
+        <Text testID="lives" accessibilityLabel={cuenta.vidas(progress.lives)}>{`♥ ${progress.lives}`}</Text>
       </View>
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <View key={state.index} style={styles.exercise}>

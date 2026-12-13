@@ -1,6 +1,6 @@
 import { StyleSheet, TextInput, type TextInputProps } from "react-native";
 import { useTheme } from "../ui/theme";
-import { radius, space, type } from "../ui/tokens";
+import { fontFamily, radius, space, type } from "../ui/tokens";
 
 export function Field(props: TextInputProps) {
   const { colors } = useTheme();
@@ -15,5 +15,5 @@ export function Field(props: TextInputProps) {
 }
 
 const styles = StyleSheet.create({
-  input: { borderWidth: 2, borderRadius: radius.md, padding: space.lg },
+  input: { borderWidth: 2, borderRadius: radius.md, padding: space.lg, fontFamily },
 });

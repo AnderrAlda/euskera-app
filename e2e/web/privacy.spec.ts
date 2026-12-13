@@ -22,7 +22,7 @@ test("ocultar el perfil y salir de las ligas", async ({ page }) => {
   await page.goto("/perfil");
   await page.getByTestId("open-privacy").click();
   const hidden = page.getByRole("switch", { name: "Ocultar mi perfil" });
-  const leagues = page.getByRole("switch", { name: "Participar en las ligas" });
+  const leagues = page.getByRole("switch", { name: "Participar en Gailurra" });
   await expect(hidden).not.toBeChecked();
   await expect(leagues).toBeChecked();
 
@@ -39,13 +39,13 @@ test("ocultar el perfil y salir de las ligas", async ({ page }) => {
   // Al volver a entrar, lo guardado sigue ahí.
   await page.reload();
   await expect(page.getByRole("switch", { name: "Ocultar mi perfil" })).toBeChecked();
-  await expect(page.getByRole("switch", { name: "Participar en las ligas" })).not.toBeChecked();
+  await expect(page.getByRole("switch", { name: "Participar en Gailurra" })).not.toBeChecked();
 
   // La liga lo dice y lleva a volver.
   await page.goto("/liga");
   await expect(page.getByTestId("league-opted-out")).toBeVisible();
   await page.getByTestId("open-privacy").click();
-  await expect(page.getByRole("switch", { name: "Participar en las ligas" })).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Participar en Gailurra" })).toBeVisible();
 
   // Si no se puede guardar, lo dice y el interruptor vuelve a como estaba.
   await page.route("**/supabase/rest/v1/profiles**", (route) =>
