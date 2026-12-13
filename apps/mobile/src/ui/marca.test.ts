@@ -26,3 +26,12 @@ describe("marca Urrats", () => {
     expect(cuenta.moneda(50)).toBe("50 txanpon");
   });
 });
+
+describe("logros con los nombres de la marca", () => {
+  it("la racha y el XP de los logros se dicen con Bidea y Urratsak", async () => {
+    const { achievementWhat } = await import("./nombres");
+    expect(achievementWhat({ id: "streak", what: "Mejor racha en días" })).toBe("Mejor Bidea en días");
+    expect(achievementWhat({ id: "xp", what: "XP ganado" })).toBe("Urratsak ganados");
+    expect(achievementWhat({ id: "lessons", what: "Lecciones terminadas" })).toBe("Lecciones terminadas");
+  });
+});

@@ -30,3 +30,7 @@ export const gestos = {
   zorionak: { nombre: "Zorionak!", emoji: "🎉" },
   txapeldun: { nombre: "Txapeldun!", emoji: "🏆" },
 } as const;
+
+/** Qué cuenta un logro (P38): `core` lo dice con los nombres de trabajo; la app pone los de la marca. */
+const LOGROS: Record<string, string> = { streak: `Mejor ${nombres.racha} en días`, xp: `${nombres.xp} ganados` };
+export const achievementWhat = (a: { id: string; what: string }) => LOGROS[a.id] ?? a.what;
