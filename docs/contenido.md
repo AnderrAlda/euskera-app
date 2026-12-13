@@ -50,7 +50,9 @@ Las ilustraciones de `choose_image`, `say_image`, las tarjetas y las escenas son
 - Objetos y lugares de la vida diaria vasca como son: el caserío (`img_etxe`), el monte con su buzón de cumbre (`img_mendi`), el café, el pan, la cuadrilla. Las personas, sin rasgos de caricatura y con tonos de piel variados.
 - Lo mismo que en el texto: ni txapelas ni aizkolaris como chiste, ni marcas ni bares reales.
 
-El pipeline solo acepta un SVG de formas: `svg`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline` y `polygon`, con atributos de geometría, relleno, trazo, opacidad y `transform`. Sin texto, imágenes enlazadas, estilos, scripts, `url(...)`, DOCTYPE ni entidades, y como mucho 8 KiB por archivo (`pipeline/src/images.ts`). La app lo pinta tal cual con `react-native-svg`.
+El pipeline solo acepta un SVG de formas: `svg`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline` y `polygon`, con atributos de geometría, relleno, trazo, opacidad y `transform`. Los valores van entre comillas dobles. Sin texto, comentarios, imágenes enlazadas, estilos, scripts, `url(...)`, DOCTYPE, declaración `<?xml?>` ni entidades, y como mucho 8 KiB por archivo (`packages/schema/src/svg.ts`). El esquema `Pack` aplica la misma comprobación a los paquetes que llegan por red, y la app los pinta con `react-native-svg`.
+
+Un vistazo al lote: [`marca/capturas/ilustraciones.png`](marca/capturas/ilustraciones.png).
 
 ## Lo que no se escribe
 

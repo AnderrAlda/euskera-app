@@ -130,7 +130,8 @@ describe("fase esquema", () => {
     svg.data = String(svg.data).replace("</svg>", '<script>alert(1)</script></svg>');
     const r = failure(files);
     expect(r.phase).toBe("esquema");
-    expect(r.issues).toEqual([{ file: svg.file, path: [], message: "el elemento <script> no está permitido" }]);
+    expect(r.issues).toContainEqual({ file: svg.file, path: [], message: "el elemento <script> no está permitido" });
+    expect(r.issues.every((i) => i.file === svg.file)).toBe(true);
   });
 
   it("un fragmento YAML no puede traer imágenes: salen de content/images", () => {
@@ -224,6 +225,15 @@ describe("fase integridad", () => {
     expect(r.issues).toEqual([
       { file: unidad, path: ["units", 0, "lessons", 0, "exercises", 3, "options", 1], message: expect.stringContaining("«gaur» no tiene ilustración") },
     ]);
+  });
+
+  it("decir la palabra de la imagen con una palabra sin ilustración señala la palabra", () => {
+    const r = failure(mutate("unidad.yaml", (d) => {
+      const at = d.units[0].lessons.flatMap((l: Data, li: number) => l.exercises.map((e: Data, ei: number) => [li, ei, e])).find(([, , e]: Data[]) => e.kind === "say_image");
+      d.units[0].lessons[at[0]].exercises[at[1]].word = "gaur";
+    }));
+    expect(r.phase).toBe("integridad");
+    expect(r.issues[0].message).toContain("«gaur» no tiene ilustración");
   });
 
   it("una palabra repetida señala la segunda aparición", () => {

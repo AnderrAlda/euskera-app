@@ -37,8 +37,12 @@ export function readContent(root: string): ReadResult {
   const dirs = readdirSync(content, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
   for (const dir of dirs) {
     if (dir === IMAGES_DIR) {
-      for (const path of walk(join(content, dir), (name) => !name.startsWith(".")))
-        result.files.push({ file: relative(root, path), level: dir, data: readFileSync(path, "utf8") });
+      // Plana: el id es el nombre del archivo, y dos subcarpetas podrían repetirlo.
+      for (const e of readdirSync(join(content, dir), { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+        const file = relative(root, join(content, dir, e.name));
+        if (e.isDirectory()) result.issues.push({ file, path: [], message: "content/images no admite subcarpetas" });
+        else if (!e.name.startsWith(".")) result.files.push({ file, level: dir, data: readFileSync(join(root, file), "utf8") });
+      }
       continue;
     }
     for (const path of walk(join(content, dir), isYaml)) {

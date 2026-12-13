@@ -10,7 +10,8 @@ export function compile(corpus: Corpus): PhaseResult<Compiled> {
   // Solo viajan las ilustraciones que el nivel usa, en orden de id para que la versión no dependa del disco.
   const used = new Set<string>([...corpus.words.flatMap((w) => w.value.image ?? []), ...corpus.scenes.map((s) => s.value.background)]);
   const images = Object.fromEntries([...used].sort().map((id) => [id, corpus.images.get(id)!.svg]));
-  const body = { ...collections, images };
+  // Un nivel sin ilustraciones no lleva la clave: su versión no cambia por ellas.
+  const body = Object.keys(images).length ? { ...collections, images } : collections;
   // La versión sale del contenido: el mismo contenido da siempre la misma versión.
   const version = createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 12);
   const parsed = Pack.safeParse({ version, ...body });
