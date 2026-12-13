@@ -1,11 +1,13 @@
 // localStorage respaldado por SQLite en nativo (en web no hace nada): lo usan las respuestas del onboarding.
 import "expo-sqlite/localStorage/install";
+import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { packs } from "../course/updates";
 import { refreshReminders } from "../notify/notifications";
 import { ProgressProvider } from "../progress/ProgressProvider";
+import { fuentes } from "../ui/fonts";
 import { useTheme } from "../ui/theme";
 
 export default function RootLayout() {
@@ -16,6 +18,9 @@ export default function RootLayout() {
     if (url) void packs.refresh(url.replace(/\/+$/, ""));
     void refreshReminders(); // rellena los avisos de los próximos días (P61)
   }, []);
+  // La tipografía de la marca: sin ella no se pinta nada (si falla, sigue con la del sistema).
+  const [fontsLoaded, fontError] = useFonts(fuentes);
+  if (!fontsLoaded && !fontError) return null;
   return (
     <ProgressProvider>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
