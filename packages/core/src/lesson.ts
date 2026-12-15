@@ -188,6 +188,29 @@ export function exercisePractice(
   return { words: [], tags: [], sentence };
 }
 
+/** Lo que el usuario ha desactivado en los ajustes (P20). */
+export type SkillsOff = { listening: boolean; speaking: boolean };
+
+/**
+ * El sustituto del generador: sin escucha o sin habla, el ejercicio de la frase pasa a traducirla al euskera escribiendo,
+ * para no perder práctica del auxiliar y los casos. Decir lo que muestra una imagen no tiene frase que escribir: sale (null).
+ */
+export const writtenInstead =
+  (off: SkillsOff) =>
+  (e: Exercise): Exercise | null => {
+    const gone = (off.listening && (e.kind === "listen_type" || e.kind === "listen_choose")) || (off.speaking && (e.kind === "speak" || e.kind === "say_image"));
+    if (!gone) return e;
+    return "sentence" in e ? { kind: "translate", sentence: e.sentence, to: "eu", input: "type", extraTiles: [] } : null;
+  };
+
+/** Cambia cada ejercicio por su sustituto y quita los que no tienen o la app no sabe mostrar. */
+function fitted<T extends { exercise: Exercise }>(planned: readonly T[], keep: (e: Exercise) => boolean, swap: (e: Exercise) => Exercise | null): T[] {
+  return planned.flatMap((p) => {
+    const exercise = swap(p.exercise);
+    return exercise && keep(exercise) ? [{ ...p, exercise }] : [];
+  });
+}
+
 const wordsKey = (words: readonly string[]) => [...new Set(words)].sort().join(" ");
 
 /**
@@ -201,8 +224,9 @@ export function lessonPlan(
   sentences: ReadonlyMap<string, Sentence>,
   events: readonly ProgressEvent[],
   keep: (e: Exercise) => boolean = () => true, // los que la app sabe mostrar
+  swap: (e: Exercise) => Exercise | null = (e) => e, // ver `writtenInstead`
 ): PlannedExercise[] {
-  const own = lesson.exercises.map((exercise, index) => ({ exercise, unit: unit.id, lesson: lesson.id, index })).filter((p) => keep(p.exercise));
+  const own = fitted(lesson.exercises.map((exercise, index) => ({ exercise, unit: unit.id, lesson: lesson.id, index })), keep, swap);
   if (lesson.kind !== "unit_review") return own;
 
   const misses = new Map<string, number>();
@@ -221,8 +245,7 @@ export function lessonPlan(
     ...own,
     ...unit.lessons
       .filter((l) => l.kind === "lesson" || l.kind === "checkpoint")
-      .flatMap((l) => l.exercises.map((exercise, index) => ({ exercise, unit: unit.id, lesson: l.id, index })))
-      .filter((p) => keep(p.exercise)),
+      .flatMap((l) => fitted(l.exercises.map((exercise, index) => ({ exercise, unit: unit.id, lesson: l.id, index })), keep, swap)),
   ];
   const seen = new Set<string>();
   const once = pool.filter(({ exercise }) => {

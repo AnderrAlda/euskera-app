@@ -2,6 +2,7 @@ import { Sentence, Unit, Word, type GrammarTag } from "@euskera/schema";
 import { describe, expect, it } from "vitest";
 import { derive } from "./derive";
 import { eventId, instant, parseLocalDay, type ProgressEvent } from "./events";
+import { writtenInstead } from "./lesson";
 import { GRAMMAR_MODULES, grammarFocus, mistakesByTag, practiceSession, practiceWeights, SESSION_SIZE, type PracticeWeights } from "./session";
 
 const tok = (t: string, tags: GrammarTag[] = []) => ({ t, lemma: t.toLowerCase(), gloss: t, tags });
@@ -61,6 +62,9 @@ describe("practiceSession: el generador de sesiones de práctica", () => {
     const cards = derive(log, today, instant(0)).srs;
     const onlySpeak = practiceSession({ units: [unit], sentences, words, cards, today, weights: smart, keep: (e) => e.kind === "speak" });
     expect(onlySpeak.map((p) => p.index)).toEqual([2]);
+    // Sin habla, el de habla pasa a escritura y ya no lo deja fuera un `keep` que solo quiere habla.
+    const noSpeaking = practiceSession({ units: [unit], sentences, words, cards, today, weights: smart, keep: (e) => e.kind !== "speak", swap: writtenInstead({ listening: false, speaking: true }) });
+    expect(noSpeaking.map((p) => `${p.index}:${p.exercise.kind}`)).toEqual(["0:translate"]);
   });
 
   it("el emparejamiento cuenta por sus palabras y las estructuras por su etiqueta", () => {

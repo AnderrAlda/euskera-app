@@ -10,11 +10,13 @@ import {
   type GrammarModuleId,
   type PlannedExercise,
   type PracticeMode,
+  writtenInstead,
 } from "@euskera/core";
 import type { Pack } from "@euskera/schema";
 import { sentenceAudio } from "../audio/player";
 import { playableWith } from "../exercises";
 import { loadAnswers } from "../onboarding/answers";
+import { loadSettings, skillsOff } from "../settings/settings";
 import { localDay } from "../progress/log";
 import type { useProgress } from "../progress/ProgressProvider";
 
@@ -69,6 +71,7 @@ export function practiceFor(pack: Pack, { srs, events }: Progress, key: Practice
     today: localDay(new Date()),
     weights: practiceWeights(key === "smart" ? "smart" : "personal", reason),
     keep: playableWith(sentenceAudio(pack)),
+    swap: writtenInstead(skillsOff(loadSettings(), Date.now())),
     focus,
   });
 }

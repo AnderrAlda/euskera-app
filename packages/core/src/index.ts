@@ -29,6 +29,8 @@ export {
   exercisePractice,
   lessonDone,
   lessonPlan,
+  writtenInstead,
+  type SkillsOff,
   lessonReducer,
   lessonSummary,
   practiced,
