@@ -1,4 +1,4 @@
-import { Exercise, Sentence, Unit } from "@euskera/schema";
+import { Exercise, Lesson, Sentence, Unit } from "@euskera/schema";
 import { describe, expect, it } from "vitest";
 import { eventId, instant, parseLocalDay, REPORT_TOPICS } from "./events";
 import type { Verdict } from "./grade";
@@ -343,5 +343,14 @@ describe("lessonPlan con sustituto", () => {
   it("la lección sin escucha trae escritura en su lugar, con su origen; lo que no tiene sustituto no entra", () => {
     const plan = lessonPlan(unit, unit.lessons[0], sentences, [], (e) => e.kind !== "listen_type", writtenInstead({ listening: true, speaking: true }));
     expect(plan).toEqual([{ exercise: { kind: "translate", sentence: "s_a", to: "eu", input: "type", extraTiles: [] }, unit: "u", lesson: "l1", index: 0 }]);
+  });
+
+  it("un sustituto igual a otro ejercicio de la lección no se repite", () => {
+    const lesson = Lesson.parse({
+      id: "l2", kind: "lesson", newWords: [],
+      exercises: [{ kind: "listen_type", sentence: "s_a" }, { kind: "speak", sentence: "s_a" }, { kind: "translate", sentence: "s_b", to: "eu", input: "type" }, { kind: "listen_type", sentence: "s_b" }],
+    });
+    const plan = lessonPlan(unit, lesson, sentences, [], () => true, writtenInstead({ listening: true, speaking: true }));
+    expect(plan.map((p) => `${p.index}:${p.exercise.kind}`)).toEqual(["0:translate", "2:translate"]);
   });
 });

@@ -203,12 +203,27 @@ export const writtenInstead =
     return "sentence" in e ? { kind: "translate", sentence: e.sentence, to: "eu", input: "type", extraTiles: [] } : null;
   };
 
-/** Cambia cada ejercicio por su sustituto y quita los que no tienen o la app no sabe mostrar. */
+const sameKey = (e: Exercise) => JSON.stringify(e);
+
+/**
+ * Cambia cada ejercicio por su sustituto y quita los que no tienen o la app no sabe mostrar. Un sustituto igual a otro
+ * ejercicio que ya queda (escucha y habla de la misma frase, o la misma traducción ya escrita) no se repite.
+ */
 function fitted<T extends { exercise: Exercise }>(planned: readonly T[], keep: (e: Exercise) => boolean, swap: (e: Exercise) => Exercise | null): T[] {
-  return planned.flatMap((p) => {
+  const out = planned.flatMap((p) => {
     const exercise = swap(p.exercise);
-    return exercise && keep(exercise) ? [{ ...p, exercise }] : [];
+    return exercise && keep(exercise) ? [{ p: { ...p, exercise }, swapped: exercise !== p.exercise }] : [];
   });
+  const own = new Set(out.filter((o) => !o.swapped).map((o) => sameKey(o.p.exercise)));
+  return out
+    .filter((o) => {
+      if (!o.swapped) return true;
+      const key = sameKey(o.p.exercise);
+      if (own.has(key)) return false;
+      own.add(key);
+      return true;
+    })
+    .map((o) => o.p);
 }
 
 const wordsKey = (words: readonly string[]) => [...new Set(words)].sort().join(" ");
