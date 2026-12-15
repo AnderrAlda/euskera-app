@@ -36,9 +36,9 @@ async function firstRight(page: Page, unit: string, answer: () => Promise<void>)
 }
 
 const FIRST: Record<string, { prompt: RegExp; answer: (page: Page) => Promise<void> }> = {
-  u_a1_02: { prompt: /soy mikel/i, answer: (p) => buildTiles(p, ["Kaixo", "ni", "Mikel", "naiz"]) },
-  u_a1_03: { prompt: /quiero un kilo de manzanas/i, answer: (p) => buildTiles(p, ["Sagar", "kilo", "bat", "nahi", "dut"]) },
-  u_a1_04: { prompt: /vamos al monte/i, answer: (p) => buildTiles(p, ["Bihar", "mendira", "goaz"]) },
+  u_a1_02: { prompt: /soy mikel/i, answer: (p) => buildTiles(p, ["kaixo", "ni", "Mikel", "naiz"]) },
+  u_a1_03: { prompt: /quiero un kilo de manzanas/i, answer: (p) => buildTiles(p, ["sagar", "kilo", "bat", "nahi", "dut"]) },
+  u_a1_04: { prompt: /vamos al monte/i, answer: (p) => buildTiles(p, ["bihar", "mendira", "goaz"]) },
   u_a1_05: { prompt: /^Gaur afaria txokoan\?$/, answer: (p) => p.getByTestId("answer-input").fill("¿Hoy cena en el txoko?") },
 };
 
