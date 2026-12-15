@@ -43,7 +43,7 @@ export async function passListening(page: Page, shot?: (name: string) => Promise
 
 /** Ejercicios 4 a 10 (elegir la imagen, emparejar, completar el hueco, completar el diálogo, los dos de escucha y leer y responder) con aciertos;
  * el último «Continuar» queda por pulsar. `shot` guarda capturas de los ejercicios de P17. */
-export async function passRest(page: Page, shot?: (name: string) => Promise<unknown>) {
+export async function passRest(page: Page, shot?: (name: string) => Promise<unknown>, speaking?: () => Promise<unknown>) {
   await expect(page.getByText("Elige la imagen")).toBeVisible();
   await expect(page.getByTestId("prompt")).toHaveText("kafe");
   // Cada opción enseña su ilustración propia del paquete (P70), dibujada como SVG.
@@ -62,6 +62,7 @@ export async function passRest(page: Page, shot?: (name: string) => Promise<unkn
   await pickFirst(page);
   await page.getByTestId("continue").click();
   await passListening(page, shot);
+  await speaking?.(); // los de habla (P32) solo aparecen con reconocedor
   await expect(page.getByTestId("reading")).toContainText("ITXITA. Astelehenetan atsedena.");
   await expect(page.getByTestId("prompt")).toHaveText("¿Cuándo cierra este bar?");
   await page.getByTestId("option-0").click();

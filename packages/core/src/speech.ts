@@ -1,5 +1,5 @@
 // Veredicto de habla del ADR 0006: compara lo que transcribió el reconocedor con la frase y con sus errores típicos.
-import type { Sentence } from "@euskera/schema";
+import type { Sentence, Word } from "@euskera/schema";
 import { expand, type Verdict } from "./grade";
 
 /** Por encima de esta CER de habla la lectura no se acepta (ADR 0006). */
@@ -43,7 +43,7 @@ export const speechCer = (ref: string, hyp: string) => cer(speechFold(ref), spee
  * Acepta si la transcripción queda a CER de habla ≤ 0,20 de una forma aceptada y ninguna variante con un error típico
  * (los patrones `explanations` del corrector) queda estrictamente más cerca. Un empate se acepta: ese error no se oye.
  */
-export function gradeSpeech(sentence: Sentence, transcript: string): Verdict {
+export function gradeSpeech(sentence: Pick<Sentence, "eu" | "euAccepted" | "explanations">, transcript: string): Verdict {
   const best = sentence.eu;
   const heard = speechFold(transcript);
   if (heard === "") return { kind: "wrong", best };
@@ -61,3 +61,7 @@ export function gradeSpeech(sentence: Sentence, transcript: string): Verdict {
   }
   return distance > SPEECH_THRESHOLD ? { kind: "wrong", best } : { kind: "correct" };
 }
+
+/** Decir la palabra de la imagen (`say_image`): vale el lema o la forma con artículo (`ogi`, `ogia`). */
+export const gradeSaying = (word: Word, transcript: string): Verdict =>
+  gradeSpeech({ eu: word.lemma, euAccepted: [word.forms.abs ?? (word.lemma.endsWith("a") ? word.lemma : `${word.lemma}a`)], explanations: [] }, transcript);

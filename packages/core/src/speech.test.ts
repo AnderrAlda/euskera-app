@@ -1,8 +1,8 @@
 /// <reference types="node" />
 import { readFileSync } from "node:fs";
-import { Sentence } from "@euskera/schema";
+import { Sentence, Word } from "@euskera/schema";
 import { describe, expect, it } from "vitest";
-import { gradeSpeech, speechCer, speechFold } from "./speech";
+import { gradeSaying, gradeSpeech, speechCer, speechFold } from "./speech";
 
 const nikKafea = Sentence.parse({
   id: "s_nik_kafea",
@@ -58,6 +58,17 @@ describe("gradeSpeech", () => {
     expect(gradeSpeech(nikKafea, "kaixo zer moduz")).toEqual({ kind: "wrong", best: "Nik kafe bat nahi dut." });
     expect(gradeSpeech(nikKafea, "")).toEqual({ kind: "wrong", best: "Nik kafe bat nahi dut." });
   });
+});
+
+describe("gradeSaying", () => {
+  const ogi = Word.parse({ id: "ogi", lemma: "ogi", gloss: "pan", pos: "noun" });
+  const laguna = Word.parse({ id: "lagun", lemma: "lagun", gloss: "amigo", pos: "noun", forms: { abs: "laguna" } });
+  it("acepta el lema y la forma con artículo", () => {
+    expect(gradeSaying(ogi, "ogi")).toEqual({ kind: "correct" });
+    expect(gradeSaying(ogi, "ogia")).toEqual({ kind: "correct" });
+    expect(gradeSaying(laguna, "laguna")).toEqual({ kind: "correct" });
+  });
+  it("rechaza otra palabra", () => expect(gradeSaying(ogi, "kafea")).toEqual({ kind: "wrong", best: "ogi" }));
 });
 
 // Reproduce la tabla del ADR 0006 con las transcripciones medidas del juez 2 en int8 (docs/adr/evidencia/habla).
