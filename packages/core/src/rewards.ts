@@ -139,7 +139,11 @@ export function dailyGoal(lessons: readonly Lesson[], boosts: readonly Spend[], 
   const xpByDay = new Map<LocalDay, number>();
   const met = new Set<LocalDay>();
   const byDay = new Map<LocalDay, (Lesson | Goal)[]>();
-  for (const e of [...lessons, ...changes].sort(byTime)) byDay.set(e.day, [...(byDay.get(e.day) ?? []), e]);
+  for (const e of [...lessons, ...changes].sort(byTime)) {
+    const list = byDay.get(e.day);
+    if (list) list.push(e);
+    else byDay.set(e.day, [e]);
+  }
   for (const [d, events] of byDay) {
     // Se recorre el día en orden: cuenta si el XP acumulado llegó a la meta que estaba en vigor en ese momento.
     let goal = goalOn(addDays(d, -1));
