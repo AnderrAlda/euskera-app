@@ -1,0 +1,78 @@
+# Léxico de la unidad u_a1_03: comprar en el mercado del sábado.
+words:
+  - { id: zenbat, lemma: zenbat, gloss: cuánto, pos: pron }
+  - { id: euro, lemma: euro, gloss: euro, pos: noun }
+  - { id: sagar, lemma: sagar, gloss: manzana, pos: noun, forms: { abs: sagarra, abs_pl: sagarrak } }
+  - { id: kilo, lemma: kilo, gloss: kilo, pos: noun, forms: { abs: kiloa } }
+  - { id: tomate, lemma: tomate, gloss: tomate, pos: noun, forms: { abs: tomatea, abs_pl: tomateak } }
+  - { id: on, lemma: on, gloss: bueno, pos: adj, forms: { abs: ona, abs_pl: onak } }
+  - { id: garesti, lemma: garesti, gloss: caro, pos: adj, forms: { abs: garestia } }
+sentences:
+  - id: s_zenbat_da
+    eu: "Zenbat da?"
+    speaker: xabier
+    tokens:
+      - { t: Zenbat, lemma: zenbat, gloss: cuánto }
+      - { t: da, lemma: izan, gloss: es, tags: [aux_nor] }
+    es: ["¿cuánto es?", "¿cuánto cuesta?"]
+  - id: s_bi_euro
+    eu: "Bi euro dira."
+    tokens:
+      - { t: Bi, lemma: bi, gloss: dos }
+      - { t: euro, lemma: euro, gloss: euros }
+      - { t: dira, lemma: izan, gloss: son, tags: [aux_nor] }
+    es: ["son dos euros"]
+  - id: s_sagar_kilo
+    eu: "Sagar kilo bat nahi dut."
+    speaker: xabier
+    tokens:
+      - { t: Sagar, lemma: sagar, gloss: manzana }
+      - { t: kilo, lemma: kilo, gloss: kilo }
+      - { t: bat, lemma: bat, gloss: un }
+      - { t: nahi, lemma: nahi, gloss: querer }
+      - { t: dut, lemma: edun, gloss: "(lo) tengo / aux.", tags: [aux_nor_nork] }
+    es: ["[yo|] quiero un kilo de manzanas"]
+    euAccepted: ["nik sagar kilo bat nahi dut"]
+  - id: s_beste_ezer
+    eu: "Beste ezer?"
+    tokens:
+      - { t: Beste, lemma: beste, gloss: otro }
+      - { t: ezer, lemma: ezer, gloss: algo }
+    es: ["¿algo más?"]
+  - id: s_ez_eskerrik
+    eu: "Ez, eskerrik asko."
+    speaker: xabier
+    tokens:
+      - { t: Ez, lemma: ez, gloss: no }
+      - { t: eskerrik, lemma: esker, gloss: gracias }
+      - { t: asko, lemma: asko, gloss: muchas }
+    es: ["no, muchas gracias", "no, gracias"]
+  - id: s_ogia_ere
+    eu: "Ogia ere bai."
+    speaker: xabier
+    tokens:
+      - { t: Ogia, lemma: ogi, gloss: "el pan", stem: 3, tags: [absolutive] }
+      - { t: ere, lemma: ere, gloss: también }
+      - { t: bai, lemma: bai, gloss: sí }
+    es: ["[el|] pan también", "también [el|] pan"]
+  - id: s_tomateak
+    eu: "Tomate hauek oso onak dira."
+    tokens:
+      - { t: Tomate, lemma: tomate, gloss: tomate }
+      - { t: hauek, lemma: hau, gloss: estos }
+      - { t: oso, lemma: oso, gloss: muy }
+      - { t: onak, lemma: on, gloss: buenos, stem: 2, tags: [absolutive] }
+      - { t: dira, lemma: izan, gloss: son, tags: [aux_nor] }
+    es: ["estos tomates son muy buenos"]
+    explanations:
+      - { wrong: "tomate hauek oso ona dira", tag: absolutive, why: "Son varios tomates: el adjetivo lleva el plural -ak, onak." }
+  - id: s_garestia
+    eu: "Garestia da, baina ona."
+    speaker: maddi
+    tokens:
+      - { t: Garestia, lemma: garesti, gloss: caro, stem: 7, tags: [absolutive] }
+      - { t: da, lemma: izan, gloss: es, tags: [aux_nor] }
+      - { t: baina, lemma: baina, gloss: pero }
+      - { t: ona, lemma: on, gloss: bueno, stem: 2, tags: [absolutive] }
+    es: ["es caro, pero bueno", "es caro, pero es bueno"]
+    note: "En el mercado semanal muchos puestos son de baserritarras, gente que vende lo que cultiva en su caserío."

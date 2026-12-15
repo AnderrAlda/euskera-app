@@ -2,3 +2,4 @@
 # Cada entrada lleva su motivo; el analizador acepta la palabra y todas sus flexiones no.
 allow:
   - { word: koadrilarekin, why: "Comitativo de koadrila (Hiztegi Batua); Xuxen no conoce el lema koadrila." }
+  - { word: karim, why: "Nombre propio de un personaje del elenco (content/characters/elenco.yaml)." }

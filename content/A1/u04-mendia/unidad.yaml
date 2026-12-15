@@ -1,0 +1,92 @@
+# La unidad u_a1_04; sus ejercicios se apoyan en lexico.yaml.
+units:
+  - id: u_a1_04
+    cefr: A1
+    situation: "Un domingo de monte"
+    title: "Ya casi estamos"
+    guide:
+      body: "-ra es hacia dónde vas (mendira, gailurrera) y -n es dónde estás (mendian, gailurrean). Para cómo o dónde estás ahora se usa egon: nekatuta nago (estoy cansada), gailurrean gaude (estamos en la cima). Egon, joan y eduki se conjugan solos, sin auxiliar: nago, goaz, daukat."
+      keySentences: [s_bihar_mendira, s_gailurrean, s_nekatuta]
+      grammar: [allative, inessive, synthetic_verbs]
+    notes:
+      - { id: n_mendi_irteera, title: "Ir al monte", body: "Salir al monte el domingo, con la cuadrilla o con un club de montaña, es de lo más corriente. Se sale temprano y se vuelve a comer." }
+    lessons:
+      - id: l1
+        kind: lesson
+        newWords: [bihar, euri, ur, botila]
+        exercises:
+          - { kind: translate, sentence: s_bihar_mendira, to: eu, input: bank, extraTiles: [mendian, noa] }
+          - { kind: translate, sentence: s_euria_ari, to: es, input: type }
+          - kind: choose_translation
+            sentence: s_ur_botila
+            to: eu
+            options:
+              - { text: "Ur botila bat daukat.", correct: true }
+              - { text: "Ur botila bat daukazu.", why: "Daukazu es tú tienes; yo tengo es daukat." }
+          - { kind: match_pairs, words: [bihar, euri, ur, botila, gaur] }
+          - kind: fill_blank
+            sentence: s_bihar_mendira
+            blank: 1
+            options:
+              - { text: mendira, correct: true }
+              - { text: mendian, why: "Con goaz (vamos) se usa -ra, hacia dónde: mendira." }
+          - kind: complete_dialogue
+            turns: [s_ura_nahi, s_ur_botila]
+            blankTurn: 1
+            options:
+              - { text: "Ur botila bat daukat.", correct: true }
+              - { text: "Bi euro dira.", why: "Te ofrecen agua, no te preguntan un precio." }
+          - kind: listen_choose
+            sentence: s_euria_ari
+            options:
+              - { text: "Euria ari du.", correct: true }
+              - { text: "Gaur hotz egiten du.", why: "Hotz egiten du es hace frío; euria ari du, está lloviendo." }
+          - { kind: listen_type, sentence: s_ura_nahi }
+          - { kind: speak, sentence: s_euria_ari }
+          - kind: read_answer
+            text: { genre: sign, eu: "Gailurra: ordubete. Ez utzi zaborrik mendian." }
+            question: "¿Qué pide el cartel?"
+            options:
+              - { text: "No dejar basura en el monte", correct: true }
+              - { text: "No subir si llueve", why: "Zaborrik es basura; lluvia sería euria." }
+      - id: l2
+        kind: lesson
+        newWords: [gailur, nekatu, ordubete]
+        exercises:
+          - { kind: translate, sentence: s_gailurrera, to: es, input: type }
+          - { kind: translate, sentence: s_nekatuta, to: eu, input: bank, extraTiles: [naiz, gaude] }
+          - kind: fill_blank
+            sentence: s_gailurrean
+            blank: 0
+            options:
+              - { text: Gailurrean, correct: true }
+              - { text: Gailurrera, why: "Gaude es estar: se usa -n. -ra es a dónde vas." }
+          - kind: choose_translation
+            sentence: s_nekatuta
+            to: es
+            options:
+              - { text: "Estoy cansada.", correct: true }
+              - { text: "Estamos cansadas.", why: "Nago es yo estoy; estamos sería gaude." }
+          - { kind: match_pairs, words: [gailur, nekatu, ordubete, euri, bihar] }
+          - kind: complete_dialogue
+            turns: [s_gailurrera, s_nekatuta]
+            blankTurn: 1
+            options:
+              - { text: "Nekatuta nago.", correct: true }
+              - { text: "Bi euro dira.", why: "Hablan de lo que falta para la cima, no de precios." }
+          - { kind: listen_type, sentence: s_gailurrean }
+          - { kind: speak, sentence: s_nekatuta }
+          - kind: listen_choose
+            sentence: s_gailurrera
+            options:
+              - { text: "Gailurrera ordubete falta da.", correct: true }
+              - { text: "Gailurrean ordubete falta da.", why: "Gailurrera es hacia la cima; gailurrean, en la cima." }
+          - { kind: translate, sentence: s_gaur_mendira, to: eu, input: type }
+      - { id: l_review, kind: unit_review, newWords: [], exercises: [{ kind: speak, sentence: s_gailurrean }, { kind: translate, sentence: s_bihar_mendira, to: eu, input: type }] }
+      - id: l_jump
+        kind: jump_test
+        newWords: []
+        exercises:
+          - { kind: translate, sentence: s_bi_euro, to: eu, input: type }
+          - { kind: translate, sentence: s_ur_botila, to: eu, input: type }
+          - { kind: translate, sentence: s_gailurrean, to: eu, input: type }

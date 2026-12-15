@@ -1,0 +1,74 @@
+# Léxico de la unidad u_a1_04: un domingo de monte.
+words:
+  - { id: bihar, lemma: bihar, gloss: mañana, pos: adv }
+  - { id: euri, lemma: euri, gloss: lluvia, pos: noun, forms: { abs: euria } }
+  - { id: ur, lemma: ur, gloss: agua, pos: noun, forms: { abs: ura } }
+  - { id: botila, lemma: botila, gloss: botella, pos: noun, forms: { abs: botila } }
+  - { id: gailur, lemma: gailur, gloss: cima, pos: noun, forms: { abs: gailurra, ines: gailurrean, alla: gailurrera } }
+  - { id: nekatu, lemma: nekatu, gloss: cansarse, pos: verb, forms: { part: nekatuta } }
+  - { id: ordubete, lemma: ordubete, gloss: "una hora", pos: noun }
+sentences:
+  - id: s_bihar_mendira
+    eu: "Bihar mendira goaz?"
+    speaker: jon
+    tokens:
+      - { t: Bihar, lemma: bihar, gloss: mañana }
+      - { t: mendira, lemma: mendi, gloss: "al monte", stem: 5, tags: [allative] }
+      - { t: goaz, lemma: joan, gloss: vamos, tags: [synthetic_verbs] }
+    es: ["¿mañana vamos al monte?", "¿vamos al monte mañana?", "¿mañana nos vamos al monte?"]
+    euAccepted: ["{bihar / mendira goaz}"]
+    explanations:
+      - { wrong: "bihar mendian goaz", tag: allative, why: "Con un verbo de movimiento (goaz, vamos) se usa -ra: mendira. -n (mendian) es dónde estás." }
+  - id: s_euria_ari
+    eu: "Euria ari du."
+    speaker: maddi
+    tokens:
+      - { t: Euria, lemma: euri, gloss: "la lluvia", stem: 4, tags: [absolutive] }
+      - { t: ari, lemma: ari, gloss: "estar (haciendo)" }
+      - { t: du, lemma: edun, gloss: aux., tags: [aux_nor_nork] }
+    es: ["está lloviendo", "llueve"]
+  - id: s_ura_nahi
+    eu: "Ura nahi duzu?"
+    speaker: jon
+    tokens:
+      - { t: Ura, lemma: ur, gloss: "el agua", stem: 2, tags: [absolutive] }
+      - { t: nahi, lemma: nahi, gloss: querer }
+      - { t: duzu, lemma: edun, gloss: "(tú) aux.", tags: [aux_nor_nork] }
+    es: ["¿quieres agua?"]
+  - id: s_ur_botila
+    eu: "Ur botila bat daukat."
+    speaker: maddi
+    tokens:
+      - { t: Ur, lemma: ur, gloss: agua }
+      - { t: botila, lemma: botila, gloss: botella }
+      - { t: bat, lemma: bat, gloss: una }
+      - { t: daukat, lemma: eduki, gloss: tengo, tags: [synthetic_verbs] }
+    es: ["tengo una botella de agua", "llevo una botella de agua"]
+  - id: s_gailurrera
+    eu: "Gailurrera ordubete falta da."
+    speaker: jon
+    tokens:
+      - { t: Gailurrera, lemma: gailur, gloss: "a la cima", stem: 6, tags: [allative] }
+      - { t: ordubete, lemma: ordubete, gloss: "una hora" }
+      - { t: falta, lemma: falta, gloss: falta }
+      - { t: da, lemma: izan, gloss: aux., tags: [aux_nor] }
+    es: ["falta una hora para la cima", "falta una hora hasta la cima", "queda una hora hasta la cima", "queda una hora para la cima"]
+  - id: s_nekatuta
+    eu: "Nekatuta nago."
+    speaker: maddi
+    tokens:
+      - { t: Nekatuta, lemma: nekatu, gloss: "cansado, cansada" }
+      - { t: nago, lemma: egon, gloss: estoy, tags: [synthetic_verbs] }
+    es: ["estoy [cansado|cansada]"]
+    explanations:
+      - { wrong: "nekatuta naiz", why: "Para cómo estás ahora se usa egon (nago), no izan (naiz)." }
+  - id: s_gailurrean
+    eu: "Gailurrean gaude!"
+    speaker: jon
+    tokens:
+      - { t: Gailurrean, lemma: gailur, gloss: "en la cima", stem: 6, tags: [inessive] }
+      - { t: gaude, lemma: egon, gloss: estamos, tags: [synthetic_verbs] }
+    es: ["¡estamos en la cima!", "¡ya estamos en la cima!"]
+    explanations:
+      - { wrong: "gailurrera gaude", tag: inessive, why: "Gaude es estar: se usa -n (gailurrean). -ra (gailurrera) es a dónde vas." }
+    note: "En muchas cimas hay un buzón metálico: la gente deja una tarjeta, firma el cuaderno o se hace la foto con él."

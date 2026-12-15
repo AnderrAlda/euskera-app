@@ -1,0 +1,84 @@
+# Léxico de la unidad u_a1_02: presentarse en la comida del barrio.
+words:
+  - { id: kaixo, lemma: kaixo, gloss: hola, pos: interj }
+  - { id: nor, lemma: nor, gloss: quién, pos: pron }
+  - { id: ikasle, lemma: ikasle, gloss: estudiante, pos: noun, forms: { abs: ikaslea } }
+  - { id: erizain, lemma: erizain, gloss: "enfermero, enfermera", pos: noun, forms: { abs: erizaina } }
+  - { id: non, lemma: non, gloss: dónde, pos: pron }
+  - { id: bizi, lemma: bizi, gloss: vivir, pos: verb }
+  - { id: auzo, lemma: auzo, gloss: barrio, pos: noun, forms: { abs: auzoa, ines: auzoan, alla: auzora } }
+sentences:
+  - id: s_kaixo_mikel
+    eu: "Kaixo, ni Mikel naiz."
+    speaker: mikel
+    tokens:
+      - { t: Kaixo, lemma: kaixo, gloss: hola }
+      - { t: ni, lemma: ni, gloss: yo }
+      - { t: Mikel, lemma: Mikel, gloss: Mikel }
+      - { t: naiz, lemma: izan, gloss: soy, tags: [aux_nor] }
+    es: ["hola, [yo|] soy mikel"]
+  - id: s_zu_nor
+    eu: "Eta zu, nor zara?"
+    speaker: mikel
+    tokens:
+      - { t: Eta, lemma: eta, gloss: y }
+      - { t: zu, lemma: zu, gloss: tú }
+      - { t: nor, lemma: nor, gloss: quién }
+      - { t: zara, lemma: izan, gloss: eres, tags: [aux_nor] }
+    es: ["y tú, ¿quién eres?"]
+  - id: s_karim_naiz
+    eu: "Ni Karim naiz."
+    speaker: karim
+    tokens:
+      - { t: Ni, lemma: ni, gloss: yo }
+      - { t: Karim, lemma: Karim, gloss: Karim }
+      - { t: naiz, lemma: izan, gloss: soy, tags: [aux_nor] }
+    es: ["[yo|] soy karim"]
+    explanations:
+      - { wrong: "nik karim naiz", tag: ergative, why: "Con naiz (ser) nadie hace nada a algo: el sujeto va sin -k. Ni, no nik." }
+  - id: s_ane_erizaina
+    eu: "Ni Ane naiz, erizaina."
+    speaker: ane
+    tokens:
+      - { t: Ni, lemma: ni, gloss: yo }
+      - { t: Ane, lemma: Ane, gloss: Ane }
+      - { t: naiz, lemma: izan, gloss: soy, tags: [aux_nor] }
+      - { t: erizaina, lemma: erizain, gloss: "la enfermera", stem: 7, tags: [absolutive] }
+    es: ["[yo|] soy ane, [la|] enfermera", "[yo|] soy ane, soy enfermera"]
+  - id: s_jon_ikaslea
+    eu: "Ni ikaslea naiz."
+    speaker: jon
+    tokens:
+      - { t: Ni, lemma: ni, gloss: yo }
+      - { t: ikaslea, lemma: ikasle, gloss: "estudiante", stem: 6, tags: [absolutive] }
+      - { t: naiz, lemma: izan, gloss: soy, tags: [aux_nor] }
+    es: ["[yo|] soy estudiante"]
+    explanations:
+      - { wrong: "ni ikaslea da", tag: aux_nor, why: "Da es él o ella es; para yo soy se usa naiz." }
+  - id: s_non_bizi
+    eu: "Non bizi zara?"
+    speaker: ane
+    tokens:
+      - { t: Non, lemma: non, gloss: dónde }
+      - { t: bizi, lemma: bizi, gloss: vivir }
+      - { t: zara, lemma: izan, gloss: "(tú) aux.", tags: [aux_nor] }
+    es: ["¿dónde vives?"]
+  - id: s_errenterian
+    eu: "Errenterian bizi naiz."
+    speaker: karim
+    tokens:
+      - { t: Errenterian, lemma: Errenteria, gloss: "en Errenteria", stem: 10, tags: [inessive] }
+      - { t: bizi, lemma: bizi, gloss: vivir }
+      - { t: naiz, lemma: izan, gloss: "(yo) aux.", tags: [aux_nor] }
+    es: ["[yo|] vivo en errenteria"]
+    explanations:
+      - { wrong: "errenteriara bizi naiz", tag: inessive, why: "Para dónde vives se usa -n (Errenterian); -ra es a dónde vas." }
+  - id: s_ongi_etorri
+    eu: "Ongi etorri auzora!"
+    speaker: mikel
+    tokens:
+      - { t: Ongi, lemma: ongi, gloss: bien }
+      - { t: etorri, lemma: etorri, gloss: venido }
+      - { t: auzora, lemma: auzo, gloss: "al barrio", stem: 4, tags: [allative] }
+    es: ["[bienvenido|bienvenida|bienvenidos] al barrio"]
+    note: "Ongi etorri es la bienvenida de siempre: la verás en pancartas de fiestas, en puertas de comercios y en la entrada de los pueblos."

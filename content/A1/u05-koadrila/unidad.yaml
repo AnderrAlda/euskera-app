@@ -1,0 +1,93 @@
+# La unidad u_a1_05; sus ejercicios se apoyan en lexico.yaml.
+units:
+  - id: u_a1_05
+    cefr: A1
+    situation: "El grupo de mensajes de la cuadrilla"
+    title: "¿Quién trae el pan?"
+    guide:
+      body: "Cuando alguien hace algo a algo (traer el pan), el verbo lleva el auxiliar dut, duzu, du y quien lo hace lleva -k: nik ogia ekarriko dut. La terminación -ko del verbo habla de lo que vas a hacer: ekarriko dut, lo traeré. La hora lleva -etan: zortzietan, a las ocho."
+      keySentences: [s_nik_ogia, s_zortzietan, s_ezin_dut]
+      grammar: [ergative, aux_nor_nork]
+    notes:
+      - { id: n_txoko, title: "El txoko", body: "Un txoko es una sociedad gastronómica: un local con cocina y mesas largas donde los socios cocinan para su gente. Cada uno trae algo y la cuenta se reparte." }
+    lessons:
+      - id: l1
+        kind: lesson
+        newWords: [afari, txoko, zortzi, lagun]
+        exercises:
+          - { kind: translate, sentence: s_gaur_afaria, to: es, input: type }
+          - { kind: translate, sentence: s_zortzietan, to: eu, input: bank, extraTiles: [zortzira, naiz] }
+          - kind: choose_translation
+            sentence: s_zortzietan
+            to: es
+            options:
+              - { text: "A las ocho estoy allí.", correct: true }
+              - { text: "A las siete estoy allí.", why: "Zortzi es ocho; siete es zazpi." }
+          - { kind: match_pairs, words: [afari, txoko, zortzi, lagun, ogi] }
+          - kind: fill_blank
+            sentence: s_gaur_afaria
+            blank: 2
+            options:
+              - { text: txokoan, correct: true }
+              - { text: txokora, why: "Se pregunta dónde es la cena: -n, no -ra." }
+          - kind: complete_dialogue
+            turns: [s_gaur_afaria, s_zortzietan]
+            blankTurn: 1
+            options:
+              - { text: "Zortzietan han nago.", correct: true }
+              - { text: "Errenterian bizi naiz.", why: "Te preguntan por la cena de hoy, no dónde vives." }
+          - kind: listen_choose
+            sentence: s_nor_dator
+            options:
+              - { text: "Nor dator?", correct: true }
+              - { text: "Non dago?", why: "Nor es quién; non, dónde." }
+          - { kind: listen_type, sentence: s_zortzietan }
+          - { kind: speak, sentence: s_gaur_afaria }
+          - kind: read_answer
+            text: { genre: message, eu: "Gaur afaria txokoan, zortzietan. Nork ekarriko du ardoa?" }
+            question: "¿A qué hora es la cena?"
+            options:
+              - { text: "A las ocho", correct: true }
+              - { text: "A las siete", why: "Zortzi es ocho; siete es zazpi." }
+          - { kind: translate, sentence: s_lagun_bat, to: es, input: type }
+      - id: l2
+        kind: lesson
+        newWords: [ekarri, ezin, ederki]
+        exercises:
+          - { kind: translate, sentence: s_nik_ogia, to: eu, input: bank, extraTiles: [Ni, duzu] }
+          - kind: choose_translation
+            sentence: s_nik_ogia
+            to: eu
+            options:
+              - { text: "Nik ogia ekarriko dut.", correct: true }
+              - { text: "Ni ogia ekarriko dut.", why: "Quien trae algo lleva -k: nik." }
+          - { kind: translate, sentence: s_ezin_dut, to: es, input: type }
+          - kind: complete_dialogue
+            turns: [s_nor_dator, s_ezin_dut]
+            blankTurn: 1
+            options:
+              - { text: "Gaur ezin dut, lana daukat.", correct: true }
+              - { text: "Ura nahi duzu?", why: "Te preguntan si vienes: responde a eso." }
+          - kind: fill_blank
+            sentence: s_nik_ogia
+            blank: 0
+            options:
+              - { text: Nik, correct: true }
+              - { text: Ni, why: "Ekarriko dut: quien trae algo lleva -k." }
+          - { kind: match_pairs, words: [ekarri, ezin, ederki, lagun, afari] }
+          - { kind: listen_type, sentence: s_ederki }
+          - { kind: speak, sentence: s_ezin_dut }
+          - { kind: translate, sentence: s_koadrila, to: es, input: type }
+          - kind: listen_choose
+            sentence: s_lagun_bat
+            options:
+              - { text: "Lagun bat ekarriko dut.", correct: true }
+              - { text: "Lagun bat ekarriko duzu.", why: "Dut es yo; duzu, tú." }
+      - { id: l_review, kind: unit_review, newWords: [], exercises: [{ kind: speak, sentence: s_nik_ogia }, { kind: translate, sentence: s_zortzietan, to: eu, input: type }] }
+      - id: l_jump
+        kind: jump_test
+        newWords: []
+        exercises:
+          - { kind: translate, sentence: s_gailurrean, to: eu, input: type }
+          - { kind: translate, sentence: s_nik_ogia, to: eu, input: type }
+          - { kind: translate, sentence: s_gaur_afaria, to: eu, input: type }

@@ -1,0 +1,91 @@
+# La unidad u_a1_02; sus ejercicios se apoyan en lexico.yaml.
+units:
+  - id: u_a1_02
+    cefr: A1
+    situation: "La comida del barrio en fiestas"
+    title: "Y tú, ¿quién eres?"
+    guide:
+      body: "Para decir quién eres o qué eres se usa izan: ni naiz (yo soy), zu zara (tú eres), hura da (él o ella es). Con izan el sujeto no lleva -k: ni naiz, nunca nik naiz. El sitio donde vives lleva -n: Errenterian bizi naiz."
+      keySentences: [s_karim_naiz, s_zu_nor, s_errenterian]
+      grammar: [aux_nor, inessive]
+    notes:
+      - { id: n_auzoko_bazkaria, title: "La comida del barrio", body: "En las fiestas de muchos barrios y pueblos se monta una comida popular en la calle, con mesas largas: te sientas donde hay sitio y acabas hablando con quien tienes al lado." }
+    lessons:
+      - id: l1
+        kind: lesson
+        newWords: [kaixo, nor, ikasle, erizain]
+        exercises:
+          - { kind: translate, sentence: s_kaixo_mikel, to: eu, input: bank, extraTiles: [zara, nik] }
+          - { kind: translate, sentence: s_zu_nor, to: es, input: type }
+          - kind: choose_translation
+            sentence: s_karim_naiz
+            to: eu
+            options:
+              - { text: "Ni Karim naiz.", correct: true }
+              - { text: "Nik Karim naiz.", why: "Con naiz (ser) el sujeto va sin -k." }
+              - { text: "Ni Karim zara.", why: "Zara es tú eres; yo soy es naiz." }
+          - { kind: match_pairs, words: [kaixo, nor, ikasle, erizain, kafe] }
+          - kind: fill_blank
+            sentence: s_jon_ikaslea
+            blank: 2
+            options:
+              - { text: naiz, correct: true }
+              - { text: zara, why: "Zara es tú eres." }
+              - { text: da, why: "Da es él o ella es." }
+          - kind: complete_dialogue
+            turns: [s_zu_nor, s_karim_naiz]
+            blankTurn: 1
+            options:
+              - { text: "Ni Karim naiz.", correct: true }
+              - { text: "Kafe bat, mesedez.", why: "Te preguntan quién eres, no qué quieres tomar." }
+          - kind: listen_choose
+            sentence: s_ane_erizaina
+            options:
+              - { text: "Ni Ane naiz, erizaina.", correct: true }
+              - { text: "Ni Ane naiz, ikaslea.", why: "Erizaina es enfermera; ikaslea, estudiante." }
+          - { kind: listen_type, sentence: s_karim_naiz }
+          - { kind: speak, sentence: s_kaixo_mikel }
+          - kind: read_answer
+            text: { genre: notice, eu: "Auzoko bazkaria: larunbatean, eguerdian, plazan." }
+            question: "¿Dónde es la comida?"
+            options:
+              - { text: "En la plaza", correct: true }
+              - { text: "En el txoko", why: "Plazan es en la plaza." }
+      - id: l2
+        kind: lesson
+        newWords: [non, bizi, auzo]
+        exercises:
+          - { kind: translate, sentence: s_non_bizi, to: es, input: type }
+          - { kind: translate, sentence: s_errenterian, to: eu, input: bank, extraTiles: [Errenteriara, zara] }
+          - kind: fill_blank
+            sentence: s_errenterian
+            blank: 0
+            options:
+              - { text: Errenterian, correct: true }
+              - { text: Errenteriara, why: "-ra es a dónde vas; para dónde vives, -n." }
+              - { text: Errenteria, why: "Falta el caso de lugar -n." }
+          - kind: complete_dialogue
+            turns: [s_non_bizi, s_errenterian]
+            blankTurn: 1
+            options:
+              - { text: "Errenterian bizi naiz.", correct: true }
+              - { text: "Ni ikaslea naiz.", why: "Te preguntan dónde vives, no a qué te dedicas." }
+          - { kind: match_pairs, words: [non, nor, bizi, auzo, gaur] }
+          - { kind: translate, sentence: s_ongi_etorri, to: es, input: type }
+          - { kind: listen_type, sentence: s_non_bizi }
+          - { kind: speak, sentence: s_errenterian }
+          - kind: choose_translation
+            sentence: s_jon_ikaslea
+            to: es
+            options:
+              - { text: "Soy estudiante.", correct: true }
+              - { text: "Eres estudiante.", why: "Naiz es yo soy; tú eres sería zara." }
+          - { kind: translate, sentence: s_ane_erizaina, to: eu, input: type }
+      - { id: l_review, kind: unit_review, newWords: [], exercises: [{ kind: speak, sentence: s_karim_naiz }, { kind: translate, sentence: s_errenterian, to: eu, input: type }] }
+      - id: l_jump
+        kind: jump_test
+        newWords: []
+        exercises:
+          - { kind: translate, sentence: s_nik_kafea, to: eu, input: type }
+          - { kind: translate, sentence: s_errenterian, to: eu, input: type }
+          - { kind: translate, sentence: s_zu_nor, to: eu, input: type }
