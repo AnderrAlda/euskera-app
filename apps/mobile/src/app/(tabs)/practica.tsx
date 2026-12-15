@@ -1,4 +1,4 @@
-// La pestaña de práctica (P27, P28): cada sesión enseña cuántas preguntas tiene hoy y la abre. La de errores enseña
+// La pestaña de práctica (P27, P28, P29): cada sesión enseña cuántas preguntas tiene hoy y la abre. La de errores enseña
 // además los fallos agrupados por gramática; los módulos de gramática van en su propia sección.
 import { mistakesByTag } from "@euskera/core";
 import { router } from "expo-router";
@@ -8,6 +8,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { GRAMMAR } from "../../course/guide";
 import { usePack } from "../../course/updates";
 import { MODES, MODULES, PRACTICE, practiceFor, type PracticeKey } from "../../practice/session";
+import { cardRound, learnedWords } from "../../practice/words";
+import { localDay } from "../../progress/log";
 import { useProgress } from "../../progress/ProgressProvider";
 import { Button } from "../../ui/Button";
 import { Card } from "../../ui/Card";
@@ -15,6 +17,7 @@ import { Text } from "../../ui/Text";
 import { space } from "../../ui/tokens";
 
 const fallos = (n: number) => `${n} ${n === 1 ? "fallo" : "fallos"}`;
+const palabras = (n: number) => `${n} ${n === 1 ? "palabra" : "palabras"}`;
 
 export default function Practica() {
   const { srs, events } = useProgress();
@@ -24,6 +27,9 @@ export default function Practica() {
     [pack, srs, events],
   );
   const mistakes = useMemo(() => mistakesByTag(events), [events]);
+  // Para contar basta con saber qué palabras hay: el audio de contexto no cambia cuáles entran.
+  const learned = useMemo(() => (pack ? learnedWords(pack, srs, () => false) : []), [pack, srs]);
+  const cards = useMemo(() => (pack ? cardRound(learned, pack.words, localDay(new Date())).length : 0), [pack, learned]);
 
   const card = (key: PracticeKey) => {
     const size = sizes.get(key) ?? 0;
@@ -60,6 +66,29 @@ export default function Practica() {
       <ScrollView contentContainerStyle={styles.screen}>
         <Text variant="title" accessibilityRole="header">Práctica</Text>
         {MODES.map(card)}
+        <Text variant="title" accessibilityRole="header">Vocabulario</Text>
+        <Card testID="practice-words">
+          <View style={styles.card}>
+            <Text variant="heading" accessibilityRole="header">Tus palabras</Text>
+            <Text color="textMuted">Cada palabra que has aprendido, con su audio, sus formas más usadas y lo bien que la recuerdas.</Text>
+            {learned.length > 0 ? (
+              <Button testID="open-words" variant="secondary" label={`Ver lista · ${palabras(learned.length)}`} onPress={() => router.push("/palabras")} />
+            ) : (
+              <Text testID="empty-words">Haz una lección y aquí verás las palabras que aprendes.</Text>
+            )}
+          </View>
+        </Card>
+        <Card testID="practice-cards">
+          <View style={styles.card}>
+            <Text variant="heading" accessibilityRole="header">Tarjetas de repaso</Text>
+            <Text color="textMuted">Una ronda rápida: ves la palabra, la oyes en una frase y eliges qué significa.</Text>
+            {cards > 0 ? (
+              <Button testID="start-cards" label={`Empezar · ${cards} ${cards === 1 ? "tarjeta" : "tarjetas"}`} onPress={() => router.push("/tarjetas")} />
+            ) : (
+              <Text testID="empty-cards">Haz una lección y aquí tendrás tus tarjetas.</Text>
+            )}
+          </View>
+        </Card>
         <Text variant="title" accessibilityRole="header">Gramática</Text>
         {MODULES.map(card)}
       </ScrollView>
