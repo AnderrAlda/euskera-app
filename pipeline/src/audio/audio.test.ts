@@ -125,3 +125,45 @@ describe("generateAudio", () => {
     expect(m.voices.maider.credit).toMatch(/StyleTTS2-eu.*CC BY 4\.0/);
   });
 });
+
+describe("withAudio", () => {
+  it("añade el manifiesto y cambia la versión del paquete según el audio", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { withAudio } = await import("../compile");
+    const a1 = JSON.parse(readFileSync(new URL("../../../apps/mobile/src/course/packs/A1.json", import.meta.url), "utf8"));
+    const synth = new FakeSynthesizer();
+    const reqs = a1.sentences.map((s: { id: string; eu: string; spoken?: string }) => ({ id: s.id, text: s.spoken ?? s.eu, voice: "maider" as const }));
+    const m = audioManifest(await generateAudio(reqs, { synth, judges: [new FakeJudge("a"), new FakeJudge("b")], store: new MemoryStore() }), synth);
+    const pack = withAudio(a1, m);
+    expect(pack.audio?.clips).toEqual(m.clips);
+    expect(Object.keys(m.clips)).toHaveLength(a1.sentences.length);
+    expect(pack.version).toMatch(/^[0-9a-f]{12}$/);
+    expect(pack.version).not.toBe(a1.version);
+    expect(withAudio(pack, m).version).toBe(pack.version);
+    expect(withAudio(a1, { ...m, engine: "falso-2" }).version).not.toBe(pack.version);
+  });
+});
+
+describe("contenedores", () => {
+  it("corren sin red, de solo lectura, sin capacidades y con una sola carpeta escribible", async () => {
+    const { ContainerJudge, ContainerSynthesizer, sandboxArgs } = await import("./container");
+    const args = sandboxArgs("img", "/w").join(" ");
+    for (const flag of ["--network none", "--read-only", "--cap-drop ALL", "--security-opt no-new-privileges", "-v /w:/work:rw img"]) expect(args).toContain(flag);
+    expect(args.match(/-v /g)).toHaveLength(1);
+
+    // Con un `docker` simulado que hace lo que haría la imagen.
+    const { readFileSync, writeFileSync } = await import("node:fs");
+    const work = (a: string[]) => a[a.indexOf("-v") + 1].split(":")[0];
+    const synth = new ContainerSynthesizer("synth", "styletts2-eu@abc", (a) => {
+      const reqs = readFileSync(`${work(a)}/in.jsonl`, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+      reqs.forEach((r, i) => writeFileSync(`${work(a)}/${r.out}`, encodeWav({ rate: 24000, samples: Int16Array.of(i) }, r.text)));
+    });
+    const wavs = await synth.synthesize([{ text: "Kaixo", voice: "maider", seed: 0 }, { text: "Agur", voice: "antton", seed: 2 }]);
+    expect(wavs.map((w) => decodeWav(w).text)).toEqual(["Kaixo", "Agur"]);
+    const judge = new ContainerJudge("whisper", "judges", (a) => {
+      expect(a.slice(-2)).toEqual(["--judge", "whisper"]);
+      writeFileSync(`${work(a)}/out.jsonl`, ["kaixo", "agur"].map((text) => JSON.stringify({ text })).join("\n"));
+    });
+    expect(await judge.transcribe(wavs)).toEqual(["kaixo", "agur"]);
+  });
+});
