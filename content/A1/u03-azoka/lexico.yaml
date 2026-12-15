@@ -14,7 +14,7 @@ sentences:
     tokens:
       - { t: Zenbat, lemma: zenbat, gloss: cuánto }
       - { t: da, lemma: izan, gloss: es, tags: [aux_nor] }
-    es: ["¿cuánto es?", "¿cuánto cuesta?"]
+    es: ["¿cuánto [es|cuesta|vale]?"]
   - id: s_bi_euro
     eu: "Bi euro dira."
     tokens:
@@ -32,7 +32,7 @@ sentences:
       - { t: nahi, lemma: nahi, gloss: querer }
       - { t: dut, lemma: edun, gloss: "(lo) tengo / aux.", tags: [aux_nor_nork] }
     es: ["[yo|] quiero un kilo de manzanas"]
-    euAccepted: ["nik sagar kilo bat nahi dut"]
+    euAccepted: ["[nik|] sagar kilo bat nahi dut", "[nik|] kilo bat sagar nahi dut"]
   - id: s_beste_ezer
     eu: "Beste ezer?"
     tokens:
@@ -54,7 +54,7 @@ sentences:
       - { t: Ogia, lemma: ogi, gloss: "el pan", stem: 3, tags: [absolutive] }
       - { t: ere, lemma: ere, gloss: también }
       - { t: bai, lemma: bai, gloss: sí }
-    es: ["[el|] pan también", "también [el|] pan"]
+    es: ["[sí,|] [el|] pan también", "también [el|] pan"]
   - id: s_tomateak
     eu: "Tomate hauek oso onak dira."
     tokens:
@@ -63,7 +63,7 @@ sentences:
       - { t: oso, lemma: oso, gloss: muy }
       - { t: onak, lemma: on, gloss: buenos, stem: 2, tags: [absolutive] }
       - { t: dira, lemma: izan, gloss: son, tags: [aux_nor] }
-    es: ["estos tomates son muy buenos"]
+    es: ["estos tomates [son|están] muy buenos"]
     explanations:
       - { wrong: "tomate hauek oso ona dira", tag: absolutive, why: "Son varios tomates: el adjetivo lleva el plural -ak, onak." }
   - id: s_garestia
@@ -74,5 +74,4 @@ sentences:
       - { t: da, lemma: izan, gloss: es, tags: [aux_nor] }
       - { t: baina, lemma: baina, gloss: pero }
       - { t: ona, lemma: on, gloss: bueno, stem: 2, tags: [absolutive] }
-    es: ["es caro, pero bueno", "es caro, pero es bueno"]
-    note: "En el mercado semanal muchos puestos son de baserritarras, gente que vende lo que cultiva en su caserío."
+    es: ["es caro, pero [es|está|] bueno"]

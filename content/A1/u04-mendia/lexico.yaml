@@ -44,6 +44,7 @@ sentences:
       - { t: bat, lemma: bat, gloss: una }
       - { t: daukat, lemma: eduki, gloss: tengo, tags: [synthetic_verbs] }
     es: ["tengo una botella de agua", "llevo una botella de agua"]
+    euAccepted: ["[nik|] ur botila bat daukat"]
   - id: s_gailurrera
     eu: "Gailurrera ordubete falta da."
     speaker: jon
@@ -60,6 +61,7 @@ sentences:
       - { t: Nekatuta, lemma: nekatu, gloss: "cansado, cansada" }
       - { t: nago, lemma: egon, gloss: estoy, tags: [synthetic_verbs] }
     es: ["estoy [cansado|cansada]"]
+    euAccepted: ["[ni|] nekatuta nago"]
     explanations:
       - { wrong: "nekatuta naiz", why: "Para cómo estás ahora se usa egon (nago), no izan (naiz)." }
   - id: s_gailurrean

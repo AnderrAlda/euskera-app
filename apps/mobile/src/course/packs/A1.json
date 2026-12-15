@@ -1,5 +1,5 @@
 {
-  "version": "52fcba681ced",
+  "version": "e93450e1e9d2",
   "characters": [
     {
       "id": "ane",
@@ -719,7 +719,9 @@
       "es": [
         "hola, [yo|] soy mikel"
       ],
-      "euAccepted": [],
+      "euAccepted": [
+        "kaixo, [ni|] mikel naiz"
+      ],
       "explanations": [],
       "speaker": "mikel"
     },
@@ -757,7 +759,9 @@
       "es": [
         "y tú, ¿quién eres?"
       ],
-      "euAccepted": [],
+      "euAccepted": [
+        "[eta|] zu nor zara"
+      ],
       "explanations": [],
       "speaker": "mikel"
     },
@@ -789,12 +793,14 @@
       "es": [
         "[yo|] soy karim"
       ],
-      "euAccepted": [],
+      "euAccepted": [
+        "[ni|] karim naiz"
+      ],
       "explanations": [
         {
           "wrong": "nik karim naiz",
           "tag": "ergative",
-          "why": "Con naiz (ser) nadie hace nada a algo: el sujeto va sin -k. Ni, no nik."
+          "why": "Naiz (ser) no lleva complemento directo, así que el sujeto va sin -k: ni, no nik."
         }
       ],
       "speaker": "karim"
@@ -837,7 +843,10 @@
         "[yo|] soy ane, [la|] enfermera",
         "[yo|] soy ane, soy enfermera"
       ],
-      "euAccepted": [],
+      "euAccepted": [
+        "[ni|] ane naiz, erizaina",
+        "[ni|] ane naiz, erizaina naiz"
+      ],
       "explanations": [],
       "speaker": "ane"
     },
@@ -872,7 +881,9 @@
       "es": [
         "[yo|] soy estudiante"
       ],
-      "euAccepted": [],
+      "euAccepted": [
+        "[ni|] ikaslea naiz"
+      ],
       "explanations": [
         {
           "wrong": "ni ikaslea da",
@@ -945,7 +956,9 @@
       "es": [
         "[yo|] vivo en errenteria"
       ],
-      "euAccepted": [],
+      "euAccepted": [
+        "[ni|] errenterian bizi naiz"
+      ],
       "explanations": [
         {
           "wrong": "errenteriara bizi naiz",
@@ -982,7 +995,7 @@
         }
       ],
       "es": [
-        "[bienvenido|bienvenida|bienvenidos] al barrio"
+        "[bienvenido|bienvenida|bienvenidos|bienvenidas] al barrio"
       ],
       "euAccepted": [],
       "explanations": [],
@@ -1009,8 +1022,7 @@
         }
       ],
       "es": [
-        "¿cuánto es?",
-        "¿cuánto cuesta?"
+        "¿cuánto [es|cuesta|vale]?"
       ],
       "euAccepted": [],
       "explanations": [],
@@ -1088,7 +1100,8 @@
         "[yo|] quiero un kilo de manzanas"
       ],
       "euAccepted": [
-        "nik sagar kilo bat nahi dut"
+        "[nik|] sagar kilo bat nahi dut",
+        "[nik|] kilo bat sagar nahi dut"
       ],
       "explanations": [],
       "speaker": "xabier"
@@ -1174,7 +1187,7 @@
         }
       ],
       "es": [
-        "[el|] pan también",
+        "[sí,|] [el|] pan también",
         "también [el|] pan"
       ],
       "euAccepted": [],
@@ -1222,7 +1235,7 @@
         }
       ],
       "es": [
-        "estos tomates son muy buenos"
+        "estos tomates [son|están] muy buenos"
       ],
       "euAccepted": [],
       "explanations": [
@@ -1271,13 +1284,11 @@
         }
       ],
       "es": [
-        "es caro, pero bueno",
-        "es caro, pero es bueno"
+        "es caro, pero [es|está|] bueno"
       ],
       "euAccepted": [],
       "explanations": [],
-      "speaker": "maddi",
-      "note": "En el mercado semanal muchos puestos son de baserritarras, gente que vende lo que cultiva en su caserío."
+      "speaker": "maddi"
     },
     {
       "id": "s_bihar_mendira",
@@ -1430,7 +1441,9 @@
         "tengo una botella de agua",
         "llevo una botella de agua"
       ],
-      "euAccepted": [],
+      "euAccepted": [
+        "[nik|] ur botila bat daukat"
+      ],
       "explanations": [],
       "speaker": "maddi"
     },
@@ -1500,7 +1513,9 @@
       "es": [
         "estoy [cansado|cansada]"
       ],
-      "euAccepted": [],
+      "euAccepted": [
+        "[ni|] nekatuta nago"
+      ],
       "explanations": [
         {
           "wrong": "nekatuta naiz",
@@ -1582,7 +1597,7 @@
       ],
       "euAccepted": [],
       "explanations": [],
-      "speaker": "karim"
+      "speaker": "mikel"
     },
     {
       "id": "s_zortzietan",
@@ -1685,7 +1700,7 @@
         }
       ],
       "es": [
-        "[yo|] [traigo|traeré|llevo|llevaré] el pan"
+        "[yo|] [traigo|traeré] el pan"
       ],
       "euAccepted": [
         "[nik|] ogia ekarriko dut"
@@ -1742,7 +1757,8 @@
         }
       ],
       "es": [
-        "hoy no puedo, tengo trabajo"
+        "hoy no puedo, tengo [trabajo|que trabajar]",
+        "no puedo hoy, tengo [trabajo|que trabajar]"
       ],
       "euAccepted": [],
       "explanations": [],
@@ -1780,9 +1796,11 @@
         }
       ],
       "es": [
-        "[traigo|traeré|llevo|llevaré] a [un amigo|una amiga]"
+        "[yo|] [traigo|traeré] [a|] [un amigo|una amiga]"
       ],
-      "euAccepted": [],
+      "euAccepted": [
+        "[nik|] lagun bat ekarriko dut"
+      ],
       "explanations": [],
       "speaker": "jon"
     },
@@ -2807,12 +2825,12 @@
               "kind": "complete_dialogue",
               "turns": [
                 "s_ura_nahi",
-                "s_ur_botila"
+                "s_ez_eskerrik"
               ],
               "blankTurn": 1,
               "options": [
                 {
-                  "text": "Ur botila bat daukat.",
+                  "text": "Ez, eskerrik asko.",
                   "correct": true
                 },
                 {
@@ -2846,23 +2864,11 @@
               "sentence": "s_euria_ari"
             },
             {
-              "kind": "read_answer",
-              "text": {
-                "genre": "sign",
-                "eu": "Gailurra: ordubete. Ez utzi zaborrik mendian."
-              },
-              "question": "¿Qué pide el cartel?",
-              "options": [
-                {
-                  "text": "No dejar basura en el monte",
-                  "correct": true
-                },
-                {
-                  "text": "No subir si llueve",
-                  "correct": false,
-                  "why": "Zaborrik es basura; lluvia sería euria."
-                }
-              ]
+              "kind": "translate",
+              "sentence": "s_gaur_mendira",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
             }
           ]
         },
@@ -2977,11 +2983,23 @@
               ]
             },
             {
-              "kind": "translate",
-              "sentence": "s_gaur_mendira",
-              "to": "eu",
-              "input": "type",
-              "extraTiles": []
+              "kind": "read_answer",
+              "text": {
+                "genre": "sign",
+                "eu": "Gailurra: ordubete."
+              },
+              "question": "¿Cuánto falta para la cima?",
+              "options": [
+                {
+                  "text": "Una hora",
+                  "correct": true
+                },
+                {
+                  "text": "Media hora",
+                  "correct": false,
+                  "why": "Ordubete es una hora entera; media hora es ordu erdi."
+                }
+              ]
             }
           ]
         },
@@ -3254,7 +3272,7 @@
                 {
                   "text": "Ura nahi duzu?",
                   "correct": false,
-                  "why": "Te preguntan si vienes: responde a eso."
+                  "why": "Te preguntan quién viene; ofrecer agua no responde a eso."
                 }
               ]
             },

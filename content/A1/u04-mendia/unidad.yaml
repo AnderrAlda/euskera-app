@@ -31,10 +31,10 @@ units:
               - { text: mendira, correct: true }
               - { text: mendian, why: "Con goaz (vamos) se usa -ra, hacia dónde: mendira." }
           - kind: complete_dialogue
-            turns: [s_ura_nahi, s_ur_botila]
+            turns: [s_ura_nahi, s_ez_eskerrik]
             blankTurn: 1
             options:
-              - { text: "Ur botila bat daukat.", correct: true }
+              - { text: "Ez, eskerrik asko.", correct: true }
               - { text: "Bi euro dira.", why: "Te ofrecen agua, no te preguntan un precio." }
           - kind: listen_choose
             sentence: s_euria_ari
@@ -43,12 +43,7 @@ units:
               - { text: "Gaur hotz egiten du.", why: "Hotz egiten du es hace frío; euria ari du, está lloviendo." }
           - { kind: listen_type, sentence: s_ura_nahi }
           - { kind: speak, sentence: s_euria_ari }
-          - kind: read_answer
-            text: { genre: sign, eu: "Gailurra: ordubete. Ez utzi zaborrik mendian." }
-            question: "¿Qué pide el cartel?"
-            options:
-              - { text: "No dejar basura en el monte", correct: true }
-              - { text: "No subir si llueve", why: "Zaborrik es basura; lluvia sería euria." }
+          - { kind: translate, sentence: s_gaur_mendira, to: eu, input: type }
       - id: l2
         kind: lesson
         newWords: [gailur, nekatu, ordubete]
@@ -81,7 +76,12 @@ units:
             options:
               - { text: "Gailurrera ordubete falta da.", correct: true }
               - { text: "Gailurrean ordubete falta da.", why: "Gailurrera es hacia la cima; gailurrean, en la cima." }
-          - { kind: translate, sentence: s_gaur_mendira, to: eu, input: type }
+          - kind: read_answer
+            text: { genre: sign, eu: "Gailurra: ordubete." }
+            question: "¿Cuánto falta para la cima?"
+            options:
+              - { text: "Una hora", correct: true }
+              - { text: "Media hora", why: "Ordubete es una hora entera; media hora es ordu erdi." }
       - { id: l_review, kind: unit_review, newWords: [], exercises: [{ kind: speak, sentence: s_gailurrean }, { kind: translate, sentence: s_bihar_mendira, to: eu, input: type }] }
       - id: l_jump
         kind: jump_test

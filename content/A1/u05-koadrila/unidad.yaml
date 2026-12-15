@@ -67,7 +67,7 @@ units:
             blankTurn: 1
             options:
               - { text: "Gaur ezin dut, lana daukat.", correct: true }
-              - { text: "Ura nahi duzu?", why: "Te preguntan si vienes: responde a eso." }
+              - { text: "Ura nahi duzu?", why: "Te preguntan quién viene; ofrecer agua no responde a eso." }
           - kind: fill_blank
             sentence: s_nik_ogia
             blank: 0

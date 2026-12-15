@@ -17,6 +17,7 @@ sentences:
       - { t: Mikel, lemma: Mikel, gloss: Mikel }
       - { t: naiz, lemma: izan, gloss: soy, tags: [aux_nor] }
     es: ["hola, [yo|] soy mikel"]
+    euAccepted: ["kaixo, [ni|] mikel naiz"]
   - id: s_zu_nor
     eu: "Eta zu, nor zara?"
     speaker: mikel
@@ -26,6 +27,7 @@ sentences:
       - { t: nor, lemma: nor, gloss: quién }
       - { t: zara, lemma: izan, gloss: eres, tags: [aux_nor] }
     es: ["y tú, ¿quién eres?"]
+    euAccepted: ["[eta|] zu nor zara"]
   - id: s_karim_naiz
     eu: "Ni Karim naiz."
     speaker: karim
@@ -34,8 +36,9 @@ sentences:
       - { t: Karim, lemma: Karim, gloss: Karim }
       - { t: naiz, lemma: izan, gloss: soy, tags: [aux_nor] }
     es: ["[yo|] soy karim"]
+    euAccepted: ["[ni|] karim naiz"]
     explanations:
-      - { wrong: "nik karim naiz", tag: ergative, why: "Con naiz (ser) nadie hace nada a algo: el sujeto va sin -k. Ni, no nik." }
+      - { wrong: "nik karim naiz", tag: ergative, why: "Naiz (ser) no lleva complemento directo, así que el sujeto va sin -k: ni, no nik." }
   - id: s_ane_erizaina
     eu: "Ni Ane naiz, erizaina."
     speaker: ane
@@ -45,6 +48,7 @@ sentences:
       - { t: naiz, lemma: izan, gloss: soy, tags: [aux_nor] }
       - { t: erizaina, lemma: erizain, gloss: "la enfermera", stem: 7, tags: [absolutive] }
     es: ["[yo|] soy ane, [la|] enfermera", "[yo|] soy ane, soy enfermera"]
+    euAccepted: ["[ni|] ane naiz, erizaina", "[ni|] ane naiz, erizaina naiz"]
   - id: s_jon_ikaslea
     eu: "Ni ikaslea naiz."
     speaker: jon
@@ -53,6 +57,7 @@ sentences:
       - { t: ikaslea, lemma: ikasle, gloss: "estudiante", stem: 6, tags: [absolutive] }
       - { t: naiz, lemma: izan, gloss: soy, tags: [aux_nor] }
     es: ["[yo|] soy estudiante"]
+    euAccepted: ["[ni|] ikaslea naiz"]
     explanations:
       - { wrong: "ni ikaslea da", tag: aux_nor, why: "Da es él o ella es; para yo soy se usa naiz." }
   - id: s_non_bizi
@@ -71,6 +76,7 @@ sentences:
       - { t: bizi, lemma: bizi, gloss: vivir }
       - { t: naiz, lemma: izan, gloss: "(yo) aux.", tags: [aux_nor] }
     es: ["[yo|] vivo en errenteria"]
+    euAccepted: ["[ni|] errenterian bizi naiz"]
     explanations:
       - { wrong: "errenteriara bizi naiz", tag: inessive, why: "Para dónde vives se usa -n (Errenterian); -ra es a dónde vas." }
   - id: s_ongi_etorri
@@ -80,5 +86,5 @@ sentences:
       - { t: Ongi, lemma: ongi, gloss: bien }
       - { t: etorri, lemma: etorri, gloss: venido }
       - { t: auzora, lemma: auzo, gloss: "al barrio", stem: 4, tags: [allative] }
-    es: ["[bienvenido|bienvenida|bienvenidos] al barrio"]
+    es: ["[bienvenido|bienvenida|bienvenidos|bienvenidas] al barrio"]
     note: "Ongi etorri es la bienvenida de siempre: la verás en pancartas de fiestas, en puertas de comercios y en la entrada de los pueblos."

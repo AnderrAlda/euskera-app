@@ -10,7 +10,7 @@ words:
 sentences:
   - id: s_gaur_afaria
     eu: "Gaur afaria txokoan?"
-    speaker: karim
+    speaker: mikel
     tokens:
       - { t: Gaur, lemma: gaur, gloss: hoy }
       - { t: afaria, lemma: afari, gloss: "la cena", stem: 5, tags: [absolutive] }
@@ -40,7 +40,7 @@ sentences:
       - { t: ogia, lemma: ogi, gloss: "el pan", stem: 3, tags: [absolutive] }
       - { t: ekarriko, lemma: ekarri, gloss: traeré }
       - { t: dut, lemma: edun, gloss: aux., tags: [aux_nor_nork] }
-    es: ["[yo|] [traigo|traeré|llevo|llevaré] el pan"]
+    es: ["[yo|] [traigo|traeré] el pan"]
     euAccepted: ["[nik|] ogia ekarriko dut"]
     explanations:
       - { wrong: "ni ogia ekarriko dut", tag: ergative, why: "Quien trae algo lleva -k (ergativo): nik, no ni." }
@@ -53,7 +53,7 @@ sentences:
       - { t: dut, lemma: edun, gloss: aux., tags: [aux_nor_nork] }
       - { t: lana, lemma: lan, gloss: "el trabajo", stem: 3, tags: [absolutive] }
       - { t: daukat, lemma: eduki, gloss: tengo, tags: [synthetic_verbs] }
-    es: ["hoy no puedo, tengo trabajo"]
+    es: ["hoy no puedo, tengo [trabajo|que trabajar]", "no puedo hoy, tengo [trabajo|que trabajar]"]
   - id: s_lagun_bat
     eu: "Lagun bat ekarriko dut."
     speaker: jon
@@ -62,7 +62,8 @@ sentences:
       - { t: bat, lemma: bat, gloss: un }
       - { t: ekarriko, lemma: ekarri, gloss: traeré }
       - { t: dut, lemma: edun, gloss: aux., tags: [aux_nor_nork] }
-    es: ["[traigo|traeré|llevo|llevaré] a [un amigo|una amiga]"]
+    es: ["[yo|] [traigo|traeré] [a|] [un amigo|una amiga]"]
+    euAccepted: ["[nik|] lagun bat ekarriko dut"]
   - id: s_ederki
     eu: "Ederki, gero arte!"
     speaker: maddi
