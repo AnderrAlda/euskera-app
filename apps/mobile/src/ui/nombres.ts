@@ -12,6 +12,8 @@ export const nombres = {
   liga: "Gailurra",
   torneo: "Torneo de élite",
   duelo: "Duelo",
+  /** El reto contrarreloj de emparejar (P30): «carrera». */
+  reto: "Lasterketa",
 } as const;
 
 /** Una cantidad de XP, vidas o monedas: el número y la raíz en euskera. */
