@@ -89,7 +89,8 @@ export const Unit = z.object({
 
 const Line = z.object({ line: SentenceId });
 const Ask = z.object({ ask: Exercise });
-export const Story = z.object({ id: z.string(), cefr: Cefr, cast: z.array(CharacterId), beats: z.array(z.union([Line, Ask])).min(2) });
+/** Historia (P55): líneas del elenco y preguntas de comprensión intercaladas. Las de B1 y B2 son las «avanzadas». */
+export const Story = z.object({ id: z.string(), cefr: Cefr, title: z.string().min(1), cast: z.array(CharacterId), beats: z.array(z.union([Line, Ask])).min(2) });
 export const AudioEpisode = z.object({ id: z.string(), cefr: Cefr, segments: z.array(SentenceId).min(2), questions: z.array(Exercise).min(1) });
 
 const ConvNode = z.object({

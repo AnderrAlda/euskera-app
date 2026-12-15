@@ -1,12 +1,14 @@
-// La pestaña de práctica (P27, P28, P29): cada sesión enseña cuántas preguntas tiene hoy y la abre. La de errores enseña
+// La pestaña de práctica (P27, P28, P29, P55): cada sesión enseña cuántas preguntas tiene hoy y la abre. La de errores enseña
 // además los fallos agrupados por gramática; los módulos de gramática van en su propia sección.
 import { mistakesByTag } from "@euskera/core";
+import type { Story } from "@euskera/schema";
 import { router } from "expo-router";
 import { useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { GRAMMAR } from "../../course/guide";
 import { usePack } from "../../course/updates";
+import { shelves } from "../../extra/stories/story";
 import { MODES, MODULES, PRACTICE, practiceFor, type PracticeKey } from "../../practice/session";
 import { cardRound, learnedWords } from "../../practice/words";
 import { localDay } from "../../progress/log";
@@ -29,6 +31,7 @@ export default function Practica() {
   const mistakes = useMemo(() => mistakesByTag(events), [events]);
   // Para contar basta con saber qué palabras hay: el audio de contexto no cambia cuáles entran.
   const learned = useMemo(() => (pack ? learnedWords(pack, srs, () => false) : []), [pack, srs]);
+  const library = useMemo(() => (pack ? shelves(pack) : { stories: [], advanced: [] }), [pack]);
   const cards = useMemo(() => (pack ? cardRound(learned, pack.words, localDay(new Date())).length : 0), [pack, learned]);
 
   const card = (key: PracticeKey) => {
@@ -89,10 +92,32 @@ export default function Practica() {
             )}
           </View>
         </Card>
+        <StoryShelf title="Historias" detail="Relatos cortos con la cuadrilla y preguntas para ver si los has entendido." stories={library.stories} />
+        <StoryShelf title="Historias avanzadas" detail="Relatos más largos para B1 y B2." stories={library.advanced} />
         <Text variant="title" accessibilityRole="header">Gramática</Text>
         {MODULES.map(card)}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+/** Un estante de historias; sin historias no se enseña (las avanzadas llegan con B1). */
+function StoryShelf({ title, detail, stories }: { title: string; detail: string; stories: Story[] }) {
+  if (stories.length === 0) return null;
+  return (
+    <>
+      <Text variant="title" accessibilityRole="header">{title}</Text>
+      <Text color="textMuted">{detail}</Text>
+      {stories.map((s) => (
+        <Card key={s.id} testID={`story-${s.id}`}>
+          <View style={styles.card}>
+            <Text variant="heading" accessibilityRole="header">{s.title}</Text>
+            <Text color="textMuted">{s.cefr}</Text>
+            <Button testID={`open-story-${s.id}`} label="Leer" accessibilityLabel={`Leer ${s.title}`} onPress={() => router.push(`/historia?h=${s.id}`)} />
+          </View>
+        </Card>
+      ))}
+    </>
   );
 }
 

@@ -51,7 +51,7 @@ import { cuenta, nombres } from "../ui/nombres";
 type Props = { pack: Pack } & ({ unitId: string; lesson: Lesson } | { practice: PlannedExercise[] });
 
 // La respuesta esperada está en el idioma al que se traduce; así el lector de pantalla la lee con su voz.
-const answersInEu = (e: Exercise) =>
+export const answersInEu = (e: Exercise) =>
   "to" in e ? e.to === "eu" : ["fill_blank", "complete_dialogue", "listen_type", "listen_choose"].includes(e.kind);
 
 export function LessonScreen(props: Props) {
@@ -264,7 +264,7 @@ export function LessonScreen(props: Props) {
   );
 }
 
-function Feedback({ verdict, eu }: { verdict: Verdict; eu: boolean }) {
+export function Feedback({ verdict, eu }: { verdict: Verdict; eu: boolean }) {
   const ok = verdict.kind !== "wrong";
   return (
     <>

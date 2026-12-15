@@ -124,6 +124,7 @@ units:
 stories:
   - id: st_mendira
     cefr: A1
+    title: "Al monte"
     cast: [mikel, ane]
     beats:
       - { line: s_mendira_goaz }

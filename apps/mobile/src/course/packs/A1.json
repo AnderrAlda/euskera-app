@@ -1,5 +1,5 @@
 {
-  "version": "e93450e1e9d2",
+  "version": "563321032407",
   "characters": [
     {
       "id": "ane",
@@ -381,6 +381,272 @@
     }
   ],
   "sentences": [
+    {
+      "id": "s_h_zer_ekarri",
+      "eu": "Kaixo, Mikel! Zer ekarri duzu?",
+      "tokens": [
+        {
+          "t": "Kaixo",
+          "lemma": "kaixo",
+          "gloss": "hola",
+          "tags": []
+        },
+        {
+          "t": "Mikel",
+          "lemma": "Mikel",
+          "gloss": "Mikel",
+          "tags": []
+        },
+        {
+          "t": "Zer",
+          "lemma": "zer",
+          "gloss": "qué",
+          "tags": []
+        },
+        {
+          "t": "ekarri",
+          "lemma": "ekarri",
+          "gloss": "traído",
+          "tags": []
+        },
+        {
+          "t": "duzu",
+          "lemma": "edun",
+          "gloss": "(tú) aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "¡hola, Mikel! ¿qué has traído?",
+        "hola, Mikel, ¿qué traes?"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "maddi"
+    },
+    {
+      "id": "s_h_ogia_ekarri",
+      "eu": "Ogia ekarri dut.",
+      "tokens": [
+        {
+          "t": "Ogia",
+          "lemma": "ogi",
+          "gloss": "el pan",
+          "stem": 3,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "ekarri",
+          "lemma": "ekarri",
+          "gloss": "traído",
+          "tags": []
+        },
+        {
+          "t": "dut",
+          "lemma": "edun",
+          "gloss": "(yo) aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "he traído [el|] pan",
+        "traigo [el|] pan"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "mikel"
+    },
+    {
+      "id": "s_h_nik_ere",
+      "eu": "Nik ere ogia ekarri dut.",
+      "tokens": [
+        {
+          "t": "Nik",
+          "lemma": "ni",
+          "gloss": "yo",
+          "stem": 2,
+          "tags": [
+            "ergative"
+          ]
+        },
+        {
+          "t": "ere",
+          "lemma": "ere",
+          "gloss": "también",
+          "tags": []
+        },
+        {
+          "t": "ogia",
+          "lemma": "ogi",
+          "gloss": "el pan",
+          "stem": 3,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "ekarri",
+          "lemma": "ekarri",
+          "gloss": "traído",
+          "tags": []
+        },
+        {
+          "t": "dut",
+          "lemma": "edun",
+          "gloss": "(yo) aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "yo también he traído [el|] pan",
+        "yo también traigo [el|] pan"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "jon"
+    },
+    {
+      "id": "s_h_nik_ere_bai",
+      "eu": "Nik ere bai!",
+      "tokens": [
+        {
+          "t": "Nik",
+          "lemma": "ni",
+          "gloss": "yo",
+          "stem": 2,
+          "tags": [
+            "ergative"
+          ]
+        },
+        {
+          "t": "ere",
+          "lemma": "ere",
+          "gloss": "también",
+          "tags": []
+        },
+        {
+          "t": "bai",
+          "lemma": "bai",
+          "gloss": "sí",
+          "tags": []
+        }
+      ],
+      "es": [
+        "¡yo también!",
+        "y yo también"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "maddi"
+    },
+    {
+      "id": "s_h_afaria_ez",
+      "eu": "Ogia badugu, baina afaria ez.",
+      "tokens": [
+        {
+          "t": "Ogia",
+          "lemma": "ogi",
+          "gloss": "el pan",
+          "stem": 3,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "badugu",
+          "lemma": "edun",
+          "gloss": "tenemos",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        },
+        {
+          "t": "baina",
+          "lemma": "baina",
+          "gloss": "pero",
+          "tags": []
+        },
+        {
+          "t": "afaria",
+          "lemma": "afari",
+          "gloss": "la cena",
+          "stem": 5,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "ez",
+          "lemma": "ez",
+          "gloss": "no",
+          "tags": []
+        }
+      ],
+      "es": [
+        "tenemos pan, pero [la|] cena no",
+        "tenemos pan pero no cena"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "mikel"
+    },
+    {
+      "id": "s_h_ardoa",
+      "eu": "Ardoa ere badago. Afari ona!",
+      "tokens": [
+        {
+          "t": "Ardoa",
+          "lemma": "ardo",
+          "gloss": "el vino",
+          "stem": 4,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "ere",
+          "lemma": "ere",
+          "gloss": "también",
+          "tags": []
+        },
+        {
+          "t": "badago",
+          "lemma": "egon",
+          "gloss": "hay",
+          "tags": [
+            "synthetic_verbs"
+          ]
+        },
+        {
+          "t": "Afari",
+          "lemma": "afari",
+          "gloss": "cena",
+          "tags": []
+        },
+        {
+          "t": "ona",
+          "lemma": "on",
+          "gloss": "buena",
+          "stem": 2,
+          "tags": []
+        }
+      ],
+      "es": [
+        "también hay vino. ¡buena cena!",
+        "también hay vino, ¡buena cena!"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "jon"
+    },
     {
       "id": "s_gaur_mendira",
       "eu": "Gaur mendira noa.",
@@ -3383,7 +3649,87 @@
       ]
     }
   ],
-  "stories": [],
+  "stories": [
+    {
+      "id": "st_txokoa",
+      "cefr": "A1",
+      "title": "Tres panes en el txoko",
+      "cast": [
+        "maddi",
+        "mikel",
+        "jon"
+      ],
+      "beats": [
+        {
+          "line": "s_h_zer_ekarri"
+        },
+        {
+          "line": "s_h_ogia_ekarri"
+        },
+        {
+          "line": "s_h_nik_ere"
+        },
+        {
+          "line": "s_h_nik_ere_bai"
+        },
+        {
+          "ask": {
+            "kind": "complete_dialogue",
+            "turns": [
+              "s_h_zer_ekarri",
+              "s_h_ogia_ekarri"
+            ],
+            "blankTurn": 1,
+            "options": [
+              {
+                "text": "Ogia ekarri dut.",
+                "correct": true
+              },
+              {
+                "text": "Ardoa ekarri dut.",
+                "correct": false,
+                "why": "Mikel no ha traído vino: ha traído pan, como todos."
+              },
+              {
+                "text": "Kafea hartuko dut.",
+                "correct": false,
+                "why": "Maddi pregunta qué ha traído, no qué va a tomar."
+              }
+            ]
+          }
+        },
+        {
+          "line": "s_h_afaria_ez"
+        },
+        {
+          "line": "s_h_ardoa"
+        },
+        {
+          "ask": {
+            "kind": "choose_translation",
+            "sentence": "s_h_afaria_ez",
+            "to": "es",
+            "options": [
+              {
+                "text": "Tenemos pan, pero no cena.",
+                "correct": true
+              },
+              {
+                "text": "Tenemos cena, pero no pan.",
+                "correct": false,
+                "why": "Al revés: ogia (el pan) sí lo tienen; afaria (la cena), no."
+              },
+              {
+                "text": "No tenemos ni pan ni cena.",
+                "correct": false,
+                "why": "«Ogia badugu»: el pan sí lo tienen, y de sobra."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
   "episodes": [],
   "conversations": [],
   "calls": [],
@@ -3472,6 +3818,30 @@
       },
       "s_gaur_mendira": {
         "file": "a13d3ad17988fd13e520324448ab865c706fc6efb45854da0e4467eb3db68bda.wav",
+        "voice": "maider"
+      },
+      "s_h_afaria_ez": {
+        "file": "5aaba41a421f1d529ef3eaf3af215ce0f326722fd05f17d7133c5496b77bcc69.wav",
+        "voice": "antton"
+      },
+      "s_h_ardoa": {
+        "file": "55c27d03968476c148fa50afb2c0a80d890ba4b42c26832c73eb8fb159d6a754.wav",
+        "voice": "antton"
+      },
+      "s_h_nik_ere": {
+        "file": "070e448aac6412ed0d3dfc66e80ab37ea7131705913f8b275f69fee3727974e4.wav",
+        "voice": "antton"
+      },
+      "s_h_nik_ere_bai": {
+        "file": "cc29fa72f11c6a5ad7493426fc2845527dcee1381d6c98c6e0c24a92be6af5f5.wav",
+        "voice": "maider"
+      },
+      "s_h_ogia_ekarri": {
+        "file": "e8062eeb87f2a4ad5c9472426c802d7c910268089b97e276a78f2aa1eef83e32.wav",
+        "voice": "antton"
+      },
+      "s_h_zer_ekarri": {
+        "file": "99f164f24ebf3b5502e0767b0be529c860edd2b0b5820f0f82c4c849950fb554.wav",
         "voice": "maider"
       },
       "s_hotz": {
