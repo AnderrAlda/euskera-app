@@ -137,23 +137,23 @@ export function dailyGoal(lessons: readonly Lesson[], boosts: readonly Spend[], 
   const changes = goals.filter((g) => Number.isInteger(g.xp) && g.xp > 0).sort(canonical);
   const goalOn = (d: LocalDay) => changes.reduce((xp, g) => (g.day <= d ? g.xp : xp), RULES.DEFAULT_GOAL_XP as number);
   const xpByDay = new Map<LocalDay, number>();
+  for (const l of lessons) xpByDay.set(l.day, (xpByDay.get(l.day) ?? 0) + lessonReward(l, isBoosted(l.at, boosts)).xp);
   const met = new Set<LocalDay>();
-  const byDay = new Map<LocalDay, (Lesson | Goal)[]>();
-  for (const e of [...lessons, ...changes].sort(byTime)) {
-    const list = byDay.get(e.day);
-    if (list) list.push(e);
-    else byDay.set(e.day, [e]);
-  }
-  for (const [d, events] of byDay) {
-    // Se recorre el día en orden: cuenta si el XP acumulado llegó a la meta que estaba en vigor en ese momento.
-    let goal = goalOn(addDays(d, -1));
-    let xp = 0;
-    for (const e of events) {
-      if (e.type === "goal") goal = e.xp;
-      else xp += lessonReward(e, isBoosted(e.at, boosts)).xp;
-      if (xp > 0 && xp >= goal && d <= today) met.add(d);
+  for (const [d, xp] of xpByDay) {
+    if (d > today) continue;
+    const changed = changes.filter((g) => g.day === d);
+    if (!changed.length) {
+      if (xp >= goalOn(d)) met.add(d);
+      continue;
     }
-    xpByDay.set(d, xp);
+    // El día en que cambió la meta se recorre en orden: cuenta si el XP acumulado llegó a la meta en vigor entonces.
+    let goal = goalOn(addDays(d, -1));
+    let sum = 0;
+    for (const e of [...lessons.filter((l) => l.day === d), ...changed].sort(byTime)) {
+      if (e.type === "goal") goal = e.xp;
+      else sum += lessonReward(e, isBoosted(e.at, boosts)).xp;
+      if (sum > 0 && sum >= goal) met.add(d);
+    }
   }
   return { goal: goalOn(today), todayXp: xpByDay.get(today) ?? 0, met: met as ReadonlySet<LocalDay> };
 }
