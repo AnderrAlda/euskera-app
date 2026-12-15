@@ -61,7 +61,7 @@
         {
           "microphonePermission": "La app escucha cómo lees en euskera en los ejercicios de habla. Tu voz no sale del teléfono.",
           "recordAudioAndroid": true,
-          "enableBackgroundPlayback": false
+          "enableBackgroundPlayback": true
         }
       ]
     ],
