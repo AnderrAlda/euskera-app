@@ -118,6 +118,27 @@ export const Character = z.object({
   bio: z.string().min(1), speech: z.string().min(1), voice: z.string().min(1),
 });
 
+/**
+ * Manifiesto de audio del paquete (ADR 0004). Cada clip se nombra con el hash de texto hablado + voz + versión
+ * del motor. Cada voz lleva su atribución (`credit`), que muestra la pantalla de créditos. Un paquete con audio
+ * de relleno (motor falso) o con pasos del filtro pendientes (p. ej. el predictor de calidad, #2) no es publicable.
+ */
+export const AudioManifest = z.object({
+  engine: z.string().min(1),
+  placeholder: z.boolean(),
+  publishable: z.boolean(),
+  pending: z.array(z.string().min(1)),
+  voices: z.record(z.string().min(1), z.object({ credit: z.string().min(1) })),
+  clips: z.record(SentenceId, z.object({ file: z.string().regex(/^[0-9a-f]{64}\.wav$/), voice: z.string().min(1) })),
+}).superRefine((a, ctx) => {
+  for (const [id, c] of Object.entries(a.clips)) {
+    if (!a.voices[c.voice]) ctx.addIssue({ code: "custom", path: ["clips", id, "voice"], message: `la voz ${c.voice} no tiene crédito` });
+  }
+  if (a.publishable && (a.placeholder || a.pending.length)) {
+    ctx.addIssue({ code: "custom", path: ["publishable"], message: "audio de relleno o con pasos pendientes: no es publicable" });
+  }
+});
+
 export const Pack = z.object({
   version: z.string(),
   characters: z.array(Character), words: z.array(Word), sentences: z.array(Sentence),
@@ -128,10 +149,13 @@ export const Pack = z.object({
   images: z.record(z.string().regex(/^[a-z0-9][a-z0-9_.-]*$/), z.string().superRefine((svg, ctx) => {
     for (const message of svgProblems(svg)) ctx.addIssue({ code: "custom", message });
   })).optional(),
+  /** Audio de las frases. Opcional: los paquetes sin audio generado no lo traen. */
+  audio: AudioManifest.optional(),
 });
 
 export type WordId = z.infer<typeof WordId>;
 export type SentenceId = z.infer<typeof SentenceId>;
+export type AudioManifest = z.infer<typeof AudioManifest>;
 export type ImageId = z.infer<typeof ImageId>;
 export type CharacterId = z.infer<typeof CharacterId>;
 export type GrammarTag = z.infer<typeof GrammarTag>;
