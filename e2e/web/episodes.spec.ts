@@ -50,21 +50,25 @@ test("el episodio de muestra suena entero, se pausa y acaba con sus preguntas", 
   await expect(page.getByTestId("episode-text")).toHaveText("Egun on, auzoa! Itziar naiz.");
   expect(await plays()).toEqual([]);
 
-  // Escuchar y pausar: la parte no avanza mientras está en pausa.
+  // Escuchar y pausar: la parte no avanza mientras está en pausa (con carga, el primer clip puede acabar antes de la pausa).
   await page.getByTestId("episode-play").click();
-  await expect(part).toHaveText("Parte 1 de 6 · sonando");
+  await expect(part).toHaveText(/^Parte \d de 6 · sonando$/);
   await page.getByTestId("episode-play").click();
-  await expect(part).toHaveText("Parte 1 de 6");
-  await page.waitForTimeout(4000);
+  await expect(part).toHaveText(/^Parte \d de 6$/);
+  const paused = await part.textContent();
+  await page.waitForTimeout(3000);
+  await expect(part).toHaveText(paused!);
+  while (await page.getByTestId("episode-prev").isEnabled()) await page.getByTestId("episode-prev").click();
   await expect(part).toHaveText("Parte 1 de 6");
 
-  // Escuchar otra vez: suena todo seguido, cada segmento al acabar el anterior.
+  // Escuchar otra vez desde el principio: suena todo seguido, cada segmento al acabar el anterior.
+  const before = (await plays()).length;
   await page.getByTestId("episode-play").click();
   await expect(part).toHaveText("Parte 2 de 6 · sonando", { timeout: 15_000 });
   await expect(page.getByTestId("episode-text")).toHaveText("Gaur azoka dago plazan.");
   await shot("episodio-sonando");
   await expect(part).toHaveText("Programa terminado", { timeout: 60_000 });
-  expect(await played()).toEqual([clip(SEGMENTS[0]), ...SEGMENTS.map(clip)]);
+  expect((await played()).slice(before)).toEqual(SEGMENTS.map(clip));
   expect((await plays()).every((p) => p.ok === true)).toBe(true);
 
   // Las preguntas: la primera se falla y explica por qué; las otras dos, bien.

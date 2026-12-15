@@ -1,11 +1,12 @@
 // Reproduce los clips del paquete incluido en la app, sin red (P18). Un solo reproductor para toda la app:
 // una frase nueva corta la anterior. Solo se llama desde efectos o manejadores (el render estático web no tiene audio).
 import type { Pack } from "@euskera/schema";
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from "expo-audio";
+import { createAudioPlayer, type AudioPlayer } from "expo-audio";
 import { useMemo } from "react";
 import { bundled } from "../course/bundled";
 import { clips } from "../course/packs/audio";
 import { clipFiles, clipOf } from "./clips";
+import { setAudioMode } from "./mode";
 
 let player: AudioPlayer | null = null;
 // Lo que hay que hacer cuando acabe el clip que suena (el programa de audio encadena así sus segmentos). Cada frase
@@ -16,8 +17,7 @@ function playSource(source: number, then?: () => void) {
   onEnd = then ?? null;
   try {
     if (!player) {
-      // Un ejercicio de escucha tiene que sonar aunque el iPhone esté en silencio.
-      void setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
+      void setAudioMode({}).catch(() => undefined);
       player = createAudioPlayer(source);
       player.addListener("playbackStatusUpdate", (status) => {
         if (!status.didJustFinish || !onEnd) return;
@@ -50,7 +50,7 @@ export function stopAudio() {
  * de audio mientras está abierto; los clips de las lecciones se callan al salir.
  */
 export function playInBackground(on: boolean) {
-  void setAudioModeAsync({ shouldPlayInBackground: on }).catch(() => undefined);
+  void setAudioMode({ shouldPlayInBackground: on }).catch(() => undefined);
 }
 
 /** Lo que reciben los ejercicios: si una frase tiene clip y hacerla sonar (`then`, al acabar el clip). */

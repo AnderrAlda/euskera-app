@@ -24,17 +24,19 @@ export function episodeQuestions(
 
 /** El reproductor: el segmento en el que está (`at === total` es programa acabado) y si suena. */
 export type Radio = { at: number; playing: boolean };
-export type RadioAction = "play" | "pause" | "ended" | "next" | "prev";
+/** `ended` lleva la parte cuyo clip acabó: si entretanto se cambió de parte, ese final llega tarde y no cuenta. */
+export type RadioAction = "play" | "pause" | "next" | "prev" | { ended: number };
 
 export function radio(state: Radio, action: RadioAction, total: number): Radio {
+  if (typeof action === "object") {
+    if (!state.playing || action.ended !== state.at) return state;
+    return state.at + 1 < total ? { at: state.at + 1, playing: true } : { at: total, playing: false };
+  }
   switch (action) {
     case "play":
       return { at: state.at >= total ? 0 : state.at, playing: true };
     case "pause":
       return { ...state, playing: false };
-    case "ended":
-      if (!state.playing) return state;
-      return state.at + 1 < total ? { at: state.at + 1, playing: true } : { at: total, playing: false };
     case "next":
       return state.at + 1 < total ? { ...state, at: state.at + 1 } : { at: total, playing: false };
     case "prev":

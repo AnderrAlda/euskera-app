@@ -1,5 +1,6 @@
 // Graba hasta 5 s con el micrófono y pasa la grabación al reconocedor (ADR 0006). La voz no sale del teléfono.
-import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder } from "expo-audio";
+import { RecordingPresets, requestRecordingPermissionsAsync, useAudioRecorder } from "expo-audio";
+import { setAudioMode } from "../audio/mode";
 import { useEffect, useRef, useState } from "react";
 import { recognizer } from "./recognizer";
 
@@ -29,7 +30,7 @@ export function useSpeech(onTranscript: (transcript: string) => void) {
     alive.current = true;
     return () => {
       alive.current = false;
-      if (recording.current) void setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
+      if (recording.current) void setAudioMode({ allowsRecording: false }).catch(() => undefined);
       recording.current = false;
     };
   }, []);
@@ -38,7 +39,7 @@ export function useSpeech(onTranscript: (transcript: string) => void) {
   const finish = (uri: string | null) => {
     if (!recording.current) return;
     recording.current = false;
-    void setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
+    void setAudioMode({ allowsRecording: false }).catch(() => undefined);
     const engine = recognizer();
     if (!uri || !engine) return setState({ kind: "error", message: NOT_HEARD });
     setState({ kind: "listening" });
@@ -64,7 +65,7 @@ export function useSpeech(onTranscript: (transcript: string) => void) {
     busy.current = true;
     try {
       if (!(await requestRecordingPermissionsAsync()).granted) return setState({ kind: "error", message: NO_MIC });
-      await setAudioModeAsync({ playsInSilentMode: true, allowsRecording: true });
+      await setAudioMode({ allowsRecording: true });
       await recorder.prepareToRecordAsync();
       recording.current = true;
       recorder.record({ forDuration: MAX_SECONDS });

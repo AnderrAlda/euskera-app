@@ -27,13 +27,16 @@ describe("episodeQuestions", () => {
 describe("radio", () => {
   const start: Radio = { at: 0, playing: false };
   it("al terminar un segmento sonando pasa al siguiente y sigue sonando", () => {
-    expect(radio({ at: 0, playing: true }, "ended", 3)).toEqual({ at: 1, playing: true });
+    expect(radio({ at: 0, playing: true }, { ended: 0 }, 3)).toEqual({ at: 1, playing: true });
   });
   it("al terminar el último segmento el programa acaba (at = total) y deja de sonar", () => {
-    expect(radio({ at: 2, playing: true }, "ended", 3)).toEqual({ at: 3, playing: false });
+    expect(radio({ at: 2, playing: true }, { ended: 2 }, 3)).toEqual({ at: 3, playing: false });
   });
   it("un final de clip con el programa en pausa no mueve nada", () => {
-    expect(radio({ at: 1, playing: false }, "ended", 3)).toEqual({ at: 1, playing: false });
+    expect(radio({ at: 1, playing: false }, { ended: 1 }, 3)).toEqual({ at: 1, playing: false });
+  });
+  it("el final tardío del clip de otra parte (tras siguiente o anterior) no mueve nada", () => {
+    expect(radio({ at: 2, playing: true }, { ended: 1 }, 3)).toEqual({ at: 2, playing: true });
   });
   it("play y pause solo cambian si suena", () => {
     expect(radio(start, "play", 3)).toEqual({ at: 0, playing: true });

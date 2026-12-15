@@ -57,13 +57,14 @@ function Player({ pack, episode }: { pack: Pack; episode: AudioEpisode }) {
     };
   }, []);
 
-  // Suena el segmento en el que está; al acabar pasa al siguiente. Sin clip, el programa se para ahí.
-  const current = segments[state.at];
+  // Suena el segmento en el que está; al acabar pasa al siguiente. Una parte sin clip se salta.
+  const { at, playing } = state;
+  const current = segments[at];
   useEffect(() => {
-    if (!state.playing || !current) return stopAudio();
-    if (!audio.has(current.id)) return dispatch("pause");
-    audio.play(current.id, () => dispatch("ended"));
-  }, [state.playing, current, audio]);
+    if (!playing || !current) return stopAudio();
+    if (!audio.has(current.id)) return dispatch({ ended: at });
+    audio.play(current.id, () => dispatch({ ended: at }));
+  }, [playing, at, current, audio]);
 
   if (asking) return <Questions pack={pack} title={episode.title} questions={questions} />;
 
