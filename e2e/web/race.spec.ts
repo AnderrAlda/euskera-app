@@ -23,9 +23,9 @@ test("tras una lección, la práctica de escucha trae solo audio y la Lasterketa
   // Antes de recargar, la lección tiene que haber vuelto al camino ya guardada.
   await expect(page.getByTestId("lesson-u_a1_01/l1-status")).toHaveText("hecha");
 
-  // El reloj falso del navegador corre solo, pero deja adelantar el minuto del reto sin esperarlo.
+  // Sin recargar (como words.spec): el reloj falso del navegador corre solo, pero deja adelantar el minuto del reto.
   await page.clock.install();
-  await page.goto("/practica");
+  await page.getByRole("tab", { name: "Práctica" }).click();
 
   // Práctica de escucha: cada pregunta es de audio (escribir o elegir lo que se oye).
   await expect(page.getByTestId("start-listening")).toHaveText(/^Empezar · \d+ preguntas$/);
@@ -49,7 +49,8 @@ test("tras una lección, la práctica de escucha trae solo audio y la Lasterketa
   await expect(page.getByText(LISTENING)).toHaveCount(0);
 
   // Lasterketa: un tablero entero acertado trae otro; un fallo quita dos segundos.
-  await page.goto("/practica");
+  await page.getByTestId("finish").click();
+  await page.getByRole("tab", { name: "Práctica" }).click();
   await expect(page.getByTestId("practice-race")).toContainText("Lasterketa");
   await page.getByTestId("start-race").click();
   await expect(page.getByTestId("race-clock")).toHaveText(/^(1:00|0:59|0:58)$/);
