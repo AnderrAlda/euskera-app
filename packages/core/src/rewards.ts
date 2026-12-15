@@ -33,6 +33,16 @@ export const RULES = {
 /** El XP de la meta diaria para los minutos elegidos. */
 export const goalXp = (minutes: number) => minutes * RULES.GOAL_XP_PER_MINUTE;
 
+/**
+ * La meta que hay que registrar desde los minutos del onboarding, o null: solo si el registro aún no tiene ninguna
+ * (cuenta nueva o anterior a P34) y no es la de por defecto. Luego solo la cambian los ajustes.
+ */
+export function onboardingGoal(minutes: number | null, log: readonly ProgressEvent[]) {
+  if (minutes === null || log.some((e) => e.type === "goal")) return null;
+  const xp = goalXp(minutes);
+  return xp === RULES.DEFAULT_GOAL_XP ? null : xp;
+}
+
 type Lesson = Extract<ProgressEvent, { type: "lesson_done" }>;
 type Spend = Extract<ProgressEvent, { type: "spend" }>;
 type Answer = Extract<ProgressEvent, { type: "answer" }>;
@@ -120,14 +130,27 @@ export function lives(wrongs: readonly Answer[], refills: readonly Spend[], prac
 
 /**
  * La meta de cada día es la del último evento `goal` de ese día o anterior (orden canónico): cambiarla hoy no
- * reescribe los días pasados. `met` son los días hasta hoy cuyo XP llega a su meta.
+ * reescribe los días pasados. `met` son los días hasta hoy en los que el XP acumulado llegó a la meta en vigor
+ * en ese momento: subir la meta después de cumplirla no le quita el día a la racha.
  */
 export function dailyGoal(lessons: readonly Lesson[], boosts: readonly Spend[], goals: readonly Goal[], today: LocalDay) {
   const changes = goals.filter((g) => Number.isInteger(g.xp) && g.xp > 0).sort(canonical);
   const goalOn = (d: LocalDay) => changes.reduce((xp, g) => (g.day <= d ? g.xp : xp), RULES.DEFAULT_GOAL_XP as number);
   const xpByDay = new Map<LocalDay, number>();
-  for (const l of lessons) xpByDay.set(l.day, (xpByDay.get(l.day) ?? 0) + lessonReward(l, isBoosted(l.at, boosts)).xp);
-  const met = new Set([...xpByDay].filter(([d, xp]) => d <= today && xp >= goalOn(d)).map(([d]) => d));
+  const met = new Set<LocalDay>();
+  const byDay = new Map<LocalDay, (Lesson | Goal)[]>();
+  for (const e of [...lessons, ...changes].sort(byTime)) byDay.set(e.day, [...(byDay.get(e.day) ?? []), e]);
+  for (const [d, events] of byDay) {
+    // Se recorre el día en orden: cuenta si el XP acumulado llegó a la meta que estaba en vigor en ese momento.
+    let goal = goalOn(addDays(d, -1));
+    let xp = 0;
+    for (const e of events) {
+      if (e.type === "goal") goal = e.xp;
+      else xp += lessonReward(e, isBoosted(e.at, boosts)).xp;
+      if (xp > 0 && xp >= goal && d <= today) met.add(d);
+    }
+    xpByDay.set(d, xp);
+  }
   return { goal: goalOn(today), todayXp: xpByDay.get(today) ?? 0, met: met as ReadonlySet<LocalDay> };
 }
 

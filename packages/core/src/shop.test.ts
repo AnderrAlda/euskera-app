@@ -3,7 +3,7 @@ import { instant } from "./events";
 import { RULES } from "./rewards";
 import { buy, nextChangeAt, SHOP, shopBlock } from "./shop";
 
-const full = { coins: 1000, lives: RULES.MAX_LIVES, shields: 0, boostUntil: null };
+const full = { coins: 1000, lives: RULES.MAX_LIVES, shields: 0, boostUntil: null, streak: 0 };
 
 describe("tienda", () => {
   it("vende vidas, protectores y potenciadores, cada uno con su precio de RULES", () => {

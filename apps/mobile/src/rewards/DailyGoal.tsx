@@ -1,6 +1,6 @@
 // La meta del día en el camino (P34): la racha, la barra de XP de hoy y, si toca, la celebración de un hito o
 // la racha que aún se puede recuperar. Los textos animan, no culpan.
-import { goalXp, RULES } from "@euskera/core";
+import { onboardingGoal } from "@euskera/core";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -42,17 +42,13 @@ export function DailyGoal() {
   );
 }
 
-/**
- * La meta sale de los minutos del onboarding. Se registra una vez, si el registro aún no tiene ninguna (cuenta
- * nueva o anterior a P34); luego solo la cambian los ajustes. Con 5 minutos no hace falta: es la meta por defecto.
- */
+/** La meta sale de los minutos del onboarding: se registra una vez (ver `onboardingGoal`). */
 function useGoalFromOnboarding(log: ReturnType<typeof useProgress>["log"], record: ReturnType<typeof useProgress>["record"]) {
-  const [answers] = useState(loadAnswers);
-  const xp = answers && goalXp(answers.minutes);
-  const missing = xp !== null && xp !== RULES.DEFAULT_GOAL_XP && !log.some((e) => e.type === "goal");
+  const [minutes] = useState(() => loadAnswers()?.minutes ?? null);
+  const xp = onboardingGoal(minutes, log);
   useEffect(() => {
-    if (missing) void record({ type: "goal", xp: xp! });
-  }, [missing, xp, record]);
+    if (xp !== null) void record({ type: "goal", xp });
+  }, [xp, record]);
 }
 
 const styles = StyleSheet.create({

@@ -1,7 +1,7 @@
 // /racha (P34): el contador, el calendario del mes con los días practicados y los cubiertos por un protector,
 // los protectores, la recuperación de una racha perdida y el club de racha larga.
 import { buy, maxShields, RULES, type LocalDay } from "@euskera/core";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useProgress } from "../progress/ProgressProvider";
 import { SocialFrame } from "../social/FriendsScreen";
@@ -28,7 +28,7 @@ export function StreakScreen() {
       <Calendar today={p.today} practiced={p.practicedDays} covered={p.coveredDays} />
       <Card testID="streak-shields">
         <Text variant="heading" accessibilityRole="header">{nombres.protectorDeRacha}</Text>
-        <Text>{`Tienes ${p.shields} de ${maxShields(p.streak)}. Cada uno guarda tu ${nombres.racha} un día que no llegues a la meta; se usan solos.`}</Text>
+        <Text>{`Tienes ${p.shields}; puedes llevar hasta ${maxShields(p.streak)}. Cada uno guarda tu ${nombres.racha} un día que no llegues a la meta; se usan solos.`}</Text>
       </Card>
       {p.streak === 0 && p.repairable > 0 && <Repair days={p.repairable} />}
       <Card testID="streak-club">
@@ -72,8 +72,9 @@ function Repair({ days }: { days: number }) {
 function Calendar({ today, practiced, covered }: { today: LocalDay; practiced: ReadonlySet<LocalDay>; covered: ReadonlySet<LocalDay> }) {
   const { colors } = useTheme();
   const [month, setMonth] = useState(() => monthOf(today));
-  const status = (d: LocalDay) => (practiced.has(d) ? "practicado" : covered.has(d) ? `cubierto por ${nombres.protectorDeRacha}` : null);
-  const count = monthGrid(month).flat().filter((d) => d && practiced.has(d)).length;
+  const status = (d: LocalDay) => (practiced.has(d) ? "meta cumplida" : covered.has(d) ? "día guardado" : null);
+  const grid = useMemo(() => monthGrid(month), [month]);
+  const count = grid.flat().filter((d) => d && practiced.has(d)).length;
   return (
     <Card testID="streak-calendar">
       <View style={styles.monthBar}>
@@ -87,16 +88,18 @@ function Calendar({ today, practiced, covered }: { today: LocalDay; practiced: R
           <Text key={w} variant="caption" color="textMuted" style={styles.cell}>{w}</Text>
         ))}
       </View>
-      {monthGrid(month).map((week, i) => (
+      <View role="list" aria-label={`Días de ${monthName(month)}`}>
+      {grid.map((week, i) => (
         <View key={i} style={styles.week}>
           {week.map((d, j) => {
-            if (!d) return <View key={j} style={styles.cell} />;
+            if (!d) return <View key={j} style={styles.cell} aria-hidden />;
             const s = status(d);
             const done = practiced.has(d);
             return (
               <View
                 key={d}
                 testID={`day-${d}`}
+                role="listitem"
                 accessible
                 accessibilityLabel={`${WEEK_NAMES[j]} ${Number(d.slice(8))}${s ? `, ${s}` : ""}${d === today ? ", hoy" : ""}`}
                 style={[
@@ -108,12 +111,14 @@ function Calendar({ today, practiced, covered }: { today: LocalDay; practiced: R
                 ]}
               >
                 <Text variant="caption" color={done ? "bg" : "text"}>{String(Number(d.slice(8)))}</Text>
+                {s && <Text variant="caption" color={done ? "bg" : "primary"}>{done ? "✓" : "☂"}</Text>}
               </View>
             );
           })}
         </View>
       ))}
-      <Text variant="caption" color="textMuted">{`Verde: meta cumplida. Borde azul: día guardado por un ${nombres.protectorDeRacha}.`}</Text>
+      </View>
+      <Text variant="caption" color="textMuted">{`✓ meta cumplida · ☂ día guardado por un ${nombres.protectorDeRacha} o al recuperar tu ${nombres.racha}.`}</Text>
     </Card>
   );
 }
@@ -139,5 +144,5 @@ const styles = StyleSheet.create({
   nav: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
   week: { flexDirection: "row", gap: space.xs, marginTop: space.xs },
   cell: { flex: 1, alignItems: "center", textAlign: "center" },
-  day: { aspectRatio: 1, justifyContent: "center", borderRadius: radius.sm },
+  day: { minHeight: 44, justifyContent: "center", borderRadius: radius.sm, paddingVertical: space.xs },
 });

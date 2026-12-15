@@ -13,20 +13,20 @@ function localDay(n: number) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+const lessonRow = (id: string, day: string, n: number) => ({
+  id,
+  user_id: "00000000-0000-4000-8000-000000000041",
+  day,
+  at: new Date(Date.parse(`${day}T12:00:00`) + n * 60_000).toISOString(),
+  type: "lesson_done",
+  body: { lesson: "u_a1_01/l1", xp: 10, perfect: false, combo: 0 },
+  received_at: new Date(Date.now() - 1000 + n).toISOString(),
+});
+
 test("siete días seguidos: meta del día cumplida, celebración y calendario", async ({ page }) => {
   const server = fakeProgressServer();
   const days = [6, 5, 4, 3, 2, 1, 0].map(localDay);
-  days.forEach((day, i) =>
-    server.rows.push({
-      id: `seed-${i}`,
-      user_id: "00000000-0000-4000-8000-000000000041",
-      day,
-      at: new Date(Date.parse(`${day}T12:00:00`)).toISOString(),
-      type: "lesson_done",
-      body: { lesson: "u_a1_01/l1", xp: 10, perfect: false, combo: 0 },
-      received_at: new Date(Date.now() - 1000 + i).toISOString(),
-    }),
-  );
+  days.forEach((day, i) => server.rows.push(lessonRow(`seed-${i}`, day, i)));
   await fakeAuth(page);
   await server.attach(page);
   await skipOnboarding(page);
@@ -49,8 +49,8 @@ test("siete días seguidos: meta del día cumplida, celebración y calendario", 
 
   await page.getByTestId("open-streak").click();
   await expect(page.getByTestId("streak-count")).toHaveText("7 días seguidos cumpliendo la meta");
-  for (const day of days) await expect(page.getByTestId(`day-${day}`)).toHaveAccessibleName(/practicado/);
-  await expect(page.getByTestId(`day-${localDay(7)}`)).not.toHaveAccessibleName(/practicado/);
+  for (const day of days) await expect(page.getByTestId(`day-${day}`)).toHaveAccessibleName(/meta cumplida/);
+  await expect(page.getByTestId(`day-${localDay(7)}`)).not.toHaveAccessibleName(/meta cumplida/);
   await expect(page.getByTestId("streak-club-status")).toContainText("Te faltan 23 días");
   await shot(page, "p34-calendario-racha");
 
@@ -62,6 +62,26 @@ test("siete días seguidos: meta del día cumplida, celebración y calendario", 
   await page.goto("/");
   await expect(page.getByTestId("goal-text")).toHaveText("Meta del día: 10 / 30 urrats");
   await expect(page.getByTestId("goal-status")).toHaveText("Te faltan 20 urrats para la meta de hoy.");
-  // Hoy aún no ha terminado: la racha de los seis días anteriores sigue viva.
-  await expect(page.getByTestId("goal-streak")).toHaveText("Bidea: 6 días");
+  // Hoy ya se cumplió con la meta de antes: subirla no le quita el día a la racha.
+  await expect(page.getByTestId("goal-streak")).toHaveText("Bidea: 7 días");
+});
+
+test("una racha cortada hace dos días se recupera desde /racha", async ({ page }) => {
+  const server = fakeProgressServer();
+  // 15 lecciones hace 4 y 3 días: 150 txanpon, lo que cuesta recuperar la racha.
+  for (let i = 0; i < 15; i++) server.rows.push(lessonRow(`old-${i}`, localDay(i < 8 ? 4 : 3), i));
+  await fakeAuth(page);
+  await server.attach(page);
+  await skipOnboarding(page);
+  await signIn(page);
+  await page.goto("/");
+  await expect(page.getByTestId("goal-streak")).toHaveText("Bidea: 0 días");
+  await expect(page.getByTestId("goal-repairable")).toHaveText("Tu Bidea de 2 días aún se puede recuperar.");
+  await page.getByTestId("open-streak").click();
+  await expect(page.getByTestId("streak-repair")).toContainText("150 txanpon");
+  await page.getByTestId("streak-repair-buy").click();
+  await expect(page.getByTestId("streak-count")).toHaveText("2 días seguidos cumpliendo la meta");
+  await expect(page.getByTestId("streak-repair")).toHaveCount(0);
+  for (const n of [2, 1]) await expect(page.getByTestId(`day-${localDay(n)}`)).toHaveAccessibleName(/día guardado/);
+  await shot(page, "p34-racha-recuperada");
 });
