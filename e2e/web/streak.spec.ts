@@ -44,6 +44,7 @@ test("siete días seguidos: meta del día cumplida, celebración y calendario", 
   await expect(page.getByRole("progressbar", { name: "Meta del día: 10 de 10 urrats" })).toHaveAttribute("aria-valuenow", "100");
   await expect(page.getByTestId("goal-status")).toHaveText("Meta cumplida hoy. Mañana, otro paso.");
   await expect(page.getByTestId("streak-milestone")).toContainText("Zazpi egun!");
+  await page.waitForTimeout(500); // la barra se anima hasta el 100 %
   await page.getByTestId("daily-goal").screenshot({ path: `${process.env.OUT}/p34-meta-y-celebracion.png` });
 
   await page.getByTestId("open-streak").click();

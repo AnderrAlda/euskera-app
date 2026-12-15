@@ -22,9 +22,7 @@ export function DailyGoal() {
   const hito = milestone ? hitos[milestone] : null;
   return (
     <Card testID="daily-goal">
-      <View style={styles.row}>
-        <Text testID="goal-streak" variant="heading">{`${nombres.racha}: ${dias(streak)}`}</Text>
-      </View>
+      <Text testID="goal-streak" variant="heading">{`${nombres.racha}: ${dias(streak)}`}</Text>
       <Text testID="goal-text">{`Meta del día: ${todayXp} / ${cuenta.xp(goal)}`}</Text>
       <ProgressBar value={todayXp / goal} accessibilityLabel={`Meta del día: ${todayXp} de ${cuenta.xp(goal)}`} />
       <Text testID="goal-status" color={done ? "success" : "textMuted"}>
@@ -58,6 +56,5 @@ function useGoalFromOnboarding(log: ReturnType<typeof useProgress>["log"], recor
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   hito: { gap: space.xs, marginTop: space.sm },
 });
