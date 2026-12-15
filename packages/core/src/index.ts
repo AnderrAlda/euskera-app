@@ -21,6 +21,7 @@ export {
 } from "./events";
 export { bankTiles, gap, gradeBlank, gradeTiles, matchPairs, matchVerdict, shuffled, type Pair } from "./exercises";
 export { expand, grade, type Verdict } from "./grade";
+export { gradeSaying, gradeSpeech, SPEECH_THRESHOLD, speechCer, speechFold } from "./speech";
 export {
   allowedMisses,
   gradeChoice,

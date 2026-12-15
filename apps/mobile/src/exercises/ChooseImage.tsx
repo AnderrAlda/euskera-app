@@ -37,7 +37,7 @@ export function ChooseImage({ exercise, words, images, locked, onAnswer }: Exerc
 }
 
 /** La ilustración de la palabra con su significado en castellano debajo, que es también lo que oye el lector de pantalla. */
-function Picture({ word, svg }: { word: Word; svg?: string }) {
+export function Picture({ word, svg }: { word: Word; svg?: string }) {
   return (
     <View style={styles.picture} aria-label={word.gloss}>
       {svg ? (
