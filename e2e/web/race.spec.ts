@@ -20,6 +20,8 @@ test("tras una lección, la práctica de escucha trae solo audio y la Lasterketa
   await page.goto("/");
   await page.getByTestId("lesson-u_a1_01/l1").click();
   await passFirstLesson(page);
+  // Antes de recargar, la lección tiene que haber vuelto al camino ya guardada.
+  await expect(page.getByTestId("lesson-u_a1_01/l1-status")).toHaveText("hecha");
 
   // El reloj falso del navegador corre solo, pero deja adelantar el minuto del reto sin esperarlo.
   await page.clock.install();
