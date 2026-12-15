@@ -1,7 +1,7 @@
 // Logros y puntuación de nivel (roadmap P38). Las insignias se ganan por hitos acumulados del registro y no se
 // pierden (la racha cuenta la mejor, no la actual). La puntuación resume el camino en bandas de 100 por nivel MCER.
 import { Cefr } from "@euskera/schema";
-import { addDays, type LocalDay, type ProgressEvent } from "./events";
+import { addDays, type LocalDay } from "./events";
 import { isRequired, type LessonStatus } from "./path";
 
 export type AchievementId = "lessons" | "perfect" | "streak" | "xp";
@@ -32,11 +32,11 @@ export function achievements(s: AchievementStats) {
 export type Achievement = ReturnType<typeof achievements>[number];
 
 /**
- * La serie más larga de días seguidos con alguna lección hasta `today`. No ve protectores ni arreglos: quien
+ * La serie más larga de días seguidos con la meta cumplida hasta `today`. No ve protectores ni arreglos: quien
  * llama toma el máximo con la racha viva, para que la mejor nunca sea menor que la actual.
  */
-export function bestStreak(lessons: readonly Extract<ProgressEvent, { type: "lesson_done" }>[], today: LocalDay) {
-  const days = [...new Set(lessons.map((l) => l.day))].filter((d) => d <= today).sort();
+export function bestStreak(met: Iterable<LocalDay>, today: LocalDay) {
+  const days = [...new Set(met)].filter((d) => d <= today).sort();
   let best = 0;
   let run = 0;
   days.forEach((d, i) => {

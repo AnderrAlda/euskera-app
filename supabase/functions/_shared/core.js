@@ -31,7 +31,14 @@ var RULES = {
   REPAIR_MAX_GAP_DAYS: 3,
   // Precios de la tienda en monedas; una lección da LESSON_COINS (y PERFECT_COINS más si es perfecta).
   PRICES: { lives_refill: 50, shield: 100, xp_boost: 40, streak_repair: 150 },
-  MAX_SHIELDS: 2
+  MAX_SHIELDS: 2,
+  // Meta diaria (P34): XP por cada minuto elegido en el onboarding. Sin evento `goal`, la de 5 minutos (una lección).
+  GOAL_XP_PER_MINUTE: 2,
+  DEFAULT_GOAL_XP: 10,
+  STREAK_MILESTONES: [7, 30, 100, 365],
+  // Club de racha larga: desde CLUB_DAYS días de racha se pueden llevar CLUB_MAX_SHIELDS protectores.
+  CLUB_DAYS: 30,
+  CLUB_MAX_SHIELDS: 3
 };
 var comboXp = (combo) => RULES.COMBO_XP.find((t) => combo >= t.combo)?.xp ?? 0;
 function lessonReward(l, boosted) {

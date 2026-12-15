@@ -1,11 +1,11 @@
 // Tienda (roadmap P35): qué se vende, a qué precio y cuándo no se puede comprar. El saldo y el inventario salen de `derive`.
 import type { EventBody, Instant, ShopItem } from "./events";
-import { RULES } from "./rewards";
+import { maxShields, RULES } from "./rewards";
 
 /** Lo que vende la tienda, en el orden en que se enseña. El arreglo de racha llega con la racha perdida (P34). */
 export const SHOP = (["lives_refill", "shield", "xp_boost"] as const).map((item) => ({ item, price: RULES.PRICES[item] }));
 
-export type Wallet = { coins: number; lives: number; shields: number; boostUntil: Instant | null };
+export type Wallet = { coins: number; lives: number; shields: number; boostUntil: Instant | null; streak: number };
 
 /** Por qué no se puede comprar: vidas llenas, protectores al máximo, potenciador activo o saldo insuficiente. */
 export type ShopBlock = "full" | "max" | "active" | "coins";
@@ -13,7 +13,7 @@ export type ShopBlock = "full" | "max" | "active" | "coins";
 /** `null` si se puede comprar. Lo que no hace falta se dice antes que la falta de saldo. */
 export function shopBlock(w: Wallet, item: ShopItem): ShopBlock | null {
   if (item === "lives_refill" && w.lives >= RULES.MAX_LIVES) return "full";
-  if (item === "shield" && w.shields >= RULES.MAX_SHIELDS) return "max";
+  if (item === "shield" && w.shields >= maxShields(w.streak)) return "max";
   if (item === "xp_boost" && w.boostUntil !== null) return "active";
   return w.coins < RULES.PRICES[item] ? "coins" : null;
 }

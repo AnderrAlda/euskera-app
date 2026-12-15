@@ -16,7 +16,7 @@ export const FAQ: readonly Faq[] = [
   {
     id: "racha",
     q: `¿Qué cuenta para tu ${nombres.racha}?`,
-    a: `Terminar al menos una lección al día, según la hora de tu móvil. El ${nombres.protectorDeRacha} salva un día sin practicar; puedes llevar hasta ${RULES.MAX_SHIELDS}.`,
+    a: `Llegar a tu meta del día (los ${nombres.xp} que eliges en los ajustes), según la hora de tu móvil. El ${nombres.protectorDeRacha} salva un día sin llegar; puedes llevar hasta ${RULES.MAX_SHIELDS}, o ${RULES.CLUB_MAX_SHIELDS} en el club ${nombres.club}.`,
   },
   {
     id: "nivel",

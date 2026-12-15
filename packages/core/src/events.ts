@@ -33,6 +33,8 @@ export type EventBody =
   | { type: "practice_done" }
   // Vestir al avatar (P39): lo que se lleva en cada hueco. Vale el último; lo que no se tiene se ignora.
   | { type: "outfit"; wear: { head: string | null; top: string; extra: string | null } }
+  // Elegir la meta diaria (P34): el XP al día, que vale desde el día del evento. Vale el último de cada día.
+  | { type: "goal"; xp: number }
   // Reiniciar el progreso (P43): lo anterior sigue en el registro (ADR 0005), pero no cuenta para nada.
   | { type: "reset" };
 

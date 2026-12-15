@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { chestCoins } from "./chests";
 import { derive } from "./derive";
+import { goalXp, onboardingGoal, RULES } from "./rewards";
 import { eventId, instant, parseLocalDay, type Instant, type ProgressEvent, type ShopItem } from "./events";
 
 const day = parseLocalDay;
@@ -313,5 +314,87 @@ describe("lessonsDone", () => {
   it("junta las lecciones terminadas, sin duplicados", () => {
     const log = [lesson("a", "2026-12-01"), lesson("b", "2026-12-02"), lesson("a", "2026-12-01"), { ...lesson("c", "2026-12-02"), lesson: "l_b" }];
     expect([...derive(log, day("2026-12-02"), noon("2026-12-02")).lessonsDone].sort()).toEqual(["l_a", "l_b"]);
+  });
+});
+
+describe("meta diaria y racha (P34)", () => {
+  const goal = (id: string, d: string, xp: number, at = noon(d, -60)): ProgressEvent => ({ id: eventId(id), day: day(d), at, type: "goal", xp });
+  const week = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"];
+  const at7 = (log: ProgressEvent[]) => derive(log, day("2026-12-07"), noon("2026-12-07", 120));
+
+  it("la meta del onboarding se registra una vez, si el registro no tiene ninguna y no es la de por defecto", () => {
+    expect(onboardingGoal(15, [])).toBe(30);
+    expect(onboardingGoal(10, [lesson("a", "2026-12-07")])).toBe(20);
+    expect(onboardingGoal(5, [])).toBeNull();
+    expect(onboardingGoal(null, [])).toBeNull();
+    expect(onboardingGoal(15, [goal("g", "2026-12-01", 20)])).toBeNull();
+  });
+
+  it("sin meta elegida vale la de 5 minutos: una lección", () => {
+    expect(RULES.DEFAULT_GOAL_XP).toBe(goalXp(5));
+    expect(at7([lesson("a", "2026-12-07")])).toMatchObject({ goal: 10, todayXp: 10, streak: 1 });
+    expect(at7([])).toMatchObject({ goal: 10, todayXp: 0, streak: 0, milestone: null });
+  });
+
+  it("un día cuenta para la racha solo si su XP llega a la meta", () => {
+    const log = [goal("g", "2026-12-05", goalXp(15)), lesson("a", "2026-12-05"), lesson("b", "2026-12-06"), lesson("c", "2026-12-06", { perfect: true, combo: 10 })];
+    // El 5 da 10 de 30; el 6 da 10 + 20 = 30.
+    expect(at7(log)).toMatchObject({ goal: 30, todayXp: 0, streak: 1 });
+    expect([...at7(log).practicedDays]).toEqual(["2026-12-06"]);
+  });
+
+  it("cambiar la meta no reescribe los días pasados", () => {
+    const log = [lesson("a", "2026-12-05"), lesson("b", "2026-12-06"), goal("g", "2026-12-07", goalXp(10)), lesson("c", "2026-12-07")];
+    expect(at7(log)).toMatchObject({ goal: 20, todayXp: 10, streak: 2 });
+    expect(at7([...log, lesson("d", "2026-12-07")])).toMatchObject({ todayXp: 20, streak: 3 });
+  });
+
+  it("subir la meta después de cumplirla no le quita el día a la racha; desde mañana vale la nueva", () => {
+    const log = [...week.map((d) => lesson(`l${d}`, d)), goal("g", "2026-12-07", goalXp(15), noon("2026-12-07", 30))];
+    expect(at7(log)).toMatchObject({ goal: 30, todayXp: 10, streak: 7, milestone: 7 });
+    expect(derive([...log, lesson("x", "2026-12-08")], day("2026-12-08"), noon("2026-12-08", 60))).toMatchObject({ goal: 30, streak: 7 });
+  });
+
+  it("una meta elegida hoy antes de practicar vale ya para hoy", () => {
+    const log = [goal("g", "2026-12-07", goalXp(15), noon("2026-12-07", -5)), lesson("a", "2026-12-07")];
+    expect(at7(log)).toMatchObject({ goal: 30, todayXp: 10, streak: 0 });
+    expect(at7([...log, lesson("b", "2026-12-07", { at: noon("2026-12-07", 5) }), lesson("c", "2026-12-07", { at: noon("2026-12-07", 10) })]).streak).toBe(1);
+  });
+
+  it("bajar la meta con el XP ya hecho cumple el día", () => {
+    const log = [goal("g1", "2026-12-06", 30), lesson("a", "2026-12-07"), goal("g2", "2026-12-07", 10, noon("2026-12-07", 30))];
+    expect(at7(log)).toMatchObject({ goal: 10, streak: 1 });
+  });
+
+  it("vale la última meta del día en orden canónico y se ignoran metas no válidas", () => {
+    const log = [goal("g2", "2026-12-07", 30, noon("2026-12-07", 2)), goal("g1", "2026-12-07", 20, noon("2026-12-07", 1)), goal("g3", "2026-12-07", -5, noon("2026-12-07", 3))];
+    for (const l of [log, [...log].reverse()]) expect(at7(l).goal).toBe(30);
+  });
+
+  it("la meta sobrevive a un reinicio del progreso", () => {
+    const reset: ProgressEvent = { id: eventId("r"), day: day("2026-12-06"), at: noon("2026-12-06"), type: "reset" };
+    expect(at7([goal("g", "2026-12-05", 30), reset]).goal).toBe(30);
+  });
+
+  it("celebra el hito el día que la racha llega a 7, no el siguiente", () => {
+    const log = week.map((d) => lesson(`l${d}`, d));
+    expect(at7(log)).toMatchObject({ streak: 7, milestone: 7 });
+    expect(at7(log.slice(0, 6))).toMatchObject({ streak: 6, milestone: null });
+    expect(derive(log, day("2026-12-08"), noon("2026-12-08")).milestone).toBeNull();
+  });
+
+  it("el calendario ve los días cumplidos y los que cubrió un protector", () => {
+    const log = [...["2026-12-01", "2026-12-02", "2026-12-04"].map((d) => lesson(`l${d}`, d)), spend("s", "2026-12-02", "shield", 10, noon("2026-12-02", 1))];
+    const got = derive(log, day("2026-12-04"), noon("2026-12-04"));
+    expect([...got.practicedDays].sort()).toEqual(["2026-12-01", "2026-12-02", "2026-12-04"]);
+    expect([...got.coveredDays]).toEqual(["2026-12-03"]);
+  });
+
+  it("ofrece recuperar una racha perdida hace poco y no una viva o demasiado vieja", () => {
+    const two = [lesson("a", "2026-12-01"), lesson("b", "2026-12-02")];
+    expect(derive(two, day("2026-12-05"), noon("2026-12-05"))).toMatchObject({ streak: 0, repairable: 2 });
+    expect(derive(two, day("2026-12-03"), noon("2026-12-03"))).toMatchObject({ streak: 2, repairable: 0 });
+    expect(derive(two, day("2026-12-07"), noon("2026-12-07"))).toMatchObject({ streak: 0, repairable: 0 });
+    expect(derive([], day("2026-12-07"), noon("2026-12-07")).repairable).toBe(0);
   });
 });

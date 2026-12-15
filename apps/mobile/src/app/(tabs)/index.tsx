@@ -10,6 +10,7 @@ import { lessonLabels, STATUS } from "../../course/labels";
 import { usePack } from "../../course/updates";
 import { useProgress } from "../../progress/ProgressProvider";
 import { UnitChest } from "../../rewards/Chest";
+import { DailyGoal } from "../../rewards/DailyGoal";
 import { Button } from "../../ui/Button";
 import { Card } from "../../ui/Card";
 import { Text } from "../../ui/Text";
@@ -38,6 +39,7 @@ export default function Camino() {
     <SafeAreaView style={styles.flex} edges={["top"]}>
       <ScrollView contentContainerStyle={styles.screen}>
         <Text variant="title" accessibilityRole="header">Camino</Text>
+        <DailyGoal />
         {boostUntil && (
           <Text testID="boost-active" color="success">
             {`Potenciador activo: ${nombres.xp} ×${RULES.BOOST_MULTIPLIER} hasta las ${new Date(boostUntil).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })}`}

@@ -1,12 +1,16 @@
 // Ajustes (P20): sonido, vibración, tema y desactivar la escucha o el habla una hora o para siempre.
 // Lo desactivado lo sustituye la lección siguiente por escritura (`writtenInstead` de @euskera/core).
+import { goalXp } from "@euskera/core";
 import { useState } from "react";
 import { StyleSheet, Switch, View } from "react-native";
+import { loadAnswers, MINUTES, saveAnswers } from "../onboarding/answers";
+import { useProgress } from "../progress/ProgressProvider";
 import { SocialFrame } from "../social/FriendsScreen";
 import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { useTheme } from "../ui/theme";
 import { space } from "../ui/tokens";
+import { cuenta } from "../ui/nombres";
 import { offUntil, pauseFor, saveSettings, useSettings, type Pause, type Settings, type ThemeChoice } from "./settings";
 
 const THEME_LABELS: Record<ThemeChoice, string> = { system: "El del teléfono", light: "Claro", dark: "Oscuro" };
@@ -17,6 +21,7 @@ export function SettingsScreen() {
   const set = (patch: Partial<Settings>) => saveSettings({ ...settings, ...patch });
   return (
     <SocialFrame title="Ajustes">
+      <DailyGoalChoice />
       <Toggle
         testID="setting-sound"
         label="Sonido"
@@ -41,6 +46,29 @@ export function SettingsScreen() {
       <Skill testID="setting-listening" title="Ejercicios de escucha" pause={settings.listening} onChange={(listening) => set({ listening })} />
       <Skill testID="setting-speaking" title="Ejercicios de habla" pause={settings.speaking} onChange={(speaking) => set({ speaking })} />
     </SocialFrame>
+  );
+}
+
+/** La meta diaria (P34): un evento `goal` en el registro, que vale desde hoy; los días pasados no cambian. */
+function DailyGoalChoice() {
+  const { goal, record } = useProgress();
+  const options = MINUTES.map((m) => ({ id: String(m), label: `${m} minutos · ${cuenta.xp(goalXp(m))} al día` }));
+  const selected = String(MINUTES.find((m) => goalXp(m) === goal) ?? "");
+  return (
+    <Choices
+      testID="setting-goal"
+      title="Meta diaria"
+      text={`Tu meta de hoy es ${cuenta.xp(goal)}. Un cambio cuenta desde hoy; los días pasados no cambian.`}
+      options={options}
+      selected={selected}
+      onChange={(id) => {
+        const minutes = Number(id) as (typeof MINUTES)[number];
+        if (goalXp(minutes) === goal) return;
+        void record({ type: "goal", xp: goalXp(minutes) });
+        const answers = loadAnswers();
+        if (answers) saveAnswers({ ...answers, minutes });
+      }}
+    />
   );
 }
 

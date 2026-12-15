@@ -3,7 +3,7 @@ import { instant } from "./events";
 import { RULES } from "./rewards";
 import { buy, nextChangeAt, SHOP, shopBlock } from "./shop";
 
-const full = { coins: 1000, lives: RULES.MAX_LIVES, shields: 0, boostUntil: null };
+const full = { coins: 1000, lives: RULES.MAX_LIVES, shields: 0, boostUntil: null, streak: 0 };
 
 describe("tienda", () => {
   it("vende vidas, protectores y potenciadores, cada uno con su precio de RULES", () => {
@@ -32,6 +32,10 @@ describe("tienda", () => {
   it("los protectores tienen un máximo", () => {
     expect(shopBlock({ ...full, shields: RULES.MAX_SHIELDS - 1 }, "shield")).toBeNull();
     expect(shopBlock({ ...full, shields: RULES.MAX_SHIELDS }, "shield")).toBe("max");
+    // El club de racha larga deja llevar uno más.
+    expect(shopBlock({ ...full, shields: RULES.MAX_SHIELDS, streak: RULES.CLUB_DAYS - 1 }, "shield")).toBe("max");
+    expect(shopBlock({ ...full, shields: RULES.MAX_SHIELDS, streak: RULES.CLUB_DAYS }, "shield")).not.toBe("max");
+    expect(shopBlock({ ...full, shields: RULES.CLUB_MAX_SHIELDS, streak: RULES.CLUB_DAYS }, "shield")).toBe("max");
   });
 
   it("los potenciadores no se acumulan: no se vende otro con uno activo", () => {

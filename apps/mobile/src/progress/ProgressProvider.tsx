@@ -1,6 +1,6 @@
 // Dueño del registro de progreso: abre SQLite, carga los eventos y deriva el estado con @euskera/core.
 // El estado derivado solo vive en memoria; se recalcula del registro cada vez que cambia.
-import { derive, eventId, instant, nextChangeAt, sinceReset, type EventBody, type ProgressEvent } from "@euskera/core";
+import { derive, eventId, instant, nextChangeAt, sinceReset, type EventBody, type LocalDay, type ProgressEvent } from "@euskera/core";
 import { randomUUID } from "expo-crypto";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -12,6 +12,8 @@ type Progress = ReturnType<typeof derive> & {
   events: readonly ProgressEvent[];
   /** El registro completo, para exportarlo. */
   log: readonly ProgressEvent[];
+  /** El día local con el que se derivó. */
+  today: LocalDay;
   record(event: EventBody): Promise<void>;
   /** Borra el progreso de este dispositivo (solo al borrar la cuenta, ADR 0005). */
   wipe(): Promise<void>;
@@ -70,7 +72,7 @@ function Loaded({ children }: { children: ReactNode }) {
     const timer = setTimeout(() => setNow(instant(Date.now())), Math.max(0, due - Date.now()) + 1000);
     return () => clearTimeout(timer);
   }, [due]);
-  const value = useMemo(() => derived && { ...derived, events: current!, log: events!, record, wipe }, [derived, current, events, record, wipe]);
+  const value = useMemo(() => derived && { ...derived, today, events: current!, log: events!, record, wipe }, [derived, today, current, events, record, wipe]);
 
   if (!value) return null;
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

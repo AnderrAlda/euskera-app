@@ -21,12 +21,34 @@ export const RULES = {
   // Precios de la tienda en monedas; una lección da LESSON_COINS (y PERFECT_COINS más si es perfecta).
   PRICES: { lives_refill: 50, shield: 100, xp_boost: 40, streak_repair: 150 },
   MAX_SHIELDS: 2,
+  // Meta diaria (P34): XP por cada minuto elegido en el onboarding. Sin evento `goal`, la de 5 minutos (una lección).
+  GOAL_XP_PER_MINUTE: 2,
+  DEFAULT_GOAL_XP: 10,
+  STREAK_MILESTONES: [7, 30, 100, 365],
+  // Club de racha larga: desde CLUB_DAYS días de racha se pueden llevar CLUB_MAX_SHIELDS protectores.
+  CLUB_DAYS: 30,
+  CLUB_MAX_SHIELDS: 3,
 } as const;
+
+/** El XP de la meta diaria para los minutos elegidos. */
+export const goalXp = (minutes: number) => minutes * RULES.GOAL_XP_PER_MINUTE;
+
+/**
+ * La meta que hay que registrar desde los minutos del onboarding, o null: solo si el registro aún no tiene ninguna
+ * (cuenta nueva o anterior a P34) y no es la de por defecto. Luego solo la cambian los ajustes.
+ */
+export function onboardingGoal(minutes: number | null, log: readonly ProgressEvent[]) {
+  if (minutes === null || log.some((e) => e.type === "goal")) return null;
+  const xp = goalXp(minutes);
+  return xp === RULES.DEFAULT_GOAL_XP ? null : xp;
+}
 
 type Lesson = Extract<ProgressEvent, { type: "lesson_done" }>;
 type Spend = Extract<ProgressEvent, { type: "spend" }>;
 type Answer = Extract<ProgressEvent, { type: "answer" }>;
 type PracticeDone = Extract<ProgressEvent, { type: "practice_done" }>;
+type Goal = Extract<ProgressEvent, { type: "goal" }>;
+type Dated = { day: LocalDay };
 
 const byTime = (a: ProgressEvent, b: ProgressEvent) => a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 // Orden canónico del ADR 0005: el mismo en todos los dispositivos, sea cual sea el orden de llegada.
@@ -107,28 +129,65 @@ export function lives(wrongs: readonly Answer[], refills: readonly Spend[], prac
 }
 
 /**
- * Cuentan los días con lección. Un día cubierto (por un arreglo o un protector) mantiene la racha sin sumar.
- * Hoy nunca necesita cubrirse porque aún no ha terminado.
+ * La meta de cada día es la del último evento `goal` de ese día o anterior (orden canónico): cambiarla hoy no
+ * reescribe los días pasados. `met` son los días hasta hoy en los que el XP acumulado llegó a la meta en vigor
+ * en ese momento: subir la meta después de cumplirla no le quita el día a la racha.
  */
-export function streak(lessons: readonly Lesson[], shields: readonly Spend[], repairs: readonly Spend[], today: LocalDay) {
-  const lessonDays = new Set(lessons.map((l) => l.day).filter((d) => d <= today));
+export function dailyGoal(lessons: readonly Lesson[], boosts: readonly Spend[], goals: readonly Goal[], today: LocalDay) {
+  const changes = goals.filter((g) => Number.isInteger(g.xp) && g.xp > 0).sort(canonical);
+  const goalOn = (d: LocalDay) => changes.reduce((xp, g) => (g.day <= d ? g.xp : xp), RULES.DEFAULT_GOAL_XP as number);
+  const xpByDay = new Map<LocalDay, number>();
+  for (const l of lessons) xpByDay.set(l.day, (xpByDay.get(l.day) ?? 0) + lessonReward(l, isBoosted(l.at, boosts)).xp);
+  const met = new Set<LocalDay>();
+  for (const [d, xp] of xpByDay) {
+    if (d > today) continue;
+    const changed = changes.filter((g) => g.day === d);
+    if (!changed.length) {
+      if (xp >= goalOn(d)) met.add(d);
+      continue;
+    }
+    // El día en que cambió la meta se recorre en orden: cuenta si el XP acumulado llegó a la meta en vigor entonces.
+    let goal = goalOn(addDays(d, -1));
+    let sum = 0;
+    for (const e of [...lessons.filter((l) => l.day === d), ...changed].sort(byTime)) {
+      if (e.type === "goal") goal = e.xp;
+      else sum += lessonReward(e, isBoosted(e.at, boosts)).xp;
+      if (sum > 0 && sum >= goal) met.add(d);
+    }
+  }
+  return { goal: goalOn(today), todayXp: xpByDay.get(today) ?? 0, met: met as ReadonlySet<LocalDay> };
+}
+
+/**
+ * Cuentan los días que cumplen la meta (`met`). Un día cubierto (por un arreglo o un protector) mantiene la racha
+ * sin sumar. Hoy nunca necesita cubrirse porque aún no ha terminado. `covered` son los días cubiertos, para el
+ * calendario; `repairable`, la racha que devolvería un arreglo comprado hoy (0 si no hay nada que recuperar).
+ */
+export function streak(met: ReadonlySet<LocalDay>, shields: readonly Dated[], repairs: readonly Dated[], today: LocalDay) {
+  const live = countStreak(met, shields, repairs, today);
+  const repaired = live.streak > 0 ? live : countStreak(met, shields, [...repairs, { day: today }], today);
+  return { ...live, repairable: repaired.streak > live.streak ? repaired.streak : 0 };
+}
+
+function countStreak(met: ReadonlySet<LocalDay>, shields: readonly Dated[], repairs: readonly Dated[], today: LocalDay) {
+  const metDays = new Set([...met].filter((d) => d <= today));
   const covered = new Set<LocalDay>();
 
-  // Un arreglo el día R cubre el hueco justo antes de R si es corto y lo precede un día con lección.
+  // Un arreglo el día R cubre el hueco justo antes de R si es corto y lo precede un día con la meta cumplida.
   for (const { day } of repairs) {
     const gap: LocalDay[] = [];
     let d = addDays(day, -1);
-    for (; !lessonDays.has(d) && gap.length <= RULES.REPAIR_MAX_GAP_DAYS; d = addDays(d, -1)) gap.push(d);
-    if (lessonDays.has(d) && gap.length <= RULES.REPAIR_MAX_GAP_DAYS) for (const g of gap) covered.add(g);
+    for (; !metDays.has(d) && gap.length <= RULES.REPAIR_MAX_GAP_DAYS; d = addDays(d, -1)) gap.push(d);
+    if (metDays.has(d) && gap.length <= RULES.REPAIR_MAX_GAP_DAYS) for (const g of gap) covered.add(g);
   }
 
-  // Un protector se gasta solo en un día sin lección mientras la racha sigue viva, si ya se tenía ese día.
+  // Un protector se gasta solo en un día sin meta mientras la racha sigue viva, si ya se tenía ese día.
   let used = 0;
-  const first = [...lessonDays].sort()[0];
+  const first = [...metDays].sort()[0];
   if (first) {
     let alive = false;
     for (let d = first; d < today; d = addDays(d, 1)) {
-      if (lessonDays.has(d)) alive = true;
+      if (metDays.has(d)) alive = true;
       else if (!alive || covered.has(d)) continue;
       else if (shields.filter((s) => s.day <= d).length > used) {
         used++;
@@ -138,7 +197,14 @@ export function streak(lessons: readonly Lesson[], shields: readonly Spend[], re
   }
 
   let count = 0;
-  for (let d = lessonDays.has(today) ? today : addDays(today, -1); lessonDays.has(d) || covered.has(d); d = addDays(d, -1))
-    if (lessonDays.has(d)) count++;
-  return { streak: count, shields: shields.length - used };
+  for (let d = metDays.has(today) ? today : addDays(today, -1); metDays.has(d) || covered.has(d); d = addDays(d, -1))
+    if (metDays.has(d)) count++;
+  return { streak: count, shields: shields.length - used, covered: covered as ReadonlySet<LocalDay> };
 }
+
+/** El hito de racha que se celebra hoy: la racha llega justo hoy a 7, 30, 100 o 365 días. */
+export const streakMilestone = (streak: number, met: ReadonlySet<LocalDay>, today: LocalDay) =>
+  met.has(today) && (RULES.STREAK_MILESTONES as readonly number[]).includes(streak) ? streak : null;
+
+/** Cuántos protectores se pueden llevar: más en el club de racha larga. */
+export const maxShields = (streak: number) => (streak >= RULES.CLUB_DAYS ? RULES.CLUB_MAX_SHIELDS : RULES.MAX_SHIELDS);
