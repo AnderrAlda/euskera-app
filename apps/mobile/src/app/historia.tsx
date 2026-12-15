@@ -49,7 +49,8 @@ function Reader({ pack, story }: { pack: Pack; story: Story }) {
   const [shown, setShown] = useState(1);
   const [verdicts, setVerdicts] = useState<ReadonlyMap<number, Verdict>>(new Map());
   const [done, setDone] = useState(false);
-  const busy = useRef(false);
+  // Las preguntas ya respondidas, de forma síncrona: un doble toque llega antes del re-render que bloquea el ejercicio.
+  const answered = useRef(new Set<number>());
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
   const current = steps[shown - 1];
@@ -73,8 +74,8 @@ function Reader({ pack, story }: { pack: Pack; story: Story }) {
   }
 
   const answer = async (at: number, step: Extract<StoryStep, { kind: "ask" }>, verdict: Verdict) => {
-    if (busy.current || verdicts.has(at)) return;
-    busy.current = true;
+    if (answered.current.has(at)) return;
+    answered.current.add(at);
     try {
       const seen = exercisePractice(step.exercise, sentences, words);
       // Primero se guarda: si falla, la pregunta sigue sin responder.
@@ -82,9 +83,7 @@ function Reader({ pack, story }: { pack: Pack; story: Story }) {
       setVerdicts((m) => new Map(m).set(at, verdict));
       if (verdict.kind === "wrong" && loadSettings().vibration) Vibration.vibrate(50);
     } catch {
-      // Nada que deshacer.
-    } finally {
-      busy.current = false;
+      answered.current.delete(at);
     }
   };
   const waiting = current.kind === "ask" && !verdicts.has(shown - 1);
@@ -97,12 +96,14 @@ function Reader({ pack, story }: { pack: Pack; story: Story }) {
         <Button testID="story-quit" variant="secondary" label="Salir" onPress={back} />
       </View>
       <ScrollView ref={scroll} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" onContentSizeChange={() => scroll.current?.scrollToEnd()}>
+        {/* `key` por índice: los pasos no cambian mientras la historia está abierta. */}
         {steps.slice(0, shown).map((step, i) =>
           step.kind === "line" ? (
+            // La línea nueva se anuncia al lector de pantalla al aparecer.
             <Card key={i} testID={`story-line-${i}`}>
-              <View style={styles.line}>
-                {step.sentence.speaker && (
-                  <Text variant="label" color="textMuted">{characters.get(step.sentence.speaker)?.name ?? step.sentence.speaker}</Text>
+              <View style={styles.line} accessibilityLiveRegion="polite" aria-live="polite">
+                {step.sentence.speaker && characters.has(step.sentence.speaker) && (
+                  <Text variant="label" color="textMuted">{characters.get(step.sentence.speaker)!.name}</Text>
                 )}
                 <Text eu>{step.sentence.eu}</Text>
                 {audio.has(step.sentence.id) && (
