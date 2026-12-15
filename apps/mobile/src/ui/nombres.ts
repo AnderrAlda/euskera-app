@@ -14,7 +14,17 @@ export const nombres = {
   duelo: "Duelo",
   /** El reto contrarreloj de emparejar (P30): «carrera». */
   reto: "Lasterketa",
+  /** El club de racha larga (P34): «camino largo». */
+  club: "Bide Luzea",
 } as const;
+
+/** Las celebraciones de los hitos de racha (P34), en tono adulto. */
+export const hitos: Record<number, { eu: string; es: string }> = {
+  7: { eu: "Zazpi egun!", es: "Una semana entera. Ya es costumbre." },
+  30: { eu: "Hilabete bat!", es: "Un mes de euskera, día a día." },
+  100: { eu: "Ehun egun!", es: "Cien días. Esto ya es tuyo." },
+  365: { eu: "Urte bat!", es: "Un año entero de camino en euskera." },
+};
 
 /** Una cantidad de XP, vidas o monedas: el número y la raíz en euskera. */
 export const cuenta = {

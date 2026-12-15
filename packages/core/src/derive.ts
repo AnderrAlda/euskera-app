@@ -2,7 +2,7 @@ import { counted, type Instant, type LocalDay, type ProgressEvent } from "./even
 import { achievements, bestStreak } from "./achievements";
 import { avatar } from "./avatar";
 import { chests } from "./chests";
-import { lessonXp, lives, settleCoins, streak } from "./rewards";
+import { dailyGoal, lessonXp, lives, settleCoins, streak, streakMilestone } from "./rewards";
 import { quests } from "./quests";
 import { srs } from "./srs";
 
@@ -16,10 +16,18 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
   );
   const wrongs = events.filter((e) => e.type === "answer").filter((e) => e.verdict === "wrong");
   const earned = lessonXp(lessons, items("xp_boost"), now);
-  const live = streak(lessons, items("shield"), items("streak_repair"), today);
+  // La meta es una preferencia: sobrevive a un reinicio, así que se lee del registro entero.
+  const goals = log.filter((e) => e.type === "goal");
+  const { goal, todayXp, met } = dailyGoal(lessons, items("xp_boost"), goals, today);
+  const { covered, ...live } = streak(met, items("shield"), items("streak_repair"), today);
   return {
     ...earned,
     ...live,
+    goal,
+    todayXp,
+    practicedDays: met,
+    coveredDays: covered,
+    milestone: streakMilestone(live.streak, met, today),
     coins,
     voided,
     chestsOpened,
@@ -34,7 +42,7 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
       lessons: lessons.length,
       perfect: lessons.filter((l) => l.perfect).length,
       xp: earned.xp,
-      bestStreak: Math.max(bestStreak(lessons, today), live.streak),
+      bestStreak: Math.max(bestStreak(met, today), live.streak),
     }),
   };
 }

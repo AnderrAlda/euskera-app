@@ -14,10 +14,11 @@ select lives_ok(
        ('a0000000-0000-0000-0000-000000000001', 'p', '2026-12-10', now(), 'placement', '{"cefr": "A2", "unit": "u"}'),
        ('a0000000-0000-0000-0000-000000000001', 'c', '2026-12-10', now(), 'chest_open', '{"chest": "unit:u", "coins": 9}'),
        ('a0000000-0000-0000-0000-000000000001', 'd', '2026-12-10', now(), 'practice_done', '{}'),
-       ('a0000000-0000-0000-0000-000000000001', 'o', '2026-12-10', now(), 'outfit', '{"wear": {"head": null, "top": "jertsea", "extra": null}}')
+       ('a0000000-0000-0000-0000-000000000001', 'o', '2026-12-10', now(), 'outfit', '{"wear": {"head": null, "top": "jertsea", "extra": null}}'),
+       ('a0000000-0000-0000-0000-000000000001', 'g', '2026-12-10', now(), 'goal', '{"xp": 20}')
      on conflict (user_id, id) do nothing $$,
-  'admite report, quest_claim, placement, chest_open, practice_done y outfit');
-select is((select count(*)::int from public.progress_events), 6, 'quedan los seis');
+  'admite report, quest_claim, placement, chest_open, practice_done, outfit y goal');
+select is((select count(*)::int from public.progress_events), 7, 'quedan los siete');
 select throws_ok(
   $$ insert into public.progress_events (id, day, at, type) values ('z', '2026-12-10', now(), 'inventado') $$,
   '23514', null, 'un tipo desconocido no entra');

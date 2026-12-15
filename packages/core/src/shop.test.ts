@@ -32,6 +32,10 @@ describe("tienda", () => {
   it("los protectores tienen un máximo", () => {
     expect(shopBlock({ ...full, shields: RULES.MAX_SHIELDS - 1 }, "shield")).toBeNull();
     expect(shopBlock({ ...full, shields: RULES.MAX_SHIELDS }, "shield")).toBe("max");
+    // El club de racha larga deja llevar uno más.
+    expect(shopBlock({ ...full, shields: RULES.MAX_SHIELDS, streak: RULES.CLUB_DAYS - 1 }, "shield")).toBe("max");
+    expect(shopBlock({ ...full, shields: RULES.MAX_SHIELDS, streak: RULES.CLUB_DAYS }, "shield")).not.toBe("max");
+    expect(shopBlock({ ...full, shields: RULES.CLUB_MAX_SHIELDS, streak: RULES.CLUB_DAYS }, "shield")).toBe("max");
   });
 
   it("los potenciadores no se acumulan: no se vende otro con uno activo", () => {

@@ -40,15 +40,15 @@ describe("logros", () => {
     expect(last.value).toBe(tiers.at(-1)!.at + 5);
   });
 
-  it("la mejor racha es la serie más larga de días seguidos con lección, aunque ya se haya roto", () => {
+  it("la mejor racha es la serie más larga de días seguidos con la meta cumplida, aunque ya se haya roto", () => {
     const today = parseLocalDay("2026-12-10");
     expect(bestStreak([], today)).toBe(0);
     const days = ["2026-11-01", "2026-11-02", "2026-11-02", "2026-11-03", "2026-11-10", "2026-11-11"];
-    expect(bestStreak(days.reverse().map((d) => lesson(d)) as never, today)).toBe(3);
+    expect(bestStreak(days.reverse().map(parseLocalDay), today)).toBe(3);
     // Cruza el cambio de mes.
-    expect(bestStreak(["2026-11-30", "2026-12-01"].map((d) => lesson(d)) as never, today)).toBe(2);
+    expect(bestStreak(["2026-11-30", "2026-12-01"].map(parseLocalDay), today)).toBe(2);
     // Los días futuros (reloj adelantado) no cuentan.
-    expect(bestStreak(["2026-12-10", "2026-12-11", "2026-12-12"].map((d) => lesson(d)) as never, today)).toBe(1);
+    expect(bestStreak(["2026-12-10", "2026-12-11", "2026-12-12"].map(parseLocalDay), today)).toBe(1);
   });
 
   it("la mejor racha nunca es menor que la viva, que un protector puede sostener", () => {
@@ -56,7 +56,7 @@ describe("logros", () => {
     const perfect = ["2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"].map((d) => lesson(d, true));
     const log = [...perfect, shield, lesson("2026-12-01"), lesson("2026-12-02")];
     const got = derive(log, parseLocalDay("2026-12-02"), instant(1e9));
-    expect(got.streak).toBeGreaterThan(bestStreak(log.filter((e) => e.type === "lesson_done") as never, parseLocalDay("2026-12-02")));
+    expect(got.streak).toBeGreaterThan(bestStreak(got.practicedDays, parseLocalDay("2026-12-02")));
     expect(got.achievements.find((a) => a.id === "streak")!.value).toBe(got.streak);
   });
 

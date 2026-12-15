@@ -1,6 +1,6 @@
 // La tienda (roadmap P35): saldo, vidas e inventario derivados del registro, y un gasto por compra.
 // La usan la pestaña «Tienda» y la lección sin vidas, que la ofrece para recuperarlas sin salir.
-import { buy, RULES, SHOP, shopBlock, type ShopBlock, type ShopItem } from "@euskera/core";
+import { buy, maxShields, RULES, SHOP, shopBlock, type ShopBlock, type ShopItem } from "@euskera/core";
 import { useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useProgress } from "../progress/ProgressProvider";
@@ -18,11 +18,11 @@ const ITEMS: Record<ShopItem, { name: string; what: string }> = {
   streak_repair: { name: `Recuperar tu ${nombres.racha}`, what: `Recupera tu ${nombres.racha} si lo cortaste hace poco.` },
 };
 
-const BLOCKED: Record<Exclude<ShopBlock, "coins">, string> = {
+const BLOCKED = (streak: number): Record<Exclude<ShopBlock, "coins">, string> => ({
   full: `Ya tienes todas las ${nombres.vidas}.`,
-  max: `Ya tienes ${RULES.MAX_SHIELDS} ${nombres.protectorDeRacha}, el máximo.`,
+  max: `Ya tienes ${maxShields(streak)} ${nombres.protectorDeRacha}, el máximo.`,
   active: "Ya tienes uno activo.",
-};
+});
 
 export function Shop() {
   const progress = useProgress();
@@ -57,7 +57,7 @@ export function Shop() {
       </View>
       {SHOP.map(({ item, price }) => {
         const block = shopBlock(progress, item);
-        const why = block && (block === "coins" ? `Te faltan ${coinsText(price - progress.coins)}.` : BLOCKED[block]);
+        const why = block && (block === "coins" ? `Te faltan ${coinsText(price - progress.coins)}.` : BLOCKED(progress.streak)[block]);
         return (
           <Card key={item} testID={`item-${item}`}>
             <View style={styles.item}>
