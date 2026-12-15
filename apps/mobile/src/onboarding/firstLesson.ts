@@ -4,7 +4,8 @@
 import { openLesson } from "@euskera/core";
 import { router } from "expo-router";
 import { usePack } from "../course/updates";
-import { playable } from "../exercises";
+import { sentenceAudio } from "../audio/player";
+import { playableWith } from "../exercises";
 import { useProgress } from "../progress/ProgressProvider";
 
 /** `placedAt`: la unidad donde acaba de colocar la prueba de nivel, que aún no ha llegado al progreso derivado. */
@@ -15,6 +16,6 @@ export function useStartFirstLesson() {
     const next = pack && openLesson(pack.units, lessonsDone, placedAt);
     const lesson = next && pack.units.find((u) => u.id === next.unit)?.lessons.find((l) => l.id === next.lesson);
     // `replace`: desde la lección no se vuelve al onboarding; al acabarla, sin historial, la lección va al camino.
-    router.replace(next && lesson?.exercises.some(playable) ? `/leccion/${next.unit}/${next.lesson}` : "/");
+    router.replace(next && pack && lesson?.exercises.some(playableWith(sentenceAudio(pack))) ? `/leccion/${next.unit}/${next.lesson}` : "/");
   };
 }

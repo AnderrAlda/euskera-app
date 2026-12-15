@@ -2,7 +2,7 @@
 // Aquí el banco acierta y los otros tres fallan; lesson.spec.ts hace lo contrario. Las fichas son botones
 // con nombre (lector de pantalla) y se pueden accionar con el teclado.
 import { expect, test } from "@playwright/test";
-import { buildTiles, matchAll } from "./l1";
+import { buildTiles, matchAll, passListening } from "./l1";
 import { skipOnboarding } from "./onboarded";
 
 test("fichas, parejas, hueco y diálogo con su corrección", async ({ page }) => {
@@ -97,10 +97,13 @@ test("fichas, parejas, hueco y diálogo con su corrección", async ({ page }) =>
   await shot("17-dialogo-fallo");
   await page.getByTestId("continue").click();
 
+  // Los dos de escucha (P18): aciertos.
+  await passListening(page);
+
   // Leer y responder (P17): un acierto.
   await page.getByRole("radio", { name: "Los lunes" }).click();
   await check();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
   await page.getByTestId("continue").click();
-  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 50 %");
+  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 60 %");
 });

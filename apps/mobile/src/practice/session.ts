@@ -12,7 +12,8 @@ import {
   type PracticeMode,
 } from "@euskera/core";
 import type { Pack } from "@euskera/schema";
-import { playable } from "../exercises";
+import { sentenceAudio } from "../audio/player";
+import { playableWith } from "../exercises";
 import { loadAnswers } from "../onboarding/answers";
 import { localDay } from "../progress/log";
 import type { useProgress } from "../progress/ProgressProvider";
@@ -67,7 +68,7 @@ export function practiceFor(pack: Pack, { srs, events }: Progress, key: Practice
     cards: srs,
     today: localDay(new Date()),
     weights: practiceWeights(key === "smart" ? "smart" : "personal", reason),
-    keep: playable,
+    keep: playableWith(sentenceAudio(pack)),
     focus,
   });
 }

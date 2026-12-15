@@ -5,7 +5,8 @@ import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { bundled } from "../../../course/bundled";
 import { usePinnedPack } from "../../../course/updates";
-import { playable } from "../../../exercises";
+import { sentenceAudio } from "../../../audio/player";
+import { playableWith } from "../../../exercises";
 import { LessonScreen } from "../../../lesson/LessonScreen";
 import { Text } from "../../../ui/Text";
 import { space } from "../../../ui/tokens";
@@ -21,7 +22,7 @@ export default function Leccion() {
   const pack = usePinnedPack();
   const found = pack?.units.find((u) => u.id === unit)?.lessons.find((l) => l.id === lesson);
 
-  if (!pack || !found || !found.exercises.some(playable)) {
+  if (!pack || !found || !found.exercises.some(playableWith(sentenceAudio(pack)))) {
     return (
       <SafeAreaView style={styles.center}>
         <Text testID="lesson-missing" variant="heading" accessibilityRole="alert">
