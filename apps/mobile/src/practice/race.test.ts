@@ -94,5 +94,15 @@ describe("las jugadas", () => {
     const second = s.board.eu.map((p) => p.id);
     // Seis palabras: las dos que faltaban y vuelve a empezar por el principio.
     expect(second.filter((id) => !first.includes(id))).toHaveLength(2);
+    // Los intentos se siguen contando tras el reparto, y el último es el acierto que cerró el tablero.
+    expect(s.last).toEqual({ id: first[BOARD - 1], ok: true, n: BOARD });
+    expect(match(s, second[0]!).last?.n).toBe(BOARD + 1);
+  });
+
+  it("el fallo marcado se borra con el siguiente toque", () => {
+    const s = start();
+    const [a, b] = s.board.eu;
+    const wrong = run(s, { type: "pick", side: "eu", id: a!.id }, { type: "pick", side: "es", id: b!.id });
+    expect(run(wrong, { type: "pick", side: "eu", id: b!.id }).wrong).toBeNull();
   });
 });

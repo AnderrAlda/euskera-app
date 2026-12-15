@@ -18,6 +18,8 @@ import { space } from "../ui/tokens";
 
 const back = () => (router.canGoBack() ? router.back() : router.replace("/practica"));
 const TICK_MS = 250;
+/** Un salto mayor es que la app estuvo en segundo plano o la pestaña oculta: ese rato no cuenta. */
+const MAX_STEP_MS = 1_000;
 const parejas = (n: number) => `${n} ${n === 1 ? "pareja" : "parejas"}`;
 
 export default function Lasterketa() {
@@ -49,7 +51,7 @@ function Race({ first, again }: { first: RaceState; again: () => void }) {
     let at = Date.now();
     const id = setInterval(() => {
       const now = Date.now();
-      dispatch({ type: "tick", ms: now - at });
+      dispatch({ type: "tick", ms: Math.min(now - at, MAX_STEP_MS) });
       at = now;
     }, TICK_MS);
     return () => clearInterval(id);
@@ -66,9 +68,11 @@ function Race({ first, again }: { first: RaceState; again: () => void }) {
   if (over) {
     return (
       <SafeAreaView style={styles.center}>
-        <Text testID="race-done" variant="heading" accessibilityRole="alert">¡Tiempo!</Text>
-        <Text testID="race-score">{`${parejas(state.matched)} en un minuto`}</Text>
-        <Text testID="race-mistakes" color="textMuted">{state.mistakes === 0 ? "Sin fallos" : `${state.mistakes} ${state.mistakes === 1 ? "fallo" : "fallos"}`}</Text>
+        <Text testID="race-done" variant="heading" accessibilityRole="header">¡Tiempo!</Text>
+        <View accessibilityRole="alert" style={styles.summary}>
+          <Text testID="race-score">{`${parejas(state.matched)} en un minuto`}</Text>
+          <Text testID="race-mistakes" color="textMuted">{state.mistakes === 0 ? "Sin fallos" : `${state.mistakes} ${state.mistakes === 1 ? "fallo" : "fallos"}`}</Text>
+        </View>
         <Button testID="race-again" label="Otra vez" onPress={again} />
         <Button testID="race-back" variant="secondary" label="Volver" onPress={back} />
       </SafeAreaView>
@@ -76,21 +80,22 @@ function Race({ first, again }: { first: RaceState; again: () => void }) {
   }
 
   const seconds = Math.ceil(state.left / 1000);
-  const byId = (id: string) => state.board.eu.find((p) => p.id === id)!;
-  // Lo último que pasó, en texto: no depende del color y el lector lo anuncia.
+  const byId = (id: string) => state.pool.find((p) => p.id === id)!;
+  // Lo último que pasó, en texto: no depende del color y el lector lo anuncia (también el acierto que cierra un tablero).
   const status = state.wrong
     ? `«${byId(state.wrong.eu).eu}» y «${byId(state.wrong.es).es}» no son pareja.`
-    : last?.ok && state.done.includes(last.id)
+    : last?.ok
       ? `«${byId(last.id).eu}» es «${byId(last.id).es}».`
       : "";
   const column = (side: "eu" | "es", list: RacePair[]) => (
     <View role="group" aria-label={side === "eu" ? "Euskera" : "Castellano"} style={styles.column}>
-      {list.map((p) => {
+      {list.map((p, i) => {
         const done = state.done.includes(p.id);
         const chosen = state.chosen?.side === side && state.chosen.id === p.id;
         return (
           <Tile
-            key={p.id}
+            // Por posición: al repartir otro tablero las fichas se reutilizan y el foco del teclado no se pierde.
+            key={i}
             testID={`race-${side}-${p.id}`}
             label={p[side]}
             accessibilityLabel={done ? `${p[side]}, emparejada` : undefined}
@@ -135,4 +140,5 @@ const styles = StyleSheet.create({
   top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   columns: { flexDirection: "row", gap: space.md },
   column: { flex: 1, gap: space.sm },
+  summary: { gap: space.sm },
 });

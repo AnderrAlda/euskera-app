@@ -10,7 +10,7 @@ import { GRAMMAR } from "../../course/guide";
 import { usePack } from "../../course/updates";
 import { shelves } from "../../extra/stories/story";
 import { MODES, MODULES, PRACTICE, practiceFor, type PracticeKey } from "../../practice/session";
-import { MIN_WORDS } from "../../practice/race";
+import { startRace } from "../../practice/race";
 import { cardRound, learnedWords } from "../../practice/words";
 import { localDay } from "../../progress/log";
 import { useProgress } from "../../progress/ProgressProvider";
@@ -34,6 +34,7 @@ export default function Practica() {
   // Para contar basta con saber qué palabras hay: el audio de contexto no cambia cuáles entran.
   const learned = useMemo(() => (pack ? learnedWords(pack, srs, () => false) : []), [pack, srs]);
   const library = useMemo(() => (pack ? shelves(pack) : { stories: [], advanced: [] }), [pack]);
+  const raceReady = useMemo(() => startRace(learned, "") !== null, [learned]);
   const cards = useMemo(() => (pack ? cardRound(learned, pack.words, localDay(new Date())).length : 0), [pack, learned]);
 
   const card = (key: PracticeKey) => {
@@ -98,8 +99,8 @@ export default function Practica() {
           <View style={styles.card}>
             <Text variant="heading" accessibilityRole="header">{nombres.reto}</Text>
             <Text color="textMuted">Reto contrarreloj: empareja todas las palabras que puedas en un minuto. Emparejar mal quita dos segundos.</Text>
-            {learned.length >= MIN_WORDS ? (
-              <Button testID="start-race" label="Empezar el reto" accessibilityLabel={`Empezar ${nombres.reto}, reto contrarreloj`} onPress={() => router.push("/lasterketa")} />
+            {raceReady ? (
+              <Button testID="start-race" label={`Empezar ${nombres.reto}`} onPress={() => router.push("/lasterketa")} />
             ) : (
               <Text testID="empty-race">Haz una lección y aquí tendrás tu reto.</Text>
             )}
