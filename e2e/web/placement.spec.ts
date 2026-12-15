@@ -48,8 +48,8 @@ test("quien lo acierta todo sube hasta B2 y empieza en la unidad donde le coloca
   await expect(page.getByTestId("placement-later")).toContainText("Las unidades de B2 llegan más adelante");
   await page.screenshot({ path: `${process.env.OUT}/15-nivel-b2.png`, fullPage: true });
   await page.getByTestId("go").click();
-  // Sin unidades de B2 en el paquete, coloca en la última que hay (de momento, la del bar).
-  await expect(page).toHaveURL(/\/leccion\/u_a1_01\/l1$/);
+  // Sin unidades de B2 en el paquete, coloca en la última que hay (de momento, la de la cuadrilla).
+  await expect(page).toHaveURL(/\/leccion\/u_a1_05\/l1$/);
 });
 
 test("quien no sabe ninguna baja hasta A1 y empieza por la primera lección", async ({ page }) => {

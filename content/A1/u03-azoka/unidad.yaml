@@ -1,0 +1,89 @@
+# La unidad u_a1_03; sus ejercicios se apoyan en lexico.yaml.
+units:
+  - id: u_a1_03
+    cefr: A1
+    situation: "El mercado del sábado"
+    title: "¿Cuánto es?"
+    guide:
+      body: "El artículo va pegado al final de la palabra: tomate, tomatea (el tomate), tomateak (los tomates). El adjetivo va detrás del nombre y es él quien se lleva el artículo: tomate ona, tomate onak. Los números van delante, menos bat, que va detrás: bi euro, kilo bat."
+      keySentences: [s_zenbat_da, s_bi_euro, s_tomateak]
+      grammar: [absolutive, aux_nor]
+    notes:
+      - { id: n_azoka, title: "El mercado", body: "En muchos pueblos el mercado semanal es también punto de encuentro: se compra, se charla con quien vende y se acaba tomando algo." }
+    lessons:
+      - id: l1
+        kind: lesson
+        newWords: [zenbat, euro, sagar, kilo]
+        exercises:
+          - { kind: translate, sentence: s_sagar_kilo, to: eu, input: bank, extraTiles: [duzu, sagarra] }
+          - { kind: translate, sentence: s_zenbat_da, to: es, input: type }
+          - kind: choose_translation
+            sentence: s_bi_euro
+            to: es
+            options:
+              - { text: "Son dos euros.", correct: true }
+              - { text: "Son doce euros.", why: "Bi es dos; doce es hamabi." }
+          - { kind: match_pairs, words: [zenbat, euro, sagar, kilo, ogi] }
+          - kind: complete_dialogue
+            turns: [s_zenbat_da, s_bi_euro]
+            blankTurn: 1
+            options:
+              - { text: "Bi euro dira.", correct: true }
+              - { text: "Etxean nago.", why: "Te preguntan el precio, no dónde estás." }
+          - kind: complete_dialogue
+            turns: [s_beste_ezer, s_ez_eskerrik]
+            blankTurn: 1
+            options:
+              - { text: "Ez, eskerrik asko.", correct: true }
+              - { text: "Zer hartuko duzu?", why: "Te preguntan si quieres algo más: responde tú." }
+          - kind: listen_choose
+            sentence: s_bi_euro
+            options:
+              - { text: "Bi euro dira.", correct: true }
+              - { text: "Hiru euro dira.", why: "Bi es dos; hiru, tres." }
+          - { kind: listen_type, sentence: s_zenbat_da }
+          - { kind: speak, sentence: s_sagar_kilo }
+          - kind: read_answer
+            text: { genre: sign, eu: "Sagarrak: bi euro kiloa." }
+            question: "¿Cuánto cuesta un kilo de manzanas?"
+            options:
+              - { text: "Dos euros", correct: true }
+              - { text: "Doce euros", why: "Bi es dos; doce es hamabi." }
+          - { kind: translate, sentence: s_ogia_ere, to: es, input: type }
+      - id: l2
+        kind: lesson
+        newWords: [tomate, on, garesti]
+        exercises:
+          - { kind: translate, sentence: s_tomateak, to: es, input: type }
+          - kind: fill_blank
+            sentence: s_tomateak
+            blank: 3
+            options:
+              - { text: onak, correct: true }
+              - { text: ona, why: "Son varios tomates: el adjetivo lleva el plural, onak." }
+              - { text: on, why: "Falta el artículo, que lo lleva el adjetivo: onak." }
+          - { kind: translate, sentence: s_garestia, to: eu, input: bank, extraTiles: [dira, onak] }
+          - kind: choose_translation
+            sentence: s_garestia
+            to: es
+            options:
+              - { text: "Es caro, pero bueno.", correct: true }
+              - { text: "Es barato, pero bueno.", why: "Garestia es caro; barato es merkea." }
+          - { kind: match_pairs, words: [tomate, on, garesti, sagar, kafe] }
+          - { kind: listen_type, sentence: s_garestia }
+          - { kind: speak, sentence: s_tomateak }
+          - kind: listen_choose
+            sentence: s_ez_eskerrik
+            options:
+              - { text: "Ez, eskerrik asko.", correct: true }
+              - { text: "Bai, eskerrik asko.", why: "Ez es no; bai es sí." }
+          - { kind: translate, sentence: s_beste_ezer, to: es, input: type }
+          - { kind: translate, sentence: s_bi_euro, to: eu, input: type }
+      - { id: l_review, kind: unit_review, newWords: [], exercises: [{ kind: listen_type, sentence: s_tomateak }, { kind: translate, sentence: s_sagar_kilo, to: eu, input: type }] }
+      - id: l_jump
+        kind: jump_test
+        newWords: []
+        exercises:
+          - { kind: translate, sentence: s_karim_naiz, to: eu, input: type }
+          - { kind: translate, sentence: s_sagar_kilo, to: eu, input: type }
+          - { kind: translate, sentence: s_tomateak, to: eu, input: type }

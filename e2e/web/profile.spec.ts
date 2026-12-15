@@ -28,6 +28,9 @@ test("el perfil muestra el nivel orientativo A2 y los logros ganados", async ({ 
   }
   await expect(page.getByText("Tu nivel: A2")).toBeVisible();
   await page.getByTestId("go").click();
+  // Sin unidades de A2 en el paquete, coloca en la última de A1; la lección perfecta es la de la unidad del bar.
+  await expect(page).toHaveURL(/\/leccion\/u_a1_05\/l1$/);
+  await page.goto("/leccion/u_a1_01/l1");
 
   // Una lección perfecta.
   await buildTiles(page, ["nik", "kafe", "bat", "nahi", "dut"]);

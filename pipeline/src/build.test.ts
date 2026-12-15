@@ -43,7 +43,7 @@ describe("contenido real", () => {
     if (!r.ok) throw new Error(JSON.stringify(r.issues));
     expect(r.packs.map((p) => p.level)).toEqual(["A1"]);
     expect(Pack.safeParse(r.packs[0].pack).success).toBe(true);
-    expect(r.packs[0].pack.units.map((u) => u.id)).toEqual(["u_a1_01"]);
+    expect(r.packs[0].pack.units.map((u) => u.id)).toEqual(["u_a1_01", "u_a1_02", "u_a1_03", "u_a1_04", "u_a1_05"]);
   });
 
   it("el elenco de content/characters entra en el paquete de cada nivel", () => {

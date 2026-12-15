@@ -1,0 +1,74 @@
+# Léxico de la unidad u_a1_05: quedar para cenar en el grupo de la cuadrilla.
+words:
+  - { id: afari, lemma: afari, gloss: cena, pos: noun, forms: { abs: afaria } }
+  - { id: txoko, lemma: txoko, gloss: "txoko (sociedad gastronómica)", pos: noun, forms: { abs: txokoa, ines: txokoan, alla: txokora } }
+  - { id: zortzi, lemma: zortzi, gloss: ocho, pos: num, forms: { hour: zortzietan } }
+  - { id: lagun, lemma: lagun, gloss: "amigo, amiga", pos: noun, forms: { abs: laguna } }
+  - { id: ekarri, lemma: ekarri, gloss: traer, pos: verb, forms: { fut: ekarriko } }
+  - { id: ezin, lemma: ezin, gloss: "no poder", pos: other }
+  - { id: ederki, lemma: ederki, gloss: "genial, muy bien", pos: adv }
+sentences:
+  - id: s_gaur_afaria
+    eu: "Gaur afaria txokoan?"
+    speaker: mikel
+    tokens:
+      - { t: Gaur, lemma: gaur, gloss: hoy }
+      - { t: afaria, lemma: afari, gloss: "la cena", stem: 5, tags: [absolutive] }
+      - { t: txokoan, lemma: txoko, gloss: "en el txoko", stem: 5, tags: [inessive] }
+    es: ["¿hoy cena en el txoko?", "¿hoy [cenamos|la cena] en el txoko?", "¿cena hoy en el txoko?"]
+  - id: s_zortzietan
+    eu: "Zortzietan han nago."
+    speaker: jon
+    tokens:
+      - { t: Zortzietan, lemma: zortzi, gloss: "a las ocho", stem: 6 }
+      - { t: han, lemma: han, gloss: allí }
+      - { t: nago, lemma: egon, gloss: estoy, tags: [synthetic_verbs] }
+    es: ["a las ocho estoy allí", "estoy allí a las ocho", "a las ocho estoy ahí"]
+    euAccepted: ["han nago zortzietan"]
+  - id: s_nor_dator
+    eu: "Nor dator?"
+    speaker: maddi
+    tokens:
+      - { t: Nor, lemma: nor, gloss: quién }
+      - { t: dator, lemma: etorri, gloss: viene, tags: [synthetic_verbs] }
+    es: ["¿quién viene?"]
+  - id: s_nik_ogia
+    eu: "Nik ogia ekarriko dut."
+    speaker: karim
+    tokens:
+      - { t: Nik, lemma: ni, gloss: yo, stem: 2, tags: [ergative] }
+      - { t: ogia, lemma: ogi, gloss: "el pan", stem: 3, tags: [absolutive] }
+      - { t: ekarriko, lemma: ekarri, gloss: traeré }
+      - { t: dut, lemma: edun, gloss: aux., tags: [aux_nor_nork] }
+    es: ["[yo|] [traigo|traeré] el pan"]
+    euAccepted: ["[nik|] ogia ekarriko dut"]
+    explanations:
+      - { wrong: "ni ogia ekarriko dut", tag: ergative, why: "Quien trae algo lleva -k (ergativo): nik, no ni." }
+  - id: s_ezin_dut
+    eu: "Gaur ezin dut, lana daukat."
+    speaker: ane
+    tokens:
+      - { t: Gaur, lemma: gaur, gloss: hoy }
+      - { t: ezin, lemma: ezin, gloss: "no poder" }
+      - { t: dut, lemma: edun, gloss: aux., tags: [aux_nor_nork] }
+      - { t: lana, lemma: lan, gloss: "el trabajo", stem: 3, tags: [absolutive] }
+      - { t: daukat, lemma: eduki, gloss: tengo, tags: [synthetic_verbs] }
+    es: ["hoy no puedo, tengo [trabajo|que trabajar]", "no puedo hoy, tengo [trabajo|que trabajar]"]
+  - id: s_lagun_bat
+    eu: "Lagun bat ekarriko dut."
+    speaker: jon
+    tokens:
+      - { t: Lagun, lemma: lagun, gloss: "amigo, amiga" }
+      - { t: bat, lemma: bat, gloss: un }
+      - { t: ekarriko, lemma: ekarri, gloss: traeré }
+      - { t: dut, lemma: edun, gloss: aux., tags: [aux_nor_nork] }
+    es: ["[yo|] [traigo|traeré] [a|] [un amigo|una amiga]"]
+    euAccepted: ["[nik|] lagun bat ekarriko dut"]
+  - id: s_ederki
+    eu: "Ederki, gero arte!"
+    speaker: maddi
+    tokens:
+      - { t: Ederki, lemma: ederki, gloss: genial }
+      - { t: gero, lemma: gero, gloss: luego }
+      - { t: arte, lemma: arte, gloss: hasta }
+    es: ["¡[genial|estupendo|muy bien], hasta luego!"]

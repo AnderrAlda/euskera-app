@@ -123,7 +123,7 @@ describe("reglas del validador (content/rules/)", () => {
   });
 
   it("una regla de reporte en content/rules/ detiene la compilación", () => {
-    const rules = [...read.rules, ...withRule({ ...base, pattern: "\\bnago\\b", triggers: ["nago"] })];
+    const rules = [...read.rules, ...withRule({ ...base, pattern: "\\bEtxean nago\\b", triggers: ["Etxean nago."] })];
     const r = withSentence(() => {}, rules);
     expect(messages(r)).toEqual(["sentences.2.eu: un mensaje cualquiera [x]"]);
   });

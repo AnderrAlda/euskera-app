@@ -1,5 +1,5 @@
 {
-  "version": "f82448757f44",
+  "version": "e93450e1e9d2",
   "characters": [
     {
       "id": "ane",
@@ -135,6 +135,247 @@
       "id": "gaur",
       "lemma": "gaur",
       "gloss": "hoy",
+      "pos": "adv",
+      "forms": {}
+    },
+    {
+      "id": "kaixo",
+      "lemma": "kaixo",
+      "gloss": "hola",
+      "pos": "interj",
+      "forms": {}
+    },
+    {
+      "id": "nor",
+      "lemma": "nor",
+      "gloss": "quién",
+      "pos": "pron",
+      "forms": {}
+    },
+    {
+      "id": "ikasle",
+      "lemma": "ikasle",
+      "gloss": "estudiante",
+      "pos": "noun",
+      "forms": {
+        "abs": "ikaslea"
+      }
+    },
+    {
+      "id": "erizain",
+      "lemma": "erizain",
+      "gloss": "enfermero, enfermera",
+      "pos": "noun",
+      "forms": {
+        "abs": "erizaina"
+      }
+    },
+    {
+      "id": "non",
+      "lemma": "non",
+      "gloss": "dónde",
+      "pos": "pron",
+      "forms": {}
+    },
+    {
+      "id": "bizi",
+      "lemma": "bizi",
+      "gloss": "vivir",
+      "pos": "verb",
+      "forms": {}
+    },
+    {
+      "id": "auzo",
+      "lemma": "auzo",
+      "gloss": "barrio",
+      "pos": "noun",
+      "forms": {
+        "abs": "auzoa",
+        "ines": "auzoan",
+        "alla": "auzora"
+      }
+    },
+    {
+      "id": "zenbat",
+      "lemma": "zenbat",
+      "gloss": "cuánto",
+      "pos": "pron",
+      "forms": {}
+    },
+    {
+      "id": "euro",
+      "lemma": "euro",
+      "gloss": "euro",
+      "pos": "noun",
+      "forms": {}
+    },
+    {
+      "id": "sagar",
+      "lemma": "sagar",
+      "gloss": "manzana",
+      "pos": "noun",
+      "forms": {
+        "abs": "sagarra",
+        "abs_pl": "sagarrak"
+      }
+    },
+    {
+      "id": "kilo",
+      "lemma": "kilo",
+      "gloss": "kilo",
+      "pos": "noun",
+      "forms": {
+        "abs": "kiloa"
+      }
+    },
+    {
+      "id": "tomate",
+      "lemma": "tomate",
+      "gloss": "tomate",
+      "pos": "noun",
+      "forms": {
+        "abs": "tomatea",
+        "abs_pl": "tomateak"
+      }
+    },
+    {
+      "id": "on",
+      "lemma": "on",
+      "gloss": "bueno",
+      "pos": "adj",
+      "forms": {
+        "abs": "ona",
+        "abs_pl": "onak"
+      }
+    },
+    {
+      "id": "garesti",
+      "lemma": "garesti",
+      "gloss": "caro",
+      "pos": "adj",
+      "forms": {
+        "abs": "garestia"
+      }
+    },
+    {
+      "id": "bihar",
+      "lemma": "bihar",
+      "gloss": "mañana",
+      "pos": "adv",
+      "forms": {}
+    },
+    {
+      "id": "euri",
+      "lemma": "euri",
+      "gloss": "lluvia",
+      "pos": "noun",
+      "forms": {
+        "abs": "euria"
+      }
+    },
+    {
+      "id": "ur",
+      "lemma": "ur",
+      "gloss": "agua",
+      "pos": "noun",
+      "forms": {
+        "abs": "ura"
+      }
+    },
+    {
+      "id": "botila",
+      "lemma": "botila",
+      "gloss": "botella",
+      "pos": "noun",
+      "forms": {
+        "abs": "botila"
+      }
+    },
+    {
+      "id": "gailur",
+      "lemma": "gailur",
+      "gloss": "cima",
+      "pos": "noun",
+      "forms": {
+        "abs": "gailurra",
+        "ines": "gailurrean",
+        "alla": "gailurrera"
+      }
+    },
+    {
+      "id": "nekatu",
+      "lemma": "nekatu",
+      "gloss": "cansarse",
+      "pos": "verb",
+      "forms": {
+        "part": "nekatuta"
+      }
+    },
+    {
+      "id": "ordubete",
+      "lemma": "ordubete",
+      "gloss": "una hora",
+      "pos": "noun",
+      "forms": {}
+    },
+    {
+      "id": "afari",
+      "lemma": "afari",
+      "gloss": "cena",
+      "pos": "noun",
+      "forms": {
+        "abs": "afaria"
+      }
+    },
+    {
+      "id": "txoko",
+      "lemma": "txoko",
+      "gloss": "txoko (sociedad gastronómica)",
+      "pos": "noun",
+      "forms": {
+        "abs": "txokoa",
+        "ines": "txokoan",
+        "alla": "txokora"
+      }
+    },
+    {
+      "id": "zortzi",
+      "lemma": "zortzi",
+      "gloss": "ocho",
+      "pos": "num",
+      "forms": {
+        "hour": "zortzietan"
+      }
+    },
+    {
+      "id": "lagun",
+      "lemma": "lagun",
+      "gloss": "amigo, amiga",
+      "pos": "noun",
+      "forms": {
+        "abs": "laguna"
+      }
+    },
+    {
+      "id": "ekarri",
+      "lemma": "ekarri",
+      "gloss": "traer",
+      "pos": "verb",
+      "forms": {
+        "fut": "ekarriko"
+      }
+    },
+    {
+      "id": "ezin",
+      "lemma": "ezin",
+      "gloss": "no poder",
+      "pos": "other",
+      "forms": {}
+    },
+    {
+      "id": "ederki",
+      "lemma": "ederki",
+      "gloss": "genial, muy bien",
       "pos": "adv",
       "forms": {}
     }
@@ -443,6 +684,1155 @@
       ],
       "euAccepted": [],
       "explanations": []
+    },
+    {
+      "id": "s_kaixo_mikel",
+      "eu": "Kaixo, ni Mikel naiz.",
+      "tokens": [
+        {
+          "t": "Kaixo",
+          "lemma": "kaixo",
+          "gloss": "hola",
+          "tags": []
+        },
+        {
+          "t": "ni",
+          "lemma": "ni",
+          "gloss": "yo",
+          "tags": []
+        },
+        {
+          "t": "Mikel",
+          "lemma": "Mikel",
+          "gloss": "Mikel",
+          "tags": []
+        },
+        {
+          "t": "naiz",
+          "lemma": "izan",
+          "gloss": "soy",
+          "tags": [
+            "aux_nor"
+          ]
+        }
+      ],
+      "es": [
+        "hola, [yo|] soy mikel"
+      ],
+      "euAccepted": [
+        "kaixo, [ni|] mikel naiz"
+      ],
+      "explanations": [],
+      "speaker": "mikel"
+    },
+    {
+      "id": "s_zu_nor",
+      "eu": "Eta zu, nor zara?",
+      "tokens": [
+        {
+          "t": "Eta",
+          "lemma": "eta",
+          "gloss": "y",
+          "tags": []
+        },
+        {
+          "t": "zu",
+          "lemma": "zu",
+          "gloss": "tú",
+          "tags": []
+        },
+        {
+          "t": "nor",
+          "lemma": "nor",
+          "gloss": "quién",
+          "tags": []
+        },
+        {
+          "t": "zara",
+          "lemma": "izan",
+          "gloss": "eres",
+          "tags": [
+            "aux_nor"
+          ]
+        }
+      ],
+      "es": [
+        "y tú, ¿quién eres?"
+      ],
+      "euAccepted": [
+        "[eta|] zu nor zara"
+      ],
+      "explanations": [],
+      "speaker": "mikel"
+    },
+    {
+      "id": "s_karim_naiz",
+      "eu": "Ni Karim naiz.",
+      "tokens": [
+        {
+          "t": "Ni",
+          "lemma": "ni",
+          "gloss": "yo",
+          "tags": []
+        },
+        {
+          "t": "Karim",
+          "lemma": "Karim",
+          "gloss": "Karim",
+          "tags": []
+        },
+        {
+          "t": "naiz",
+          "lemma": "izan",
+          "gloss": "soy",
+          "tags": [
+            "aux_nor"
+          ]
+        }
+      ],
+      "es": [
+        "[yo|] soy karim"
+      ],
+      "euAccepted": [
+        "[ni|] karim naiz"
+      ],
+      "explanations": [
+        {
+          "wrong": "nik karim naiz",
+          "tag": "ergative",
+          "why": "Naiz (ser) no lleva complemento directo, así que el sujeto va sin -k: ni, no nik."
+        }
+      ],
+      "speaker": "karim"
+    },
+    {
+      "id": "s_ane_erizaina",
+      "eu": "Ni Ane naiz, erizaina.",
+      "tokens": [
+        {
+          "t": "Ni",
+          "lemma": "ni",
+          "gloss": "yo",
+          "tags": []
+        },
+        {
+          "t": "Ane",
+          "lemma": "Ane",
+          "gloss": "Ane",
+          "tags": []
+        },
+        {
+          "t": "naiz",
+          "lemma": "izan",
+          "gloss": "soy",
+          "tags": [
+            "aux_nor"
+          ]
+        },
+        {
+          "t": "erizaina",
+          "lemma": "erizain",
+          "gloss": "la enfermera",
+          "stem": 7,
+          "tags": [
+            "absolutive"
+          ]
+        }
+      ],
+      "es": [
+        "[yo|] soy ane, [la|] enfermera",
+        "[yo|] soy ane, soy enfermera"
+      ],
+      "euAccepted": [
+        "[ni|] ane naiz, erizaina",
+        "[ni|] ane naiz, erizaina naiz"
+      ],
+      "explanations": [],
+      "speaker": "ane"
+    },
+    {
+      "id": "s_jon_ikaslea",
+      "eu": "Ni ikaslea naiz.",
+      "tokens": [
+        {
+          "t": "Ni",
+          "lemma": "ni",
+          "gloss": "yo",
+          "tags": []
+        },
+        {
+          "t": "ikaslea",
+          "lemma": "ikasle",
+          "gloss": "estudiante",
+          "stem": 6,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "naiz",
+          "lemma": "izan",
+          "gloss": "soy",
+          "tags": [
+            "aux_nor"
+          ]
+        }
+      ],
+      "es": [
+        "[yo|] soy estudiante"
+      ],
+      "euAccepted": [
+        "[ni|] ikaslea naiz"
+      ],
+      "explanations": [
+        {
+          "wrong": "ni ikaslea da",
+          "tag": "aux_nor",
+          "why": "Da es él o ella es; para yo soy se usa naiz."
+        }
+      ],
+      "speaker": "jon"
+    },
+    {
+      "id": "s_non_bizi",
+      "eu": "Non bizi zara?",
+      "tokens": [
+        {
+          "t": "Non",
+          "lemma": "non",
+          "gloss": "dónde",
+          "tags": []
+        },
+        {
+          "t": "bizi",
+          "lemma": "bizi",
+          "gloss": "vivir",
+          "tags": []
+        },
+        {
+          "t": "zara",
+          "lemma": "izan",
+          "gloss": "(tú) aux.",
+          "tags": [
+            "aux_nor"
+          ]
+        }
+      ],
+      "es": [
+        "¿dónde vives?"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "ane"
+    },
+    {
+      "id": "s_errenterian",
+      "eu": "Errenterian bizi naiz.",
+      "tokens": [
+        {
+          "t": "Errenterian",
+          "lemma": "Errenteria",
+          "gloss": "en Errenteria",
+          "stem": 10,
+          "tags": [
+            "inessive"
+          ]
+        },
+        {
+          "t": "bizi",
+          "lemma": "bizi",
+          "gloss": "vivir",
+          "tags": []
+        },
+        {
+          "t": "naiz",
+          "lemma": "izan",
+          "gloss": "(yo) aux.",
+          "tags": [
+            "aux_nor"
+          ]
+        }
+      ],
+      "es": [
+        "[yo|] vivo en errenteria"
+      ],
+      "euAccepted": [
+        "[ni|] errenterian bizi naiz"
+      ],
+      "explanations": [
+        {
+          "wrong": "errenteriara bizi naiz",
+          "tag": "inessive",
+          "why": "Para dónde vives se usa -n (Errenterian); -ra es a dónde vas."
+        }
+      ],
+      "speaker": "karim"
+    },
+    {
+      "id": "s_ongi_etorri",
+      "eu": "Ongi etorri auzora!",
+      "tokens": [
+        {
+          "t": "Ongi",
+          "lemma": "ongi",
+          "gloss": "bien",
+          "tags": []
+        },
+        {
+          "t": "etorri",
+          "lemma": "etorri",
+          "gloss": "venido",
+          "tags": []
+        },
+        {
+          "t": "auzora",
+          "lemma": "auzo",
+          "gloss": "al barrio",
+          "stem": 4,
+          "tags": [
+            "allative"
+          ]
+        }
+      ],
+      "es": [
+        "[bienvenido|bienvenida|bienvenidos|bienvenidas] al barrio"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "mikel",
+      "note": "Ongi etorri es la bienvenida de siempre: la verás en pancartas de fiestas, en puertas de comercios y en la entrada de los pueblos."
+    },
+    {
+      "id": "s_zenbat_da",
+      "eu": "Zenbat da?",
+      "tokens": [
+        {
+          "t": "Zenbat",
+          "lemma": "zenbat",
+          "gloss": "cuánto",
+          "tags": []
+        },
+        {
+          "t": "da",
+          "lemma": "izan",
+          "gloss": "es",
+          "tags": [
+            "aux_nor"
+          ]
+        }
+      ],
+      "es": [
+        "¿cuánto [es|cuesta|vale]?"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "xabier"
+    },
+    {
+      "id": "s_bi_euro",
+      "eu": "Bi euro dira.",
+      "tokens": [
+        {
+          "t": "Bi",
+          "lemma": "bi",
+          "gloss": "dos",
+          "tags": []
+        },
+        {
+          "t": "euro",
+          "lemma": "euro",
+          "gloss": "euros",
+          "tags": []
+        },
+        {
+          "t": "dira",
+          "lemma": "izan",
+          "gloss": "son",
+          "tags": [
+            "aux_nor"
+          ]
+        }
+      ],
+      "es": [
+        "son dos euros"
+      ],
+      "euAccepted": [],
+      "explanations": []
+    },
+    {
+      "id": "s_sagar_kilo",
+      "eu": "Sagar kilo bat nahi dut.",
+      "tokens": [
+        {
+          "t": "Sagar",
+          "lemma": "sagar",
+          "gloss": "manzana",
+          "tags": []
+        },
+        {
+          "t": "kilo",
+          "lemma": "kilo",
+          "gloss": "kilo",
+          "tags": []
+        },
+        {
+          "t": "bat",
+          "lemma": "bat",
+          "gloss": "un",
+          "tags": []
+        },
+        {
+          "t": "nahi",
+          "lemma": "nahi",
+          "gloss": "querer",
+          "tags": []
+        },
+        {
+          "t": "dut",
+          "lemma": "edun",
+          "gloss": "(lo) tengo / aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "[yo|] quiero un kilo de manzanas"
+      ],
+      "euAccepted": [
+        "[nik|] sagar kilo bat nahi dut",
+        "[nik|] kilo bat sagar nahi dut"
+      ],
+      "explanations": [],
+      "speaker": "xabier"
+    },
+    {
+      "id": "s_beste_ezer",
+      "eu": "Beste ezer?",
+      "tokens": [
+        {
+          "t": "Beste",
+          "lemma": "beste",
+          "gloss": "otro",
+          "tags": []
+        },
+        {
+          "t": "ezer",
+          "lemma": "ezer",
+          "gloss": "algo",
+          "tags": []
+        }
+      ],
+      "es": [
+        "¿algo más?"
+      ],
+      "euAccepted": [],
+      "explanations": []
+    },
+    {
+      "id": "s_ez_eskerrik",
+      "eu": "Ez, eskerrik asko.",
+      "tokens": [
+        {
+          "t": "Ez",
+          "lemma": "ez",
+          "gloss": "no",
+          "tags": []
+        },
+        {
+          "t": "eskerrik",
+          "lemma": "esker",
+          "gloss": "gracias",
+          "tags": []
+        },
+        {
+          "t": "asko",
+          "lemma": "asko",
+          "gloss": "muchas",
+          "tags": []
+        }
+      ],
+      "es": [
+        "no, muchas gracias",
+        "no, gracias"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "xabier"
+    },
+    {
+      "id": "s_ogia_ere",
+      "eu": "Ogia ere bai.",
+      "tokens": [
+        {
+          "t": "Ogia",
+          "lemma": "ogi",
+          "gloss": "el pan",
+          "stem": 3,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "ere",
+          "lemma": "ere",
+          "gloss": "también",
+          "tags": []
+        },
+        {
+          "t": "bai",
+          "lemma": "bai",
+          "gloss": "sí",
+          "tags": []
+        }
+      ],
+      "es": [
+        "[sí,|] [el|] pan también",
+        "también [el|] pan"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "xabier"
+    },
+    {
+      "id": "s_tomateak",
+      "eu": "Tomate hauek oso onak dira.",
+      "tokens": [
+        {
+          "t": "Tomate",
+          "lemma": "tomate",
+          "gloss": "tomate",
+          "tags": []
+        },
+        {
+          "t": "hauek",
+          "lemma": "hau",
+          "gloss": "estos",
+          "tags": []
+        },
+        {
+          "t": "oso",
+          "lemma": "oso",
+          "gloss": "muy",
+          "tags": []
+        },
+        {
+          "t": "onak",
+          "lemma": "on",
+          "gloss": "buenos",
+          "stem": 2,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "dira",
+          "lemma": "izan",
+          "gloss": "son",
+          "tags": [
+            "aux_nor"
+          ]
+        }
+      ],
+      "es": [
+        "estos tomates [son|están] muy buenos"
+      ],
+      "euAccepted": [],
+      "explanations": [
+        {
+          "wrong": "tomate hauek oso ona dira",
+          "tag": "absolutive",
+          "why": "Son varios tomates: el adjetivo lleva el plural -ak, onak."
+        }
+      ]
+    },
+    {
+      "id": "s_garestia",
+      "eu": "Garestia da, baina ona.",
+      "tokens": [
+        {
+          "t": "Garestia",
+          "lemma": "garesti",
+          "gloss": "caro",
+          "stem": 7,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "da",
+          "lemma": "izan",
+          "gloss": "es",
+          "tags": [
+            "aux_nor"
+          ]
+        },
+        {
+          "t": "baina",
+          "lemma": "baina",
+          "gloss": "pero",
+          "tags": []
+        },
+        {
+          "t": "ona",
+          "lemma": "on",
+          "gloss": "bueno",
+          "stem": 2,
+          "tags": [
+            "absolutive"
+          ]
+        }
+      ],
+      "es": [
+        "es caro, pero [es|está|] bueno"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "maddi"
+    },
+    {
+      "id": "s_bihar_mendira",
+      "eu": "Bihar mendira goaz?",
+      "tokens": [
+        {
+          "t": "Bihar",
+          "lemma": "bihar",
+          "gloss": "mañana",
+          "tags": []
+        },
+        {
+          "t": "mendira",
+          "lemma": "mendi",
+          "gloss": "al monte",
+          "stem": 5,
+          "tags": [
+            "allative"
+          ]
+        },
+        {
+          "t": "goaz",
+          "lemma": "joan",
+          "gloss": "vamos",
+          "tags": [
+            "synthetic_verbs"
+          ]
+        }
+      ],
+      "es": [
+        "¿mañana vamos al monte?",
+        "¿vamos al monte mañana?",
+        "¿mañana nos vamos al monte?"
+      ],
+      "euAccepted": [
+        "{bihar / mendira goaz}"
+      ],
+      "explanations": [
+        {
+          "wrong": "bihar mendian goaz",
+          "tag": "allative",
+          "why": "Con un verbo de movimiento (goaz, vamos) se usa -ra: mendira. -n (mendian) es dónde estás."
+        }
+      ],
+      "speaker": "jon"
+    },
+    {
+      "id": "s_euria_ari",
+      "eu": "Euria ari du.",
+      "tokens": [
+        {
+          "t": "Euria",
+          "lemma": "euri",
+          "gloss": "la lluvia",
+          "stem": 4,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "ari",
+          "lemma": "ari",
+          "gloss": "estar (haciendo)",
+          "tags": []
+        },
+        {
+          "t": "du",
+          "lemma": "edun",
+          "gloss": "aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "está lloviendo",
+        "llueve"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "maddi"
+    },
+    {
+      "id": "s_ura_nahi",
+      "eu": "Ura nahi duzu?",
+      "tokens": [
+        {
+          "t": "Ura",
+          "lemma": "ur",
+          "gloss": "el agua",
+          "stem": 2,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "nahi",
+          "lemma": "nahi",
+          "gloss": "querer",
+          "tags": []
+        },
+        {
+          "t": "duzu",
+          "lemma": "edun",
+          "gloss": "(tú) aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "¿quieres agua?"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "jon"
+    },
+    {
+      "id": "s_ur_botila",
+      "eu": "Ur botila bat daukat.",
+      "tokens": [
+        {
+          "t": "Ur",
+          "lemma": "ur",
+          "gloss": "agua",
+          "tags": []
+        },
+        {
+          "t": "botila",
+          "lemma": "botila",
+          "gloss": "botella",
+          "tags": []
+        },
+        {
+          "t": "bat",
+          "lemma": "bat",
+          "gloss": "una",
+          "tags": []
+        },
+        {
+          "t": "daukat",
+          "lemma": "eduki",
+          "gloss": "tengo",
+          "tags": [
+            "synthetic_verbs"
+          ]
+        }
+      ],
+      "es": [
+        "tengo una botella de agua",
+        "llevo una botella de agua"
+      ],
+      "euAccepted": [
+        "[nik|] ur botila bat daukat"
+      ],
+      "explanations": [],
+      "speaker": "maddi"
+    },
+    {
+      "id": "s_gailurrera",
+      "eu": "Gailurrera ordubete falta da.",
+      "tokens": [
+        {
+          "t": "Gailurrera",
+          "lemma": "gailur",
+          "gloss": "a la cima",
+          "stem": 6,
+          "tags": [
+            "allative"
+          ]
+        },
+        {
+          "t": "ordubete",
+          "lemma": "ordubete",
+          "gloss": "una hora",
+          "tags": []
+        },
+        {
+          "t": "falta",
+          "lemma": "falta",
+          "gloss": "falta",
+          "tags": []
+        },
+        {
+          "t": "da",
+          "lemma": "izan",
+          "gloss": "aux.",
+          "tags": [
+            "aux_nor"
+          ]
+        }
+      ],
+      "es": [
+        "falta una hora para la cima",
+        "falta una hora hasta la cima",
+        "queda una hora hasta la cima",
+        "queda una hora para la cima"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "jon"
+    },
+    {
+      "id": "s_nekatuta",
+      "eu": "Nekatuta nago.",
+      "tokens": [
+        {
+          "t": "Nekatuta",
+          "lemma": "nekatu",
+          "gloss": "cansado, cansada",
+          "tags": []
+        },
+        {
+          "t": "nago",
+          "lemma": "egon",
+          "gloss": "estoy",
+          "tags": [
+            "synthetic_verbs"
+          ]
+        }
+      ],
+      "es": [
+        "estoy [cansado|cansada]"
+      ],
+      "euAccepted": [
+        "[ni|] nekatuta nago"
+      ],
+      "explanations": [
+        {
+          "wrong": "nekatuta naiz",
+          "why": "Para cómo estás ahora se usa egon (nago), no izan (naiz)."
+        }
+      ],
+      "speaker": "maddi"
+    },
+    {
+      "id": "s_gailurrean",
+      "eu": "Gailurrean gaude!",
+      "tokens": [
+        {
+          "t": "Gailurrean",
+          "lemma": "gailur",
+          "gloss": "en la cima",
+          "stem": 6,
+          "tags": [
+            "inessive"
+          ]
+        },
+        {
+          "t": "gaude",
+          "lemma": "egon",
+          "gloss": "estamos",
+          "tags": [
+            "synthetic_verbs"
+          ]
+        }
+      ],
+      "es": [
+        "¡estamos en la cima!",
+        "¡ya estamos en la cima!"
+      ],
+      "euAccepted": [],
+      "explanations": [
+        {
+          "wrong": "gailurrera gaude",
+          "tag": "inessive",
+          "why": "Gaude es estar: se usa -n (gailurrean). -ra (gailurrera) es a dónde vas."
+        }
+      ],
+      "speaker": "jon",
+      "note": "En muchas cimas hay un buzón metálico: la gente deja una tarjeta, firma el cuaderno o se hace la foto con él."
+    },
+    {
+      "id": "s_gaur_afaria",
+      "eu": "Gaur afaria txokoan?",
+      "tokens": [
+        {
+          "t": "Gaur",
+          "lemma": "gaur",
+          "gloss": "hoy",
+          "tags": []
+        },
+        {
+          "t": "afaria",
+          "lemma": "afari",
+          "gloss": "la cena",
+          "stem": 5,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "txokoan",
+          "lemma": "txoko",
+          "gloss": "en el txoko",
+          "stem": 5,
+          "tags": [
+            "inessive"
+          ]
+        }
+      ],
+      "es": [
+        "¿hoy cena en el txoko?",
+        "¿hoy [cenamos|la cena] en el txoko?",
+        "¿cena hoy en el txoko?"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "mikel"
+    },
+    {
+      "id": "s_zortzietan",
+      "eu": "Zortzietan han nago.",
+      "tokens": [
+        {
+          "t": "Zortzietan",
+          "lemma": "zortzi",
+          "gloss": "a las ocho",
+          "stem": 6,
+          "tags": []
+        },
+        {
+          "t": "han",
+          "lemma": "han",
+          "gloss": "allí",
+          "tags": []
+        },
+        {
+          "t": "nago",
+          "lemma": "egon",
+          "gloss": "estoy",
+          "tags": [
+            "synthetic_verbs"
+          ]
+        }
+      ],
+      "es": [
+        "a las ocho estoy allí",
+        "estoy allí a las ocho",
+        "a las ocho estoy ahí"
+      ],
+      "euAccepted": [
+        "han nago zortzietan"
+      ],
+      "explanations": [],
+      "speaker": "jon"
+    },
+    {
+      "id": "s_nor_dator",
+      "eu": "Nor dator?",
+      "tokens": [
+        {
+          "t": "Nor",
+          "lemma": "nor",
+          "gloss": "quién",
+          "tags": []
+        },
+        {
+          "t": "dator",
+          "lemma": "etorri",
+          "gloss": "viene",
+          "tags": [
+            "synthetic_verbs"
+          ]
+        }
+      ],
+      "es": [
+        "¿quién viene?"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "maddi"
+    },
+    {
+      "id": "s_nik_ogia",
+      "eu": "Nik ogia ekarriko dut.",
+      "tokens": [
+        {
+          "t": "Nik",
+          "lemma": "ni",
+          "gloss": "yo",
+          "stem": 2,
+          "tags": [
+            "ergative"
+          ]
+        },
+        {
+          "t": "ogia",
+          "lemma": "ogi",
+          "gloss": "el pan",
+          "stem": 3,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "ekarriko",
+          "lemma": "ekarri",
+          "gloss": "traeré",
+          "tags": []
+        },
+        {
+          "t": "dut",
+          "lemma": "edun",
+          "gloss": "aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "[yo|] [traigo|traeré] el pan"
+      ],
+      "euAccepted": [
+        "[nik|] ogia ekarriko dut"
+      ],
+      "explanations": [
+        {
+          "wrong": "ni ogia ekarriko dut",
+          "tag": "ergative",
+          "why": "Quien trae algo lleva -k (ergativo): nik, no ni."
+        }
+      ],
+      "speaker": "karim"
+    },
+    {
+      "id": "s_ezin_dut",
+      "eu": "Gaur ezin dut, lana daukat.",
+      "tokens": [
+        {
+          "t": "Gaur",
+          "lemma": "gaur",
+          "gloss": "hoy",
+          "tags": []
+        },
+        {
+          "t": "ezin",
+          "lemma": "ezin",
+          "gloss": "no poder",
+          "tags": []
+        },
+        {
+          "t": "dut",
+          "lemma": "edun",
+          "gloss": "aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        },
+        {
+          "t": "lana",
+          "lemma": "lan",
+          "gloss": "el trabajo",
+          "stem": 3,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "daukat",
+          "lemma": "eduki",
+          "gloss": "tengo",
+          "tags": [
+            "synthetic_verbs"
+          ]
+        }
+      ],
+      "es": [
+        "hoy no puedo, tengo [trabajo|que trabajar]",
+        "no puedo hoy, tengo [trabajo|que trabajar]"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "ane"
+    },
+    {
+      "id": "s_lagun_bat",
+      "eu": "Lagun bat ekarriko dut.",
+      "tokens": [
+        {
+          "t": "Lagun",
+          "lemma": "lagun",
+          "gloss": "amigo, amiga",
+          "tags": []
+        },
+        {
+          "t": "bat",
+          "lemma": "bat",
+          "gloss": "un",
+          "tags": []
+        },
+        {
+          "t": "ekarriko",
+          "lemma": "ekarri",
+          "gloss": "traeré",
+          "tags": []
+        },
+        {
+          "t": "dut",
+          "lemma": "edun",
+          "gloss": "aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "[yo|] [traigo|traeré] [a|] [un amigo|una amiga]"
+      ],
+      "euAccepted": [
+        "[nik|] lagun bat ekarriko dut"
+      ],
+      "explanations": [],
+      "speaker": "jon"
+    },
+    {
+      "id": "s_ederki",
+      "eu": "Ederki, gero arte!",
+      "tokens": [
+        {
+          "t": "Ederki",
+          "lemma": "ederki",
+          "gloss": "genial",
+          "tags": []
+        },
+        {
+          "t": "gero",
+          "lemma": "gero",
+          "gloss": "luego",
+          "tags": []
+        },
+        {
+          "t": "arte",
+          "lemma": "arte",
+          "gloss": "hasta",
+          "tags": []
+        }
+      ],
+      "es": [
+        "¡[genial|estupendo|muy bien], hasta luego!"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "maddi"
     }
   ],
   "units": [
@@ -677,6 +2067,1320 @@
           ]
         }
       ]
+    },
+    {
+      "id": "u_a1_02",
+      "cefr": "A1",
+      "situation": "La comida del barrio en fiestas",
+      "title": "Y tú, ¿quién eres?",
+      "guide": {
+        "body": "Para decir quién eres o qué eres se usa izan: ni naiz (yo soy), zu zara (tú eres), hura da (él o ella es). Con izan el sujeto no lleva -k: ni naiz, nunca nik naiz. El sitio donde vives lleva -n: Errenterian bizi naiz.",
+        "keySentences": [
+          "s_karim_naiz",
+          "s_zu_nor",
+          "s_errenterian"
+        ],
+        "grammar": [
+          "aux_nor",
+          "inessive"
+        ]
+      },
+      "notes": [
+        {
+          "id": "n_auzoko_bazkaria",
+          "title": "La comida del barrio",
+          "body": "En las fiestas de muchos barrios y pueblos se monta una comida popular en la calle, con mesas largas: te sientas donde hay sitio y acabas hablando con quien tienes al lado."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l1",
+          "kind": "lesson",
+          "newWords": [
+            "kaixo",
+            "nor",
+            "ikasle",
+            "erizain"
+          ],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_kaixo_mikel",
+              "to": "eu",
+              "input": "bank",
+              "extraTiles": [
+                "zara",
+                "nik"
+              ]
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_zu_nor",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "choose_translation",
+              "sentence": "s_karim_naiz",
+              "to": "eu",
+              "options": [
+                {
+                  "text": "Ni Karim naiz.",
+                  "correct": true
+                },
+                {
+                  "text": "Nik Karim naiz.",
+                  "correct": false,
+                  "why": "Con naiz (ser) el sujeto va sin -k."
+                },
+                {
+                  "text": "Ni Karim zara.",
+                  "correct": false,
+                  "why": "Zara es tú eres; yo soy es naiz."
+                }
+              ]
+            },
+            {
+              "kind": "match_pairs",
+              "words": [
+                "kaixo",
+                "nor",
+                "ikasle",
+                "erizain",
+                "kafe"
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "sentence": "s_jon_ikaslea",
+              "blank": 2,
+              "options": [
+                {
+                  "text": "naiz",
+                  "correct": true
+                },
+                {
+                  "text": "zara",
+                  "correct": false,
+                  "why": "Zara es tú eres."
+                },
+                {
+                  "text": "da",
+                  "correct": false,
+                  "why": "Da es él o ella es."
+                }
+              ]
+            },
+            {
+              "kind": "complete_dialogue",
+              "turns": [
+                "s_zu_nor",
+                "s_karim_naiz"
+              ],
+              "blankTurn": 1,
+              "options": [
+                {
+                  "text": "Ni Karim naiz.",
+                  "correct": true
+                },
+                {
+                  "text": "Kafe bat, mesedez.",
+                  "correct": false,
+                  "why": "Te preguntan quién eres, no qué quieres tomar."
+                }
+              ]
+            },
+            {
+              "kind": "listen_choose",
+              "sentence": "s_ane_erizaina",
+              "options": [
+                {
+                  "text": "Ni Ane naiz, erizaina.",
+                  "correct": true
+                },
+                {
+                  "text": "Ni Ane naiz, ikaslea.",
+                  "correct": false,
+                  "why": "Erizaina es enfermera; ikaslea, estudiante."
+                }
+              ]
+            },
+            {
+              "kind": "listen_type",
+              "sentence": "s_karim_naiz"
+            },
+            {
+              "kind": "speak",
+              "sentence": "s_kaixo_mikel"
+            },
+            {
+              "kind": "read_answer",
+              "text": {
+                "genre": "notice",
+                "eu": "Auzoko bazkaria: larunbatean, eguerdian, plazan."
+              },
+              "question": "¿Dónde es la comida?",
+              "options": [
+                {
+                  "text": "En la plaza",
+                  "correct": true
+                },
+                {
+                  "text": "En el txoko",
+                  "correct": false,
+                  "why": "Plazan es en la plaza."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "kind": "lesson",
+          "newWords": [
+            "non",
+            "bizi",
+            "auzo"
+          ],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_non_bizi",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_errenterian",
+              "to": "eu",
+              "input": "bank",
+              "extraTiles": [
+                "Errenteriara",
+                "zara"
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "sentence": "s_errenterian",
+              "blank": 0,
+              "options": [
+                {
+                  "text": "Errenterian",
+                  "correct": true
+                },
+                {
+                  "text": "Errenteriara",
+                  "correct": false,
+                  "why": "-ra es a dónde vas; para dónde vives, -n."
+                },
+                {
+                  "text": "Errenteria",
+                  "correct": false,
+                  "why": "Falta el caso de lugar -n."
+                }
+              ]
+            },
+            {
+              "kind": "complete_dialogue",
+              "turns": [
+                "s_non_bizi",
+                "s_errenterian"
+              ],
+              "blankTurn": 1,
+              "options": [
+                {
+                  "text": "Errenterian bizi naiz.",
+                  "correct": true
+                },
+                {
+                  "text": "Ni ikaslea naiz.",
+                  "correct": false,
+                  "why": "Te preguntan dónde vives, no a qué te dedicas."
+                }
+              ]
+            },
+            {
+              "kind": "match_pairs",
+              "words": [
+                "non",
+                "nor",
+                "bizi",
+                "auzo",
+                "gaur"
+              ]
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_ongi_etorri",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "listen_type",
+              "sentence": "s_non_bizi"
+            },
+            {
+              "kind": "speak",
+              "sentence": "s_errenterian"
+            },
+            {
+              "kind": "choose_translation",
+              "sentence": "s_jon_ikaslea",
+              "to": "es",
+              "options": [
+                {
+                  "text": "Soy estudiante.",
+                  "correct": true
+                },
+                {
+                  "text": "Eres estudiante.",
+                  "correct": false,
+                  "why": "Naiz es yo soy; tú eres sería zara."
+                }
+              ]
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_ane_erizaina",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        },
+        {
+          "id": "l_review",
+          "kind": "unit_review",
+          "newWords": [],
+          "exercises": [
+            {
+              "kind": "speak",
+              "sentence": "s_karim_naiz"
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_errenterian",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        },
+        {
+          "id": "l_jump",
+          "kind": "jump_test",
+          "newWords": [],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_nik_kafea",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_errenterian",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_zu_nor",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u_a1_03",
+      "cefr": "A1",
+      "situation": "El mercado del sábado",
+      "title": "¿Cuánto es?",
+      "guide": {
+        "body": "El artículo va pegado al final de la palabra: tomate, tomatea (el tomate), tomateak (los tomates). El adjetivo va detrás del nombre y es él quien se lleva el artículo: tomate ona, tomate onak. Los números van delante, menos bat, que va detrás: bi euro, kilo bat.",
+        "keySentences": [
+          "s_zenbat_da",
+          "s_bi_euro",
+          "s_tomateak"
+        ],
+        "grammar": [
+          "absolutive",
+          "aux_nor"
+        ]
+      },
+      "notes": [
+        {
+          "id": "n_azoka",
+          "title": "El mercado",
+          "body": "En muchos pueblos el mercado semanal es también punto de encuentro: se compra, se charla con quien vende y se acaba tomando algo."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l1",
+          "kind": "lesson",
+          "newWords": [
+            "zenbat",
+            "euro",
+            "sagar",
+            "kilo"
+          ],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_sagar_kilo",
+              "to": "eu",
+              "input": "bank",
+              "extraTiles": [
+                "duzu",
+                "sagarra"
+              ]
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_zenbat_da",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "choose_translation",
+              "sentence": "s_bi_euro",
+              "to": "es",
+              "options": [
+                {
+                  "text": "Son dos euros.",
+                  "correct": true
+                },
+                {
+                  "text": "Son doce euros.",
+                  "correct": false,
+                  "why": "Bi es dos; doce es hamabi."
+                }
+              ]
+            },
+            {
+              "kind": "match_pairs",
+              "words": [
+                "zenbat",
+                "euro",
+                "sagar",
+                "kilo",
+                "ogi"
+              ]
+            },
+            {
+              "kind": "complete_dialogue",
+              "turns": [
+                "s_zenbat_da",
+                "s_bi_euro"
+              ],
+              "blankTurn": 1,
+              "options": [
+                {
+                  "text": "Bi euro dira.",
+                  "correct": true
+                },
+                {
+                  "text": "Etxean nago.",
+                  "correct": false,
+                  "why": "Te preguntan el precio, no dónde estás."
+                }
+              ]
+            },
+            {
+              "kind": "complete_dialogue",
+              "turns": [
+                "s_beste_ezer",
+                "s_ez_eskerrik"
+              ],
+              "blankTurn": 1,
+              "options": [
+                {
+                  "text": "Ez, eskerrik asko.",
+                  "correct": true
+                },
+                {
+                  "text": "Zer hartuko duzu?",
+                  "correct": false,
+                  "why": "Te preguntan si quieres algo más: responde tú."
+                }
+              ]
+            },
+            {
+              "kind": "listen_choose",
+              "sentence": "s_bi_euro",
+              "options": [
+                {
+                  "text": "Bi euro dira.",
+                  "correct": true
+                },
+                {
+                  "text": "Hiru euro dira.",
+                  "correct": false,
+                  "why": "Bi es dos; hiru, tres."
+                }
+              ]
+            },
+            {
+              "kind": "listen_type",
+              "sentence": "s_zenbat_da"
+            },
+            {
+              "kind": "speak",
+              "sentence": "s_sagar_kilo"
+            },
+            {
+              "kind": "read_answer",
+              "text": {
+                "genre": "sign",
+                "eu": "Sagarrak: bi euro kiloa."
+              },
+              "question": "¿Cuánto cuesta un kilo de manzanas?",
+              "options": [
+                {
+                  "text": "Dos euros",
+                  "correct": true
+                },
+                {
+                  "text": "Doce euros",
+                  "correct": false,
+                  "why": "Bi es dos; doce es hamabi."
+                }
+              ]
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_ogia_ere",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "kind": "lesson",
+          "newWords": [
+            "tomate",
+            "on",
+            "garesti"
+          ],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_tomateak",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "fill_blank",
+              "sentence": "s_tomateak",
+              "blank": 3,
+              "options": [
+                {
+                  "text": "onak",
+                  "correct": true
+                },
+                {
+                  "text": "ona",
+                  "correct": false,
+                  "why": "Son varios tomates: el adjetivo lleva el plural, onak."
+                },
+                {
+                  "text": "on",
+                  "correct": false,
+                  "why": "Falta el artículo, que lo lleva el adjetivo: onak."
+                }
+              ]
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_garestia",
+              "to": "eu",
+              "input": "bank",
+              "extraTiles": [
+                "dira",
+                "onak"
+              ]
+            },
+            {
+              "kind": "choose_translation",
+              "sentence": "s_garestia",
+              "to": "es",
+              "options": [
+                {
+                  "text": "Es caro, pero bueno.",
+                  "correct": true
+                },
+                {
+                  "text": "Es barato, pero bueno.",
+                  "correct": false,
+                  "why": "Garestia es caro; barato es merkea."
+                }
+              ]
+            },
+            {
+              "kind": "match_pairs",
+              "words": [
+                "tomate",
+                "on",
+                "garesti",
+                "sagar",
+                "kafe"
+              ]
+            },
+            {
+              "kind": "listen_type",
+              "sentence": "s_garestia"
+            },
+            {
+              "kind": "speak",
+              "sentence": "s_tomateak"
+            },
+            {
+              "kind": "listen_choose",
+              "sentence": "s_ez_eskerrik",
+              "options": [
+                {
+                  "text": "Ez, eskerrik asko.",
+                  "correct": true
+                },
+                {
+                  "text": "Bai, eskerrik asko.",
+                  "correct": false,
+                  "why": "Ez es no; bai es sí."
+                }
+              ]
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_beste_ezer",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_bi_euro",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        },
+        {
+          "id": "l_review",
+          "kind": "unit_review",
+          "newWords": [],
+          "exercises": [
+            {
+              "kind": "listen_type",
+              "sentence": "s_tomateak"
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_sagar_kilo",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        },
+        {
+          "id": "l_jump",
+          "kind": "jump_test",
+          "newWords": [],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_karim_naiz",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_sagar_kilo",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_tomateak",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u_a1_04",
+      "cefr": "A1",
+      "situation": "Un domingo de monte",
+      "title": "Ya casi estamos",
+      "guide": {
+        "body": "-ra es hacia dónde vas (mendira, gailurrera) y -n es dónde estás (mendian, gailurrean). Para cómo o dónde estás ahora se usa egon: nekatuta nago (estoy cansada), gailurrean gaude (estamos en la cima). Egon, joan y eduki se conjugan solos, sin auxiliar: nago, goaz, daukat.",
+        "keySentences": [
+          "s_bihar_mendira",
+          "s_gailurrean",
+          "s_nekatuta"
+        ],
+        "grammar": [
+          "allative",
+          "inessive",
+          "synthetic_verbs"
+        ]
+      },
+      "notes": [
+        {
+          "id": "n_mendi_irteera",
+          "title": "Ir al monte",
+          "body": "Salir al monte el domingo, con la cuadrilla o con un club de montaña, es de lo más corriente. Se sale temprano y se vuelve a comer."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l1",
+          "kind": "lesson",
+          "newWords": [
+            "bihar",
+            "euri",
+            "ur",
+            "botila"
+          ],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_bihar_mendira",
+              "to": "eu",
+              "input": "bank",
+              "extraTiles": [
+                "mendian",
+                "noa"
+              ]
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_euria_ari",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "choose_translation",
+              "sentence": "s_ur_botila",
+              "to": "eu",
+              "options": [
+                {
+                  "text": "Ur botila bat daukat.",
+                  "correct": true
+                },
+                {
+                  "text": "Ur botila bat daukazu.",
+                  "correct": false,
+                  "why": "Daukazu es tú tienes; yo tengo es daukat."
+                }
+              ]
+            },
+            {
+              "kind": "match_pairs",
+              "words": [
+                "bihar",
+                "euri",
+                "ur",
+                "botila",
+                "gaur"
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "sentence": "s_bihar_mendira",
+              "blank": 1,
+              "options": [
+                {
+                  "text": "mendira",
+                  "correct": true
+                },
+                {
+                  "text": "mendian",
+                  "correct": false,
+                  "why": "Con goaz (vamos) se usa -ra, hacia dónde: mendira."
+                }
+              ]
+            },
+            {
+              "kind": "complete_dialogue",
+              "turns": [
+                "s_ura_nahi",
+                "s_ez_eskerrik"
+              ],
+              "blankTurn": 1,
+              "options": [
+                {
+                  "text": "Ez, eskerrik asko.",
+                  "correct": true
+                },
+                {
+                  "text": "Bi euro dira.",
+                  "correct": false,
+                  "why": "Te ofrecen agua, no te preguntan un precio."
+                }
+              ]
+            },
+            {
+              "kind": "listen_choose",
+              "sentence": "s_euria_ari",
+              "options": [
+                {
+                  "text": "Euria ari du.",
+                  "correct": true
+                },
+                {
+                  "text": "Gaur hotz egiten du.",
+                  "correct": false,
+                  "why": "Hotz egiten du es hace frío; euria ari du, está lloviendo."
+                }
+              ]
+            },
+            {
+              "kind": "listen_type",
+              "sentence": "s_ura_nahi"
+            },
+            {
+              "kind": "speak",
+              "sentence": "s_euria_ari"
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_gaur_mendira",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "kind": "lesson",
+          "newWords": [
+            "gailur",
+            "nekatu",
+            "ordubete"
+          ],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_gailurrera",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_nekatuta",
+              "to": "eu",
+              "input": "bank",
+              "extraTiles": [
+                "naiz",
+                "gaude"
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "sentence": "s_gailurrean",
+              "blank": 0,
+              "options": [
+                {
+                  "text": "Gailurrean",
+                  "correct": true
+                },
+                {
+                  "text": "Gailurrera",
+                  "correct": false,
+                  "why": "Gaude es estar: se usa -n. -ra es a dónde vas."
+                }
+              ]
+            },
+            {
+              "kind": "choose_translation",
+              "sentence": "s_nekatuta",
+              "to": "es",
+              "options": [
+                {
+                  "text": "Estoy cansada.",
+                  "correct": true
+                },
+                {
+                  "text": "Estamos cansadas.",
+                  "correct": false,
+                  "why": "Nago es yo estoy; estamos sería gaude."
+                }
+              ]
+            },
+            {
+              "kind": "match_pairs",
+              "words": [
+                "gailur",
+                "nekatu",
+                "ordubete",
+                "euri",
+                "bihar"
+              ]
+            },
+            {
+              "kind": "complete_dialogue",
+              "turns": [
+                "s_gailurrera",
+                "s_nekatuta"
+              ],
+              "blankTurn": 1,
+              "options": [
+                {
+                  "text": "Nekatuta nago.",
+                  "correct": true
+                },
+                {
+                  "text": "Bi euro dira.",
+                  "correct": false,
+                  "why": "Hablan de lo que falta para la cima, no de precios."
+                }
+              ]
+            },
+            {
+              "kind": "listen_type",
+              "sentence": "s_gailurrean"
+            },
+            {
+              "kind": "speak",
+              "sentence": "s_nekatuta"
+            },
+            {
+              "kind": "listen_choose",
+              "sentence": "s_gailurrera",
+              "options": [
+                {
+                  "text": "Gailurrera ordubete falta da.",
+                  "correct": true
+                },
+                {
+                  "text": "Gailurrean ordubete falta da.",
+                  "correct": false,
+                  "why": "Gailurrera es hacia la cima; gailurrean, en la cima."
+                }
+              ]
+            },
+            {
+              "kind": "read_answer",
+              "text": {
+                "genre": "sign",
+                "eu": "Gailurra: ordubete."
+              },
+              "question": "¿Cuánto falta para la cima?",
+              "options": [
+                {
+                  "text": "Una hora",
+                  "correct": true
+                },
+                {
+                  "text": "Media hora",
+                  "correct": false,
+                  "why": "Ordubete es una hora entera; media hora es ordu erdi."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l_review",
+          "kind": "unit_review",
+          "newWords": [],
+          "exercises": [
+            {
+              "kind": "speak",
+              "sentence": "s_gailurrean"
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_bihar_mendira",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        },
+        {
+          "id": "l_jump",
+          "kind": "jump_test",
+          "newWords": [],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_bi_euro",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_ur_botila",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_gailurrean",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u_a1_05",
+      "cefr": "A1",
+      "situation": "El grupo de mensajes de la cuadrilla",
+      "title": "¿Quién trae el pan?",
+      "guide": {
+        "body": "Cuando alguien hace algo a algo (traer el pan), el verbo lleva el auxiliar dut, duzu, du y quien lo hace lleva -k: nik ogia ekarriko dut. La terminación -ko del verbo habla de lo que vas a hacer: ekarriko dut, lo traeré. La hora lleva -etan: zortzietan, a las ocho.",
+        "keySentences": [
+          "s_nik_ogia",
+          "s_zortzietan",
+          "s_ezin_dut"
+        ],
+        "grammar": [
+          "ergative",
+          "aux_nor_nork"
+        ]
+      },
+      "notes": [
+        {
+          "id": "n_txoko",
+          "title": "El txoko",
+          "body": "Un txoko es una sociedad gastronómica: un local con cocina y mesas largas donde los socios cocinan para su gente. Cada uno trae algo y la cuenta se reparte."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "l1",
+          "kind": "lesson",
+          "newWords": [
+            "afari",
+            "txoko",
+            "zortzi",
+            "lagun"
+          ],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_gaur_afaria",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_zortzietan",
+              "to": "eu",
+              "input": "bank",
+              "extraTiles": [
+                "zortzira",
+                "naiz"
+              ]
+            },
+            {
+              "kind": "choose_translation",
+              "sentence": "s_zortzietan",
+              "to": "es",
+              "options": [
+                {
+                  "text": "A las ocho estoy allí.",
+                  "correct": true
+                },
+                {
+                  "text": "A las siete estoy allí.",
+                  "correct": false,
+                  "why": "Zortzi es ocho; siete es zazpi."
+                }
+              ]
+            },
+            {
+              "kind": "match_pairs",
+              "words": [
+                "afari",
+                "txoko",
+                "zortzi",
+                "lagun",
+                "ogi"
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "sentence": "s_gaur_afaria",
+              "blank": 2,
+              "options": [
+                {
+                  "text": "txokoan",
+                  "correct": true
+                },
+                {
+                  "text": "txokora",
+                  "correct": false,
+                  "why": "Se pregunta dónde es la cena: -n, no -ra."
+                }
+              ]
+            },
+            {
+              "kind": "complete_dialogue",
+              "turns": [
+                "s_gaur_afaria",
+                "s_zortzietan"
+              ],
+              "blankTurn": 1,
+              "options": [
+                {
+                  "text": "Zortzietan han nago.",
+                  "correct": true
+                },
+                {
+                  "text": "Errenterian bizi naiz.",
+                  "correct": false,
+                  "why": "Te preguntan por la cena de hoy, no dónde vives."
+                }
+              ]
+            },
+            {
+              "kind": "listen_choose",
+              "sentence": "s_nor_dator",
+              "options": [
+                {
+                  "text": "Nor dator?",
+                  "correct": true
+                },
+                {
+                  "text": "Non dago?",
+                  "correct": false,
+                  "why": "Nor es quién; non, dónde."
+                }
+              ]
+            },
+            {
+              "kind": "listen_type",
+              "sentence": "s_zortzietan"
+            },
+            {
+              "kind": "speak",
+              "sentence": "s_gaur_afaria"
+            },
+            {
+              "kind": "read_answer",
+              "text": {
+                "genre": "message",
+                "eu": "Gaur afaria txokoan, zortzietan. Nork ekarriko du ardoa?"
+              },
+              "question": "¿A qué hora es la cena?",
+              "options": [
+                {
+                  "text": "A las ocho",
+                  "correct": true
+                },
+                {
+                  "text": "A las siete",
+                  "correct": false,
+                  "why": "Zortzi es ocho; siete es zazpi."
+                }
+              ]
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_lagun_bat",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "kind": "lesson",
+          "newWords": [
+            "ekarri",
+            "ezin",
+            "ederki"
+          ],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_nik_ogia",
+              "to": "eu",
+              "input": "bank",
+              "extraTiles": [
+                "Ni",
+                "duzu"
+              ]
+            },
+            {
+              "kind": "choose_translation",
+              "sentence": "s_nik_ogia",
+              "to": "eu",
+              "options": [
+                {
+                  "text": "Nik ogia ekarriko dut.",
+                  "correct": true
+                },
+                {
+                  "text": "Ni ogia ekarriko dut.",
+                  "correct": false,
+                  "why": "Quien trae algo lleva -k: nik."
+                }
+              ]
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_ezin_dut",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "complete_dialogue",
+              "turns": [
+                "s_nor_dator",
+                "s_ezin_dut"
+              ],
+              "blankTurn": 1,
+              "options": [
+                {
+                  "text": "Gaur ezin dut, lana daukat.",
+                  "correct": true
+                },
+                {
+                  "text": "Ura nahi duzu?",
+                  "correct": false,
+                  "why": "Te preguntan quién viene; ofrecer agua no responde a eso."
+                }
+              ]
+            },
+            {
+              "kind": "fill_blank",
+              "sentence": "s_nik_ogia",
+              "blank": 0,
+              "options": [
+                {
+                  "text": "Nik",
+                  "correct": true
+                },
+                {
+                  "text": "Ni",
+                  "correct": false,
+                  "why": "Ekarriko dut: quien trae algo lleva -k."
+                }
+              ]
+            },
+            {
+              "kind": "match_pairs",
+              "words": [
+                "ekarri",
+                "ezin",
+                "ederki",
+                "lagun",
+                "afari"
+              ]
+            },
+            {
+              "kind": "listen_type",
+              "sentence": "s_ederki"
+            },
+            {
+              "kind": "speak",
+              "sentence": "s_ezin_dut"
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_koadrila",
+              "to": "es",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "listen_choose",
+              "sentence": "s_lagun_bat",
+              "options": [
+                {
+                  "text": "Lagun bat ekarriko dut.",
+                  "correct": true
+                },
+                {
+                  "text": "Lagun bat ekarriko duzu.",
+                  "correct": false,
+                  "why": "Dut es yo; duzu, tú."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l_review",
+          "kind": "unit_review",
+          "newWords": [],
+          "exercises": [
+            {
+              "kind": "speak",
+              "sentence": "s_nik_ogia"
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_zortzietan",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        },
+        {
+          "id": "l_jump",
+          "kind": "jump_test",
+          "newWords": [],
+          "exercises": [
+            {
+              "kind": "translate",
+              "sentence": "s_gailurrean",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_nik_ogia",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            },
+            {
+              "kind": "translate",
+              "sentence": "s_gaur_afaria",
+              "to": "eu",
+              "input": "type",
+              "extraTiles": []
+            }
+          ]
+        }
+      ]
     }
   ],
   "stories": [],
@@ -710,9 +3414,61 @@
       }
     },
     "clips": {
+      "s_ane_erizaina": {
+        "file": "fb1aa8af3790632094cc07a63e252eacec2019d8f75a8fa5cf147daa22f95d29.wav",
+        "voice": "maider"
+      },
+      "s_beste_ezer": {
+        "file": "17cad1fd024318135a5387e1c5d0b9367be17ddb50af40078a8c6ff0eea3ce90.wav",
+        "voice": "maider"
+      },
+      "s_bi_euro": {
+        "file": "bfa756ee53da71589f7c739ced9fccf646a16f768e1c5caee60a0c2d6a4ad262.wav",
+        "voice": "maider"
+      },
+      "s_bihar_mendira": {
+        "file": "9008755a20a0346e117c3157ce31464a61e4f43eee47edf7da76ade6c5d4ea1f.wav",
+        "voice": "antton"
+      },
+      "s_ederki": {
+        "file": "46fc3ef0f9a4e66c59c798c75e56638d7f185d21d03dd620cb84a0d0fb848f49.wav",
+        "voice": "maider"
+      },
+      "s_errenterian": {
+        "file": "1e8a9a50ecdf3eeff8ee1d3b3baeae5b5d2aa273fb7ddbec213efd869b7bf020.wav",
+        "voice": "antton"
+      },
       "s_etxean": {
         "file": "1f66503d0c1bee5c461269f698f441442a0a58d58b0d0a88fbdf45273ffacafe.wav",
         "voice": "maider"
+      },
+      "s_euria_ari": {
+        "file": "5f2d3288553ecbc954574ed57872935fd9db588e77d17d42c1b6d30588068890.wav",
+        "voice": "maider"
+      },
+      "s_ez_eskerrik": {
+        "file": "cf32d2425da975862d4001db15630019b30893a170c390915287572632fd1323.wav",
+        "voice": "antton"
+      },
+      "s_ezin_dut": {
+        "file": "da7952f1a7eb0ed627e25faec91c0e7dbd53dbcb726f995308c46b87e94ddacb.wav",
+        "voice": "maider"
+      },
+      "s_gailurrean": {
+        "file": "6e8f4a6a02ac56b14747194399544d0a6d58a55722cd75b356f5fe1aa4194391.wav",
+        "voice": "antton"
+      },
+      "s_gailurrera": {
+        "file": "fa058a1a37a2bad85244d539000160b44a5f8d94756432daaaddad1f753de4c5.wav",
+        "voice": "antton"
+      },
+      "s_garestia": {
+        "file": "a504b94d829fafd15e73fe580fa715dbd5987fd1607932e648ef45308c53b0f4.wav",
+        "voice": "maider"
+      },
+      "s_gaur_afaria": {
+        "file": "295d35df6e5ae9806f752c50a4fa78b39d116ba156e909a33c7afcb181fb2f08.wav",
+        "voice": "antton"
       },
       "s_gaur_mendira": {
         "file": "a13d3ad17988fd13e520324448ab865c706fc6efb45854da0e4467eb3db68bda.wav",
@@ -722,20 +3478,88 @@
         "file": "5189a16dbcb3fd98155f96896a7ff53ce3a0661fb39f3411d6105e767c74f658.wav",
         "voice": "maider"
       },
+      "s_jon_ikaslea": {
+        "file": "97c1afcd3010445c8a5cf1c495ce030fd317024d83b04287f98f36162de31b67.wav",
+        "voice": "antton"
+      },
       "s_kafe_mesedez": {
         "file": "0fe18c1bdcc3fe4f99940530d6a5779a9dd6ae2f02c6c531ddfc17674f05815f.wav",
         "voice": "maider"
       },
+      "s_kaixo_mikel": {
+        "file": "2ff7ab5e30edf2115ac7cc0a9cc53199cf9231c5e4ad235dac85b40e60d372b5.wav",
+        "voice": "antton"
+      },
+      "s_karim_naiz": {
+        "file": "547014920d633caa7e4619b687ebe0efb945d1a899de3a3250a04d184ae6e706.wav",
+        "voice": "antton"
+      },
       "s_koadrila": {
         "file": "840d200965ca86367c0f8813bdcb37d51974ad050b2bc9efd61c83da9744c873.wav",
+        "voice": "maider"
+      },
+      "s_lagun_bat": {
+        "file": "3ee9be9be5745897ccc810a955da52d77d1c7cffe3bbe2c73a2de9bf5e5572fe.wav",
+        "voice": "antton"
+      },
+      "s_nekatuta": {
+        "file": "27d5b3df2f89dd7233bfa0716ae09b346c831ccb3d1d6be9114d18ff9803d875.wav",
         "voice": "maider"
       },
       "s_nik_kafea": {
         "file": "585fb8d2d119ccb37fb21ce42d0810fd13f92b4352dcd84d39ca7ea191f82a73.wav",
         "voice": "maider"
       },
+      "s_nik_ogia": {
+        "file": "4a4b5a97fc89b3e797a67e80928ae970f3f026b61763fa3022f457ac2b557c95.wav",
+        "voice": "antton"
+      },
+      "s_non_bizi": {
+        "file": "e4ce83c7c1c4aad26e48cd190e3def1052d7ba583ad20c0089ee08a0a7194d0e.wav",
+        "voice": "maider"
+      },
+      "s_nor_dator": {
+        "file": "c7be0d1c1c2d25221544c33567728d1568b918c2fa482045f6af7512b062f928.wav",
+        "voice": "maider"
+      },
+      "s_ogia_ere": {
+        "file": "3aa407898c2ecfba2957e3083535fc50d8b1cda78fe98223adcad04bff7e94d3.wav",
+        "voice": "antton"
+      },
+      "s_ongi_etorri": {
+        "file": "ef1e806a719e30f6ea70fccac84845ffc87c17e3519bc7b6be7edccf0f90236c.wav",
+        "voice": "antton"
+      },
+      "s_sagar_kilo": {
+        "file": "d08bd060c61f01da84755b8b86766e54ed5fe5ac6f30dfdb99a65ab00033a3c3.wav",
+        "voice": "antton"
+      },
+      "s_tomateak": {
+        "file": "84e599d901485fe3bf454747b09ae0f805ebd79b181064639c3aa726e2f9e9b1.wav",
+        "voice": "maider"
+      },
+      "s_ur_botila": {
+        "file": "6d83dc1b39bda8939afdd9b221273c2e787c79beded6a5dd833f586547d2e334.wav",
+        "voice": "maider"
+      },
+      "s_ura_nahi": {
+        "file": "36fb1ac72cde97f8254ac713e5c2b14bf1812462814ea849ee9d0d481a236136.wav",
+        "voice": "antton"
+      },
+      "s_zenbat_da": {
+        "file": "daf45ca68fd01500a8c5321ac87931df6d4a19f1b1114628c11539f72d91fdc5.wav",
+        "voice": "antton"
+      },
       "s_zer_hartu": {
         "file": "6a3e37b92412281f1327729cb302db6887b4c597d3910539c7d106e30381006d.wav",
+        "voice": "antton"
+      },
+      "s_zortzietan": {
+        "file": "d2756e3e87ad32acf4814c73d08530a82ecf6e4cb537216d78736691e003f388.wav",
+        "voice": "antton"
+      },
+      "s_zu_nor": {
+        "file": "4ba15c8ca89fe66479cdef5972bf93c02c9048109761013935eb8e371e38eb30.wav",
         "voice": "antton"
       },
       "s_zurito": {
