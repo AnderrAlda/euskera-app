@@ -1,0 +1,88 @@
+# Programa de audio de muestra (P56): un boletín corto de la radio del barrio. Itziar presenta y Jon llama en directo.
+# Usa el vocabulario de las unidades u01-u05; las preguntas van al final, con la opción correcta la primera.
+sentences:
+  - id: s_ep_egun_on
+    eu: "Egun on, auzoa! Itziar naiz."
+    speaker: itziar
+    tokens:
+      - { t: Egun, lemma: egun, gloss: día }
+      - { t: on, lemma: on, gloss: bueno }
+      - { t: auzoa, lemma: auzo, gloss: "el barrio", stem: 4, tags: [absolutive] }
+      - { t: Itziar, lemma: Itziar, gloss: Itziar }
+      - { t: naiz, lemma: izan, gloss: soy }
+    es: ["¡buenos días, barrio! soy Itziar", "buenos días, barrio, soy Itziar"]
+  - id: s_ep_azoka
+    eu: "Gaur azoka dago plazan."
+    speaker: itziar
+    tokens:
+      - { t: Gaur, lemma: gaur, gloss: hoy }
+      - { t: azoka, lemma: azoka, gloss: "el mercado", stem: 4, tags: [absolutive] }
+      - { t: dago, lemma: egon, gloss: hay, tags: [synthetic_verbs] }
+      - { t: plazan, lemma: plaza, gloss: "en la plaza", stem: 5, tags: [inessive] }
+    es: ["hoy hay mercado en la plaza", "hoy el mercado está en la plaza"]
+  - id: s_ep_tomateak
+    eu: "Tomateak oso onak dira, eta merkeak."
+    speaker: itziar
+    tokens:
+      - { t: Tomateak, lemma: tomate, gloss: "los tomates", stem: 6 }
+      - { t: oso, lemma: oso, gloss: muy }
+      - { t: onak, lemma: on, gloss: buenos, stem: 2 }
+      - { t: dira, lemma: izan, gloss: son }
+      - { t: eta, lemma: eta, gloss: y }
+      - { t: merkeak, lemma: merke, gloss: baratos, stem: 5 }
+    es: ["los tomates son muy buenos, y baratos", "los tomates son muy buenos y baratos"]
+  - id: s_ep_euria
+    eu: "Arratsaldean euria egingo du."
+    speaker: itziar
+    tokens:
+      - { t: Arratsaldean, lemma: arratsalde, gloss: "por la tarde", stem: 10, tags: [inessive] }
+      - { t: euria, lemma: euri, gloss: "la lluvia", stem: 4, tags: [absolutive] }
+      - { t: egingo, lemma: egin, gloss: hará }
+      - { t: du, lemma: edun, gloss: "aux.", tags: [aux_nor_nork] }
+    es: ["por la tarde lloverá", "por la tarde va a llover", "esta tarde lloverá"]
+  - id: s_ep_jon
+    eu: "Kaixo, Jon naiz. Gaur mendira noa!"
+    speaker: jon
+    tokens:
+      - { t: Kaixo, lemma: kaixo, gloss: hola }
+      - { t: Jon, lemma: Jon, gloss: Jon }
+      - { t: naiz, lemma: izan, gloss: soy }
+      - { t: Gaur, lemma: gaur, gloss: hoy }
+      - { t: mendira, lemma: mendi, gloss: "al monte", stem: 5, tags: [allative] }
+      - { t: noa, lemma: joan, gloss: voy, tags: [synthetic_verbs] }
+    es: ["hola, soy Jon. ¡hoy voy al monte!", "hola, soy Jon, hoy voy al monte"]
+  - id: s_ep_agur
+    eu: "Eskerrik asko, Jon. Gero arte!"
+    speaker: itziar
+    tokens:
+      - { t: Eskerrik, lemma: esker, gloss: gracias, stem: 6 }
+      - { t: asko, lemma: asko, gloss: muchas }
+      - { t: Jon, lemma: Jon, gloss: Jon }
+      - { t: Gero, lemma: gero, gloss: luego }
+      - { t: arte, lemma: arte, gloss: hasta }
+    es: ["muchas gracias, Jon. ¡hasta luego!", "gracias, Jon, hasta luego"]
+episodes:
+  - id: ep_auzoko_irratia
+    cefr: A1
+    title: "La radio del barrio"
+    segments: [s_ep_egun_on, s_ep_azoka, s_ep_tomateak, s_ep_euria, s_ep_jon, s_ep_agur]
+    questions:
+      - kind: listen_choose
+        sentence: s_ep_azoka
+        options:
+          - { text: "Gaur azoka dago plazan.", correct: true }
+          - { text: "Bihar azoka dago plazan.", why: "Itziar dice gaur (hoy), no bihar (mañana)." }
+      - kind: choose_translation
+        sentence: s_ep_euria
+        to: es
+        options:
+          - { text: "Por la tarde lloverá.", correct: true }
+          - { text: "Por la mañana lloverá.", why: "Arratsaldean es por la tarde; por la mañana sería goizean." }
+          - { text: "Hoy no va a llover.", why: "Euria egingo du: va a llover." }
+      - kind: choose_translation
+        sentence: s_ep_jon
+        to: es
+        options:
+          - { text: "Hola, soy Jon. ¡Hoy voy al monte!", correct: true }
+          - { text: "Hola, soy Jon. ¡Hoy voy al mercado!", why: "Mendira es al monte; al mercado sería azokara." }
+          - { text: "Hola, soy Jon. ¡Mañana voy al monte!", why: "Gaur es hoy." }

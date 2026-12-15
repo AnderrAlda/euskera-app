@@ -139,6 +139,7 @@ stories:
 episodes:
   - id: ep_merkatua
     cefr: A2
+    title: "El mercado de Bilbao"
     segments: [s_egun_on, s_merkatuan]
     questions:
       - kind: listen_choose

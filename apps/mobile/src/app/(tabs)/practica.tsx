@@ -1,7 +1,7 @@
 // La pestaña de práctica (P27, P28, P29, P55): cada sesión enseña cuántas preguntas tiene hoy y la abre. La de errores enseña
 // además los fallos agrupados por gramática; los módulos de gramática van en su propia sección.
 import { mistakesByTag } from "@euskera/core";
-import type { Story } from "@euskera/schema";
+import type { AudioEpisode, Story } from "@euskera/schema";
 import { router } from "expo-router";
 import { useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
@@ -94,6 +94,7 @@ export default function Practica() {
         </Card>
         <StoryShelf title="Historias" detail="Relatos cortos con la cuadrilla y preguntas para ver si los has entendido." stories={library.stories} />
         <StoryShelf title="Historias avanzadas" detail="Relatos más largos para B1 y B2." stories={library.advanced} />
+        <EpisodeShelf episodes={pack?.episodes ?? []} />
         <Text variant="title" accessibilityRole="header">Gramática</Text>
         {MODULES.map(card)}
       </ScrollView>
@@ -114,6 +115,26 @@ function StoryShelf({ title, detail, stories }: { title: string; detail: string;
             <Text variant="heading" accessibilityRole="header">{s.title}</Text>
             <Text color="textMuted">{s.cefr}</Text>
             <Button testID={`open-story-${s.id}`} label="Leer" accessibilityLabel={`Leer ${s.title}`} onPress={() => router.push(`/historia?h=${s.id}`)} />
+          </View>
+        </Card>
+      ))}
+    </>
+  );
+}
+
+/** El programa de audio: episodios de radio del barrio para escuchar, con preguntas al final. */
+function EpisodeShelf({ episodes }: { episodes: AudioEpisode[] }) {
+  if (episodes.length === 0) return null;
+  return (
+    <>
+      <Text variant="title" accessibilityRole="header">Programa de audio</Text>
+      <Text color="textMuted">La radio del barrio en episodios cortos. Escucha y responde al final.</Text>
+      {episodes.map((e) => (
+        <Card key={e.id} testID={`episode-${e.id}`}>
+          <View style={styles.card}>
+            <Text variant="heading" accessibilityRole="header">{e.title}</Text>
+            <Text color="textMuted">{`${e.cefr} · ${e.segments.length} partes`}</Text>
+            <Button testID={`open-episode-${e.id}`} label="Escuchar" accessibilityLabel={`Escuchar ${e.title}`} onPress={() => router.push(`/episodio?e=${e.id}`)} />
           </View>
         </Card>
       ))}

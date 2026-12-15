@@ -1,5 +1,5 @@
 {
-  "version": "563321032407",
+  "version": "e2a668406956",
   "characters": [
     {
       "id": "ane",
@@ -646,6 +646,293 @@
       "euAccepted": [],
       "explanations": [],
       "speaker": "jon"
+    },
+    {
+      "id": "s_ep_egun_on",
+      "eu": "Egun on, auzoa! Itziar naiz.",
+      "tokens": [
+        {
+          "t": "Egun",
+          "lemma": "egun",
+          "gloss": "día",
+          "tags": []
+        },
+        {
+          "t": "on",
+          "lemma": "on",
+          "gloss": "bueno",
+          "tags": []
+        },
+        {
+          "t": "auzoa",
+          "lemma": "auzo",
+          "gloss": "el barrio",
+          "stem": 4,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "Itziar",
+          "lemma": "Itziar",
+          "gloss": "Itziar",
+          "tags": []
+        },
+        {
+          "t": "naiz",
+          "lemma": "izan",
+          "gloss": "soy",
+          "tags": []
+        }
+      ],
+      "es": [
+        "¡buenos días, barrio! soy Itziar",
+        "buenos días, barrio, soy Itziar"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "itziar"
+    },
+    {
+      "id": "s_ep_azoka",
+      "eu": "Gaur azoka dago plazan.",
+      "tokens": [
+        {
+          "t": "Gaur",
+          "lemma": "gaur",
+          "gloss": "hoy",
+          "tags": []
+        },
+        {
+          "t": "azoka",
+          "lemma": "azoka",
+          "gloss": "el mercado",
+          "stem": 4,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "dago",
+          "lemma": "egon",
+          "gloss": "hay",
+          "tags": [
+            "synthetic_verbs"
+          ]
+        },
+        {
+          "t": "plazan",
+          "lemma": "plaza",
+          "gloss": "en la plaza",
+          "stem": 5,
+          "tags": [
+            "inessive"
+          ]
+        }
+      ],
+      "es": [
+        "hoy hay mercado en la plaza",
+        "hoy el mercado está en la plaza"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "itziar"
+    },
+    {
+      "id": "s_ep_tomateak",
+      "eu": "Tomateak oso onak dira, eta merkeak.",
+      "tokens": [
+        {
+          "t": "Tomateak",
+          "lemma": "tomate",
+          "gloss": "los tomates",
+          "stem": 6,
+          "tags": []
+        },
+        {
+          "t": "oso",
+          "lemma": "oso",
+          "gloss": "muy",
+          "tags": []
+        },
+        {
+          "t": "onak",
+          "lemma": "on",
+          "gloss": "buenos",
+          "stem": 2,
+          "tags": []
+        },
+        {
+          "t": "dira",
+          "lemma": "izan",
+          "gloss": "son",
+          "tags": []
+        },
+        {
+          "t": "eta",
+          "lemma": "eta",
+          "gloss": "y",
+          "tags": []
+        },
+        {
+          "t": "merkeak",
+          "lemma": "merke",
+          "gloss": "baratos",
+          "stem": 5,
+          "tags": []
+        }
+      ],
+      "es": [
+        "los tomates son muy buenos, y baratos",
+        "los tomates son muy buenos y baratos"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "itziar"
+    },
+    {
+      "id": "s_ep_euria",
+      "eu": "Arratsaldean euria egingo du.",
+      "tokens": [
+        {
+          "t": "Arratsaldean",
+          "lemma": "arratsalde",
+          "gloss": "por la tarde",
+          "stem": 10,
+          "tags": [
+            "inessive"
+          ]
+        },
+        {
+          "t": "euria",
+          "lemma": "euri",
+          "gloss": "la lluvia",
+          "stem": 4,
+          "tags": [
+            "absolutive"
+          ]
+        },
+        {
+          "t": "egingo",
+          "lemma": "egin",
+          "gloss": "hará",
+          "tags": []
+        },
+        {
+          "t": "du",
+          "lemma": "edun",
+          "gloss": "aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "por la tarde lloverá",
+        "por la tarde va a llover",
+        "esta tarde lloverá"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "itziar"
+    },
+    {
+      "id": "s_ep_jon",
+      "eu": "Kaixo, Jon naiz. Gaur mendira noa!",
+      "tokens": [
+        {
+          "t": "Kaixo",
+          "lemma": "kaixo",
+          "gloss": "hola",
+          "tags": []
+        },
+        {
+          "t": "Jon",
+          "lemma": "Jon",
+          "gloss": "Jon",
+          "tags": []
+        },
+        {
+          "t": "naiz",
+          "lemma": "izan",
+          "gloss": "soy",
+          "tags": []
+        },
+        {
+          "t": "Gaur",
+          "lemma": "gaur",
+          "gloss": "hoy",
+          "tags": []
+        },
+        {
+          "t": "mendira",
+          "lemma": "mendi",
+          "gloss": "al monte",
+          "stem": 5,
+          "tags": [
+            "allative"
+          ]
+        },
+        {
+          "t": "noa",
+          "lemma": "joan",
+          "gloss": "voy",
+          "tags": [
+            "synthetic_verbs"
+          ]
+        }
+      ],
+      "es": [
+        "hola, soy Jon. ¡hoy voy al monte!",
+        "hola, soy Jon, hoy voy al monte"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "jon"
+    },
+    {
+      "id": "s_ep_agur",
+      "eu": "Eskerrik asko, Jon. Gero arte!",
+      "tokens": [
+        {
+          "t": "Eskerrik",
+          "lemma": "esker",
+          "gloss": "gracias",
+          "stem": 6,
+          "tags": []
+        },
+        {
+          "t": "asko",
+          "lemma": "asko",
+          "gloss": "muchas",
+          "tags": []
+        },
+        {
+          "t": "Jon",
+          "lemma": "Jon",
+          "gloss": "Jon",
+          "tags": []
+        },
+        {
+          "t": "Gero",
+          "lemma": "gero",
+          "gloss": "luego",
+          "tags": []
+        },
+        {
+          "t": "arte",
+          "lemma": "arte",
+          "gloss": "hasta",
+          "tags": []
+        }
+      ],
+      "es": [
+        "muchas gracias, Jon. ¡hasta luego!",
+        "gracias, Jon, hasta luego"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "itziar"
     },
     {
       "id": "s_gaur_mendira",
@@ -3730,7 +4017,80 @@
       ]
     }
   ],
-  "episodes": [],
+  "episodes": [
+    {
+      "id": "ep_auzoko_irratia",
+      "cefr": "A1",
+      "title": "La radio del barrio",
+      "segments": [
+        "s_ep_egun_on",
+        "s_ep_azoka",
+        "s_ep_tomateak",
+        "s_ep_euria",
+        "s_ep_jon",
+        "s_ep_agur"
+      ],
+      "questions": [
+        {
+          "kind": "listen_choose",
+          "sentence": "s_ep_azoka",
+          "options": [
+            {
+              "text": "Gaur azoka dago plazan.",
+              "correct": true
+            },
+            {
+              "text": "Bihar azoka dago plazan.",
+              "correct": false,
+              "why": "Itziar dice gaur (hoy), no bihar (mañana)."
+            }
+          ]
+        },
+        {
+          "kind": "choose_translation",
+          "sentence": "s_ep_euria",
+          "to": "es",
+          "options": [
+            {
+              "text": "Por la tarde lloverá.",
+              "correct": true
+            },
+            {
+              "text": "Por la mañana lloverá.",
+              "correct": false,
+              "why": "Arratsaldean es por la tarde; por la mañana sería goizean."
+            },
+            {
+              "text": "Hoy no va a llover.",
+              "correct": false,
+              "why": "Euria egingo du: va a llover."
+            }
+          ]
+        },
+        {
+          "kind": "choose_translation",
+          "sentence": "s_ep_jon",
+          "to": "es",
+          "options": [
+            {
+              "text": "Hola, soy Jon. ¡Hoy voy al monte!",
+              "correct": true
+            },
+            {
+              "text": "Hola, soy Jon. ¡Hoy voy al mercado!",
+              "correct": false,
+              "why": "Mendira es al monte; al mercado sería azokara."
+            },
+            {
+              "text": "Hola, soy Jon. ¡Mañana voy al monte!",
+              "correct": false,
+              "why": "Gaur es hoy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "conversations": [],
   "calls": [],
   "scenes": [],
@@ -3778,6 +4138,30 @@
       },
       "s_ederki": {
         "file": "46fc3ef0f9a4e66c59c798c75e56638d7f185d21d03dd620cb84a0d0fb848f49.wav",
+        "voice": "maider"
+      },
+      "s_ep_agur": {
+        "file": "97cbcc9529e691a1c7c3b6f21d86946e9d8f36297d82f6b8169e5b39c070a350.wav",
+        "voice": "maider"
+      },
+      "s_ep_azoka": {
+        "file": "542c0868bfde18f68335842a8078a0b396ea08a58a5714927080a985eef06a4e.wav",
+        "voice": "maider"
+      },
+      "s_ep_egun_on": {
+        "file": "01581c440a60024eb27b35251beeba7cf41857421418a7f818afc4d47238ee41.wav",
+        "voice": "maider"
+      },
+      "s_ep_euria": {
+        "file": "a36aedfb4bc9eb1b3a7d3bfcfc32c4eb3e7ae442054257bad8f8a7ba4398c886.wav",
+        "voice": "maider"
+      },
+      "s_ep_jon": {
+        "file": "279cb272f86d01064c7dac154029bea6b2e86c79abb8066182efa6d2f15757de.wav",
+        "voice": "antton"
+      },
+      "s_ep_tomateak": {
+        "file": "802316a2917623aa456ac9682c1a448bb0927f1339809b33585fb0133bb78cb9.wav",
         "voice": "maider"
       },
       "s_errenterian": {
