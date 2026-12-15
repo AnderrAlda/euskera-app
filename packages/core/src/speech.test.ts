@@ -82,7 +82,7 @@ describe("veredicto con las lecturas medidas del ADR 0006", () => {
       casi.set(Number(i), [...(casi.get(Number(i)) ?? []), wrong]);
     }
   type Row = { tipo: "correcta" | "casi"; acento: "suave" | "fuerte"; ref: string; leido: string; hyp: string };
-  const rows: Row[] = JSON.parse(readFileSync(new URL("habla/out/medida-juez2_int8.json", dir), "utf8")).filas;
+  const rows: Row[] = JSON.parse(readFileSync(new URL("habla/medida-juez2_int8.json", dir), "utf8")).filas;
   const sentence = (ref: string) =>
     Sentence.parse({
       id: "s_x",
