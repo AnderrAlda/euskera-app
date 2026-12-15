@@ -1,6 +1,7 @@
 // Las sesiones de práctica del paquete vigente: el generador puro de @euskera/core con las tarjetas derivadas del
 // registro, el día local y el motivo del onboarding. Repaso inteligente y práctica personalizada (P27); práctica de
-// errores, con foco en las etiquetas gramaticales más falladas, y práctica de gramática por módulos (P28).
+// errores, con foco en las etiquetas gramaticales más falladas, y práctica de gramática por módulos (P28). Práctica de
+// escucha, solo con los ejercicios de audio ya vistos (P30).
 import {
   GRAMMAR_MODULES,
   grammarFocus,
@@ -20,9 +21,9 @@ import { loadSettings, skillsOff } from "../settings/settings";
 import { localDay } from "../progress/log";
 import type { useProgress } from "../progress/ProgressProvider";
 
-export type PracticeKey = PracticeMode | "errors" | `grammar-${GrammarModuleId}`;
+export type PracticeKey = PracticeMode | "errors" | "listening" | `grammar-${GrammarModuleId}`;
 
-export const MODES: readonly PracticeKey[] = ["smart", "personal", "errors"];
+export const MODES: readonly PracticeKey[] = ["smart", "personal", "errors", "listening"];
 export const MODULES = Object.keys(GRAMMAR_MODULES).map((m) => `grammar-${m}` as PracticeKey);
 const KEYS = [...MODES, ...MODULES];
 
@@ -46,6 +47,11 @@ export const PRACTICE: Record<PracticeKey, { title: string; detail: string; empt
     detail: "La gramática que más fallas: practica frases con ella, empezando por lo que más se te resiste.",
     empty: "Aún no has fallado nada de gramática.",
   },
+  listening: {
+    title: "Práctica de escucha",
+    detail: "Solo comprensión oral: escucha frases del barrio y elige o escribe lo que has oído.",
+    empty: "Haz una lección con audio y aquí tendrás tu práctica de escucha. Si tienes la escucha desactivada en Ajustes, vuelve cuando la actives.",
+  },
   "grammar-ergative": grammarEntry("Ergativo", "Quien hace la acción lleva -k: «Nik kafea nahi dut»."),
   "grammar-auxiliaries": grammarEntry("Auxiliares", "Nor, nor-nork, nor-nori y nor-nori-nork: «naiz», «dut», «zait», «diot»."),
   "grammar-cases": grammarEntry("Casos", "Dónde (-n), a dónde (-ra), de dónde (-tik), a quién (-ri), de quién (-ren)."),
@@ -60,9 +66,12 @@ function focusOf(key: PracticeKey, events: Progress["events"]) {
   return undefined;
 }
 
+const LISTENING = new Set<string>(["listen_type", "listen_choose"]);
+
 export function practiceFor(pack: Pack, { srs, events }: Progress, key: PracticeKey): PlannedExercise[] {
   const focus = focusOf(key, events);
   const reason = loadAnswers()?.reason;
+  const playable = playableWith(sentenceAudio(pack));
   return practiceSession({
     units: pack.units,
     sentences: new Map(pack.sentences.map((s) => [s.id as string, s])),
@@ -70,7 +79,8 @@ export function practiceFor(pack: Pack, { srs, events }: Progress, key: Practice
     cards: srs,
     today: localDay(new Date()),
     weights: practiceWeights(key === "smart" ? "smart" : "personal", reason),
-    keep: playableWith(sentenceAudio(pack)),
+    // Con la escucha desactivada, `swap` cambia los de audio por escritos: la de escucha se queda vacía.
+    keep: key === "listening" ? (e) => LISTENING.has(e.kind) && playable(e) : playable,
     swap: writtenInstead(skillsOff(loadSettings(), Date.now())),
     focus,
   });
