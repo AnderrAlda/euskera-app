@@ -1,12 +1,12 @@
 // /palabras (P29): cada palabra aprendida con su audio de contexto, sus formas más usadas y su fuerza de memoria,
 // de la más débil a la más fuerte.
+import type { Pack } from "@euskera/schema";
 import { router } from "expo-router";
 import { useEffect, useMemo } from "react";
 import { FlatList, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { stopAudio, useSentenceAudio } from "../audio/player";
 import { usePack } from "../course/updates";
-import type { Pack } from "@euskera/schema";
 import { learnedWords, type LearnedWord } from "../practice/words";
 import { useProgress } from "../progress/ProgressProvider";
 import { Button } from "../ui/Button";

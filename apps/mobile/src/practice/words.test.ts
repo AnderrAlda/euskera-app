@@ -67,6 +67,17 @@ describe("cardRound", () => {
     }
   });
 
+  it("lo que vence hoy va antes aunque sea más fuerte que lo que no vence", () => {
+    const mixed = learnedWords(pack, cardsOf({ etxe: [0, "2026-12-09"], mendi: [4 / 7, "2026-12-05"] }), () => false);
+    expect(mixed.map((w) => w.lemma)).toEqual(["etxe", "mendi"]);
+    expect(cardRound(mixed, pack.words, day("2026-12-05")).map((c) => c.word.lemma)).toEqual(["mendi", "etxe"]);
+  });
+
+  it("una ronda tiene como mucho seis tarjetas", () => {
+    const many = Array.from({ length: 9 }, (_, i) => ({ ...learned[0], id: `w${i}`, lemma: `w${i}` }));
+    expect(cardRound(many, pack.words, day("2026-12-05"))).toHaveLength(6);
+  });
+
   it("se corta al tamaño de la ronda y es vacía sin palabras o sin significados que ofrecer", () => {
     expect(cardRound(learned, pack.words, day("2026-12-05"), 2)).toHaveLength(2);
     expect(cardRound([], pack.words, day("2026-12-05"))).toEqual([]);

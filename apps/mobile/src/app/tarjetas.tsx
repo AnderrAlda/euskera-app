@@ -36,9 +36,10 @@ function Round({ pack }: { pack: Pack }) {
   const card = round[index];
 
   const example = card?.word.example;
+  // Por tarjeta, no por frase: dos tarjetas seguidas pueden compartir la frase de contexto.
   useEffect(() => {
     if (example && loadSettings().sound) audio.play(example);
-  }, [example, audio]);
+  }, [index, example, audio]);
   useEffect(() => stopAudio, []);
 
   if (round.length === 0 || !card) {
@@ -59,11 +60,14 @@ function Round({ pack }: { pack: Pack }) {
     if (answered || busy.current) return;
     busy.current = true;
     const ok = i === card.correct;
-    setChoice(i);
-    if (ok) setRight((n) => n + 1);
-    else if (loadSettings().vibration) Vibration.vibrate(50);
     try {
+      // Primero se guarda: si falla, la tarjeta sigue sin responder y se puede volver a tocar.
       await progress.record({ type: "answer", verdict: ok ? "correct" : "wrong", words: [card.word.lemma], tags: [], practice: true });
+      setChoice(i);
+      if (ok) setRight((n) => n + 1);
+      else if (loadSettings().vibration) Vibration.vibrate(50);
+    } catch {
+      // Nada que deshacer.
     } finally {
       busy.current = false;
     }
@@ -92,12 +96,14 @@ function Round({ pack }: { pack: Pack }) {
             <Button testID="card-listen" variant="secondary" label="Escuchar" accessibilityLabel={`Escuchar ${card.word.lemma} en una frase`} onPress={() => audio.play(example)} />
           )}
         </View>
-        <Text color="textMuted">¿Qué significa?</Text>
-        {card.options.map((gloss, i) => (
-          <Card key={gloss} testID={`card-option-${i}`} selected={choice === i} onPress={answered ? undefined : () => void pick(i)}>
-            <Text>{gloss}</Text>
-          </Card>
-        ))}
+        <Text color="textMuted" nativeID="card-question">¿Qué significa?</Text>
+        <View accessibilityRole="radiogroup" aria-labelledby="card-question" style={styles.options}>
+          {card.options.map((gloss, i) => (
+            <Card key={gloss} testID={`card-option-${i}`} selected={choice === i} onPress={answered ? undefined : () => void pick(i)}>
+              <Text>{gloss}</Text>
+            </Card>
+          ))}
+        </View>
         {answered && (
           <View style={styles.feedback}>
             <Text testID="card-verdict" variant="heading" accessibilityRole="alert" color={choice === card.correct ? "success" : "danger"}>
@@ -119,5 +125,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1, padding: space.xl, gap: space.md },
   top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   face: { alignItems: "center", gap: space.md, paddingVertical: space.lg },
+  options: { gap: space.md },
   feedback: { gap: space.md },
 });
