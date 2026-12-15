@@ -24,12 +24,12 @@ test("una lección perfecta muestra su bonus y abre un cofre", async ({ page }) 
   await passRest(page);
   await page.getByTestId("continue").click();
 
-  // Sin fallos: bonus de lección perfecta y de combo (8 seguidas), y el total suma el desglose.
-  const combo = RULES.COMBO_XP.find((t) => 8 >= t.combo)!.xp;
+  // Sin fallos: bonus de lección perfecta y de combo (10 seguidas), y el total suma el desglose.
+  const combo = RULES.COMBO_XP.find((t) => 10 >= t.combo)!.xp;
   await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 100 %");
   await expect(page.getByTestId("reward-base")).toContainText(`+${RULES.LESSON_XP} urrats`);
   await expect(page.getByTestId("reward-perfect")).toContainText(`Bonus de lección perfecta+${RULES.PERFECT_XP} urrats`);
-  await expect(page.getByTestId("reward-combo")).toContainText(`Bonus de combo (8 seguidas)+${combo} urrats`);
+  await expect(page.getByTestId("reward-combo")).toContainText(`Bonus de combo (10 seguidas)+${combo} urrats`);
   await expect(page.getByTestId("reward-boost")).toHaveCount(0);
   await expect(page.getByTestId("summary-xp")).toHaveText(`+${RULES.LESSON_XP + RULES.PERFECT_XP + combo} urrats`);
   await expect(page.getByTestId("reward-coins")).toContainText(`+${RULES.LESSON_COINS + RULES.PERFECT_COINS}`);

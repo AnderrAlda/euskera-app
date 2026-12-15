@@ -32,7 +32,11 @@ test("una lección con escucha completa sin red: las frases suenan con el audio 
     };
   });
   const plays = () => page.evaluate(() => (window as unknown as { __plays: Play[] }).__plays);
-  const played = async () => (await plays()).map((p) => p.src.match(/[0-9a-f]{64}\.wav/)?.[0]);
+  const played = async () => (await plays()).map((p) => {
+    // El export web añade su propio hash al nombre: <sha256>.<hash>.wav.
+    const m = p.src.match(/([0-9a-f]{64})(?:\.[0-9a-f]+)?\.wav/);
+    return m && `${m[1]}.wav`;
+  });
 
   await skipOnboarding(page);
   await page.goto("/");

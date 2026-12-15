@@ -15,6 +15,8 @@ function playSource(source: number) {
       void setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
       player = createAudioPlayer(source);
     } else {
+      // Sin pausar, `replace` reanuda él solo lo que sonaba y la frase nueva se pediría dos veces.
+      player.pause();
       player.replace(source);
     }
     void player.seekTo(0).catch(() => undefined);

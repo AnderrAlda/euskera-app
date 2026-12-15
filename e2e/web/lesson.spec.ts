@@ -56,16 +56,16 @@ test("una lección de principio a fin con un fallo y un acierto", async ({ page 
   // Doble toque en el último «Continuar»: la lección se registra una sola vez.
   await page.getByTestId("continue").dblclick();
 
-  // Resumen: el XP coincide con derive sobre los mismos eventos (un error rompe la lección perfecta; combo de 7).
+  // Resumen: el XP coincide con derive sobre los mismos eventos (un error rompe la lección perfecta; combo de 9).
   const day = parseLocalDay("2026-01-01");
   const bodies: EventBody[] = [
     { type: "answer", verdict: "wrong", words: [], tags: [] },
-    { type: "lesson_done", lesson: "u_a1_01/l1", xp: RULES.LESSON_XP, perfect: false, combo: 7 },
+    { type: "lesson_done", lesson: "u_a1_01/l1", xp: RULES.LESSON_XP, perfect: false, combo: 9 },
   ];
   const events = bodies.map((b, i) => ({ ...b, id: eventId(`e${i}`), day, at: instant(i) }));
   const { xp } = derive(events, day, instant(1));
   await expect(page.getByTestId("summary-xp")).toHaveText(`+${xp} urrats`);
-  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 88 %");
+  await expect(page.getByTestId("summary-accuracy")).toHaveText("Precisión: 90 %");
   await expect(page.getByTestId("summary-time")).toHaveText(/^Tiempo: \d+:\d\d$/);
   await shot("09-leccion-resumen");
 
