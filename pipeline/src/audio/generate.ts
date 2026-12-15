@@ -41,10 +41,13 @@ export async function generateAudio(requests: ClipRequest[], o: AudioOptions): P
     if (!pending.length) break;
     const batch = pending.map((r) => ({ id: r.id, text: r.text, voice: swap ? otherVoice(r.voice) : r.voice, seed }));
     const wavs = await o.synth.synthesize(batch.map(({ text, voice, seed }) => ({ text, voice, seed })));
-    const signals = batch.map((b, i) => checkSignal(decodeWav(wavs[i]), b.text));
+    const signals = batch.map((b, i) => {
+      try { return checkSignal(decodeWav(wavs[i]), b.text); } catch (e) { return { problems: [`WAV ilegible: ${(e as Error).message}`] }; }
+    });
     const heard = signals.map((s) => !s.problems.length);
     const toJudge = wavs.filter((_, i) => heard[i]);
-    const transcripts = await Promise.all(o.judges.map((j) => j.transcribe(toJudge)));
+    const transcripts = toJudge.length ? await Promise.all(o.judges.map((j) => j.transcribe(toJudge))) : [];
+    if (transcripts.some((t) => t.length !== toJudge.length)) throw new Error("un juez no devolvió una transcripción por clip");
     const next: ClipRequest[] = [];
     let k = 0;
     for (const [i, b] of batch.entries()) {

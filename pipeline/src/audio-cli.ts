@@ -2,7 +2,7 @@
 // escribe en dist/ los paquetes con su manifiesto de audio y los clips que usan (dist/audio/<hash>.wav).
 // AUDIO_ENGINE=falso (por defecto): motor y jueces falsos, audio de relleno marcado como tal.
 // AUDIO_ENGINE=contenedor: StyleTTS2-eu y los dos jueces en contenedores sin red (AUDIO_SYNTH_IMAGE,
-// AUDIO_JUDGES_IMAGE, AUDIO_ENGINE_VERSION); solo en la VM del job de contenido (docs/audio.md).
+// AUDIO_JUDGES_IMAGE; la versión del motor es el id de la imagen); solo en la VM del job de contenido (docs/audio.md).
 // El almacén es una carpeta (AUDIO_STORE, por defecto .audio-store/): lo que ya está no se vuelve a generar.
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -20,7 +20,7 @@ function engine(): { synth: Synthesizer; judges: [Judge, Judge] } {
   const need = (k: string) => env[k] || (() => { throw new Error(`falta ${k}`); })();
   const judges = need("AUDIO_JUDGES_IMAGE");
   return {
-    synth: new ContainerSynthesizer(need("AUDIO_SYNTH_IMAGE"), need("AUDIO_ENGINE_VERSION")),
+    synth: new ContainerSynthesizer(need("AUDIO_SYNTH_IMAGE")),
     judges: [new ContainerJudge("whisper", judges), new ContainerJudge("wav2vec2", judges)],
   };
 }

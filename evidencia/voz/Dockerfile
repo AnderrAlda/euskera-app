@@ -2,9 +2,11 @@
 # Contenedor de síntesis (ADR 0004): StyleTTS2-eu de HiTZ/Aholab con las voces Antton y Maider.
 # Los pesos solo existen en pickle y el código los carga con weights_only=False: esta imagen se ejecuta SIEMPRE
 # con `docker run --network none --read-only --cap-drop ALL` y una sola carpeta escribible (/work); lo hace
-# pipeline/src/audio/container.ts. La red solo se usa al construir la imagen, para bajar código y pesos fijados.
+# pipeline/src/audio/container.ts. La red solo se usa al construir la imagen, para bajar código y pesos en
+# revisiones fijadas (ARG obligatorios). Las dependencias de Python son las de requirements.txt de ese commit.
 #
-#   docker build -t euskera-voz-sintesis -f evidencia/voz/Dockerfile evidencia/voz
+#   docker build -t euskera-voz-sintesis -f evidencia/voz/Dockerfile \
+#     --build-arg STYLETTS2_EU_COMMIT=<sha> --build-arg HF_REVISION=<sha> --build-arg STYLETTS2_COMMIT=<sha> evidencia/voz
 #
 # Contrato: lee /work/in.jsonl ({"text","voice":"maider"|"antton","seed","out"} por línea) y escribe
 # /work/<out> en WAV PCM de 16 bits, un canal, 24 kHz.
@@ -12,10 +14,14 @@
 FROM python:3.11-slim-bookworm
 
 ARG STYLETTS2_EU_REPO=https://github.com/AArriandiaga/StyleTTS2_basque
-ARG STYLETTS2_EU_COMMIT=main
+ARG STYLETTS2_EU_COMMIT
 ARG HF_MODEL=HiTZ/StyleTTS2-eu
-ARG HF_REVISION=main
-ARG STYLETTS2_JDC=https://github.com/yl4579/StyleTTS2/raw/main/Utils/JDC/bst.t7
+ARG HF_REVISION
+ARG STYLETTS2_COMMIT
+ARG STYLETTS2_JDC=https://github.com/yl4579/StyleTTS2/raw/${STYLETTS2_COMMIT}/Utils/JDC/bst.t7
+# Sin revisiones fijadas no se construye: los pesos son pickle y el código se ejecuta tal cual.
+RUN test -n "$STYLETTS2_EU_COMMIT" && test -n "$HF_REVISION" && test -n "$STYLETTS2_COMMIT" \
+ || (echo "faltan --build-arg STYLETTS2_EU_COMMIT, HF_REVISION y STYLETTS2_COMMIT (commits o revisiones fijas)" && exit 1)
 
 RUN apt-get update && apt-get install -y --no-install-recommends git espeak-ng libsndfile1 curl ca-certificates \
  && rm -rf /var/lib/apt/lists/*

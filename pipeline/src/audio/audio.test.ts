@@ -147,14 +147,14 @@ describe("withAudio", () => {
 describe("contenedores", () => {
   it("corren sin red, de solo lectura, sin capacidades y con una sola carpeta escribible", async () => {
     const { ContainerJudge, ContainerSynthesizer, sandboxArgs } = await import("./container");
-    const args = sandboxArgs("img", "/w").join(" ");
-    for (const flag of ["--network none", "--read-only", "--cap-drop ALL", "--security-opt no-new-privileges", "-v /w:/work:rw img"]) expect(args).toContain(flag);
+    const args = sandboxArgs("img", "/w", [], "1000:1000").join(" ");
+    for (const flag of ["--network none", "--read-only", "--cap-drop ALL", "--security-opt no-new-privileges", "--user 1000:1000", "-v /w:/work:rw img"]) expect(args).toContain(flag);
     expect(args.match(/-v /g)).toHaveLength(1);
 
     // Con un `docker` simulado que hace lo que haría la imagen.
     const { readFileSync, writeFileSync } = await import("node:fs");
     const work = (a: string[]) => a[a.indexOf("-v") + 1].split(":")[0];
-    const synth = new ContainerSynthesizer("synth", "styletts2-eu@abc", (a) => {
+    const synth = new ContainerSynthesizer("synth", "styletts2-eu@sha256:abc", (a) => {
       const reqs = readFileSync(`${work(a)}/in.jsonl`, "utf8").trim().split("\n").map((l) => JSON.parse(l));
       reqs.forEach((r, i) => writeFileSync(`${work(a)}/${r.out}`, encodeWav({ rate: 24000, samples: Int16Array.of(i) }, r.text)));
     });
@@ -165,5 +165,26 @@ describe("contenedores", () => {
       writeFileSync(`${work(a)}/out.jsonl`, ["kaixo", "agur"].map((text) => JSON.stringify({ text })).join("\n"));
     });
     expect(await judge.transcribe(wavs)).toEqual(["kaixo", "agur"]);
+  });
+});
+
+describe("robustez", () => {
+  it("un WAV ilegible es un intento rechazado, no una caída", async () => {
+    const synth = new FakeSynthesizer();
+    const broken = { version: synth.version, placeholder: true, calls: 0,
+      async synthesize(b: SynthRequest[]) { return this.calls++ ? synth.synthesize(b) : b.map(() => new Uint8Array(4)); } };
+    const r = await generateAudio([{ id: "s", text: "Kafe bat, mesedez.", voice: "maider" }], { synth: broken, judges: [new FakeJudge("a"), new FakeJudge("b")], store: new MemoryStore() });
+    expect(r.rejected[0].problems[0]).toMatch(/^WAV ilegible/);
+    expect(r.clips.s).toBeDefined();
+  });
+
+  it("DirStore no deja temporales y el clip aparece entero", async () => {
+    const { mkdtempSync, readdirSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { DirStore } = await import("./engines");
+    const store = new DirStore(mkdtempSync(`${tmpdir()}/euskera-audio-test-`));
+    await store.put("a.wav", Uint8Array.of(1, 2), { ok: true });
+    expect(readdirSync(store.dir).sort()).toEqual(["a.json", "a.wav"]);
+    expect(await store.has("a.wav")).toBe(true);
   });
 });

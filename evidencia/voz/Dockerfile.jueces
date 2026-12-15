@@ -1,7 +1,8 @@
 # Contenedor de los dos jueces ASR (ADR 0004). Los modelos están en CTranslate2 y safetensors, sin pickle,
 # pero se ejecutan aislados igual que la síntesis (--network none, solo lectura, /work escribible).
 #
-#   docker build -t euskera-voz-jueces -f evidencia/voz/Dockerfile.jueces evidencia/voz
+#   docker build -t euskera-voz-jueces -f evidencia/voz/Dockerfile.jueces \
+#     --build-arg WHISPER_REVISION=<sha> --build-arg WAV2VEC2_REVISION=<sha> evidencia/voz
 #
 # Contrato: `--judge whisper|wav2vec2`; lee /work/in.jsonl ({"wav"} por línea) y escribe /work/out.jsonl
 # ({"text"} por línea, en el mismo orden). Sin probar en el servidor de desarrollo: se prueba en la VM.
@@ -9,9 +10,11 @@ FROM python:3.11-slim-bookworm
 
 ARG WHISPER=itzune/faster-whisper-large-v3-turbo-eu-cv22.0-int8
 ARG WAV2VEC2=stefan-it/wav2vec2-large-xlsr-53-basque
-ARG WHISPER_REVISION=main
-ARG WAV2VEC2_REVISION=main
+ARG WHISPER_REVISION
+ARG WAV2VEC2_REVISION
 
+RUN test -n "$WHISPER_REVISION" && test -n "$WAV2VEC2_REVISION" \
+ || (echo "faltan --build-arg WHISPER_REVISION y WAV2VEC2_REVISION (revisiones fijas de Hugging Face)" && exit 1)
 RUN apt-get update && apt-get install -y --no-install-recommends libsndfile1 && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu \
     torch torchaudio transformers faster-whisper huggingface_hub soundfile numpy

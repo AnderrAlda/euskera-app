@@ -1,7 +1,7 @@
 // Fronteras del generador de audio (ADR 0004): motor de síntesis, jueces ASR y almacén de clips. El orquestador
 // solo conoce estas interfaces; el motor real (contenedores sin red) y el almacén S3 se enchufan sin tocarlo.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { decodeWav, encodeWav } from "./wav";
 
@@ -90,12 +90,15 @@ export class MemoryStore implements AudioStore {
   async put(file: string, wav: Uint8Array, report: unknown) { this.clips.set(file, { wav, report }); }
 }
 
-/** Almacén en una carpeta local: `<hash>.wav` y su informe `<hash>.json`. */
+/** Almacén en una carpeta local: `<hash>.wav` y su informe `<hash>.json`. El WAV se escribe el último y de golpe
+ * (temporal + rename): un corte a medias nunca deja un clip truncado que cuente como hecho. */
 export class DirStore implements AudioStore {
   constructor(readonly dir: string) { mkdirSync(dir, { recursive: true }); }
   async has(file: string) { return existsSync(join(this.dir, file)); }
   async put(file: string, wav: Uint8Array, report: unknown) {
     writeFileSync(join(this.dir, file.replace(/\.wav$/, ".json")), JSON.stringify(report, null, 2) + "\n");
-    writeFileSync(join(this.dir, file), wav);
+    const tmp = join(this.dir, `.${file}.${process.pid}.tmp`);
+    writeFileSync(tmp, wav);
+    renameSync(tmp, join(this.dir, file));
   }
 }

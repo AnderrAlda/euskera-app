@@ -8,15 +8,29 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Judge, SynthRequest, Synthesizer } from "./engines";
 
-/** `docker run` aislado: lo único que ve el contenedor es `work`, montada en /work. */
-export const sandboxArgs = (image: string, work: string, args: string[] = []) => [
+const hostUser = () => `${process.getuid?.() ?? 65534}:${process.getgid?.() ?? 65534}`;
+
+/**
+ * `docker run` aislado: lo único persistente que puede escribir es `work`, montada en /work (más un /tmp en
+ * memoria, sin ejecución, que borra el `--rm`). Corre con el usuario del host para leer y escribir `work` (0700)
+ * sin capacidades.
+ */
+export const sandboxArgs = (image: string, work: string, args: string[] = [], user = hostUser()) => [
   "run", "--rm", "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
-  "--pids-limit", "512", "--tmpfs", "/tmp:rw,noexec,nosuid,size=512m", "-v", `${work}:/work:rw`, image, ...args,
+  "--user", user, "--pids-limit", "512", "--memory", "6g",
+  "--tmpfs", "/tmp:rw,noexec,nosuid,size=512m", "-v", `${work}:/work:rw`, image, ...args,
 ];
+
+/** Versión del motor = id de la imagen: si la imagen cambia, cambian los hashes y se regenera lo necesario. */
+export function imageVersion(image: string): string {
+  const r = spawnSync("docker", ["image", "inspect", "--format", "{{.Id}}", image], { encoding: "utf8" });
+  if (r.status !== 0) throw new Error(`no encuentro la imagen ${image}: ${r.stderr.trim()}`);
+  return `styletts2-eu@${r.stdout.trim()}`;
+}
 
 export type Run = (args: string[]) => void;
 const docker: Run = (args) => {
-  const r = spawnSync("docker", args, { stdio: "inherit" });
+  const r = spawnSync("docker", args, { stdio: "inherit", timeout: 6 * 60 * 60 * 1000 });
   if (r.status !== 0) throw new Error(`docker ${args.slice(0, 2).join(" ")} … terminó con ${r.status ?? r.signal}`);
 };
 
@@ -28,7 +42,7 @@ function inWorkdir<T>(fn: (work: string) => T): T {
 /** StyleTTS2-eu en su contenedor: lee /work/in.jsonl y escribe /work/<n>.wav (PCM 16 bits, un canal). */
 export class ContainerSynthesizer implements Synthesizer {
   readonly placeholder = false;
-  constructor(private image: string, readonly version: string, private run: Run = docker) {}
+  constructor(private image: string, readonly version = imageVersion(image), private run: Run = docker) {}
   async synthesize(batch: SynthRequest[]) {
     return inWorkdir((work) => {
       writeFileSync(join(work, "in.jsonl"), batch.map((r, i) => JSON.stringify({ ...r, out: `${i}.wav` })).join("\n") + "\n");
