@@ -24,7 +24,9 @@ async function pickFirst(page: Page) {
 /** Los dos de escucha (P18): escribir lo que se oye y elegir lo que se oye, con aciertos; acaba tras el segundo «Continuar». */
 export async function passListening(page: Page, shot?: (name: string) => Promise<unknown>) {
   await expect(page.getByText("Escribe lo que oyes")).toBeVisible();
-  await expect(page.getByTestId("prompt")).toHaveCount(0); // la frase no se lee antes de responder
+  // La frase no se lee antes de responder.
+  await expect(page.getByTestId("prompt")).toHaveCount(0);
+  await expect(page.getByText("Zurito bat, mesedez.")).toHaveCount(0);
   await page.getByTestId("listen").click(); // la repite
   await page.getByTestId("answer-input").fill("Zurito bat, mesedez.");
   await shot?.("p18-escuchar-escribir");

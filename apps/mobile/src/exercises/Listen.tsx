@@ -14,7 +14,7 @@ function Heard({ instruction, sentenceId, eu, locked, audio }: { instruction: st
   return (
     <View style={styles.heard}>
       <Text variant="label" color="textMuted">{instruction}</Text>
-      <Button testID="listen" variant="secondary" label="🔊 Escuchar otra vez" accessibilityLabel="Escuchar la frase otra vez" onPress={() => audio.play(sentenceId)} />
+      <Button testID="listen" variant="secondary" label="Escuchar otra vez" onPress={() => audio.play(sentenceId)} />
       {locked && <Text testID="prompt" variant="title" eu accessibilityRole="header">{eu}</Text>}
     </View>
   );

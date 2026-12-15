@@ -3,8 +3,9 @@
 import type { Pack } from "@euskera/schema";
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from "expo-audio";
 import { useMemo } from "react";
+import { bundled } from "../course/bundled";
 import { clips } from "../course/packs/audio";
-import { clipOf } from "./clips";
+import { clipFiles, clipOf } from "./clips";
 
 let player: AudioPlayer | null = null;
 
@@ -26,17 +27,25 @@ function playSource(source: number) {
   }
 }
 
+/** Calla lo que suene (al salir de la lección). */
+export function stopAudio() {
+  try {
+    player?.pause();
+  } catch {}
+}
+
 /** Lo que reciben los ejercicios: si una frase tiene clip y hacerla sonar. */
 export type SentenceAudio = { has: (sentenceId: string) => boolean; play: (sentenceId: string) => void };
 
-export function sentenceAudio(pack: Pick<Pack, "audio">): SentenceAudio {
+export function sentenceAudio(pack: Pack): SentenceAudio {
+  const files = clipFiles(pack, bundled.ok ? bundled.pack : null);
   return {
-    has: (id) => clipOf(pack, id, clips) !== null,
+    has: (id) => clipOf(files, id, clips) !== null,
     play: (id) => {
-      const source = clipOf(pack, id, clips);
+      const source = clipOf(files, id, clips);
       if (source !== null) playSource(source);
     },
   };
 }
 
-export const useSentenceAudio = (pack: Pick<Pack, "audio">) => useMemo(() => sentenceAudio(pack), [pack]);
+export const useSentenceAudio = (pack: Pack) => useMemo(() => sentenceAudio(pack), [pack]);

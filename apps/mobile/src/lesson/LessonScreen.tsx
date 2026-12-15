@@ -32,7 +32,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { GRAMMAR } from "../course/guide";
 import { spokenOnShow } from "../audio/clips";
-import { useSentenceAudio } from "../audio/player";
+import { stopAudio, useSentenceAudio } from "../audio/player";
 import { ExerciseView, playableWith } from "../exercises";
 import { Hints } from "../exercises/Prompt";
 import { useProgress } from "../progress/ProgressProvider";
@@ -108,6 +108,7 @@ export function LessonScreen(props: Props) {
     const id = asking === null ? null : spokenOnShow(exercises[asking]);
     if (id) audio.play(id);
   }, [asking, exercises, audio]);
+  useEffect(() => stopAudio, []);
 
   useEffect(() => {
     // Vuelve al camino que abrió la lección; si se entró por el enlace, no hay a dónde volver.

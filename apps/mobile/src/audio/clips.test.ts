@@ -1,19 +1,30 @@
 import type { Exercise, Pack } from "@euskera/schema";
 import { describe, expect, it } from "vitest";
-import { clipOf, needsAudio, spokenOnShow } from "./clips";
+import { clipFiles, clipOf, needsAudio, spokenOnShow } from "./clips";
 
 const file = `${"a".repeat(64)}.wav`;
 const audio = { engine: "falso-1", placeholder: true, publishable: false, pending: [], voices: { maider: { credit: "x" } }, clips: { s_hotz: { file, voice: "maider" } } } as unknown as Pack["audio"];
 const ex = (e: object) => e as Exercise;
 
-describe("clipOf", () => {
+const sentence = (id: string, eu: string) => ({ id, eu }) as unknown as Pack["sentences"][number];
+const included = { audio, sentences: [sentence("s_hotz", "Gaur hotz egiten du.")] } as Pick<Pack, "audio" | "sentences">;
+
+describe("clipFiles y clipOf", () => {
   it("da el recurso empaquetado del clip de la frase", () => {
-    expect(clipOf({ audio }, "s_hotz", { [file]: 7 })).toBe(7);
+    expect(clipOf(clipFiles(included, null), "s_hotz", { [file]: 7 })).toBe(7);
   });
   it("null si la frase no tiene clip, si el paquete no trae audio o si el clip no va en el binario", () => {
-    expect(clipOf({ audio }, "s_otra", { [file]: 7 })).toBeNull();
-    expect(clipOf({}, "s_hotz", { [file]: 7 })).toBeNull();
-    expect(clipOf({ audio }, "s_hotz", {})).toBeNull();
+    expect(clipOf(clipFiles(included, null), "s_otra", { [file]: 7 })).toBeNull();
+    expect(clipOf(clipFiles({ sentences: included.sentences }, null), "s_hotz", { [file]: 7 })).toBeNull();
+    expect(clipOf(clipFiles(included, null), "s_hotz", {})).toBeNull();
+  });
+  it("un paquete descargado sin audio usa el clip del incluido si la frase dice lo mismo", () => {
+    const downloaded = { sentences: [sentence("s_hotz", "Gaur hotz egiten du.")] };
+    expect(clipOf(clipFiles(downloaded, included), "s_hotz", { [file]: 7 })).toBe(7);
+  });
+  it("pero no si la frase ha cambiado: sonaría otra cosa", () => {
+    const downloaded = { sentences: [sentence("s_hotz", "Gaur bero egiten du.")] };
+    expect(clipOf(clipFiles(downloaded, included), "s_hotz", { [file]: 7 })).toBeNull();
   });
 });
 
