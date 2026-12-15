@@ -35,6 +35,7 @@ export function SayImage({ exercise, words, images, locked, onAnswer }: Exercise
 
 function Microphone({ locked, grade, onAnswer }: { locked: boolean; grade: (transcript: string) => Verdict; onAnswer: (v: Verdict) => void }) {
   const { state, start, stop } = useSpeech((transcript) => onAnswer(grade(transcript)));
+  const label = state.kind === "error" ? "Probar otra vez" : "Hablar";
   return (
     <View style={styles.mic} aria-live="polite">
       {state.kind === "heard" && (
@@ -43,10 +44,11 @@ function Microphone({ locked, grade, onAnswer }: { locked: boolean; grade: (tran
         </Text>
       )}
       {state.kind === "error" && <Text testID="speak-error" color="textMuted">{state.message}</Text>}
+      {state.kind === "recording" && <Text testID="recording" color="textMuted">Grabando…</Text>}
       {state.kind === "listening" && <Text color="textMuted">Escuchando…</Text>}
       {!locked && state.kind === "recording" && <Button testID="speak-stop" label="Parar" onPress={() => void stop()} />}
       {!locked && (state.kind === "idle" || state.kind === "error") && (
-        <Button testID="speak-start" label={state.kind === "error" ? "Probar otra vez" : "Hablar"} accessibilityLabel="Grabar tu voz, hasta 5 segundos" onPress={() => void start()} />
+        <Button testID="speak-start" label={label} accessibilityLabel={`${label}: graba tu voz, hasta 5 segundos`} onPress={() => void start()} />
       )}
     </View>
   );

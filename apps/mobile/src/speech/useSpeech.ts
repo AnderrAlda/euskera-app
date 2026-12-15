@@ -18,10 +18,21 @@ const NOT_HEARD = "No he podido oírte. Prueba otra vez.";
 export function useSpeech(onTranscript: (transcript: string) => void) {
   const [state, setState] = useState<SpeechState>({ kind: "idle" });
   const recording = useRef(false);
+  const busy = useRef(false); // entre pulsar «Hablar» y empezar a grabar: un doble toque no prepara dos grabaciones
+  const alive = useRef(true);
   const latest = useRef(onTranscript);
   useEffect(() => {
     latest.current = onTranscript;
   });
+  // Al salir del ejercicio se descarta lo que llegue después: una transcripción tardía no responde a otro ejercicio.
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      if (recording.current) void setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
+      recording.current = false;
+    };
+  }, []);
 
   // Se llega aquí al parar a mano o al cumplirse los 5 s; solo cuenta la primera vez.
   const finish = (uri: string | null) => {
@@ -33,10 +44,13 @@ export function useSpeech(onTranscript: (transcript: string) => void) {
     setState({ kind: "listening" });
     engine.transcribe(uri).then(
       (transcript) => {
+        if (!alive.current) return;
+        // Silencio: se pide repetir en lugar de contar un fallo.
+        if (!transcript.trim()) return setState({ kind: "error", message: NOT_HEARD });
         setState({ kind: "heard", transcript });
         latest.current(transcript);
       },
-      () => setState({ kind: "error", message: NOT_HEARD }),
+      () => alive.current && setState({ kind: "error", message: NOT_HEARD }),
     );
   };
 
@@ -46,6 +60,8 @@ export function useSpeech(onTranscript: (transcript: string) => void) {
   });
 
   const start = async () => {
+    if (busy.current || recording.current) return;
+    busy.current = true;
     try {
       if (!(await requestRecordingPermissionsAsync()).granted) return setState({ kind: "error", message: NO_MIC });
       await setAudioModeAsync({ playsInSilentMode: true, allowsRecording: true });
@@ -56,6 +72,8 @@ export function useSpeech(onTranscript: (transcript: string) => void) {
     } catch {
       recording.current = false;
       setState({ kind: "error", message: NO_MIC });
+    } finally {
+      busy.current = false;
     }
   };
 

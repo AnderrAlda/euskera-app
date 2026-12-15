@@ -54,6 +54,7 @@ test("leer en voz alta y decir lo que se ve: el veredicto perdona el acento cast
     await expect(page.getByTestId("prompt")).toHaveText("Kafe bat, mesedez.");
     await page.getByTestId("speak-start").click();
     await expect(page.getByTestId("speak-stop")).toBeVisible();
+    await expect(page.getByTestId("recording")).toHaveText("Grabando…");
     await page.waitForTimeout(1500);
     await page.getByTestId("speak-stop").click();
     await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
@@ -85,6 +86,25 @@ test("leer otra frase: el veredicto no la acepta y da la correcta", async ({ pag
     await expect(page.getByTestId("best")).toHaveText("Kafe bat, mesedez.");
     await expect(page.getByTestId("verdict")).not.toHaveText("¡Bien!");
     await page.screenshot({ path: info.outputPath("p32-hablar-mal.png") });
+    await page.getByTestId("continue").click();
+    await page.getByTestId("speak-start").click();
+    await expect(page.getByTestId("verdict")).toHaveText("¡Bien!", { timeout: 10_000 });
+    await page.getByTestId("continue").click();
+  });
+});
+
+test("si no se oye nada, pide repetir sin contar un fallo", async ({ page }) => {
+  await fakeRecognizer(page, ["", "kafe bat mesedez", "ogia"]);
+  await toSpeaking(page, async () => {
+    await page.getByTestId("speak-start").click();
+    await page.waitForTimeout(1000);
+    await page.getByTestId("speak-stop").click();
+    await expect(page.getByTestId("speak-error")).toHaveText("No he podido oírte. Prueba otra vez.");
+    await expect(page.getByTestId("verdict")).toHaveCount(0);
+    await page.getByTestId("speak-start").click();
+    await page.waitForTimeout(1000);
+    await page.getByTestId("speak-stop").click();
+    await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
     await page.getByTestId("continue").click();
     await page.getByTestId("speak-start").click();
     await expect(page.getByTestId("verdict")).toHaveText("¡Bien!", { timeout: 10_000 });
