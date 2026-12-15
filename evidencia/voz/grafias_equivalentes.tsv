@@ -1,0 +1,5 @@
+# Grafías que suenan igual que la forma batua (ADR 0004, «Grafías equivalentes»).
+# patrón (expresión regular de una palabra entera)<TAB>forma batua<TAB>motivo fonético.
+# Se aplica a la referencia y a las transcripciones de los jueces. Nunca se añade una fila para que pase un clip:
+# solo cuando las dos formas suenan igual. content:audio comprueba que ninguna cambia una palabra del contenido.
+kuadrill(\p{L}*)	koadril$1	El fonetizador palataliza la l tras i (ʎ) y los jueces la escriben «ll»: kuadrilla suena como koadrila.

@@ -48,3 +48,32 @@ describe("Pack", () => {
     rechazaEn(p, ["sentences", 1, "explanations", 0, "why"]);
   });
 });
+
+describe("Pack.audio (ADR 0004)", () => {
+  const file = `${"a".repeat(64)}.wav`;
+  const audio = (over: Record<string, unknown> = {}) => ({
+    engine: "falso-1", placeholder: true, publishable: false, pending: ["calidad"],
+    voices: { maider: { credit: "StyleTTS2-eu, Aholab (HiTZ)" } },
+    clips: { s_kaixo: { file, voice: "maider" } },
+    ...over,
+  });
+
+  it("acepta un manifiesto de audio", () => {
+    expect(Pack.safeParse({ ...base(), audio: audio() }).success).toBe(true);
+  });
+
+  it("rechaza un clip que no se nombra por su hash", () => {
+    rechazaEn({ ...base(), audio: audio({ clips: { s_kaixo: { file: "kaixo.wav", voice: "maider" } } }) }, ["audio", "clips"]);
+  });
+
+  it("rechaza un clip con una voz sin crédito", () => {
+    rechazaEn({ ...base(), audio: audio({ clips: { s_kaixo: { file, voice: "antton" } } }) }, ["audio"]);
+  });
+
+  it.each([
+    ["audio de relleno", { placeholder: true, pending: [] }],
+    ["pasos del filtro pendientes", { placeholder: false, pending: ["calidad"] }],
+  ])("no deja marcar como publicable un paquete con %s", (_, over) => {
+    rechazaEn({ ...base(), audio: audio({ ...over, publishable: true }) }, ["audio"]);
+  });
+});

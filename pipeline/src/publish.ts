@@ -14,13 +14,20 @@ export type Upload = (path: string, body: string, opts: { upsert: boolean; cache
 export async function publish(dist: string, upload: Upload): Promise<string[]> {
   const raw = readFileSync(join(dist, "manifest.json"), "utf8");
   const manifest = JSON.parse(raw) as Record<string, { version: string; file: string }>;
-  const log: string[] = [];
-  for (const [level, { version, file }] of Object.entries(manifest)) {
+  // Todo se comprueba antes de subir nada: un paquete que no vale no deja medio publicado el resto.
+  const checked = Object.entries(manifest).map(([level, { version, file }]) => {
     const expected = `${Cefr.parse(level)}/${version}.json`;
     if (file !== expected) throw new Error(`manifest.json: ${level} apunta a ${file}, se espera ${expected}`);
     const body = readFileSync(join(dist, file), "utf8");
     const pack = Pack.parse(JSON.parse(body));
     if (pack.version !== version) throw new Error(`${file}: lleva la versión ${pack.version}, no ${version}`);
+    if (pack.audio && !pack.audio.publishable) {
+      throw new Error(`${file}: su audio no es publicable (${pack.audio.placeholder ? "audio de relleno" : `falta ${pack.audio.pending.join(", ")}`})`);
+    }
+    return { file, body };
+  });
+  const log: string[] = [];
+  for (const { file, body } of checked) {
     const r = await upload(file, body, { upsert: false, cacheControl: CACHE.pack });
     log.push(`${file} ${r === "created" ? "publicado" : "ya estaba publicado"}`);
   }

@@ -7,7 +7,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "tsx src/cli.ts",
-    "upload": "tsx src/publish-cli.ts"
+    "upload": "tsx src/publish-cli.ts",
+    "audio": "tsx src/audio-cli.ts"
   },
   "dependencies": {
     "@euskera/core": "*",

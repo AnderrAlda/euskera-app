@@ -54,6 +54,15 @@ describe("publish", () => {
   });
 });
 
+describe("publish con audio", () => {
+  it("no sube nada si el audio del paquete no es publicable (relleno o filtro sin terminar, ADR 0004)", async () => {
+    const audio = { engine: "falso-1", placeholder: true, publishable: false, pending: ["calidad"], voices: {}, clips: {} };
+    const { calls, upload } = recorder();
+    await expect(publish(dist(manifest, { [file]: { ...a1, audio } }), upload)).rejects.toThrow(/no es publicable/);
+    expect(calls).toEqual([]);
+  });
+});
+
 describe("storageUpload", () => {
   const fake = (status: number, text = "") => {
     const seen: { url: string; init: RequestInit }[] = [];
