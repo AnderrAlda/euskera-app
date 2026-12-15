@@ -4,7 +4,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CACHE, publish, storageUpload, type Upload } from "./publish";
 
+// El A1 de la app trae audio de relleno (P18), que no se publica; aquí hace de paquete sin audio, como el de content:build en dist/.
 const a1 = JSON.parse(readFileSync(join(__dirname, "../../apps/mobile/src/course/packs/A1.json"), "utf8"));
+delete a1.audio;
 
 function dist(manifest: unknown, files: Record<string, unknown>) {
   const dir = mkdtempSync(join(tmpdir(), "euskera-dist-"));

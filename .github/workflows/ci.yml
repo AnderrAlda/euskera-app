@@ -20,7 +20,7 @@ jobs:
       - run: npm test
       - run: npm run content:build
       - name: El paquete incluido en la app está al día con content/
-        run: git diff --exit-code -- apps/mobile/src/course/packs
+        run: git diff --exit-code -- apps/mobile/src/course/packs apps/mobile/assets/audio && test -z "$(git status --porcelain -- apps/mobile/assets/audio)"
       - run: node scripts/roadmap-issues.mjs --check
 
   lint:

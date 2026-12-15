@@ -31,7 +31,9 @@ import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { GRAMMAR } from "../course/guide";
-import { ExerciseView, playable } from "../exercises";
+import { spokenOnShow } from "../audio/clips";
+import { useSentenceAudio } from "../audio/player";
+import { ExerciseView, playableWith } from "../exercises";
 import { Hints } from "../exercises/Prompt";
 import { useProgress } from "../progress/ProgressProvider";
 import { Button } from "../ui/Button";
@@ -47,7 +49,8 @@ import { cuenta, nombres } from "../ui/nombres";
 type Props = { pack: Pack } & ({ unitId: string; lesson: Lesson } | { practice: PlannedExercise[] });
 
 // La respuesta esperada está en el idioma al que se traduce; así el lector de pantalla la lee con su voz.
-const answersInEu = (e: Exercise) => ("to" in e ? e.to === "eu" : e.kind === "fill_blank" || e.kind === "complete_dialogue");
+const answersInEu = (e: Exercise) =>
+  "to" in e ? e.to === "eu" : ["fill_blank", "complete_dialogue", "listen_type", "listen_choose"].includes(e.kind);
 
 export function LessonScreen(props: Props) {
   const { pack } = props;
@@ -57,10 +60,11 @@ export function LessonScreen(props: Props) {
   // La práctica se puede hacer sin vidas: sus fallos no cuestan ninguna (#126).
   const livesNow = lesson ? progress.lives : RULES.MAX_LIVES;
   const sentences = useMemo(() => new Map(pack.sentences.map((s) => [s.id as string, s])), [pack]);
+  const audio = useSentenceAudio(pack);
   // El plan se fija al abrir: lo que se responde durante la lección no reordena el repaso.
   const [plan] = useState(() =>
     "lesson" in props
-      ? lessonPlan(pack.units.find((u) => u.id === props.unitId)!, props.lesson, sentences, progress.events, playable)
+      ? lessonPlan(pack.units.find((u) => u.id === props.unitId)!, props.lesson, sentences, progress.events, playableWith(audio))
       : props.practice,
   );
   const exercises = useMemo(() => plan.map((p) => p.exercise), [plan]);
@@ -97,6 +101,13 @@ export function LessonScreen(props: Props) {
       setSaving(false);
     }
   }
+
+  // La frase en euskera suena al mostrarse el ejercicio (P18), una vez por ejercicio.
+  const asking = state.status === "asking" ? state.index : null;
+  useEffect(() => {
+    const id = asking === null ? null : spokenOnShow(exercises[asking]);
+    if (id) audio.play(id);
+  }, [asking, exercises, audio]);
 
   useEffect(() => {
     // Vuelve al camino que abrió la lección; si se entró por el enlace, no hay a dónde volver.
@@ -228,7 +239,7 @@ export function LessonScreen(props: Props) {
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <View key={state.index} style={styles.exercise}>
           <Hints.Provider value={showsHints(kind)}>
-            <ExerciseView exercise={current} sentences={sentences} words={words} characters={characters} images={images} locked={verdict !== null} onAnswer={answer} />
+            <ExerciseView exercise={current} sentences={sentences} words={words} characters={characters} images={images} audio={audio} locked={verdict !== null} onAnswer={answer} />
           </Hints.Provider>
         </View>
         {/* La región viva existe siempre: el lector anuncia lo que entra en ella, no lo que se monta ya lleno. */}

@@ -1,5 +1,5 @@
 {
-  "version": "b21258e1a7ac",
+  "version": "f82448757f44",
   "characters": [
     {
       "id": "ane",
@@ -693,5 +693,55 @@
     "img_koadrila": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\">\n  <path d=\"M0 100 L120 100 L120 120 L0 120 Z\" fill=\"#ddd5c6\"/>\n  <g stroke=\"#1c1b19\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    <path d=\"M8 100 Q8 66 28 66 Q48 66 48 100 Z\" fill=\"#16506e\"/>\n    <circle cx=\"28\" cy=\"50\" r=\"12\" fill=\"#e8c4a0\"/>\n    <path d=\"M72 100 Q72 66 92 66 Q112 66 112 100 Z\" fill=\"#a4502a\"/>\n    <circle cx=\"92\" cy=\"50\" r=\"12\" fill=\"#b98760\"/>\n    <path d=\"M38 100 Q38 60 60 60 Q82 60 82 100 Z\" fill=\"#5d7a5a\"/>\n    <circle cx=\"60\" cy=\"42\" r=\"13\" fill=\"#d9a67a\"/>\n    <path d=\"M44 84 L76 84\" fill=\"none\"/>\n  </g>\n</svg>",
     "img_mendi": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\">\n  <circle cx=\"92\" cy=\"26\" r=\"10\" fill=\"#e9c46a\"/>\n  <g stroke=\"#1c1b19\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    <path d=\"M70 100 L92 62 L118 100 Z\" fill=\"#8a9a7b\"/>\n    <path d=\"M2 100 L48 30 L94 100 Z\" fill=\"#5d7a5a\"/>\n    <path d=\"M38 45 L48 30 L58 45 L52 42 L48 47 L44 42 Z\" fill=\"#fffdf9\"/>\n    <path d=\"M48 30 L48 16\" fill=\"none\"/>\n    <rect x=\"42\" y=\"8\" width=\"12\" height=\"9\" rx=\"2\" fill=\"#16506e\"/>\n    <path d=\"M30 100 Q44 86 40 76 Q36 66 48 58\" fill=\"none\" stroke=\"#ddd5c6\" stroke-width=\"3\" stroke-dasharray=\"4 5\"/>\n    <path d=\"M0 100 L120 100\" fill=\"none\"/>\n  </g>\n</svg>",
     "img_ogi": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\">\n  <ellipse cx=\"60\" cy=\"96\" rx=\"50\" ry=\"8\" fill=\"#ddd5c6\"/>\n  <g stroke=\"#1c1b19\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    <path d=\"M14 78 Q6 60 26 50 L86 36 Q110 32 112 52 Q114 68 96 74 L32 90 Q18 92 14 78 Z\" fill=\"#c98a4b\"/>\n    <path d=\"M36 58 L46 72 M54 54 L64 68 M72 50 L82 64 M90 46 L98 58\" fill=\"none\" stroke=\"#fbe3c2\" stroke-width=\"4\"/>\n  </g>\n</svg>"
+  },
+  "audio": {
+    "engine": "falso-1",
+    "placeholder": true,
+    "publishable": false,
+    "pending": [
+      "calidad"
+    ],
+    "voices": {
+      "antton": {
+        "credit": "Las voces de la app son síntesis generada por nosotros con StyleTTS2-eu, de Aholab (HiTZ, Universidad del País Vasco), con licencia Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0). El modelo se entrenó con el corpus «HiTZ-Aholab speech synthesis dataset in Basque» (Navas, Hernaez, Saratxaga et al.), con licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://doi.org/10.5281/zenodo.17952596. El audio no son grabaciones de las personas del corpus."
+      },
+      "maider": {
+        "credit": "Las voces de la app son síntesis generada por nosotros con StyleTTS2-eu, de Aholab (HiTZ, Universidad del País Vasco), con licencia Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0). El modelo se entrenó con el corpus «HiTZ-Aholab speech synthesis dataset in Basque» (Navas, Hernaez, Saratxaga et al.), con licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://doi.org/10.5281/zenodo.17952596. El audio no son grabaciones de las personas del corpus."
+      }
+    },
+    "clips": {
+      "s_etxean": {
+        "file": "1f66503d0c1bee5c461269f698f441442a0a58d58b0d0a88fbdf45273ffacafe.wav",
+        "voice": "maider"
+      },
+      "s_gaur_mendira": {
+        "file": "a13d3ad17988fd13e520324448ab865c706fc6efb45854da0e4467eb3db68bda.wav",
+        "voice": "maider"
+      },
+      "s_hotz": {
+        "file": "5189a16dbcb3fd98155f96896a7ff53ce3a0661fb39f3411d6105e767c74f658.wav",
+        "voice": "maider"
+      },
+      "s_kafe_mesedez": {
+        "file": "0fe18c1bdcc3fe4f99940530d6a5779a9dd6ae2f02c6c531ddfc17674f05815f.wav",
+        "voice": "maider"
+      },
+      "s_koadrila": {
+        "file": "840d200965ca86367c0f8813bdcb37d51974ad050b2bc9efd61c83da9744c873.wav",
+        "voice": "maider"
+      },
+      "s_nik_kafea": {
+        "file": "585fb8d2d119ccb37fb21ce42d0810fd13f92b4352dcd84d39ca7ea191f82a73.wav",
+        "voice": "maider"
+      },
+      "s_zer_hartu": {
+        "file": "6a3e37b92412281f1327729cb302db6887b4c597d3910539c7d106e30381006d.wav",
+        "voice": "antton"
+      },
+      "s_zurito": {
+        "file": "8aebddc17def6534c9a1c2b9d6c415c7c6bf7c0550470f9a39bee080ba8f64a4.wav",
+        "voice": "maider"
+      }
+    }
   }
 }

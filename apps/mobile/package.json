@@ -8,6 +8,7 @@
     "@expo-google-fonts/atkinson-hyperlegible-next": "^0.4.1",
     "@supabase/supabase-js": "^2.120.0",
     "expo": "~58.1.1",
+    "expo-audio": "~58.0.12",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",
     "expo-font": "~58.0.12",

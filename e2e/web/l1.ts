@@ -21,7 +21,25 @@ async function pickFirst(page: Page) {
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
 }
 
-/** Ejercicios 4 a 8 (elegir la imagen, emparejar, completar el hueco, completar el diálogo y leer y responder) con aciertos;
+/** Los dos de escucha (P18): escribir lo que se oye y elegir lo que se oye, con aciertos; acaba tras el segundo «Continuar». */
+export async function passListening(page: Page, shot?: (name: string) => Promise<unknown>) {
+  await expect(page.getByText("Escribe lo que oyes")).toBeVisible();
+  await expect(page.getByTestId("prompt")).toHaveCount(0); // la frase no se lee antes de responder
+  await page.getByTestId("listen").click(); // la repite
+  await page.getByTestId("answer-input").fill("Zurito bat, mesedez.");
+  await shot?.("p18-escuchar-escribir");
+  await page.getByTestId("check").click();
+  await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");
+  await expect(page.getByTestId("prompt")).toHaveText("Zurito bat, mesedez.");
+  await page.getByTestId("continue").click();
+  await expect(page.getByText("Elige lo que oyes")).toBeVisible();
+  await page.getByTestId("option-0").click();
+  await shot?.("p18-escuchar-elegir");
+  await pickFirst(page);
+  await page.getByTestId("continue").click();
+}
+
+/** Ejercicios 4 a 10 (elegir la imagen, emparejar, completar el hueco, completar el diálogo, los dos de escucha y leer y responder) con aciertos;
  * el último «Continuar» queda por pulsar. `shot` guarda capturas de los ejercicios de P17. */
 export async function passRest(page: Page, shot?: (name: string) => Promise<unknown>) {
   await expect(page.getByText("Elige la imagen")).toBeVisible();
@@ -41,6 +59,7 @@ export async function passRest(page: Page, shot?: (name: string) => Promise<unkn
   await page.getByTestId("continue").click();
   await pickFirst(page);
   await page.getByTestId("continue").click();
+  await passListening(page, shot);
   await expect(page.getByTestId("reading")).toContainText("ITXITA. Astelehenetan atsedena.");
   await expect(page.getByTestId("prompt")).toHaveText("¿Cuándo cierra este bar?");
   await page.getByTestId("option-0").click();
