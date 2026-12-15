@@ -67,6 +67,7 @@ type Input = {
   today: LocalDay;
   weights: PracticeWeights;
   keep?: (e: Exercise) => boolean; // los que la app sabe mostrar
+  swap?: (e: Exercise) => Exercise | null; // ver `writtenInstead`
   size?: number;
   /** Solo entran los ejercicios con alguna de estas etiquetas cuyas palabras ya se han visto, aunque no toque repasarlos; van primero los de más peso. */
   focus?: ReadonlyMap<GrammarTag, number>;
@@ -77,13 +78,14 @@ type Input = {
  * por su tarjeta más urgente; uno por frase, de mayor a menor puntuación y, a igualdad, en el orden del curso.
  * Lo que no se ha practicado nunca no entra.
  */
-export function practiceSession({ units, sentences, words, cards, today, weights, keep = () => true, size = SESSION_SIZE, focus }: Input): PlannedExercise[] {
+export function practiceSession({ units, sentences, words, cards, today, weights, keep = () => true, swap = (e) => e, size = SESSION_SIZE, focus }: Input): PlannedExercise[] {
   const seen = new Set<string>();
   const scored: { p: PlannedExercise; weight: number; score: number }[] = [];
   for (const unit of units)
     for (const lesson of unit.lessons)
-      lesson.exercises.forEach((exercise, index) => {
-        if (!keep(exercise)) return;
+      lesson.exercises.forEach((original, index) => {
+        const exercise = swap(original);
+        if (!exercise || !keep(exercise)) return;
         const { words: lemmas, tags, sentence } = exercisePractice(exercise, sentences, words);
         if (sentence !== null && seen.has(sentence)) return;
         const items: [ItemKey, number][] = [

@@ -24,11 +24,12 @@ import {
   type PlannedExercise,
   type ProgressEvent,
   type Verdict,
+  writtenInstead,
 } from "@euskera/core";
 import type { Exercise, Lesson, Pack } from "@euskera/schema";
 import { router } from "expo-router";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, Vibration, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { GRAMMAR } from "../course/guide";
 import { spokenOnShow } from "../audio/clips";
@@ -36,6 +37,7 @@ import { stopAudio, useSentenceAudio } from "../audio/player";
 import { ExerciseView, playableWith } from "../exercises";
 import { Hints } from "../exercises/Prompt";
 import { useProgress } from "../progress/ProgressProvider";
+import { loadSettings, skillsOff } from "../settings/settings";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { ProgressBar } from "../ui/ProgressBar";
@@ -64,7 +66,7 @@ export function LessonScreen(props: Props) {
   // El plan se fija al abrir: lo que se responde durante la lección no reordena el repaso.
   const [plan] = useState(() =>
     "lesson" in props
-      ? lessonPlan(pack.units.find((u) => u.id === props.unitId)!, props.lesson, sentences, progress.events, playableWith(audio))
+      ? lessonPlan(pack.units.find((u) => u.id === props.unitId)!, props.lesson, sentences, progress.events, playableWith(audio), writtenInstead(skillsOff(loadSettings(), Date.now())))
       : props.practice,
   );
   const exercises = useMemo(() => plan.map((p) => p.exercise), [plan]);
@@ -102,11 +104,12 @@ export function LessonScreen(props: Props) {
     }
   }
 
-  // La frase en euskera suena al mostrarse el ejercicio (P18), una vez por ejercicio.
+  // La frase en euskera suena al mostrarse el ejercicio (P18), una vez por ejercicio, salvo con el sonido quitado (P20):
+  // entonces solo suena al pulsar «Escuchar».
   const asking = state.status === "asking" ? state.index : null;
   useEffect(() => {
     const id = asking === null ? null : spokenOnShow(exercises[asking]);
-    if (id) audio.play(id);
+    if (id && loadSettings().sound) audio.play(id);
   }, [asking, exercises, audio]);
   useEffect(() => stopAudio, []);
 
@@ -123,6 +126,7 @@ export function LessonScreen(props: Props) {
       // Lo practicado: la frase del ejercicio, el turno que se completa o las palabras emparejadas.
       const seen = exercisePractice(exercises[state.index], sentences, words);
       dispatch({ type: "answer", verdict });
+      if (verdict.kind === "wrong" && loadSettings().vibration) Vibration.vibrate(50);
       await progress.record({ type: "answer", verdict: verdict.kind, words: seen.words, tags: seen.tags, ...(lesson ? {} : { practice: true }) });
     });
 

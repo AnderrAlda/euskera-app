@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
 import { AccessibilityInfo, useColorScheme } from "react-native";
+import { useSettings } from "../settings/settings";
 import { colors, type Palette, type Scheme } from "./tokens";
 
+/** El tema elegido en los ajustes (P20) o, por defecto, el del sistema. */
 export function useTheme(): { scheme: Scheme; colors: Palette } {
-  const scheme: Scheme = useColorScheme() === "dark" ? "dark" : "light";
+  const system = useColorScheme();
+  const { theme } = useSettings();
+  const scheme: Scheme = theme === "system" ? (system === "dark" ? "dark" : "light") : theme;
   return { scheme, colors: colors[scheme] };
 }
 

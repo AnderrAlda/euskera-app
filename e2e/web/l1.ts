@@ -15,7 +15,7 @@ export async function matchAll(page: Page, ids: string[]) {
 }
 
 /** Acierta tocando la primera opción y comprobando. */
-async function pickFirst(page: Page) {
+export async function pickFirst(page: Page) {
   await page.getByTestId("option-0").click();
   await page.getByTestId("check").click();
   await expect(page.getByTestId("verdict")).toHaveText("¡Bien!");

@@ -1,8 +1,8 @@
-import { Sentence, Unit } from "@euskera/schema";
+import { Exercise, Lesson, Sentence, Unit } from "@euskera/schema";
 import { describe, expect, it } from "vitest";
 import { eventId, instant, parseLocalDay, REPORT_TOPICS } from "./events";
 import type { Verdict } from "./grade";
-import { allowedMisses, gradeChoice, lessonDone, lessonPlan, showsHints, lessonReducer, lessonSummary, isReported, practiced, REPORT_MAX, reportEvent, supportEvent, reviewGroups, shown, start, type LessonKind, type LessonState } from "./lesson";
+import { allowedMisses, writtenInstead, gradeChoice, lessonDone, lessonPlan, showsHints, lessonReducer, lessonSummary, isReported, practiced, REPORT_MAX, reportEvent, supportEvent, reviewGroups, shown, start, type LessonKind, type LessonState } from "./lesson";
 import { RULES } from "./rewards";
 
 const correct: Verdict = { kind: "correct" };
@@ -301,5 +301,56 @@ describe("supportEvent", () => {
   });
   it("los temas son los que acepta la tabla de reportes, empezando por los fallos de contenido", () => {
     expect(REPORT_TOPICS).toEqual(["contenido", "app", "cuenta", "idea", "otro"]);
+  });
+});
+
+describe("writtenInstead: sin escucha o sin habla, escritura", () => {
+  const listen = Exercise.parse({ kind: "listen_type", sentence: "s_a" });
+  const choose = Exercise.parse({ kind: "listen_choose", sentence: "s_b", options: [{ text: "a", correct: true }, { text: "b" }] });
+  const speak = Exercise.parse({ kind: "speak", sentence: "s_c" });
+  const sayImage = Exercise.parse({ kind: "say_image", word: "w_x" });
+  const written = (sentence: string) => ({ kind: "translate", sentence, to: "eu", input: "type", extraTiles: [] });
+
+  it("con todo activado no cambia nada", () => {
+    const swap = writtenInstead({ listening: false, speaking: false });
+    for (const e of [listen, choose, speak, sayImage]) expect(swap(e)).toBe(e);
+  });
+
+  it("sin escucha, los de escucha pasan a traducir al euskera escribiendo; los de habla siguen", () => {
+    const swap = writtenInstead({ listening: true, speaking: false });
+    expect(swap(listen)).toEqual(written("s_a"));
+    expect(swap(choose)).toEqual(written("s_b"));
+    expect(swap(speak)).toBe(speak);
+  });
+
+  it("sin habla, decir una frase pasa a escribirla y decir una imagen sale de la lección", () => {
+    const swap = writtenInstead({ listening: false, speaking: true });
+    expect(swap(speak)).toEqual(written("s_c"));
+    expect(swap(sayImage)).toBeNull();
+    expect(swap(listen)).toBe(listen);
+  });
+});
+
+describe("lessonPlan con sustituto", () => {
+  const tok = (t: string) => ({ t, lemma: t.toLowerCase(), gloss: t });
+  const sentences = new Map([["s_a", Sentence.parse({ id: "s_a", eu: "Kaixo", tokens: [tok("Kaixo")], es: ["hola"] })]]);
+  const unit = Unit.parse({
+    id: "u", cefr: "A1", situation: "s", title: "t",
+    guide: { body: "b", keySentences: [], grammar: [] },
+    lessons: [{ id: "l1", kind: "lesson", newWords: [], exercises: [{ kind: "listen_type", sentence: "s_a" }, { kind: "say_image", word: "w_x" }] }],
+  });
+
+  it("la lección sin escucha trae escritura en su lugar, con su origen; lo que no tiene sustituto no entra", () => {
+    const plan = lessonPlan(unit, unit.lessons[0], sentences, [], (e) => e.kind !== "listen_type", writtenInstead({ listening: true, speaking: true }));
+    expect(plan).toEqual([{ exercise: { kind: "translate", sentence: "s_a", to: "eu", input: "type", extraTiles: [] }, unit: "u", lesson: "l1", index: 0 }]);
+  });
+
+  it("un sustituto igual a otro ejercicio de la lección no se repite", () => {
+    const lesson = Lesson.parse({
+      id: "l2", kind: "lesson", newWords: [],
+      exercises: [{ kind: "listen_type", sentence: "s_a" }, { kind: "speak", sentence: "s_a" }, { kind: "translate", sentence: "s_b", to: "eu", input: "type" }, { kind: "listen_type", sentence: "s_b" }],
+    });
+    const plan = lessonPlan(unit, lesson, sentences, [], () => true, writtenInstead({ listening: true, speaking: true }));
+    expect(plan.map((p) => `${p.index}:${p.exercise.kind}`)).toEqual(["0:translate", "2:translate"]);
   });
 });
