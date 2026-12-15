@@ -143,7 +143,7 @@ describe("fase esquema", () => {
     const files = real.map((f) => ({ ...f, level: "C1" }));
     const r = failure(files);
     expect(r.phase).toBe("esquema");
-    expect(r.issues[0]).toMatchObject({ file: lexico, path: [] });
+    expect(r.issues[0]).toMatchObject({ file: real[0].file, path: [] });
     expect(r.issues[0].message).toContain("C1");
   });
 });

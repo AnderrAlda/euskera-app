@@ -24,6 +24,12 @@ describe("Pack", () => {
 
   const lesson = ["units", 0, "lessons", 0];
 
+  it("rechaza una historia sin título", () => {
+    const p = base();
+    delete p.stories[0].title;
+    rechazaEn(p, ["stories", 0, "title"]);
+  });
+
   it("rechaza dos opciones correctas", () => {
     const p = base();
     p.units[0].lessons[0].exercises[2].options[1].correct = true;

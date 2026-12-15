@@ -1,0 +1,87 @@
+# Historia de muestra (P55): la cuadrilla queda a cenar en el txoko y cada uno trae lo mismo.
+# Usa el vocabulario de las unidades u01-u05; las preguntas van intercaladas, con la opción correcta la primera.
+sentences:
+  - id: s_h_zer_ekarri
+    eu: "Kaixo, Mikel! Zer ekarri duzu?"
+    speaker: maddi
+    tokens:
+      - { t: Kaixo, lemma: kaixo, gloss: hola }
+      - { t: Mikel, lemma: Mikel, gloss: Mikel }
+      - { t: Zer, lemma: zer, gloss: qué }
+      - { t: ekarri, lemma: ekarri, gloss: traído }
+      - { t: duzu, lemma: edun, gloss: "(tú) aux.", tags: [aux_nor_nork] }
+    es: ["¡hola, Mikel! ¿qué has traído?", "hola, Mikel, ¿qué traes?"]
+  - id: s_h_ogia_ekarri
+    eu: "Ogia ekarri dut."
+    speaker: mikel
+    tokens:
+      - { t: Ogia, lemma: ogi, gloss: "el pan", stem: 3, tags: [absolutive] }
+      - { t: ekarri, lemma: ekarri, gloss: traído }
+      - { t: dut, lemma: edun, gloss: "(yo) aux.", tags: [aux_nor_nork] }
+    es: ["he traído [el|] pan", "traigo [el|] pan"]
+  - id: s_h_nik_ere
+    eu: "Nik ere ogia ekarri dut."
+    speaker: jon
+    tokens:
+      - { t: Nik, lemma: ni, gloss: yo, stem: 2, tags: [ergative] }
+      - { t: ere, lemma: ere, gloss: también }
+      - { t: ogia, lemma: ogi, gloss: "el pan", stem: 3, tags: [absolutive] }
+      - { t: ekarri, lemma: ekarri, gloss: traído }
+      - { t: dut, lemma: edun, gloss: "(yo) aux.", tags: [aux_nor_nork] }
+    es: ["yo también he traído [el|] pan", "yo también traigo [el|] pan"]
+  - id: s_h_nik_ere_bai
+    eu: "Nik ere bai!"
+    speaker: maddi
+    tokens:
+      - { t: Nik, lemma: ni, gloss: yo, stem: 2, tags: [ergative] }
+      - { t: ere, lemma: ere, gloss: también }
+      - { t: bai, lemma: bai, gloss: sí }
+    es: ["¡yo también!", "y yo también"]
+  - id: s_h_afaria_ez
+    eu: "Ogia badugu, baina afaria ez."
+    speaker: mikel
+    tokens:
+      - { t: Ogia, lemma: ogi, gloss: "el pan", stem: 3, tags: [absolutive] }
+      - { t: badugu, lemma: edun, gloss: tenemos, tags: [aux_nor_nork] }
+      - { t: baina, lemma: baina, gloss: pero }
+      - { t: afaria, lemma: afari, gloss: "la cena", stem: 5, tags: [absolutive] }
+      - { t: ez, lemma: ez, gloss: "no" }
+    es: ["tenemos pan, pero [la|] cena no", "tenemos pan pero no cena"]
+  - id: s_h_ardoa
+    eu: "Ardoa ere badago. Afari ona!"
+    speaker: jon
+    tokens:
+      - { t: Ardoa, lemma: ardo, gloss: "el vino", stem: 4, tags: [absolutive] }
+      - { t: ere, lemma: ere, gloss: también }
+      - { t: badago, lemma: egon, gloss: hay, tags: [synthetic_verbs] }
+      - { t: Afari, lemma: afari, gloss: cena }
+      - { t: ona, lemma: on, gloss: buena, stem: 2 }
+    es: ["también hay vino. ¡buena cena!", "también hay vino, ¡buena cena!"]
+stories:
+  - id: st_txokoa
+    cefr: A1
+    title: "Tres panes en el txoko"
+    cast: [maddi, mikel, jon]
+    beats:
+      - line: s_h_zer_ekarri
+      - line: s_h_ogia_ekarri
+      - line: s_h_nik_ere
+      - line: s_h_nik_ere_bai
+      - ask:
+          kind: complete_dialogue
+          turns: [s_h_zer_ekarri, s_h_ogia_ekarri]
+          blankTurn: 1
+          options:
+            - { text: "Ogia ekarri dut.", correct: true }
+            - { text: "Ardoa ekarri dut.", why: "Mikel no ha traído vino: ha traído pan, como todos." }
+            - { text: "Kafea hartuko dut.", why: "Maddi pregunta qué ha traído, no qué va a tomar." }
+      - line: s_h_afaria_ez
+      - line: s_h_ardoa
+      - ask:
+          kind: choose_translation
+          sentence: s_h_afaria_ez
+          to: es
+          options:
+            - { text: "Tenemos pan, pero no cena.", correct: true }
+            - { text: "Tenemos cena, pero no pan.", why: "Al revés: ogia (el pan) sí lo tienen; afaria (la cena), no." }
+            - { text: "No tenemos ni pan ni cena.", why: "«Ogia badugu»: el pan sí lo tienen, y de sobra." }
