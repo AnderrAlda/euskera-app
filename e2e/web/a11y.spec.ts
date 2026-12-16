@@ -45,8 +45,24 @@ const shot = (page: Page, name: string) => page.screenshot({ path: `${process.en
 
 async function open(page: Page, path: string) {
   await page.goto(path, { waitUntil: "networkidle" });
+  // Se audita la pantalla pedida, no una a la que redirija.
+  await expect(page).toHaveURL((url) => url.pathname === new URL(path, url).pathname);
+  await expect(page).toHaveTitle(/Urrats/);
   await page.waitForTimeout(300);
 }
+
+/** Textos que se salen por la derecha de la ventana (RN-web recorta dentro de contenedores: el documento no lo ve). */
+const cutTexts = (page: Page) =>
+  page.evaluate(() => {
+    const scrollsX = (el: Element | null): boolean => {
+      for (; el; el = el.parentElement) if (/auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+      return false;
+    };
+    return [...document.querySelectorAll('[dir="auto"]')]
+      .filter((el) => el.textContent && el.getBoundingClientRect().width > 0)
+      .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 && !scrollsX(el.parentElement))
+      .map((el) => el.textContent!.slice(0, 40));
+  });
 
 async function audit(page: Page) {
   const { violations } = await new AxeBuilder({ page })
@@ -70,25 +86,27 @@ for (const [name, path] of SCREENS) {
 
     await page.evaluate(() => { document.documentElement.style.zoom = "2"; });
     await page.waitForTimeout(200);
-    const ancho = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const desborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const cortados = await cutTexts(page);
     await shot(page, `${name}-letra200`);
 
-    expect({ claro, oscuro, desborde: ancho }).toEqual({ claro: [], oscuro: [], desborde: 0 });
+    expect({ claro, oscuro, desborde, cortados }).toEqual({ claro: [], oscuro: [], desborde: 0, cortados: [] });
   });
 }
 
-test("a11y · movimiento reducido en todas las pantallas", async ({ browser }) => {
-  test.setTimeout(SCREENS.length * 5_000);
-  const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 390, height: 844 }, baseURL: "http://127.0.0.1:8765" });
-  const page = await context.newPage();
-  await skipOnboarding(page);
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  for (const [name, path] of SCREENS) {
-    if (name === "bienvenida") continue;
-    await open(page, path);
-    await shot(page, `${name}-sin-movimiento`);
-  }
-  expect(errors).toEqual([]);
-  await context.close();
+test.describe("con movimiento reducido", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("a11y · todas las pantallas se abren", async ({ page }) => {
+    test.setTimeout(SCREENS.length * 5_000);
+    await skipOnboarding(page);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    for (const [name, path] of SCREENS) {
+      if (name === "bienvenida") continue;
+      await open(page, path);
+      await shot(page, `${name}-sin-movimiento`);
+    }
+    expect(errors).toEqual([]);
+  });
 });

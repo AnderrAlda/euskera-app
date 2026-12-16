@@ -49,7 +49,7 @@ function Place({ pack, scene }: { pack: Pack; scene: WorldScene }) {
     <SafeAreaView style={styles.flex}>
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.top}>
-          <Text variant="title" accessibilityRole="header" style={styles.flex}>{scene.place}</Text>
+          <Text variant="title" accessibilityRole="header" style={styles.place}>{scene.place}</Text>
           <Button testID="scene-quit" variant="secondary" label="Salir" onPress={back} />
         </View>
         {svg && (
@@ -103,7 +103,9 @@ function SceneChat({ pack, conv, onLeave, onReach }: {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   center: { flex: 1, justifyContent: "center", gap: space.lg, padding: space.xl },
-  top: { flexDirection: "row", alignItems: "center", gap: space.md },
+  // Con letra grande, «Salir» baja a la línea siguiente en vez de salirse de la pantalla.
+  top: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: space.md },
+  place: { flexGrow: 1, flexBasis: 200 },
   body: { padding: space.xl, gap: space.lg },
   picture: { width: "100%", aspectRatio: 1, maxHeight: 320, alignSelf: "center" },
   list: { gap: space.sm },

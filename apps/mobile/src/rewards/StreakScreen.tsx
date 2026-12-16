@@ -103,7 +103,7 @@ function Calendar({ today, practiced, covered }: { today: LocalDay; practiced: R
     <Card testID="streak-calendar">
       <View style={styles.monthBar}>
         <NavButton testID="calendar-prev" label="Mes anterior" text="‹" onPress={() => setMonth(shiftMonth(month, -1))} />
-        <Text testID="calendar-month" variant="heading" accessibilityRole="header">{monthName(month)}</Text>
+        <Text testID="calendar-month" variant="heading" accessibilityRole="header" style={styles.month}>{monthName(month)}</Text>
         <NavButton testID="calendar-next" label="Mes siguiente" text="›" onPress={() => setMonth(shiftMonth(month, 1))} disabled={month >= monthOf(today)} />
       </View>
       <Text testID="calendar-count" color="textMuted">{`${dias(count)} con la meta cumplida este mes`}</Text>
@@ -166,6 +166,7 @@ function NavButton(p: { testID: string; label: string; text: string; onPress: ()
 const styles = StyleSheet.create({
   share: { gap: space.sm },
   monthBar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  month: { flexShrink: 1, textAlign: "center" },
   nav: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
   week: { flexDirection: "row", gap: space.xs, marginTop: space.xs },
   cell: { flex: 1, alignItems: "center", textAlign: "center" },
