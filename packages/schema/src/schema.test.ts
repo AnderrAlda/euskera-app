@@ -36,6 +36,12 @@ describe("Pack", () => {
     rechazaEn(p, ["episodes", 0, "title"]);
   });
 
+  it("rechaza una conversación sin título", () => {
+    const p = base();
+    delete p.conversations[0].title;
+    rechazaEn(p, ["conversations", 0, "title"]);
+  });
+
   it("rechaza dos opciones correctas", () => {
     const p = base();
     p.units[0].lessons[0].exercises[2].options[1].correct = true;

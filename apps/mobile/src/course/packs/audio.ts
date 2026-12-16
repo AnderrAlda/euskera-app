@@ -2,6 +2,7 @@
 export const clips: Readonly<Record<string, number>> = {
   "01581c440a60024eb27b35251beeba7cf41857421418a7f818afc4d47238ee41.wav": require("../../../assets/audio/01581c440a60024eb27b35251beeba7cf41857421418a7f818afc4d47238ee41.wav"),
   "070e448aac6412ed0d3dfc66e80ab37ea7131705913f8b275f69fee3727974e4.wav": require("../../../assets/audio/070e448aac6412ed0d3dfc66e80ab37ea7131705913f8b275f69fee3727974e4.wav"),
+  "09853d5b222ebe84aed6da9000dfe476402d7c32cbbd39559bf3b025ed9d6a50.wav": require("../../../assets/audio/09853d5b222ebe84aed6da9000dfe476402d7c32cbbd39559bf3b025ed9d6a50.wav"),
   "0fe18c1bdcc3fe4f99940530d6a5779a9dd6ae2f02c6c531ddfc17674f05815f.wav": require("../../../assets/audio/0fe18c1bdcc3fe4f99940530d6a5779a9dd6ae2f02c6c531ddfc17674f05815f.wav"),
   "17cad1fd024318135a5387e1c5d0b9367be17ddb50af40078a8c6ff0eea3ce90.wav": require("../../../assets/audio/17cad1fd024318135a5387e1c5d0b9367be17ddb50af40078a8c6ff0eea3ce90.wav"),
   "1e8a9a50ecdf3eeff8ee1d3b3baeae5b5d2aa273fb7ddbec213efd869b7bf020.wav": require("../../../assets/audio/1e8a9a50ecdf3eeff8ee1d3b3baeae5b5d2aa273fb7ddbec213efd869b7bf020.wav"),
@@ -31,6 +32,7 @@ export const clips: Readonly<Record<string, number>> = {
   "84e599d901485fe3bf454747b09ae0f805ebd79b181064639c3aa726e2f9e9b1.wav": require("../../../assets/audio/84e599d901485fe3bf454747b09ae0f805ebd79b181064639c3aa726e2f9e9b1.wav"),
   "8aebddc17def6534c9a1c2b9d6c415c7c6bf7c0550470f9a39bee080ba8f64a4.wav": require("../../../assets/audio/8aebddc17def6534c9a1c2b9d6c415c7c6bf7c0550470f9a39bee080ba8f64a4.wav"),
   "9008755a20a0346e117c3157ce31464a61e4f43eee47edf7da76ade6c5d4ea1f.wav": require("../../../assets/audio/9008755a20a0346e117c3157ce31464a61e4f43eee47edf7da76ade6c5d4ea1f.wav"),
+  "95168900b51a4cd4575680ff68431beab0e619c55ac22626322281516e2dafeb.wav": require("../../../assets/audio/95168900b51a4cd4575680ff68431beab0e619c55ac22626322281516e2dafeb.wav"),
   "97c1afcd3010445c8a5cf1c495ce030fd317024d83b04287f98f36162de31b67.wav": require("../../../assets/audio/97c1afcd3010445c8a5cf1c495ce030fd317024d83b04287f98f36162de31b67.wav"),
   "97cbcc9529e691a1c7c3b6f21d86946e9d8f36297d82f6b8169e5b39c070a350.wav": require("../../../assets/audio/97cbcc9529e691a1c7c3b6f21d86946e9d8f36297d82f6b8169e5b39c070a350.wav"),
   "99f164f24ebf3b5502e0767b0be529c860edd2b0b5820f0f82c4c849950fb554.wav": require("../../../assets/audio/99f164f24ebf3b5502e0767b0be529c860edd2b0b5820f0f82c4c849950fb554.wav"),

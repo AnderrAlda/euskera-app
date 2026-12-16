@@ -1,5 +1,5 @@
 {
-  "version": "e2a668406956",
+  "version": "d5b826efa688",
   "characters": [
     {
       "id": "ane",
@@ -381,6 +381,78 @@
     }
   ],
   "sentences": [
+    {
+      "id": "s_e_zer_ekarriko",
+      "eu": "Zer ekarriko duzu?",
+      "tokens": [
+        {
+          "t": "Zer",
+          "lemma": "zer",
+          "gloss": "qué",
+          "tags": []
+        },
+        {
+          "t": "ekarriko",
+          "lemma": "ekarri",
+          "gloss": "traerás",
+          "tags": []
+        },
+        {
+          "t": "duzu",
+          "lemma": "edun",
+          "gloss": "(tú) aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "¿qué [vas a traer|traerás|traes]?"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "mikel"
+    },
+    {
+      "id": "s_e_lasai",
+      "eu": "Lasai, beste egun batean.",
+      "tokens": [
+        {
+          "t": "Lasai",
+          "lemma": "lasai",
+          "gloss": "tranquilo",
+          "tags": []
+        },
+        {
+          "t": "beste",
+          "lemma": "beste",
+          "gloss": "otro",
+          "tags": []
+        },
+        {
+          "t": "egun",
+          "lemma": "egun",
+          "gloss": "día",
+          "tags": []
+        },
+        {
+          "t": "batean",
+          "lemma": "bat",
+          "gloss": "en un",
+          "stem": 3,
+          "tags": [
+            "inessive"
+          ]
+        }
+      ],
+      "es": [
+        "tranquilo, [otro día|en otra ocasión]",
+        "tranquila, [otro día|en otra ocasión]"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "mikel"
+    },
     {
       "id": "s_h_zer_ekarri",
       "eu": "Kaixo, Mikel! Zer ekarri duzu?",
@@ -4091,7 +4163,65 @@
       ]
     }
   ],
-  "conversations": [],
+  "conversations": [
+    {
+      "id": "c_txokoa",
+      "cefr": "A1",
+      "title": "La cena del txoko",
+      "character": "mikel",
+      "start": "n_galdera",
+      "nodes": [
+        {
+          "id": "n_galdera",
+          "says": "s_gaur_afaria",
+          "replies": [
+            {
+              "sentence": "s_zortzietan",
+              "next": "n_bai"
+            },
+            {
+              "sentence": "s_ezin_dut",
+              "next": "n_ez"
+            },
+            {
+              "sentence": "s_nik_kafea",
+              "next": "n_galdera",
+              "feedback": "Mikel no te invita a un café: te pregunta si vienes a cenar al txoko."
+            }
+          ]
+        },
+        {
+          "id": "n_bai",
+          "says": "s_e_zer_ekarriko",
+          "replies": [
+            {
+              "sentence": "s_nik_ogia",
+              "next": "n_agurra"
+            },
+            {
+              "sentence": "s_lagun_bat",
+              "next": "n_agurra"
+            }
+          ]
+        },
+        {
+          "id": "n_agurra",
+          "says": "s_ederki",
+          "replies": []
+        },
+        {
+          "id": "n_ez",
+          "says": "s_e_lasai",
+          "replies": [
+            {
+              "sentence": "s_ederki",
+              "next": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "calls": [],
   "scenes": [],
   "grammar": [],
@@ -4134,6 +4264,14 @@
       },
       "s_bihar_mendira": {
         "file": "9008755a20a0346e117c3157ce31464a61e4f43eee47edf7da76ade6c5d4ea1f.wav",
+        "voice": "antton"
+      },
+      "s_e_lasai": {
+        "file": "95168900b51a4cd4575680ff68431beab0e619c55ac22626322281516e2dafeb.wav",
+        "voice": "antton"
+      },
+      "s_e_zer_ekarriko": {
+        "file": "09853d5b222ebe84aed6da9000dfe476402d7c32cbbd39559bf3b025ed9d6a50.wav",
         "voice": "antton"
       },
       "s_ederki": {
