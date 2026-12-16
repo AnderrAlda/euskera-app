@@ -17,7 +17,7 @@ import { sendCard, type SendResult } from "./send";
 export type ShareKind = "racha" | "hito" | "ano";
 
 const RESULT: Record<SendResult, string> = {
-  shared: "Imagen compartida.",
+  opened: "Listo: elige dónde compartirla.",
   downloaded: "Imagen descargada: ya puedes subirla donde quieras.",
   cancelled: "No se ha compartido nada.",
   unavailable: "Este dispositivo no permite compartir imágenes.",

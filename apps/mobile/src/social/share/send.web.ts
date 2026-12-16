@@ -2,7 +2,7 @@
 // archivos, abre su hoja de compartir; si no, descarga la imagen.
 import { type ShareCard, SIZE } from "./card";
 
-export type SendResult = "shared" | "downloaded" | "cancelled" | "unavailable";
+export type SendResult = "opened" | "downloaded" | "cancelled" | "unavailable";
 
 function png(svg: string): Promise<Blob> {
   return new Promise((resolve, reject) => {
@@ -24,10 +24,10 @@ export async function sendCard(card: ShareCard, _drawn?: unknown): Promise<SendR
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], text: `${card.title.eu} (${card.title.es})` });
-      return "shared";
+      return "opened";
     } catch (e) {
       if ((e as Error).name === "AbortError") return "cancelled";
-      throw e;
+      // NotAllowedError y compañía (p. ej. caducó el gesto del usuario mientras se dibujaba): se descarga.
     }
   }
   const url = URL.createObjectURL(blob);

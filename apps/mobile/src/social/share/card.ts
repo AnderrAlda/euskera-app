@@ -28,7 +28,7 @@ function content(s: ShareSubject): { title: Line; lines: Line[]; fileName: strin
     const cast = s.cast.slice(0, MAX_CAST);
     const lines: Line[] = [
       { eu: `${y.xp} urrats`, es: `${y.xp} ${nombres.xp} (puntos de experiencia)` },
-      { eu: `${y.days} egunetan ikasi dut`, es: `He estudiado ${dias(y.days)}` },
+      { eu: y.days === 1 ? "Egun batean ikasi dut" : `${y.days} egunetan ikasi dut`, es: `He estudiado ${dias(y.days)}` },
       { eu: `${y.lessons} ikasgai eginda`, es: `${y.lessons} ${y.lessons === 1 ? "lección hecha" : "lecciones hechas"}` },
       { eu: `${y.words} hitz ikasita`, es: `${y.words} ${y.words === 1 ? "palabra aprendida" : "palabras aprendidas"}` },
       { eu: `${nombres.racha} luzeena: ${y.bestStreak} egun`, es: `Mi ${nombres.racha} más larga: ${dias(y.bestStreak)}` },
@@ -96,7 +96,8 @@ export function shareCard(subject: ShareSubject): ShareCard {
     `<rect x="${PAD}" y="${SIZE - PAD - 40}" width="${SIZE - 2 * PAD}" height="12" rx="6" fill="${c.primary}"/>` +
     `</svg>`;
   const all = [title, ...lines];
-  const alt = `${all.map((l) => l.eu).join(". ")} (${all.map((l) => l.es).join(". ")})`;
+  const join = (texts: string[]) => texts.map((t) => t.replace(/\.$/, "")).join(". ");
+  const alt = `${join(all.map((l) => l.eu))}. (${join(all.map((l) => l.es))}.)`;
   return { title, lines, svg, alt, fileName };
 }
 

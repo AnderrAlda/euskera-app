@@ -4,16 +4,34 @@ import { File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 import { type ShareCard, SIZE } from "./card";
 
-export type SendResult = "shared" | "downloaded" | "cancelled" | "unavailable";
+export type SendResult = "opened" | "downloaded" | "cancelled" | "unavailable";
 type Drawn = { toDataURL: (cb: (base64: string) => void, options?: object) => void };
+const TIMEOUT_MS = 10_000;
+
+const isDrawn = (x: unknown): x is Drawn => typeof (x as Drawn | null)?.toDataURL === "function";
+
+/** El PNG en base64; falla si el dibujo no responde (sin módulo nativo, el botón no se quedaría esperando). */
+function toPng(drawn: Drawn) {
+  return new Promise<string>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("toDataURL no respondió")), TIMEOUT_MS);
+    drawn.toDataURL(
+      (base64) => {
+        clearTimeout(timer);
+        resolve(base64);
+      },
+      { width: SIZE, height: SIZE },
+    );
+  });
+}
 
 export async function sendCard(card: ShareCard, drawn: unknown): Promise<SendResult> {
-  if (!(await Sharing.isAvailableAsync()) || !drawn) return "unavailable";
-  const base64 = await new Promise<string>((resolve) => (drawn as Drawn).toDataURL(resolve, { width: SIZE, height: SIZE }));
+  if (!isDrawn(drawn) || !(await Sharing.isAvailableAsync())) return "unavailable";
+  const base64 = await toPng(drawn);
   const file = new File(Paths.cache, card.fileName);
   if (file.exists) file.delete();
   file.create();
-  file.write(base64, { encoding: "base64" });
+  file.writeSync(base64, { encoding: "base64" });
   await Sharing.shareAsync(file.uri, { mimeType: "image/png", UTI: "public.png", dialogTitle: card.title.eu });
-  return "shared";
+  // shareAsync no dice si se compartió o se cerró la hoja.
+  return "opened";
 }

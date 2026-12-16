@@ -13,7 +13,7 @@ describe("shareCard (P53)", () => {
     expect(card.svg).toContain(">Hilabete bat!</text>");
     expect(card.svg).toContain(">Un mes de euskera, día a</text>");
     expect(card.fileName).toBe("urrats-bidea-30.png");
-    expect(card.alt).toBe("Hilabete bat!. 30 egun jarraian euskaraz (Un mes de euskera, día a día.. 30 días seguidos en euskera)");
+    expect(card.alt).toBe("Hilabete bat!. 30 egun jarraian euskaraz. (Un mes de euskera, día a día. 30 días seguidos en euskera.)");
   });
 
   it("un día que no es hito se comparte como racha", () => {
@@ -37,10 +37,15 @@ describe("shareCard (P53)", () => {
     expect(card.fileName).toBe("urrats-2026.png");
   });
 
-  it("es determinista y el texto cabe en la imagen", () => {
-    for (const s of [{ kind: "year", summary, cast }, { kind: "milestone", days: 365 }, { kind: "streak", days: 9999 }] as const) {
+  it("un solo día se dice en singular", () => {
+    expect(shareCard({ kind: "year", summary: { ...summary, days: 1 }, cast }).lines[1]).toEqual({ eu: "Egun batean ikasi dut", es: "He estudiado 1 día" });
+  });
+
+  it("es determinista y el texto cabe en la imagen, sobre la barra de abajo", () => {
+    const long = ["Arantzazu", "Maialen", "Bittor", "Garazi", "Eneko", "Josune"];
+    for (const s of [{ kind: "year", summary, cast }, { kind: "year", summary, cast: long }, { kind: "milestone", days: 365 }, { kind: "streak", days: 9999 }] as const) {
       expect(shareCard(s).svg).toBe(shareCard(s).svg);
-      expect(lastBaseline(shareCard(s).svg)).toBeLessThan(SIZE - 140);
+      expect(lastBaseline(shareCard(s).svg)).toBeLessThan(SIZE - 96 - 40 - 20);
     }
   });
 
