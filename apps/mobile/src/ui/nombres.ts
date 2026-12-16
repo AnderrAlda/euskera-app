@@ -16,6 +16,9 @@ export const nombres = {
   reto: "Lasterketa",
   /** El club de racha larga (P34): «camino largo». */
   club: "Bide Luzea",
+  /** Los planes de pago (P66): «Urrats Plus» y el de la conversación con IA, «Hizketa» (conversación). */
+  premium: "Urrats Plus",
+  premiumIa: "Urrats Hizketa",
 } as const;
 
 /** Las celebraciones de los hitos de racha (P34), en tono adulto. */

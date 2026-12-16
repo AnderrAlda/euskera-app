@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { packs } from "../course/updates";
 import { ReminderSync } from "../notify/ReminderSync";
 import { WidgetSync } from "../notify/widget/WidgetSync";
+import { PremiumSync } from "../premium/PremiumSync";
 import { ProgressProvider } from "../progress/ProgressProvider";
 import { fuentes } from "../ui/fonts";
 import { useTheme } from "../ui/theme";
@@ -25,6 +26,7 @@ export default function RootLayout() {
     <ProgressProvider>
       <ReminderSync />
       <WidgetSync />
+      <PremiumSync />
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
     </ProgressProvider>

@@ -1,6 +1,7 @@
 // Ajustes (P20): sonido, vibración, tema y desactivar la escucha o el habla una hora o para siempre.
 // Lo desactivado lo sustituye la lección siguiente por escritura (`writtenInstead` de @euskera/core).
 import { goalXp } from "@euskera/core";
+import { router } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, Switch, View } from "react-native";
 import { loadAnswers, MINUTES, saveAnswers } from "../onboarding/answers";
@@ -10,7 +11,8 @@ import { Card } from "../ui/Card";
 import { Text } from "../ui/Text";
 import { useTheme } from "../ui/theme";
 import { space } from "../ui/tokens";
-import { cuenta } from "../ui/nombres";
+import { Button } from "../ui/Button";
+import { cuenta, nombres } from "../ui/nombres";
 import { offUntil, pauseFor, saveSettings, useSettings, type Pause, type Settings, type ThemeChoice } from "./settings";
 
 const THEME_LABELS: Record<ThemeChoice, string> = { system: "El del teléfono", light: "Claro", dark: "Oscuro" };
@@ -45,6 +47,7 @@ export function SettingsScreen() {
       />
       <Skill testID="setting-listening" title="Ejercicios de escucha" pause={settings.listening} onChange={(listening) => set({ listening })} />
       <Skill testID="setting-speaking" title="Ejercicios de habla" pause={settings.speaking} onChange={(speaking) => set({ speaking })} />
+      <Button testID="open-premium" variant="secondary" label={`Planes: ${nombres.premium} y ${nombres.premiumIa}`} onPress={() => router.push("/premium")} />
     </SocialFrame>
   );
 }

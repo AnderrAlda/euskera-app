@@ -16,6 +16,7 @@ import {
   lessonReward,
   lessonStart,
   lessonSummary,
+  PLAN_FEATURES,
   reportEvent,
   reviewGroups,
   RULES,
@@ -47,6 +48,7 @@ import { LessonChest, RewardBreakdown } from "../rewards/Chest";
 import { Shop } from "../rewards/Shop";
 import { Report } from "./Report";
 import { cuenta, nombres } from "../ui/nombres";
+import { usePlan } from "../premium/entitlement";
 
 type Props = { pack: Pack } & ({ unitId: string; lesson: Lesson } | { practice: PlannedExercise[] });
 
@@ -59,8 +61,9 @@ export function LessonScreen(props: Props) {
   const lesson = "lesson" in props ? props.lesson : null;
   const kind = lesson?.kind ?? "lesson";
   const progress = useProgress();
-  // La práctica se puede hacer sin vidas: sus fallos no cuestan ninguna (#126).
-  const livesNow = lesson ? progress.lives : RULES.MAX_LIVES;
+  // La práctica se puede hacer sin vidas: sus fallos no cuestan ninguna (#126). Con premium (P66), las lecciones tampoco.
+  const unlimited = PLAN_FEATURES[usePlan()].unlimitedLives;
+  const livesNow = lesson && !unlimited ? progress.lives : RULES.MAX_LIVES;
   const sentences = useMemo(() => new Map(pack.sentences.map((s) => [s.id as string, s])), [pack]);
   const audio = useSentenceAudio(pack);
   // El plan se fija al abrir: lo que se responde durante la lección no reordena el repaso.
@@ -217,6 +220,7 @@ export function LessonScreen(props: Props) {
             <Button testID="practice-for-life" variant="secondary" label={`Practicar para recuperar ${nombres.vidas}`} onPress={() => router.push("/practica/personal")} />
           )}
           <Button testID="quit" variant="secondary" label="Salir" onPress={quit} />
+          <Button testID="go-premium" variant="secondary" label={`${nombres.vidas} sin límite con ${nombres.premium}`} onPress={() => router.push("/premium")} />
           <Shop />
         </ScrollView>
       </SafeAreaView>
@@ -239,7 +243,9 @@ export function LessonScreen(props: Props) {
         <View style={styles.flex}>
           <ProgressBar value={state.index / state.total} accessibilityLabel={`Pregunta ${state.index + 1} de ${state.total}`} />
         </View>
-        <Text testID="lives" accessibilityLabel={cuenta.vidas(progress.lives)}>{`♥ ${progress.lives}`}</Text>
+        <Text testID="lives" accessibilityLabel={unlimited ? `${nombres.vidas} sin límite` : cuenta.vidas(progress.lives)}>
+          {unlimited ? "♥ ∞" : `♥ ${progress.lives}`}
+        </Text>
       </View>
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         <View key={state.index} style={styles.exercise}>
