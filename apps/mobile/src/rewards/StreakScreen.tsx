@@ -1,6 +1,7 @@
 // /racha (P34): el contador, el calendario del mes con los días practicados y los cubiertos por un protector,
 // los protectores, la recuperación de una racha perdida y el club de racha larga.
 import { buy, maxShields, RULES, type LocalDay } from "@euskera/core";
+import { router } from "expo-router";
 import { useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useProgress } from "../progress/ProgressProvider";
@@ -25,6 +26,10 @@ export function StreakScreen() {
     <SocialFrame title={nombres.racha}>
       <Text testID="streak-count" variant="heading">{`${dias(p.streak)} seguidos cumpliendo la meta`}</Text>
       <Text color="textMuted">{`Cuenta cada día que llegas a tu meta de ${cuenta.xp(p.goal)}. La cambias en los ajustes.`}</Text>
+      <View style={styles.share}>
+        <Button testID="share-streak" variant="secondary" label={`Compartir tu ${nombres.racha}`} onPress={() => router.push("/compartir?k=racha")} />
+        <Button testID="share-year" variant="secondary" label="Tu año en euskera" onPress={() => router.push("/compartir?k=ano")} />
+      </View>
       <Calendar today={p.today} practiced={p.practicedDays} covered={p.coveredDays} />
       <Card testID="streak-shields">
         <Text variant="heading" accessibilityRole="header">{nombres.protectorDeRacha}</Text>
@@ -140,6 +145,7 @@ function NavButton(p: { testID: string; label: string; text: string; onPress: ()
 }
 
 const styles = StyleSheet.create({
+  share: { gap: space.sm },
   monthBar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   nav: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
   week: { flexDirection: "row", gap: space.xs, marginTop: space.xs },

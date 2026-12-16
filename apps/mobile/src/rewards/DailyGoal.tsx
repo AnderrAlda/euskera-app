@@ -32,6 +32,7 @@ export function DailyGoal() {
         <View testID="streak-milestone" style={styles.hito} accessibilityLiveRegion="polite">
           <Text variant="heading" eu>{hito.eu}</Text>
           <Text>{`${dias(milestone!)} de ${nombres.racha}. ${hito.es}`}</Text>
+          <Button testID="share-milestone" variant="secondary" label="Compartir el hito" onPress={() => router.push("/compartir?k=hito")} />
         </View>
       )}
       {streak === 0 && repairable > 0 && (
