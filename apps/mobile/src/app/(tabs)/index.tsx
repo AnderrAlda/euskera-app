@@ -95,7 +95,6 @@ function LessonRow({ label, status, testID, onPress }: { label: string; status: 
       testID={testID}
       accessible
       accessibilityRole={open ? "button" : undefined}
-      accessibilityLabel={`${label}, ${STATUS[status]}`}
       accessibilityHint={open ? "Empieza la lección" : undefined}
       accessibilityState={{ disabled: status === "locked" }}
       disabled={!open}

@@ -110,7 +110,7 @@ export function PremiumScreen() {
                 <Button
                   testID={`buy-${o.id}`}
                   label={o.trialDays ? `Empezar ${o.trialDays} días gratis` : `Suscribirme por ${o.price}`}
-                  accessibilityLabel={`${PLAN_NAMES[p]}, ${offerName(o).toLowerCase()}: ${o.trialDays ? `${o.trialDays} días gratis y luego ${o.price}` : o.price}`}
+                  accessibilityLabel={`${o.trialDays ? `Empezar ${o.trialDays} días gratis y luego ${o.price}` : `Suscribirme por ${o.price}`}: ${PLAN_NAMES[p]}, ${offerName(o).toLowerCase()}`}
                   variant={o.trialDays ? "primary" : "secondary"}
                   disabled={busy || plan === p}
                   onPress={() => void buy(o)}
