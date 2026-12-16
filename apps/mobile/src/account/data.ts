@@ -25,7 +25,7 @@ export type AccountData = {
   avatar: AvatarId | null;
   /** P48: el perfil público tal cual, el código de invitación y los seguimientos en los que aparece la cuenta. */
   social?: { profile: Record<string, unknown> | null; privacy?: Record<string, unknown> | null; inviteCode: string | null; follows: Record<string, unknown>[]; cheers: Record<string, unknown>[];
-    duels: Record<string, unknown>[]; duelAnswers: Record<string, unknown>[] };
+    duels: Record<string, unknown>[]; duelAnswers: Record<string, unknown>[]; streakPairs: Record<string, unknown>[] };
   /** P66: la suscripción tal como la guardó el webhook de la tienda; null si nunca hubo. */
   subscription?: Record<string, unknown> | null;
 };

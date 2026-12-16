@@ -86,8 +86,10 @@ const DUEL = {
 };
 const DUEL_ANSWER = { duel: DUEL.id, player: DUEL.challenger, q: 0, choice: 0, correct: true, ms: 1200, created_at: "2026-12-11T11:01:02Z" };
 export const FAKE_DUELS = { duels: [DUEL], duelAnswers: [DUEL_ANSWER] };
+const PAIR = { id: "e0000000-0000-4000-8000-000000000001", inviter: DUEL.opponent, partner: DUEL.challenger, status: "active", created_at: "2026-12-12T10:00:00Z", started_at: "2026-12-12T10:05:00Z" };
+export const FAKE_PAIRS = { streakPairs: [PAIR] };
 
-/** public.profiles de la cuenta de prueba, sus seguimientos y código de invitación (P48), sus felicitaciones (P50), sus duelos (P52) y la función delete_account. */
+/** public.profiles de la cuenta de prueba, sus seguimientos y código de invitación (P48), sus felicitaciones (P50), sus duelos (P52), sus rachas compartidas (P51) y la función delete_account. */
 export async function fakeProfileServer(page: Page) {
   const state = { profile: { display_name: null as string | null, avatar: null as string | null, hidden: false, leagues: true }, patches: [] as unknown[], deleted: false,
     photo: null as Buffer | null, uploads: [] as { path: string; upsert?: string }[], removed: [] as string[], signed: 0, deletedWithPhoto: false };
@@ -122,6 +124,8 @@ export async function fakeProfileServer(page: Page) {
   );
   await page.route("**/supabase/rest/v1/duels**", (route) => route.fulfill({ json: [DUEL] }));
   await page.route("**/supabase/rest/v1/duel_answers**", (route) => route.fulfill({ json: [DUEL_ANSWER] }));
+  await page.route("**/supabase/rest/v1/streak_pairs**", (route) => route.fulfill({ json: [PAIR] }));
+  await page.route("**/supabase/rest/v1/rpc/pair_days", (route) => route.fulfill({ json: [] }));
   // P66: sin suscripción (maybeSingle con GET recibe una lista vacía).
   await page.route("**/supabase/rest/v1/subscriptions**", (route) => route.fulfill({ json: [] }));
   // #133: el bucket avatars de Storage. Una sola foto; la URL firmada sirve sus bytes.

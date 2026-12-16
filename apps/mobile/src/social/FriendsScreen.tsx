@@ -1,4 +1,4 @@
-// Amigos (roadmap P48): las felicitaciones (P50), tu perfil público, invitar con un enlace, buscar por nombre y a quién sigues.
+// Amigos (roadmap P48): las felicitaciones (P50), las rachas compartidas (P51), tu perfil público, invitar con un enlace, buscar por nombre y a quién sigues.
 // Abrir el enlace de otro lleva a /amigo?c=<código> (InviteScreen).
 import * as Linking from "expo-linking";
 import { router } from "expo-router";
@@ -15,6 +15,7 @@ import { Text } from "../ui/Text";
 import { space } from "../ui/tokens";
 import { CheerFriend, ReceivedCheers, useSentCheers } from "./Cheers";
 import { ChallengeButton } from "./duel/ChallengeButton";
+import { PairInviteButton, SharedStreaks, usePairs } from "./pair/SharedStreaks";
 import { follow, following, myInviteCode, profile, search, setReason, unfollow } from "./api";
 import { inviteLink, inviteMessage, SEARCH_MIN, type PublicProfile } from "./profile";
 import { ProfileCard, profileName } from "./ProfileCard";
@@ -98,9 +99,11 @@ function Friends({ me }: { me: string }) {
   usePublishSummary();
   const f = useFollowing(me);
   const c = useSentCheers(me);
+  const pairs = usePairs(me);
   return (
     <>
       <ReceivedCheers me={me} />
+      <SharedStreaks me={me} pairs={pairs} />
       <MyProfile me={me} />
       <Invite />
       <Search me={me} f={f} />
@@ -111,6 +114,7 @@ function Friends({ me }: { me: string }) {
         <ProfileCard key={p.id} p={p} testID={`friend-${p.id}`}>
           <CheerFriend p={p} c={c} />
           <ChallengeButton p={p} />
+          <PairInviteButton p={p} pairs={pairs} />
           <FollowButton p={p} f={f} />
         </ProfileCard>
       ))}
