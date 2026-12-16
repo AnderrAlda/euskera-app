@@ -98,12 +98,47 @@ function settleGroup(group, tier) {
     return { ...r, next };
   });
 }
+
+// packages/core/src/premium.ts
+var ENTITLEMENTS = ["premium_ia", "premium"];
+var NO_RENEW = /* @__PURE__ */ new Set(["CANCELLATION", "EXPIRATION", "BILLING_ISSUE", "SUBSCRIPTION_PAUSED", "NON_RENEWING_PURCHASE"]);
+var IGNORED = /* @__PURE__ */ new Set(["TEST", "INVOICE_ISSUANCE", "VIRTUAL_CURRENCY_TRANSACTION", "SUBSCRIBER_ALIAS"]);
+var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+var isUser = (id) => typeof id === "string" && UUID.test(id);
+var strings = (v) => Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+var iso = (ms) => new Date(ms).toISOString();
+function userOf(e) {
+  for (const id of [e.app_user_id, e.original_app_user_id, ...strings(e.aliases)]) if (isUser(id)) return id;
+  return null;
+}
+function subscriptionChanges(body) {
+  const e = body?.event;
+  if (typeof e !== "object" || e === null) return [];
+  const ev = e;
+  const type = typeof ev.type === "string" ? ev.type : "";
+  const eventAt = ev.event_timestamp_ms;
+  if (!type || IGNORED.has(type) || typeof eventAt !== "number" || !Number.isFinite(eventAt)) return [];
+  const ids = [...strings(ev.entitlement_ids), ...strings([ev.entitlement_id])];
+  const plan = ENTITLEMENTS.find((p) => ids.includes(p));
+  if (!plan) return [];
+  const base = { plan, trial: ev.period_type === "TRIAL", family: ev.is_family_share === true, eventAt };
+  if (type === "TRANSFER") {
+    return strings(ev.transferred_from).filter(isUser).map((user2) => ({ ...base, user: user2, expiresAt: iso(eventAt), trial: false, willRenew: false }));
+  }
+  const user = userOf(ev);
+  if (!user) return [];
+  const exp = ev.expiration_at_ms;
+  let expiresAt = typeof exp === "number" && Number.isFinite(exp) ? iso(exp) : null;
+  if (type === "CANCELLATION" && ev.cancel_reason === "CUSTOMER_SUPPORT") expiresAt = iso(eventAt);
+  return [{ ...base, user, expiresAt, willRenew: !NO_RENEW.has(type) }];
+}
 export {
   ELITE_TIER,
   LEAGUE_RULES,
   addDays,
   rankGroup,
   settleGroup,
+  subscriptionChanges,
   weekOf,
   weeklyXp
 };
