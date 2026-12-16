@@ -1,0 +1,77 @@
+# Escena del mundo explorable (P58): el mercado del sábado. Tres puestos, tres personajes; la misión se cumple
+# comprando manzanas a Maddi y pan a Karim, y diciéndole a Mikel que vas a la cena del txoko (c_txokoa).
+# Las respuestas del usuario son frases de u01-u05; las de los vendedores, frases nuevas cortas o de u03.
+sentences:
+  - id: s_sc_zer_nahi
+    eu: "Kaixo! Zer nahi duzu?"
+    speaker: maddi
+    tokens:
+      - { t: Kaixo, lemma: kaixo, gloss: hola }
+      - { t: Zer, lemma: zer, gloss: qué }
+      - { t: nahi, lemma: nahi, gloss: querer }
+      - { t: duzu, lemma: edun, gloss: "(tú) aux.", tags: [aux_nor_nork] }
+    es: ["¡hola! ¿qué quieres?"]
+  - id: s_sc_ogia_nahi
+    eu: "Egun on! Ogia nahi duzu?"
+    speaker: karim
+    tokens:
+      - { t: Egun, lemma: egun, gloss: día }
+      - { t: "on", lemma: "on", gloss: bueno }
+      - { t: Ogia, lemma: ogi, gloss: "el pan", stem: 3 }
+      - { t: nahi, lemma: nahi, gloss: querer }
+      - { t: duzu, lemma: edun, gloss: "(tú) aux.", tags: [aux_nor_nork] }
+    es: ["¡buenos días! ¿quieres pan?"]
+  - id: s_sc_ogi_bat
+    eu: "Ogi bat nahi dut."
+    tokens:
+      - { t: Ogi, lemma: ogi, gloss: pan }
+      - { t: bat, lemma: bat, gloss: un }
+      - { t: nahi, lemma: nahi, gloss: querer }
+      - { t: dut, lemma: edun, gloss: "(lo) tengo / aux.", tags: [aux_nor_nork] }
+    euAccepted: ["[nik|] ogi bat nahi dut"]
+    es: ["[yo|] quiero un pan"]
+conversations:
+  - id: c_azoka_fruta
+    cefr: A1
+    title: "El puesto de fruta de Maddi"
+    character: maddi
+    start: n_hasi
+    nodes:
+      - id: n_hasi
+        says: s_sc_zer_nahi
+        replies:
+          - { sentence: s_sagar_kilo, next: n_beste }
+          - { sentence: s_nik_kafea, next: n_hasi, feedback: "Maddi vende fruta: el café, en el bar." }
+      - id: n_beste
+        says: s_beste_ezer
+        replies:
+          - { sentence: s_ez_eskerrik, next: n_ordaindu }
+      - id: n_ordaindu
+        says: s_bi_euro
+        replies: []
+  - id: c_azoka_ogia
+    cefr: A1
+    title: "La panadería de Karim"
+    character: karim
+    start: n_hasi
+    nodes:
+      - id: n_hasi
+        says: s_sc_ogia_nahi
+        replies:
+          - { sentence: s_sc_ogi_bat, next: n_ordaindu }
+          - { sentence: s_sagar_kilo, next: n_hasi, feedback: "Karim vende pan: las manzanas, en el puesto de Maddi." }
+      - id: n_ordaindu
+        says: s_bi_euro
+        replies: []
+scenes:
+  - id: sc_azoka
+    place: "El mercado del sábado"
+    background: img_azoka
+    hotspots:
+      - { id: h_fruta, character: maddi, conversation: c_azoka_fruta }
+      - { id: h_ogia, character: karim, conversation: c_azoka_ogia }
+      - { id: h_mikel, character: mikel, conversation: c_txokoa }
+    mission:
+      - { goal: "Compra un kilo de manzanas a Maddi", doneAt: "c_azoka_fruta#n_ordaindu" }
+      - { goal: "Compra pan a Karim", doneAt: "c_azoka_ogia#n_ordaindu" }
+      - { goal: "Dile a Mikel que vas a la cena del txoko", doneAt: "c_txokoa#n_bai" }

@@ -58,12 +58,13 @@ describe("contenido real", () => {
     for (const c of cast("A1")) expect(c).toMatchObject({ age: expect.any(Number), job: expect.any(String), home: expect.any(String), speech: expect.any(String) });
   });
 
-  it("el paquete lleva las ilustraciones que usan sus palabras", () => {
+  it("el paquete lleva las ilustraciones que usan sus palabras y los fondos de sus escenas", () => {
     const r = build(real, language);
     if (!r.ok) throw new Error(JSON.stringify(r.issues));
-    const { words, images = {} } = r.packs[0].pack;
-    const used = words.flatMap((w) => w.image ?? []);
-    expect(used.length).toBeGreaterThanOrEqual(4);
+    const { words, scenes, images = {} } = r.packs[0].pack;
+    const byWords = words.flatMap((w) => w.image ?? []);
+    expect(byWords.length).toBeGreaterThanOrEqual(4);
+    const used = [...byWords, ...scenes.map((s) => s.background)];
     expect(Object.keys(images).sort()).toEqual([...new Set(used)].sort());
     for (const svg of Object.values(images)) expect(svg).toMatch(/^<svg [^>]*viewBox="0 0 120 120"/);
   });

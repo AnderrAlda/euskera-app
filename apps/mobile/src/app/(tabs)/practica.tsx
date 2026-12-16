@@ -1,7 +1,7 @@
 // La pestaña de práctica (P27, P28, P29, P30, P55, P56, P57, P59): cada sesión enseña cuántas preguntas tiene hoy y la abre. La de errores enseña
 // además los fallos agrupados por gramática; los módulos de gramática van en su propia sección.
 import { mistakesByTag } from "@euskera/core";
-import type { AudioEpisode, Conversation, ExamSet, Story } from "@euskera/schema";
+import type { AudioEpisode, Conversation, ExamSet, Pack, Story } from "@euskera/schema";
 import { router } from "expo-router";
 import { useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
@@ -111,6 +111,7 @@ export default function Practica() {
         <StoryShelf title="Historias avanzadas" detail="Relatos más largos para B1 y B2." stories={library.advanced} />
         <EpisodeShelf episodes={pack?.episodes ?? []} />
         <ConversationShelf conversations={pack?.conversations ?? []} />
+        <SceneShelf pack={pack} />
         <ExamShelf exams={pack?.exams ?? []} />
         <Text variant="title" accessibilityRole="header">Gramática</Text>
         {MODULES.map(card)}
@@ -172,6 +173,26 @@ function EpisodeShelf({ episodes }: { episodes: AudioEpisode[] }) {
             <Text variant="heading" accessibilityRole="header">{e.title}</Text>
             <Text color="textMuted">{`${e.cefr} · ${e.segments.length} partes`}</Text>
             <Button testID={`open-episode-${e.id}`} label="Escuchar" accessibilityLabel={`Escuchar ${e.title}`} onPress={() => router.push(`/episodio?e=${e.id}`)} />
+          </View>
+        </Card>
+      ))}
+    </>
+  );
+}
+
+/** Mundo explorable: lugares con varios personajes y una misión que se cumple hablando con ellos. */
+function SceneShelf({ pack }: { pack: Pack | undefined }) {
+  if (!pack?.scenes.length) return null;
+  return (
+    <>
+      <Text variant="title" accessibilityRole="header">Lugares</Text>
+      <Text color="textMuted">Pasea por un lugar, habla con la gente y cumple una misión en euskera.</Text>
+      {pack.scenes.map((s) => (
+        <Card key={s.id} testID={`scene-${s.id}`}>
+          <View style={styles.card}>
+            <Text variant="heading" accessibilityRole="header">{s.place}</Text>
+            <Text color="textMuted">{`Misión: ${s.mission.length} objetivos`}</Text>
+            <Button testID={`open-scene-${s.id}`} label="Entrar" accessibilityLabel={`Entrar en ${s.place}`} onPress={() => router.push(`/escena?s=${s.id}`)} />
           </View>
         </Card>
       ))}

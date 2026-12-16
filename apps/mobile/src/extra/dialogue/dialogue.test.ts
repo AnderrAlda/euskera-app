@@ -37,6 +37,14 @@ describe("recorrido de la conversación", () => {
     expect(t.at).toBeNull();
   });
 
+  it("apunta los nodos por los que pasa, en orden y sin repetir", () => {
+    let t = openTalk(conv, sentences);
+    t = reply(conv, t, 2, sentences); // café: vuelve a n1
+    t = reply(conv, t, 0, sentences);
+    t = reply(conv, t, 0, sentences);
+    expect(t.seen).toEqual(["n1", "n_yes", "n_bye"]);
+  });
+
   it("rama del no: una respuesta con `next: null` termina tras decirla", () => {
     let t = reply(conv, openTalk(conv, sentences), 1, sentences);
     t = reply(conv, t, 0, sentences);
