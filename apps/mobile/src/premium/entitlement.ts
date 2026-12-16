@@ -61,6 +61,25 @@ export function saveEntitlement(ent: Entitlement | null, storage: KeyValue | und
   return saved;
 }
 
+const OWNER_KEY = "euskera.premium.owner.v1";
+
+/**
+ * Ata la caché a la cuenta (null = sin sesión): si entra otra cuenta o se cierra la sesión, el premium guardado se olvida
+ * y la nueva lo recupera de la base o al restaurar. La primera vez adopta lo que hubiera.
+ */
+export function claimEntitlement(owner: string | null, storage: KeyValue | undefined = deviceStorage()): void {
+  const me = owner ?? "";
+  let before: string | null;
+  try {
+    before = storage?.getItem(OWNER_KEY) ?? null;
+    if (before === me) return;
+    storage?.setItem(OWNER_KEY, me);
+  } catch {
+    return;
+  }
+  if (before !== null) saveEntitlement(null, storage);
+}
+
 /** Solo para tests. */
 export const resetEntitlementSession = () => {
   session = null;

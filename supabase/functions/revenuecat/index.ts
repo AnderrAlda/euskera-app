@@ -2,6 +2,8 @@
 // No lleva sesión de usuario (verify_jwt = false en config.jsonc): se autentica con la cabecera Authorization que se
 // configura en el panel de RevenueCat, igual al secreto REVENUECAT_WEBHOOK_AUTH. Sin ese secreto no acepta nada.
 // La traducción del evento es pura y está probada en packages/core (`subscriptionChanges`); aquí solo se guarda.
+// Las compras del entorno de pruebas de la tienda solo se aplican con REVENUECAT_SANDBOX=true (un proyecto de pruebas).
+// Pendiente (necesita la clave REST de RevenueCat): en una transferencia, dar el derecho a la cuenta que lo recibe.
 import { timingSafeEqual } from "node:crypto";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { subscriptionChanges } from "../_shared/core.js";
@@ -28,7 +30,7 @@ Deno.serve(async (req) => {
   try {
     const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
     let applied = 0;
-    for (const c of subscriptionChanges(body)) {
+    for (const c of subscriptionChanges(body, { sandbox: Deno.env.get("REVENUECAT_SANDBOX") === "true" })) {
       const { data, error } = await db.rpc("apply_subscription", {
         p_user: c.user,
         p_plan: c.plan,
@@ -40,6 +42,7 @@ Deno.serve(async (req) => {
       });
       if (error) throw error;
       if (data) applied++;
+      else console.warn("revenuecat: no aplicado (evento antiguo o usuario sin perfil)", c.user);
     }
     // 200 también si no había nada que aplicar: RevenueCat reintenta los que no reciben 200.
     return json({ applied });

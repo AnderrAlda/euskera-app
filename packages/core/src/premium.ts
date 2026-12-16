@@ -34,14 +34,18 @@ function userOf(e: Record<string, unknown>): string | null {
   return null;
 }
 
-/** Qué filas de `subscriptions` cambia un webhook de RevenueCat. Lo que no entiende lo ignora (lista vacía). */
-export function subscriptionChanges(body: unknown): SubscriptionChange[] {
+/**
+ * Qué filas de `subscriptions` cambia un webhook de RevenueCat. Lo que no entiende lo ignora (lista vacía).
+ * Las compras del entorno de pruebas de la tienda son gratis: solo cuentan con `sandbox: true` (un proyecto de pruebas).
+ */
+export function subscriptionChanges(body: unknown, { sandbox = false }: { sandbox?: boolean } = {}): SubscriptionChange[] {
   const e = (body as { event?: unknown } | null)?.event;
   if (typeof e !== "object" || e === null) return [];
   const ev = e as Record<string, unknown>;
   const type = typeof ev.type === "string" ? ev.type : "";
   const eventAt = ev.event_timestamp_ms;
   if (!type || IGNORED.has(type) || typeof eventAt !== "number" || !Number.isFinite(eventAt)) return [];
+  if (ev.environment !== "PRODUCTION" && !(sandbox && ev.environment === "SANDBOX")) return [];
 
   const ids = [...strings(ev.entitlement_ids), ...strings([ev.entitlement_id])];
   const plan = ENTITLEMENTS.find((p) => ids.includes(p));
@@ -56,10 +60,13 @@ export function subscriptionChanges(body: unknown): SubscriptionChange[] {
   const user = userOf(ev);
   if (!user) return [];
   const exp = ev.expiration_at_ms;
-  let expiresAt = typeof exp === "number" && Number.isFinite(exp) ? iso(exp) : null;
+  const willRenew = !NO_RENEW.has(type);
+  // Sin fecha solo no caduca una compra única; en otro evento, falta un dato: o se pierde ya, o no se aplica.
+  let expiresAt = typeof exp === "number" && Number.isFinite(exp) ? iso(exp) : type === "NON_RENEWING_PURCHASE" ? null : willRenew ? undefined : iso(eventAt);
+  if (expiresAt === undefined) return [];
   // Un reembolso desde atención al cliente llega como cancelación: el derecho se pierde en ese momento.
   if (type === "CANCELLATION" && ev.cancel_reason === "CUSTOMER_SUPPORT") expiresAt = iso(eventAt);
-  return [{ ...base, user, expiresAt, willRenew: !NO_RENEW.has(type) }];
+  return [{ ...base, user, expiresAt, willRenew }];
 }
 
 /** El plan que vale ahora según el derecho guardado. */

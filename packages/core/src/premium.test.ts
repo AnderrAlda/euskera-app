@@ -21,7 +21,7 @@ const event = (over: Record<string, unknown>) => ({
     purchased_at_ms: T,
     expiration_at_ms: T + 30 * DAY,
     event_timestamp_ms: T,
-    environment: "SANDBOX",
+    environment: "PRODUCTION",
     store: "APP_STORE",
     is_family_share: false,
     ...over,
@@ -90,6 +90,18 @@ describe("subscriptionChanges", () => {
   it("si el usuario es anónimo usa el alias con cuenta", () => {
     const [change] = subscriptionChanges(event({ app_user_id: "$RCAnonymousID:abc", original_app_user_id: "$RCAnonymousID:abc", aliases: ["$RCAnonymousID:abc", ANE] }));
     expect(change.user).toBe(ANE);
+  });
+
+  it("las compras del entorno de pruebas solo cuentan si se piden", () => {
+    const body = event({ environment: "SANDBOX" });
+    expect(subscriptionChanges(body)).toEqual([]);
+    expect(subscriptionChanges(body, { sandbox: true })).toHaveLength(1);
+    expect(subscriptionChanges(event({ environment: undefined }))).toEqual([]);
+  });
+
+  it("si falta la caducidad no da premium para siempre", () => {
+    expect(subscriptionChanges(event({ type: "EXPIRATION", expiration_at_ms: undefined }))[0]).toMatchObject({ expiresAt: new Date(T).toISOString(), willRenew: false });
+    expect(subscriptionChanges(event({ type: "RENEWAL", expiration_at_ms: null }))).toEqual([]);
   });
 
   it("ignora la prueba del panel, los usuarios sin cuenta, lo que no es premium y lo malformado", () => {

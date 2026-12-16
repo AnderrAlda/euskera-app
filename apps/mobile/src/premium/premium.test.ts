@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fromRow, loadEntitlement, parseEntitlement, resetEntitlementSession, saveEntitlement } from "./entitlement";
+import { claimEntitlement, fromRow, loadEntitlement, parseEntitlement, resetEntitlementSession, saveEntitlement } from "./entitlement";
 import { offerTerms, sandboxStore, type Offer } from "./store";
 
 const memory = () => {
@@ -16,6 +16,22 @@ describe("caché del derecho premium", () => {
     expect(saveEntitlement(ent, kv)).toBe(true);
     resetEntitlementSession();
     expect(loadEntitlement(kv)).toEqual(ent);
+  });
+
+  it("no pasa de una cuenta a otra: al cambiar de cuenta o cerrar sesión se olvida", () => {
+    resetEntitlementSession();
+    const kv = memory();
+    const ent = { plan: "premium" as const, expiresAt: null, trial: false, willRenew: true, family: false };
+    saveEntitlement(ent, kv);
+    claimEntitlement("ane", kv); // la primera vez se queda con lo guardado
+    expect(loadEntitlement(kv)).toEqual(ent);
+    claimEntitlement("ane", kv);
+    expect(loadEntitlement(kv)).toEqual(ent);
+    claimEntitlement(null, kv); // cierra sesión
+    expect(loadEntitlement(kv)).toBeNull();
+    saveEntitlement(ent, kv);
+    claimEntitlement("jon", kv); // entra otra cuenta
+    expect(loadEntitlement(kv)).toBeNull();
   });
 
   it("lo que no se entiende es no tener premium", () => {

@@ -111,13 +111,14 @@ function userOf(e) {
   for (const id of [e.app_user_id, e.original_app_user_id, ...strings(e.aliases)]) if (isUser(id)) return id;
   return null;
 }
-function subscriptionChanges(body) {
+function subscriptionChanges(body, { sandbox = false } = {}) {
   const e = body?.event;
   if (typeof e !== "object" || e === null) return [];
   const ev = e;
   const type = typeof ev.type === "string" ? ev.type : "";
   const eventAt = ev.event_timestamp_ms;
   if (!type || IGNORED.has(type) || typeof eventAt !== "number" || !Number.isFinite(eventAt)) return [];
+  if (ev.environment !== "PRODUCTION" && !(sandbox && ev.environment === "SANDBOX")) return [];
   const ids = [...strings(ev.entitlement_ids), ...strings([ev.entitlement_id])];
   const plan = ENTITLEMENTS.find((p) => ids.includes(p));
   if (!plan) return [];
@@ -128,9 +129,11 @@ function subscriptionChanges(body) {
   const user = userOf(ev);
   if (!user) return [];
   const exp = ev.expiration_at_ms;
-  let expiresAt = typeof exp === "number" && Number.isFinite(exp) ? iso(exp) : null;
+  const willRenew = !NO_RENEW.has(type);
+  let expiresAt = typeof exp === "number" && Number.isFinite(exp) ? iso(exp) : type === "NON_RENEWING_PURCHASE" ? null : willRenew ? void 0 : iso(eventAt);
+  if (expiresAt === void 0) return [];
   if (type === "CANCELLATION" && ev.cancel_reason === "CUSTOMER_SUPPORT") expiresAt = iso(eventAt);
-  return [{ ...base, user, expiresAt, willRenew: !NO_RENEW.has(type) }];
+  return [{ ...base, user, expiresAt, willRenew }];
 }
 export {
   ELITE_TIER,
