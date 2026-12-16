@@ -40,7 +40,7 @@ test("compartir el hito de 7 días y el resumen del año", async ({ page }) => {
   await expect(page.getByTestId("share-text")).toContainText("Una semana entera. Ya es costumbre.");
   await expect(page.getByTestId("share-text")).toContainText("7 egun jarraian euskaraz");
   await expect(page.getByTestId("share-text")).toContainText("7 días seguidos en euskera");
-  await expect(page.getByRole("img", { name: /^Zazpi egun!\. 7 egun jarraian euskaraz \(Una semana entera/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^Zazpi egun!\. 7 egun jarraian euskaraz\. \(Una semana entera/ })).toBeVisible();
   await page.getByTestId("share-image").screenshot({ path: `${process.env.OUT}/p53-imagen-hito.png` });
 
   const download = page.waitForEvent("download");
