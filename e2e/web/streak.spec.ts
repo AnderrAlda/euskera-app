@@ -17,7 +17,8 @@ const lessonRow = (id: string, day: string, n: number) => ({
   id,
   user_id: "00000000-0000-4000-8000-000000000041",
   day,
-  at: new Date(Date.parse(`${day}T12:00:00`) + n * 60_000).toISOString(),
+  // A mediodía, salvo hoy antes de mediodía: un evento en el futuro dejaría el día de hoy sin contar.
+  at: new Date(Math.min(Date.parse(`${day}T12:00:00`) + n * 60_000, Date.now() - 1000 + n)).toISOString(),
   type: "lesson_done",
   body: { lesson: "u_a1_01/l1", xp: 10, perfect: false, combo: 0 },
   received_at: new Date(Date.now() - 1000 + n).toISOString(),
