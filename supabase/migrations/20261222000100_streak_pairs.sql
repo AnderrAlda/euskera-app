@@ -5,6 +5,9 @@
 -- Quién ve qué: la pareja la ven sus dos miembros. Los días en que practicó cada uno (pair_days) los ven solo los dos
 -- miembros de una pareja aceptada y solo desde que empezó: aceptar es consentir enseñarlos. Nada más del registro.
 -- La racha y el reto los calcula la app (packages/core/src/pair.ts): es un juego entre amigos, no da premios.
+-- Límites conocidos: los días salen de progress_events, que escribe el propio usuario (se pueden inventar, como en los
+-- duelos); dejar de seguir u ocultar el perfil no termina la pareja (se termina con «Dejar de caminar juntos»); y no hay
+-- tope de invitaciones tras un rechazo. Anti-abuso y bloqueos quedan para P55.
 
 create table public.streak_pairs (
   id uuid primary key default gen_random_uuid(),

@@ -1,9 +1,11 @@
 // Racha compartida (roadmap P51), en Amigos: invitar a alguien a quien sigues, aceptar, y ver la racha de los dos y el
 // reto de la semana. Los días los da el servidor (pair_days) cuando se sincroniza el registro de cada uno.
-import { useEffect, useState } from "react";
+import type { LocalDay } from "@euskera/core";
+import { useEffect, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { supabase } from "../../account/client";
 import { localDay } from "../../progress/log";
+import { useProgress } from "../../progress/ProgressProvider";
 import { Button } from "../../ui/Button";
 import { Card } from "../../ui/Card";
 import { nombres } from "../../ui/nombres";
@@ -13,18 +15,17 @@ import { space } from "../../ui/tokens";
 import type { PublicProfile } from "../profile";
 import { profileName } from "../ProfileCard";
 import { acceptPair, endPair, invitePair, myPairs, pairDays } from "./api";
-import { other, pairStatus, type Pair, type PairStatus } from "./pair";
+import { other, pairStatus, practisedDays, type Pair, type PairStatus } from "./pair";
 
 type Loaded = { pair: Pair; status: PairStatus | null };
 
-/** Mis parejas con su estado, e invitar, aceptar o terminar. `list` es null mientras carga o si no se ha podido cargar. */
-async function load(me: string): Promise<Loaded[] | null> {
+async function load(me: string, here: ReadonlySet<LocalDay>): Promise<Loaded[] | null> {
   const sb = supabase();
   if (!sb) return null;
   const today = localDay(new Date());
   const pairs = await myPairs(sb);
   return Promise.all(
-    pairs.map(async (pair) => ({ pair, status: pair.status === "active" ? pairStatus(pair, await pairDays(sb, pair.id), me, today) : null })),
+    pairs.map(async (pair) => ({ pair, status: pair.status === "active" ? pairStatus(pair, await pairDays(sb, pair.id), me, today, here) : null })),
   );
 }
 
@@ -33,18 +34,31 @@ export function usePairs(me: string) {
   const [list, setList] = useState<Loaded[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const { log } = useProgress();
+  const here = useMemo(() => practisedDays(log), [log]);
   useEffect(() => {
-    load(me).then(setList, () => {});
-  }, [me, version]);
+    let current = true;
+    load(me, here).then(
+      (l) => current && setList(l),
+      () => current && setError("No se han podido cargar tus rachas compartidas. Revisa la conexión."),
+    );
+    return () => {
+      current = false;
+    };
+  }, [me, here, version]);
   const act = async (f: (sb: NonNullable<ReturnType<typeof supabase>>) => Promise<unknown>, failure: string) => {
     const sb = supabase();
-    if (!sb) return;
+    if (!sb || busy) return;
+    setBusy(true);
     setError(null);
     try {
       await f(sb);
     } catch (e) {
       // 23505: ya hay una pareja con esa persona (quizá te invitó a la vez).
       setError((e as { code?: string }).code === "23505" ? "Ya caminas con esta persona, o te ha invitado: mira arriba." : failure);
+    } finally {
+      setBusy(false);
     }
     setVersion((v) => v + 1);
   };

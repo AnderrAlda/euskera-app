@@ -1,7 +1,7 @@
 -- P51: quién invita a una racha compartida, quién acepta, quién la termina y quién ve los días de práctica.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(20);
 
 insert into auth.users (id, email) values
   ('a0000000-0000-0000-0000-000000000001', 'ane@test.local'),
@@ -72,8 +72,16 @@ delete from public.streak_pairs;
 
 set local request.jwt.claims = '{"sub": "a0000000-0000-0000-0000-000000000001", "role": "authenticated"}';
 select is((select count(*)::int from public.streak_pairs), 1, 'Miren no puede borrarla: sigue viva para Ane');
+reset role;
+select throws_ok(
+  $$ update public.streak_pairs set inviter = 'c0000000-0000-0000-0000-000000000003', status = 'active' $$,
+  '42501', null, 'ni con todos los permisos cambia otra cosa que el estado');
+
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "b0000000-0000-0000-0000-000000000002", "role": "authenticated"}';
 delete from public.streak_pairs where id = 'e0000000-0000-0000-0000-000000000001';
-select is((select count(*)::int from public.pair_days('e0000000-0000-0000-0000-000000000001')), 0, 'Ane la termina y ya no se ven los días');
+set local request.jwt.claims = '{"sub": "a0000000-0000-0000-0000-000000000001", "role": "authenticated"}';
+select is((select count(*)::int from public.pair_days('e0000000-0000-0000-0000-000000000001')), 0, 'Jon, el invitado, la termina y ya no se ven los días');
 
 select * from finish();
 rollback;

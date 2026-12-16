@@ -125,6 +125,7 @@ export async function fakeProfileServer(page: Page) {
   await page.route("**/supabase/rest/v1/duels**", (route) => route.fulfill({ json: [DUEL] }));
   await page.route("**/supabase/rest/v1/duel_answers**", (route) => route.fulfill({ json: [DUEL_ANSWER] }));
   await page.route("**/supabase/rest/v1/streak_pairs**", (route) => route.fulfill({ json: [PAIR] }));
+  await page.route("**/supabase/rest/v1/rpc/pair_days", (route) => route.fulfill({ json: [] }));
   // P66: sin suscripción (maybeSingle con GET recibe una lista vacía).
   await page.route("**/supabase/rest/v1/subscriptions**", (route) => route.fulfill({ json: [] }));
   // #133: el bucket avatars de Storage. Una sola foto; la URL firmada sirve sus bytes.
