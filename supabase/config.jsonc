@@ -478,6 +478,11 @@
     // },
   },
 
+  // Webhook de RevenueCat (P66): sin sesión de usuario, se autentica con su propia cabecera.
+  "functions": {
+    "revenuecat": { "verify_jwt": false }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,
