@@ -11,6 +11,9 @@ export const PARTS: Record<ExamPart, { title: string; eu: string }> = {
   speaking: { title: "Expresión oral", eu: "Mintzamena" },
 };
 
+/** Lo que el simulacro es y no es: se dice al empezar y al dar el resultado. */
+export const NOT_A_CERTIFICATE = "Es un simulacro para prepararte: no es un examen oficial, no certifica ningún perfil y no predice tu nota.";
+
 export type ExamStep = { part: ExamPart; exercise: Exercise };
 
 /**

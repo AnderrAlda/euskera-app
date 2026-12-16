@@ -1,13 +1,14 @@
-// La pestaña de práctica (P27, P28, P29, P30, P55, P56, P57): cada sesión enseña cuántas preguntas tiene hoy y la abre. La de errores enseña
+// La pestaña de práctica (P27, P28, P29, P30, P55, P56, P57, P59): cada sesión enseña cuántas preguntas tiene hoy y la abre. La de errores enseña
 // además los fallos agrupados por gramática; los módulos de gramática van en su propia sección.
 import { mistakesByTag } from "@euskera/core";
-import type { AudioEpisode, Conversation, Story } from "@euskera/schema";
+import type { AudioEpisode, Conversation, ExamSet, Story } from "@euskera/schema";
 import { router } from "expo-router";
 import { useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { GRAMMAR } from "../../course/guide";
 import { usePack } from "../../course/updates";
+import { NOT_A_CERTIFICATE } from "../../extra/exam/exam";
 import { shelves } from "../../extra/stories/story";
 import { MODES, MODULES, PRACTICE, practiceFor, type PracticeKey } from "../../practice/session";
 import { startRace } from "../../practice/race";
@@ -110,6 +111,7 @@ export default function Practica() {
         <StoryShelf title="Historias avanzadas" detail="Relatos más largos para B1 y B2." stories={library.advanced} />
         <EpisodeShelf episodes={pack?.episodes ?? []} />
         <ConversationShelf conversations={pack?.conversations ?? []} />
+        <ExamShelf exams={pack?.exams ?? []} />
         <Text variant="title" accessibilityRole="header">Gramática</Text>
         {MODULES.map(card)}
       </ScrollView>
@@ -130,6 +132,26 @@ function StoryShelf({ title, detail, stories }: { title: string; detail: string;
             <Text variant="heading" accessibilityRole="header">{s.title}</Text>
             <Text color="textMuted">{s.cefr}</Text>
             <Button testID={`open-story-${s.id}`} label="Leer" accessibilityLabel={`Leer ${s.title}`} onPress={() => router.push(`/historia?h=${s.id}`)} />
+          </View>
+        </Card>
+      ))}
+    </>
+  );
+}
+
+/** Preparación de examen: simulacros con la estructura de las pruebas de perfil lingüístico. */
+function ExamShelf({ exams }: { exams: ExamSet[] }) {
+  if (exams.length === 0) return null;
+  return (
+    <>
+      <Text variant="title" accessibilityRole="header">Preparación de examen</Text>
+      <Text color="textMuted">{`Simulacros con las partes de las pruebas de perfil lingüístico. ${NOT_A_CERTIFICATE}`}</Text>
+      {exams.map((x) => (
+        <Card key={x.id} testID={`exam-${x.id}`}>
+          <View style={styles.card}>
+            <Text variant="heading" accessibilityRole="header">{x.title}</Text>
+            <Text color="textMuted">{`${x.target} · ${x.sections.length} partes`}</Text>
+            <Button testID={`open-exam-${x.id}`} label="Hacer el simulacro" accessibilityLabel={`Hacer el ${x.title}`} onPress={() => router.push(`/examen?e=${x.id}`)} />
           </View>
         </Card>
       ))}
