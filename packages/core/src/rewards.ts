@@ -63,9 +63,14 @@ export function settleCoins(events: readonly ProgressEvent[]) {
   let coins = 0;
   const granted: Spend[] = [];
   const voided: EventId[] = [];
-  for (const e of events.filter((e) => e.type === "lesson_done" || e.type === "spend" || e.type === "quest_claim" || e.type === "chest_open").sort(canonical)) {
+  const paid = new Set<string>();
+  for (const e of events.filter((e) => e.type === "lesson_done" || e.type === "spend" || e.type === "quest_claim" || e.type === "chest_open" || e.type === "coin_purchase").sort(canonical)) {
     if (e.type === "lesson_done") coins += RULES.LESSON_COINS + (e.perfect ? RULES.PERFECT_COINS : 0) + (lessonChest(e) ?? 0);
     else if (e.type === "quest_claim" || e.type === "chest_open") coins += e.coins;
+    else if (e.type === "coin_purchase") {
+      if (!paid.has(e.transaction)) coins += e.coins;
+      paid.add(e.transaction);
+    }
     else if (e.coins > coins) voided.push(e.id);
     else {
       coins -= e.coins;

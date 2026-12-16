@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { chestCoins } from "./chests";
 import { derive } from "./derive";
+import { COIN_PACKS, coinPurchase } from "./premium";
 import { goalXp, onboardingGoal, RULES } from "./rewards";
 import { eventId, instant, parseLocalDay, type Instant, type ProgressEvent, type ShopItem } from "./events";
 
@@ -164,6 +165,47 @@ describe("monedas", () => {
   it("una lección del mismo día paga un gasto posterior aunque su id ordene después", () => {
     const log = [lesson("z", "2026-12-05", { at: noon("2026-12-05", -60) }), spend("a", "2026-12-05", "shield", 10)];
     expect(derive5(log)).toMatchObject({ coins: 0, voided: [], shields: 1 });
+  });
+});
+
+describe("compra de monedas (P68)", () => {
+  const bought = (id: string, d: string, transaction: string, pack = "coins_small", at = noon(d)): ProgressEvent => ({
+    id: eventId(id),
+    day: day(d),
+    at,
+    ...coinPurchase(pack, transaction),
+  });
+
+  it("suma al saldo las monedas del paquete comprado", () => {
+    const small = COIN_PACKS.find((p) => p.id === "coins_small")!.coins;
+    expect(derive5([lesson("a", "2026-12-04"), bought("p", "2026-12-05", "t1")]).coins).toBe(10 + small);
+  });
+
+  it("una compra paga un gasto posterior que sin ella se anularía", () => {
+    const log = [bought("p", "2026-12-05", "t1", "coins_small", noon("2026-12-05", -1)), spend("s", "2026-12-05", "shield", 100)];
+    expect(derive5(log)).toMatchObject({ voided: [], shields: 1 });
+  });
+
+  it("la misma transacción de la tienda solo cuenta una vez, aunque llegue en dos eventos", () => {
+    const small = COIN_PACKS.find((p) => p.id === "coins_small")!.coins;
+    const log = [bought("p1", "2026-12-05", "t1"), bought("p2", "2026-12-05", "t1", "coins_small", noon("2026-12-05", 3))];
+    expect(derive5(log).coins).toBe(small);
+    expect(derive5([...log].reverse()).coins).toBe(small);
+  });
+
+  it("vale lo que se vio al comprar: el precio en monedas queda congelado en el evento", () => {
+    const e = { ...bought("p", "2026-12-05", "t1"), coins: 777 } as ProgressEvent;
+    expect(derive5([e]).coins).toBe(777);
+  });
+
+  it("no hay compra de un paquete que no existe", () => {
+    expect(() => coinPurchase("coins_gratis", "t1")).toThrow();
+  });
+
+  it("un reinicio (P43) no borra lo pagado: las monedas compradas siguen", () => {
+    const small = COIN_PACKS.find((p) => p.id === "coins_small")!.coins;
+    const reset: ProgressEvent = { id: eventId("r"), day: day("2026-12-05"), at: noon("2026-12-05", 1), type: "reset" };
+    expect(derive5([lesson("a", "2026-12-04"), bought("p", "2026-12-05", "t1"), reset]).coins).toBe(small);
   });
 });
 

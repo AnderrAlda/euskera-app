@@ -3,6 +3,8 @@
 // El evento ya trae la caducidad del derecho: no se lleva la cuenta de la suscripción, se copia su estado.
 // Los eventos pueden llegar repetidos o desordenados: la base solo aplica uno más reciente (`eventAt`) que el guardado.
 
+import type { EventBody } from "./events";
+
 export type Plan = "free" | "premium" | "premium_ia";
 export type PaidPlan = Exclude<Plan, "free">;
 
@@ -75,4 +77,22 @@ export function activePlan(ent: Entitlement | null | undefined, nowMs: number): 
   if (ent.expiresAt === null) return ent.plan;
   const until = Date.parse(ent.expiresAt);
   return Number.isFinite(until) && until > nowMs ? ent.plan : "free";
+}
+
+/**
+ * Paquetes de monedas (P68): cuántas da cada producto de la tienda. El precio en dinero lo pone la tienda y nunca se
+ * escribe aquí. Los grandes dan algo más por moneda, y lo dicen (`bonus`): una lección da 10 monedas.
+ */
+export const COIN_PACKS = [
+  { id: "coins_small", coins: 200, bonus: 0 },
+  { id: "coins_medium", coins: 550, bonus: 50 },
+  { id: "coins_large", coins: 1200, bonus: 200 },
+] as const satisfies readonly { id: string; coins: number; bonus: number }[];
+
+/** El evento de una compra de monedas ya cobrada por la tienda. Un paquete que no existe es un error. */
+export function coinPurchase(pack: string, transaction: string): Extract<EventBody, { type: "coin_purchase" }> {
+  const p = COIN_PACKS.find((c) => c.id === pack);
+  if (!p) throw new Error(`paquete de monedas desconocido: ${pack}`);
+  if (!transaction) throw new Error("compra de monedas sin transacción");
+  return { type: "coin_purchase", pack, coins: p.coins, transaction };
 }

@@ -35,6 +35,9 @@ export type EventBody =
   | { type: "outfit"; wear: { head: string | null; top: string; extra: string | null } }
   // Elegir la meta diaria (P34): el XP al día, que vale desde el día del evento. Vale el último de cada día.
   | { type: "goal"; xp: number }
+  // Comprar monedas con dinero (P68): `pack` es el producto de la tienda, `coins` lo que daba al comprarlo y
+  // `transaction`, el id de la transacción de la tienda; la misma transacción solo cuenta una vez.
+  | { type: "coin_purchase"; pack: string; coins: number; transaction: string }
   // Reiniciar el progreso (P43): lo anterior sigue en el registro (ADR 0005), pero no cuenta para nada.
   | { type: "reset" };
 
