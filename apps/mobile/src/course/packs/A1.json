@@ -1,5 +1,5 @@
 {
-  "version": "02600f0a6cf7",
+  "version": "9058dc475ef4",
   "characters": [
     {
       "id": "ane",
@@ -452,6 +452,128 @@
       "euAccepted": [],
       "explanations": [],
       "speaker": "mikel"
+    },
+    {
+      "id": "s_sc_zer_nahi",
+      "eu": "Kaixo! Zer nahi duzu?",
+      "tokens": [
+        {
+          "t": "Kaixo",
+          "lemma": "kaixo",
+          "gloss": "hola",
+          "tags": []
+        },
+        {
+          "t": "Zer",
+          "lemma": "zer",
+          "gloss": "qué",
+          "tags": []
+        },
+        {
+          "t": "nahi",
+          "lemma": "nahi",
+          "gloss": "querer",
+          "tags": []
+        },
+        {
+          "t": "duzu",
+          "lemma": "edun",
+          "gloss": "(tú) aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "¡hola! ¿qué quieres?"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "maddi"
+    },
+    {
+      "id": "s_sc_ogia_nahi",
+      "eu": "Egun on! Ogia nahi duzu?",
+      "tokens": [
+        {
+          "t": "Egun",
+          "lemma": "egun",
+          "gloss": "día",
+          "tags": []
+        },
+        {
+          "t": "on",
+          "lemma": "on",
+          "gloss": "bueno",
+          "tags": []
+        },
+        {
+          "t": "Ogia",
+          "lemma": "ogi",
+          "gloss": "el pan",
+          "stem": 3,
+          "tags": []
+        },
+        {
+          "t": "nahi",
+          "lemma": "nahi",
+          "gloss": "querer",
+          "tags": []
+        },
+        {
+          "t": "duzu",
+          "lemma": "edun",
+          "gloss": "(tú) aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "¡buenos días! ¿quieres pan?"
+      ],
+      "euAccepted": [],
+      "explanations": [],
+      "speaker": "karim"
+    },
+    {
+      "id": "s_sc_ogi_bat",
+      "eu": "Ogi bat nahi dut.",
+      "tokens": [
+        {
+          "t": "Ogi",
+          "lemma": "ogi",
+          "gloss": "pan",
+          "tags": []
+        },
+        {
+          "t": "bat",
+          "lemma": "bat",
+          "gloss": "un",
+          "tags": []
+        },
+        {
+          "t": "nahi",
+          "lemma": "nahi",
+          "gloss": "querer",
+          "tags": []
+        },
+        {
+          "t": "dut",
+          "lemma": "edun",
+          "gloss": "(lo) tengo / aux.",
+          "tags": [
+            "aux_nor_nork"
+          ]
+        }
+      ],
+      "es": [
+        "[yo|] quiero un pan"
+      ],
+      "euAccepted": [
+        "[nik|] ogi bat nahi dut"
+      ],
+      "explanations": []
     },
     {
       "id": "s_h_zer_ekarri",
@@ -4220,10 +4342,115 @@
           ]
         }
       ]
+    },
+    {
+      "id": "c_azoka_fruta",
+      "cefr": "A1",
+      "title": "El puesto de fruta de Maddi",
+      "character": "maddi",
+      "start": "n_hasi",
+      "nodes": [
+        {
+          "id": "n_hasi",
+          "says": "s_sc_zer_nahi",
+          "replies": [
+            {
+              "sentence": "s_sagar_kilo",
+              "next": "n_beste"
+            },
+            {
+              "sentence": "s_nik_kafea",
+              "next": "n_hasi",
+              "feedback": "Maddi vende fruta: el café, en el bar."
+            }
+          ]
+        },
+        {
+          "id": "n_beste",
+          "says": "s_beste_ezer",
+          "replies": [
+            {
+              "sentence": "s_ez_eskerrik",
+              "next": "n_ordaindu"
+            }
+          ]
+        },
+        {
+          "id": "n_ordaindu",
+          "says": "s_bi_euro",
+          "replies": []
+        }
+      ]
+    },
+    {
+      "id": "c_azoka_ogia",
+      "cefr": "A1",
+      "title": "La panadería de Karim",
+      "character": "karim",
+      "start": "n_hasi",
+      "nodes": [
+        {
+          "id": "n_hasi",
+          "says": "s_sc_ogia_nahi",
+          "replies": [
+            {
+              "sentence": "s_sc_ogi_bat",
+              "next": "n_ordaindu"
+            },
+            {
+              "sentence": "s_sagar_kilo",
+              "next": "n_hasi",
+              "feedback": "Karim vende pan: las manzanas, en el puesto de Maddi."
+            }
+          ]
+        },
+        {
+          "id": "n_ordaindu",
+          "says": "s_bi_euro",
+          "replies": []
+        }
+      ]
     }
   ],
   "calls": [],
-  "scenes": [],
+  "scenes": [
+    {
+      "id": "sc_azoka",
+      "place": "El mercado del sábado",
+      "background": "img_azoka",
+      "hotspots": [
+        {
+          "id": "h_fruta",
+          "character": "maddi",
+          "conversation": "c_azoka_fruta"
+        },
+        {
+          "id": "h_ogia",
+          "character": "karim",
+          "conversation": "c_azoka_ogia"
+        },
+        {
+          "id": "h_mikel",
+          "character": "mikel",
+          "conversation": "c_txokoa"
+        }
+      ],
+      "mission": [
+        {
+          "goal": "Compra un kilo de manzanas a Maddi",
+          "doneAt": "c_azoka_fruta#n_ordaindu"
+        },
+        {
+          "goal": "Compra pan a Karim",
+          "doneAt": "c_azoka_ogia#n_ordaindu"
+        },
+        {
+          "goal": "Dile a Mikel que vas a la cena del txoko",
+          "doneAt": "c_txokoa#n_bai"
+        }
+      ]
+    }
+  ],
   "grammar": [],
   "placement": [],
   "exams": [
@@ -4402,6 +4629,7 @@
     }
   ],
   "images": {
+    "img_azoka": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\">\n  <rect x=\"0\" y=\"0\" width=\"120\" height=\"120\" fill=\"#f6efe2\"/>\n  <rect x=\"0\" y=\"88\" width=\"120\" height=\"32\" fill=\"#ddd5c6\"/>\n  <g stroke=\"#1c1b19\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    <path d=\"M4 48 L38 48 L35 35 L7 35 Z\" fill=\"#d94a3a\"/>\n    <path d=\"M7 35 L12 48 M17 35 L19 48 M25 35 L25 48 M31 35 L31 48\" fill=\"none\" stroke=\"#fbe3c2\" stroke-width=\"2\"/>\n    <line x1=\"7\" y1=\"48\" x2=\"7\" y2=\"88\"/>\n    <line x1=\"35\" y1=\"48\" x2=\"35\" y2=\"88\"/>\n    <rect x=\"4\" y=\"70\" width=\"34\" height=\"12\" fill=\"#c98a4b\"/>\n    <circle cx=\"12\" cy=\"67\" r=\"4\" fill=\"#d94a3a\"/>\n    <circle cx=\"20\" cy=\"67\" r=\"4\" fill=\"#7fae4f\"/>\n    <circle cx=\"28\" cy=\"67\" r=\"4\" fill=\"#d94a3a\"/>\n    <path d=\"M43 48 L77 48 L74 35 L46 35 Z\" fill=\"#2f7d6d\"/>\n    <path d=\"M46 35 L51 48 M56 35 L58 48 M64 35 L64 48 M70 35 L70 48\" fill=\"none\" stroke=\"#fbe3c2\" stroke-width=\"2\"/>\n    <line x1=\"46\" y1=\"48\" x2=\"46\" y2=\"88\"/>\n    <line x1=\"74\" y1=\"48\" x2=\"74\" y2=\"88\"/>\n    <rect x=\"43\" y=\"70\" width=\"34\" height=\"12\" fill=\"#c98a4b\"/>\n    <path d=\"M48 69 Q48 62 55 62 L65 62 Q72 62 72 69 Z\" fill=\"#e0a75e\"/>\n    <path d=\"M82 48 L116 48 L113 35 L85 35 Z\" fill=\"#f2c14e\"/>\n    <path d=\"M85 35 L90 48 M95 35 L97 48 M103 35 L103 48 M109 35 L109 48\" fill=\"none\" stroke=\"#fbe3c2\" stroke-width=\"2\"/>\n    <line x1=\"85\" y1=\"48\" x2=\"85\" y2=\"88\"/>\n    <line x1=\"113\" y1=\"48\" x2=\"113\" y2=\"88\"/>\n    <circle cx=\"99\" cy=\"64\" r=\"6\" fill=\"#fbe3c2\"/>\n    <path d=\"M91 88 Q91 73 99 73 Q107 73 107 88 Z\" fill=\"#2f7d6d\"/>\n  </g>\n</svg>",
     "img_etxe": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\">\n  <path d=\"M0 98 L120 98 L120 120 L0 120 Z\" fill=\"#ddd5c6\"/>\n  <g stroke=\"#1c1b19\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    <path d=\"M18 56 L102 56 L102 100 L18 100 Z\" fill=\"#fffdf9\"/>\n    <path d=\"M8 60 L60 28 L112 60 Z\" fill=\"#a4502a\"/>\n    <path d=\"M60 28 L60 56 M38 42 L38 56 M82 42 L82 56\" fill=\"none\"/>\n    <path d=\"M18 70 L102 70\" fill=\"none\" stroke=\"#8c3b12\" stroke-width=\"5\"/>\n    <path d=\"M48 100 L48 84 Q60 72 72 84 L72 100 Z\" fill=\"#6b4a33\"/>\n    <rect x=\"26\" y=\"78\" width=\"12\" height=\"12\" fill=\"#16506e\"/>\n    <rect x=\"82\" y=\"78\" width=\"12\" height=\"12\" fill=\"#16506e\"/>\n  </g>\n</svg>",
     "img_kafe": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\">\n  <g stroke=\"#1c1b19\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    <path d=\"M46 34 Q40 26 46 18 M60 34 Q54 26 60 18 M74 34 Q68 26 74 18\" fill=\"none\" stroke=\"#8a7f70\"/>\n    <ellipse cx=\"60\" cy=\"96\" rx=\"44\" ry=\"10\" fill=\"#ddd5c6\"/>\n    <path d=\"M86 56 Q104 56 102 70 Q100 82 84 80\" fill=\"none\" stroke-width=\"6\"/>\n    <path d=\"M28 46 L92 46 L88 82 Q86 94 74 94 L46 94 Q34 94 32 82 Z\" fill=\"#fffdf9\"/>\n    <ellipse cx=\"60\" cy=\"46\" rx=\"32\" ry=\"6\" fill=\"#6b4a33\"/>\n    <path d=\"M36 64 L84 64\" fill=\"none\" stroke=\"#16506e\" stroke-width=\"5\"/>\n  </g>\n</svg>",
     "img_koadrila": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\">\n  <path d=\"M0 100 L120 100 L120 120 L0 120 Z\" fill=\"#ddd5c6\"/>\n  <g stroke=\"#1c1b19\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n    <path d=\"M8 100 Q8 66 28 66 Q48 66 48 100 Z\" fill=\"#16506e\"/>\n    <circle cx=\"28\" cy=\"50\" r=\"12\" fill=\"#e8c4a0\"/>\n    <path d=\"M72 100 Q72 66 92 66 Q112 66 112 100 Z\" fill=\"#a4502a\"/>\n    <circle cx=\"92\" cy=\"50\" r=\"12\" fill=\"#b98760\"/>\n    <path d=\"M38 100 Q38 60 60 60 Q82 60 82 100 Z\" fill=\"#5d7a5a\"/>\n    <circle cx=\"60\" cy=\"42\" r=\"13\" fill=\"#d9a67a\"/>\n    <path d=\"M44 84 L76 84\" fill=\"none\"/>\n  </g>\n</svg>",
@@ -4599,6 +4827,18 @@
       "s_sagar_kilo": {
         "file": "d08bd060c61f01da84755b8b86766e54ed5fe5ac6f30dfdb99a65ab00033a3c3.wav",
         "voice": "antton"
+      },
+      "s_sc_ogi_bat": {
+        "file": "9daadc35144dde1010ea3a862698c2d03e801dd70733300f705109b436295da7.wav",
+        "voice": "maider"
+      },
+      "s_sc_ogia_nahi": {
+        "file": "ac0b34fd969139d6ef4c6568ffdf8a18060a913a8eecd5adfb1c79eb4ec40e7e.wav",
+        "voice": "antton"
+      },
+      "s_sc_zer_nahi": {
+        "file": "851caf675d16e4edea91f39ea70525290387edfe9e85c71f9193466e3736845a.wav",
+        "voice": "maider"
       },
       "s_tomateak": {
         "file": "84e599d901485fe3bf454747b09ae0f805ebd79b181064639c3aa726e2f9e9b1.wav",

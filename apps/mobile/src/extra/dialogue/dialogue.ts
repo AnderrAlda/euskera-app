@@ -5,22 +5,22 @@ import type { Conversation, Sentence } from "@euskera/schema";
 
 type Reply = Conversation["nodes"][number]["replies"][number];
 export type Turn = { who: "them" | "me"; sentence: Sentence; feedback?: string };
-/** `at` es el nodo en el que se espera respuesta; `null` cuando la conversación ha terminado. */
-export type Talk = { at: string | null; turns: Turn[] };
+/** `at` es el nodo en el que se espera respuesta; `null` cuando la conversación ha terminado. `seen`: nodos recorridos, en orden. */
+export type Talk = { at: string | null; turns: Turn[]; seen: string[] };
 
 type Sentences = ReadonlyMap<string, Sentence>;
 const node = (conv: Conversation, id: string | null) => (id === null ? undefined : conv.nodes.find((n) => n.id === id));
 
 /** Entra en un nodo: el personaje dice su frase. Un nodo sin respuestas termina la conversación. */
-function enter(conv: Conversation, id: string | null, turns: Turn[], sentences: Sentences): Talk {
+function enter(conv: Conversation, id: string | null, turns: Turn[], seen: string[], sentences: Sentences): Talk {
   const n = node(conv, id);
-  if (!n) return { at: null, turns };
+  if (!n) return { at: null, turns, seen };
   const says = sentences.get(n.says);
   const next = says ? [...turns, { who: "them" as const, sentence: says }] : turns;
-  return { at: n.replies.length > 0 ? n.id : null, turns: next };
+  return { at: n.replies.length > 0 ? n.id : null, turns: next, seen: seen.includes(n.id) ? seen : [...seen, n.id] };
 }
 
-export const openTalk = (conv: Conversation, sentences: Sentences): Talk => enter(conv, conv.start, [], sentences);
+export const openTalk = (conv: Conversation, sentences: Sentences): Talk => enter(conv, conv.start, [], [], sentences);
 
 /** Las respuestas posibles en el punto actual (ninguna si ha terminado). */
 export const repliesAt = (conv: Conversation, talk: Talk): Reply[] => node(conv, talk.at)?.replies ?? [];
@@ -34,7 +34,7 @@ export function reply(conv: Conversation, talk: Talk, index: number, sentences: 
   const said = r && sentences.get(r.sentence);
   if (!said) return talk;
   const turns = [...talk.turns, r.feedback ? { who: "me" as const, sentence: said, feedback: r.feedback } : { who: "me" as const, sentence: said }];
-  return r.next === talk.at ? { at: talk.at, turns } : enter(conv, r.next, turns, sentences);
+  return r.next === talk.at ? { ...talk, turns } : enter(conv, r.next, turns, talk.seen, sentences);
 }
 
 /** Qué respuesta ha dado el usuario (`grade` escrito o `gradeSpeech`): la primera exacta y, si no hay, la primera con errata. */
