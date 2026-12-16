@@ -37,20 +37,22 @@ export function reply(conv: Conversation, talk: Talk, index: number, sentences: 
   return r.next === talk.at ? { at: talk.at, turns } : enter(conv, r.next, turns, sentences);
 }
 
-/** Qué respuesta ha dado el usuario: la primera cuyo veredicto no es un fallo (`grade` escrito o `gradeSpeech`). */
+/** Qué respuesta ha dado el usuario (`grade` escrito o `gradeSpeech`): la primera exacta y, si no hay, la primera con errata. */
 export function matchReply(
   replies: readonly Reply[],
   sentences: Sentences,
   answer: string,
   grader: (s: Sentence, answer: string) => Verdict,
 ): { index: number; verdict: Verdict } | null {
+  let typo: { index: number; verdict: Verdict } | null = null;
   for (const [index, r] of replies.entries()) {
     const s = sentences.get(r.sentence);
     if (!s) continue;
     const verdict = grader(s, answer);
-    if (verdict.kind !== "wrong") return { index, verdict };
+    if (verdict.kind === "correct") return { index, verdict };
+    if (verdict.kind === "typo") typo ??= { index, verdict };
   }
-  return null;
+  return typo;
 }
 
 /** Los caminos desde el inicio hasta un final, como frases que dice el usuario. Una respuesta que vuelve a un nodo ya recorrido no abre camino. */

@@ -66,7 +66,9 @@ function Chat({ pack, conv }: { pack: Pack; conv: Conversation }) {
     }
     setMissed(false);
     setText("");
-    setTalk((t) => reply(conv, t, hit.index, sentences));
+    // El índice vale para el nodo en el que se respondió: si llegan dos respuestas antes de re-renderizar, la segunda no avanza otro nodo.
+    const at = talk.at;
+    setTalk((t) => (t.at === at ? reply(conv, t, hit.index, sentences) : t));
   };
   const send = () => text.trim() && answer(text, (s, a) => grade(s, "eu", a));
 
@@ -77,19 +79,21 @@ function Chat({ pack, conv }: { pack: Pack; conv: Conversation }) {
         <Button testID="talk-quit" variant="secondary" label="Salir" onPress={back} />
       </View>
       <ScrollView ref={scroll} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" onContentSizeChange={() => scroll.current?.scrollToEnd()}>
-        {/* `key` por índice: los turnos solo se añaden al final. */}
-        {talk.turns.map((turn, i) => (
-          <Card key={i} testID={`talk-turn-${i}`}>
-            <View style={[styles.turn, turn.who === "me" && styles.mine]} accessibilityLiveRegion="polite" aria-live="polite">
-              <Text variant="label" color="textMuted">{turn.who === "them" ? name : "Tú"}</Text>
-              <Text eu>{turn.sentence.eu}</Text>
-              {turn.who === "them" && audio.has(turn.sentence.id) && (
-                <Button testID={`talk-listen-${i}`} variant="secondary" label="Escuchar" accessibilityLabel={`Escuchar «${turn.sentence.eu}»`} onPress={() => audio.play(turn.sentence.id)} />
-              )}
-              {turn.feedback && <Text testID={`talk-feedback-${i}`} color="textMuted">{turn.feedback}</Text>}
-            </View>
-          </Card>
-        ))}
+        {/* Una sola región viva para toda la charla: el lector anuncia cada turno nuevo. `key` por índice: los turnos solo se añaden al final. */}
+        <View style={styles.turns} accessibilityLiveRegion="polite" aria-live="polite">
+          {talk.turns.map((turn, i) => (
+            <Card key={i} testID={`talk-turn-${i}`}>
+              <View style={[styles.turn, turn.who === "me" && styles.mine]}>
+                <Text variant="label" color="textMuted">{turn.who === "them" ? name : "Tú"}</Text>
+                <Text eu>{turn.sentence.eu}</Text>
+                {turn.who === "them" && audio.has(turn.sentence.id) && (
+                  <Button testID={`talk-listen-${i}`} variant="secondary" label="Escuchar" accessibilityLabel={`Escuchar «${turn.sentence.eu}»`} onPress={() => audio.play(turn.sentence.id)} />
+                )}
+                {turn.feedback && <Text testID={`talk-feedback-${i}`} color="textMuted">{turn.feedback}</Text>}
+              </View>
+            </Card>
+          ))}
+        </View>
         {talk.at === null ? (
           <View style={styles.answer}>
             <Text testID="talk-done" variant="title" accessibilityRole="header">¡Conversación terminada!</Text>
@@ -103,7 +107,7 @@ function Chat({ pack, conv }: { pack: Pack; conv: Conversation }) {
               const s = sentences.get(r.sentence);
               return s ? (
                 <Text key={i} testID={`talk-hint-${i}`}>
-                  {`· ${shown(s.es[0])}`}
+                  {shown(s.es[0])}
                   {missed && <Text eu color="textMuted">{`  (${s.eu})`}</Text>}
                 </Text>
               ) : null;
@@ -119,7 +123,7 @@ function Chat({ pack, conv }: { pack: Pack; conv: Conversation }) {
               onChangeText={setText}
               autoCapitalize="sentences"
               autoCorrect={false}
-              submitBehavior="blurAndSubmit"
+              submitBehavior="submit"
               onSubmitEditing={send}
               placeholder="Escribe aquí"
               placeholderTextColor={colors.textMuted}
@@ -154,6 +158,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: "center", gap: space.lg, padding: space.xl },
   top: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.xl, paddingTop: space.md },
   body: { padding: space.xl, gap: space.md },
+  turns: { gap: space.md },
   turn: { gap: space.xs },
   mine: { alignItems: "flex-end" },
   answer: { gap: space.sm },

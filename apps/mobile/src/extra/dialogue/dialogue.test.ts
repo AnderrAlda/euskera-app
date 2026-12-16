@@ -69,6 +69,12 @@ describe("matchReply", () => {
     expect(matchReply(replies, sentences, "zortzietan han nagp", written)).toMatchObject({ index: 0, verdict: { kind: "typo" } });
   });
 
+  it("prefiere la respuesta exacta a una anterior que solo se le parece con una errata", () => {
+    const close = new Map([sentence("a", "Ogia dut."), sentence("b", "Ogia dot.")].map((s) => [s.id as string, s]));
+    const two = [{ sentence: "a", next: null }, { sentence: "b", next: null }] as typeof replies;
+    expect(matchReply(two, close, "ogia dot", written)).toMatchObject({ index: 1, verdict: { kind: "correct" } });
+  });
+
   it("no elige nada si no se parece a ninguna respuesta", () => {
     expect(matchReply(replies, sentences, "kaixo", written)).toBeNull();
     expect(matchReply(replies, sentences, "", written)).toBeNull();
