@@ -4,6 +4,7 @@ import { buy, maxShields, RULES, type LocalDay } from "@euskera/core";
 import { router } from "expo-router";
 import { useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
+import { loadReminder, practiceOf } from "../notify/reminder";
 import { useProgress } from "../progress/ProgressProvider";
 import { SocialFrame } from "../social/FriendsScreen";
 import { Button } from "../ui/Button";
@@ -26,6 +27,7 @@ export function StreakScreen() {
     <SocialFrame title={nombres.racha}>
       <Text testID="streak-count" variant="heading">{`${dias(p.streak)} seguidos cumpliendo la meta`}</Text>
       <Text color="textMuted">{`Cuenta cada día que llegas a tu meta de ${cuenta.xp(p.goal)}. La cambias en los ajustes.`}</Text>
+      <ReminderNote />
       <View style={styles.share}>
         <Button testID="share-streak" variant="secondary" label={`Compartir tu ${nombres.racha}`} onPress={() => router.push("/compartir?k=racha")} />
         <Button testID="share-year" variant="secondary" label="Tu año en euskera" onPress={() => router.push("/compartir?k=ano")} />
@@ -45,6 +47,23 @@ export function StreakScreen() {
         </Text>
       </Card>
     </SocialFrame>
+  );
+}
+
+/** A qué hora avisamos (P62): la habitual, si la hay; si no, la elegida. Sin recordatorio, nada. */
+function ReminderNote() {
+  const { events, today, streak, shields, practicedDays } = useProgress();
+  const chosen = useMemo(() => loadReminder(), []);
+  const usual = useMemo(() => practiceOf({ events, today, streak, shields, practicedDays }).usual, [events, today, streak, shields, practicedDays]);
+  if (!chosen) return null;
+  const { hour, minute } = usual ?? chosen;
+  const time = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+  return (
+    <Text testID="streak-reminder" color="textMuted">
+      {usual
+        ? `Te avisamos a las ${time}, la hora a la que sueles practicar.`
+        : `Te avisamos a las ${time}, la hora que elegiste. Si practicas a otra hora varios días, el aviso se mueve con ella.`}
+    </Text>
   );
 }
 
