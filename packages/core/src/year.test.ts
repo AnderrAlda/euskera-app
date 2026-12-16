@@ -46,6 +46,15 @@ describe("yearSummary (P53)", () => {
     expect(yearSummary(log, 2026, today).bestStreak).toBe(6);
   });
 
+  it("un Aterkia pagado con monedas compradas antes de un reinicio (P68) también guarda la Bidea", () => {
+    const paid: ProgressEvent = { ...at("p", "2026-12-01"), type: "coin_purchase", pack: "coins_small", coins: 200, transaction: "t1" };
+    const reset = { ...at("r", "2026-12-02"), type: "reset" } as ProgressEvent;
+    const shield: ProgressEvent = { ...at("s", "2026-12-10"), at: instant(noon("2026-12-10") + 60_000), type: "spend", item: "shield", coins: 100 };
+    const log = [paid, reset, lesson("a", "2026-12-10"), shield, ...["11", "12", "14", "15", "16"].map((d) => lesson(`d${d}`, `2026-12-${d}`))];
+    expect(derive(log, today, now).streak).toBe(6);
+    expect(yearSummary(log, 2026, today).bestStreak).toBe(6);
+  });
+
   it("lo anterior a un reinicio no cuenta", () => {
     const log = [lesson("a", "2026-01-01"), { ...at("r", "2026-02-01"), type: "reset" } as ProgressEvent, lesson("b", "2026-02-02")];
     expect(yearSummary(log, 2026, today)).toEqual({ year: 2026, xp: derive([log[2]], today, now).xp, lessons: 1, days: 1, words: 0, bestStreak: 1 });

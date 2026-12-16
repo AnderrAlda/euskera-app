@@ -1,3 +1,4 @@
+import { COIN_PACKS } from "@euskera/core";
 import { describe, expect, it } from "vitest";
 import { claimEntitlement, fromRow, loadEntitlement, parseEntitlement, resetEntitlementSession, saveEntitlement } from "./entitlement";
 import { offerTerms, sandboxStore, type Offer } from "./store";
@@ -71,5 +72,23 @@ describe("condiciones de una oferta", () => {
     const trial = offers.find((o) => o.trialDays)!;
     expect(await store.buy(trial)).toMatchObject({ plan: trial.plan, trial: true, willRenew: true, expiresAt: new Date(NOW + trial.trialDays! * 86_400_000).toISOString() });
     expect(await store.restore()).toMatchObject({ plan: trial.plan });
+  });
+});
+
+describe("paquetes de monedas en la tienda de pruebas (P68)", () => {
+  it("ofrece los paquetes del catálogo con su precio de ejemplo", async () => {
+    const offers = await sandboxStore(() => NOW).coinOffers();
+    expect(offers.map((o) => o.pack)).toEqual(COIN_PACKS.map((p) => p.id));
+    for (const o of offers) expect(o.price).toMatch(/€$/);
+  });
+
+  it("cada compra devuelve una transacción distinta, que es la que hace única la compra en el registro", async () => {
+    const store = sandboxStore(() => NOW);
+    const [o] = await store.coinOffers();
+    const a = await store.buyCoins(o!);
+    const b = await store.buyCoins(o!);
+    expect(a).toBeTruthy();
+    expect(b).toBeTruthy();
+    expect(a).not.toBe(b);
   });
 });

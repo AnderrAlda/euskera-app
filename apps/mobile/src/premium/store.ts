@@ -1,7 +1,7 @@
 // La tienda de los planes (P66): qué se ofrece, comprar y restaurar. En el móvil la da RevenueCat (sus productos,
 // precios y pruebas se crean en App Store Connect y Google Play Console); los precios nunca se escriben aquí.
 // `sandboxStore` es la tienda de pruebas: la usa la web (donde no hay tienda) para ver y probar el paywall.
-import type { Entitlement, PaidPlan } from "@euskera/core";
+import { COIN_PACKS, type Entitlement, type PaidPlan } from "@euskera/core";
 
 export type Offer = {
   id: string;
@@ -14,6 +14,9 @@ export type Offer = {
   family: boolean;
 };
 
+/** Un paquete de monedas (P68): un producto consumible de la tienda; cuántas monedas da lo dice `COIN_PACKS`. */
+export type CoinOffer = { pack: (typeof COIN_PACKS)[number]["id"]; price: string };
+
 export type Store = {
   /** true en la tienda de pruebas: la pantalla lo avisa. */
   sandbox: boolean;
@@ -22,6 +25,9 @@ export type Store = {
   buy(offer: Offer): Promise<Entitlement | null>;
   /** El derecho de las compras ya hechas con esta cuenta de la tienda; null si no hay. */
   restore(): Promise<Entitlement | null>;
+  coinOffers(): Promise<CoinOffer[]>;
+  /** El id de la transacción de la tienda tras cobrar el paquete; null si se canceló la compra. */
+  buyCoins(offer: CoinOffer): Promise<string | null>;
 };
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -44,8 +50,11 @@ const SANDBOX_OFFERS: Offer[] = [
   { id: "premium_ia_year", plan: "premium_ia", period: "year", price: "79,99 €", trialDays: null, family: false },
 ];
 
+const SANDBOX_COIN_PRICES: Record<CoinOffer["pack"], string> = { coins_small: "1,99 €", coins_medium: "4,99 €", coins_large: "9,99 €" };
+
 export function sandboxStore(now: () => number = Date.now): Store {
   let bought: Entitlement | null = null;
+  let sale = 0;
   return {
     sandbox: true,
     offers: async () => SANDBOX_OFFERS,
@@ -55,5 +64,8 @@ export function sandboxStore(now: () => number = Date.now): Store {
       return bought;
     },
     restore: async () => bought,
+    coinOffers: async () => COIN_PACKS.map((p) => ({ pack: p.id, price: SANDBOX_COIN_PRICES[p.id] })),
+    // Sin `crypto.randomUUID` (no lo hay en Hermes): el instante, un contador y algo de azar bastan para no repetirse.
+    buyCoins: async () => `sandbox-${now()}-${++sale}-${Math.random().toString(36).slice(2, 10)}`,
   };
 }

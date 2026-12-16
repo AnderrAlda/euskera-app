@@ -8,7 +8,7 @@ export type YearSummary = { year: number; xp: number; lessons: number; days: num
 export function yearSummary(log: readonly ProgressEvent[], year: number, today: LocalDay): YearSummary {
   const events = counted(log);
   const inYear = (d: LocalDay) => d.startsWith(`${year}-`);
-  const { items } = economy(events, today);
+  const { items } = economy(events, log, today);
   const boosts = items("xp_boost");
   const allLessons = events.filter((e) => e.type === "lesson_done");
   const lessons = allLessons.filter((e) => inYear(e.day));

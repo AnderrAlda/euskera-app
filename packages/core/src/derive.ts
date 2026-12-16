@@ -9,7 +9,7 @@ import { srs } from "./srs";
 export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Instant) {
   const events = counted(log);
   const lessons = events.filter((e) => e.type === "lesson_done");
-  const { questState, chestsOpened, coins, voided, items, granted } = economy(events, today);
+  const { questState, chestsOpened, coins, voided, items, granted } = economy(events, log, today);
   const wrongs = events.filter((e) => e.type === "answer").filter((e) => e.verdict === "wrong");
   const earned = lessonXp(lessons, items("xp_boost"), now);
   // La meta es una preferencia: sobrevive a un reinicio, así que se lee del registro entero.
@@ -43,13 +43,20 @@ export function derive(log: readonly ProgressEvent[], today: LocalDay, now: Inst
   };
 }
 
-/** Las monedas y lo comprado, contando solo las misiones y los cofres válidos. `events` ya viene de `counted`. */
-export function economy(events: readonly ProgressEvent[], today: LocalDay) {
+/**
+ * Las monedas y lo comprado, contando solo las misiones y los cofres válidos. `events` es `counted(log)`.
+ * Lo pagado con dinero (P68) sobrevive a un reinicio, como la meta: las compras se leen del registro entero
+ * (`settleCoins` cuenta cada transacción una vez, aunque se repita).
+ */
+export function economy(events: readonly ProgressEvent[], log: readonly ProgressEvent[], today: LocalDay) {
   const { validClaims, ...questState } = quests(events, today);
   const { opened: chestsOpened, valid: validChests } = chests(events);
-  const settled = settleCoins(
-    events.filter((e) => (e.type !== "quest_claim" || validClaims.has(e.id)) && (e.type !== "chest_open" || validChests.has(e.id))),
-  );
+  const settled = settleCoins([
+    ...events.filter(
+      (e) => e.type !== "coin_purchase" && (e.type !== "quest_claim" || validClaims.has(e.id)) && (e.type !== "chest_open" || validChests.has(e.id)),
+    ),
+    ...log.filter((e) => e.type === "coin_purchase"),
+  ]);
   return { ...settled, questState, chestsOpened };
 }
 
