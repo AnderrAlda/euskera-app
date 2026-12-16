@@ -109,6 +109,8 @@ test("tras una semana practicando a las 22:00, el recordatorio se mueve a esa ho
 
   await signIn(page);
   await page.goto("/");
+  // Primero que llegue la semana sincronizada: el hito que aparece con ella mueve el botón.
+  await expect(page.getByTestId("streak-milestone")).toBeVisible();
   await page.getByTestId("open-streak").click();
   await expect(page.getByTestId("streak-count")).toHaveText("7 días seguidos cumpliendo la meta");
   await expect(page.getByTestId("streak-reminder")).toHaveText("Te avisamos a las 22:00, la hora a la que sueles practicar.");
