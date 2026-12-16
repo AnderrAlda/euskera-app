@@ -150,6 +150,7 @@ episodes:
 conversations:
   - id: c_okindegia
     cefr: A1
+    title: "En la panadería"
     character: mikel
     start: n1
     nodes:

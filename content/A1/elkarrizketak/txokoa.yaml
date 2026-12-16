@@ -1,0 +1,46 @@
+# Conversación guiada de muestra (P57): Mikel organiza la cena del txoko y te pregunta si vienes.
+# Dos ramas: vienes (y dices qué traes) o no puedes. Una respuesta de bar vuelve a la pregunta con un aviso.
+# Usa frases de u05; las respuestas del usuario son frases que ya conoce.
+sentences:
+  - id: s_e_zer_ekarriko
+    eu: "Zer ekarriko duzu?"
+    speaker: mikel
+    tokens:
+      - { t: Zer, lemma: zer, gloss: qué }
+      - { t: ekarriko, lemma: ekarri, gloss: traerás }
+      - { t: duzu, lemma: edun, gloss: "(tú) aux.", tags: [aux_nor_nork] }
+    es: ["¿qué [vas a traer|traerás|traes]?"]
+  - id: s_e_lasai
+    eu: "Lasai, beste egun batean."
+    speaker: mikel
+    tokens:
+      - { t: Lasai, lemma: lasai, gloss: tranquilo }
+      - { t: beste, lemma: beste, gloss: otro }
+      - { t: egun, lemma: egun, gloss: día }
+      - { t: batean, lemma: bat, gloss: "en un", stem: 3, tags: [inessive] }
+    es: ["tranquilo, [otro día|en otra ocasión]", "tranquila, [otro día|en otra ocasión]"]
+conversations:
+  - id: c_txokoa
+    cefr: A1
+    title: "La cena del txoko"
+    character: mikel
+    start: n_galdera
+    nodes:
+      - id: n_galdera
+        says: s_gaur_afaria
+        replies:
+          - { sentence: s_zortzietan, next: n_bai }
+          - { sentence: s_ezin_dut, next: n_ez }
+          - { sentence: s_nik_kafea, next: n_galdera, feedback: "Mikel no te invita a un café: te pregunta si vienes a cenar al txoko." }
+      - id: n_bai
+        says: s_e_zer_ekarriko
+        replies:
+          - { sentence: s_nik_ogia, next: n_agurra }
+          - { sentence: s_lagun_bat, next: n_agurra }
+      - id: n_agurra
+        says: s_ederki
+        replies: []
+      - id: n_ez
+        says: s_e_lasai
+        replies:
+          - { sentence: s_ederki, next: null }

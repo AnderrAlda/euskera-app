@@ -1,7 +1,7 @@
-// La pestaña de práctica (P27, P28, P29, P30, P55): cada sesión enseña cuántas preguntas tiene hoy y la abre. La de errores enseña
+// La pestaña de práctica (P27, P28, P29, P30, P55, P56, P57): cada sesión enseña cuántas preguntas tiene hoy y la abre. La de errores enseña
 // además los fallos agrupados por gramática; los módulos de gramática van en su propia sección.
 import { mistakesByTag } from "@euskera/core";
-import type { AudioEpisode, Story } from "@euskera/schema";
+import type { AudioEpisode, Conversation, Story } from "@euskera/schema";
 import { router } from "expo-router";
 import { useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
@@ -109,6 +109,7 @@ export default function Practica() {
         <StoryShelf title="Historias" detail="Relatos cortos con la cuadrilla y preguntas para ver si los has entendido." stories={library.stories} />
         <StoryShelf title="Historias avanzadas" detail="Relatos más largos para B1 y B2." stories={library.advanced} />
         <EpisodeShelf episodes={pack?.episodes ?? []} />
+        <ConversationShelf conversations={pack?.conversations ?? []} />
         <Text variant="title" accessibilityRole="header">Gramática</Text>
         {MODULES.map(card)}
       </ScrollView>
@@ -149,6 +150,26 @@ function EpisodeShelf({ episodes }: { episodes: AudioEpisode[] }) {
             <Text variant="heading" accessibilityRole="header">{e.title}</Text>
             <Text color="textMuted">{`${e.cefr} · ${e.segments.length} partes`}</Text>
             <Button testID={`open-episode-${e.id}`} label="Escuchar" accessibilityLabel={`Escuchar ${e.title}`} onPress={() => router.push(`/episodio?e=${e.id}`)} />
+          </View>
+        </Card>
+      ))}
+    </>
+  );
+}
+
+/** Conversaciones guiadas: contestas a un personaje escribiendo o hablando, y la charla sigue según lo que digas. */
+function ConversationShelf({ conversations }: { conversations: Conversation[] }) {
+  if (conversations.length === 0) return null;
+  return (
+    <>
+      <Text variant="title" accessibilityRole="header">Conversaciones</Text>
+      <Text color="textMuted">Habla con la cuadrilla: contesta en euskera, escribiendo o en voz alta, y la conversación sigue según lo que digas.</Text>
+      {conversations.map((c) => (
+        <Card key={c.id} testID={`conversation-${c.id}`}>
+          <View style={styles.card}>
+            <Text variant="heading" accessibilityRole="header">{c.title}</Text>
+            <Text color="textMuted">{c.cefr}</Text>
+            <Button testID={`open-conversation-${c.id}`} label="Hablar" accessibilityLabel={`Empezar la conversación ${c.title}`} onPress={() => router.push(`/conversacion?c=${c.id}`)} />
           </View>
         </Card>
       ))}

@@ -97,7 +97,8 @@ const ConvNode = z.object({
   id: z.string(), says: SentenceId,
   replies: z.array(z.object({ sentence: SentenceId, next: z.string().nullable(), feedback: z.string().optional() })).default([]),
 });
-export const Conversation = z.object({ id: z.string(), cefr: Cefr, character: CharacterId, start: z.string(), nodes: z.array(ConvNode).min(1) });
+/** Conversación guiada (P57): árbol de nodos; el usuario contesta con una de las `replies` y `next: null` la termina. */
+export const Conversation = z.object({ id: z.string(), cefr: Cefr, title: z.string().min(1), character: CharacterId, start: z.string(), nodes: z.array(ConvNode).min(1) });
 
 export const CharacterCall = z.object({
   id: z.string(), character: CharacterId, scenario: z.string(), maxCefr: Cefr,

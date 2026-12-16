@@ -187,7 +187,7 @@ describe("fase integridad", () => {
     });
     files.push({
       file: "content/A1/u01-bar/charla.yaml", level: "A1",
-      data: { conversations: [{ id: "c1", cefr: "A1", character: "mikel", start: "n1", nodes: [{ id: "n1", says: "s_a", replies: [{ sentence: "s_b", next: "n9" }] }] }] },
+      data: { conversations: [{ id: "c1", cefr: "A1", title: "Charla", character: "mikel", start: "n1", nodes: [{ id: "n1", says: "s_a", replies: [{ sentence: "s_b", next: "n9" }] }] }] },
     });
     const r = failure(files);
     expect(r.phase).toBe("integridad");
