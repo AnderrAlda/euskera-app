@@ -2,6 +2,7 @@ export { ACHIEVEMENTS, achievements, levelScore, type Achievement, type Achievem
 export { chestCoins, lessonChest, openChest, RULES_CHESTS, unitChest, type ChestStatus } from "./chests";
 export { derive } from "./derive";
 export { activePlan, PLAN_FEATURES, subscriptionChanges, type Entitlement, type PaidPlan, type Plan, type SubscriptionChange } from "./premium";
+export { PAIR_RULES, pairWeek, sharedStreak } from "./pair";
 export { yearSummary, type YearSummary } from "./year";
 export { REMINDER_RULES, reminderTime, riskDays, usualPracticeTime, type ClockTime } from "./reminders";
 export { AVATAR_PIECES, avatar, buyPiece, DEFAULT_OUTFIT, wear, type AvatarPieceId, type AvatarSlot, type Outfit } from "./avatar";
