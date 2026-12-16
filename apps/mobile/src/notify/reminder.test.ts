@@ -182,6 +182,16 @@ describe("recordatorio inteligente (P62)", () => {
     expect(p).toEqual({ usual: null, done: [day(16)], risk: [day(17)], streak: 3 });
   });
 
+  it("practiceOf no cambia con eventos que no mueven el plan: ReminderSync no reprograma por ellos", () => {
+    const base = { today: day(16), streak: 3, shields: 0, practicedDays: new Set([day(15), day(16)]) };
+    const lesson = (id: string, h: number): ProgressEvent => ({ id: eventId(id), day: day(16), at: instant(new Date(2026, 11, 16, h).getTime()), type: "lesson_done", lesson: "u_a1_01/l1", xp: 10, perfect: false, combo: 0 });
+    const answer: ProgressEvent = { id: eventId("a"), day: day(16), at: instant(new Date(2026, 11, 16, 9).getTime()), type: "answer", verdict: "correct", words: [], tags: [] };
+    const key = (events: ProgressEvent[]) => JSON.stringify(practiceOf({ ...base, events }));
+    expect(key([lesson("x", 8), answer, lesson("y", 10)])).toBe(key([lesson("x", 8)]));
+    expect(key([lesson("x", 8)])).not.toBe(JSON.stringify(practiceOf({ ...base, practicedDays: new Set([day(15)]), events: [lesson("x", 8)] })));
+    for (const m of RISK_MESSAGES) expect(m.body(1)).not.toMatch(/1 día seguidos/);
+  });
+
   it("syncReminders usa la hora habitual y el plan del progreso", async () => {
     const scheduled = new Map<string, PlannedReminder>();
     const notifier: Notifier = { scheduledIds: async () => [...scheduled.keys()], cancel: async (id) => void scheduled.delete(id), schedule: async (p) => void scheduled.set(p.id, p) };

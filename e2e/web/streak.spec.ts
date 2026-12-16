@@ -113,4 +113,5 @@ test("tras una semana practicando a las 22:00, el recordatorio se mueve a esa ho
   await expect(page.getByTestId("streak-count")).toHaveText("7 días seguidos cumpliendo la meta");
   await expect(page.getByTestId("streak-reminder")).toHaveText("Te avisamos a las 22:00, la hora a la que sueles practicar.");
   await shot(page, "p62-recordatorio-22h");
+  await page.getByTestId("streak-reminder").screenshot({ path: `${process.env.OUT}/p62-recordatorio-linea.png` });
 });

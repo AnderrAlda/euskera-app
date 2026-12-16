@@ -27,6 +27,7 @@ export function StreakScreen() {
     <SocialFrame title={nombres.racha}>
       <Text testID="streak-count" variant="heading">{`${dias(p.streak)} seguidos cumpliendo la meta`}</Text>
       <Text color="textMuted">{`Cuenta cada día que llegas a tu meta de ${cuenta.xp(p.goal)}. La cambias en los ajustes.`}</Text>
+      <ReminderNote />
       <View style={styles.share}>
         <Button testID="share-streak" variant="secondary" label={`Compartir tu ${nombres.racha}`} onPress={() => router.push("/compartir?k=racha")} />
         <Button testID="share-year" variant="secondary" label="Tu año en euskera" onPress={() => router.push("/compartir?k=ano")} />
@@ -36,7 +37,6 @@ export function StreakScreen() {
         <Text variant="heading" accessibilityRole="header">{nombres.protectorDeRacha}</Text>
         <Text>{`Tienes ${p.shields}; puedes llevar hasta ${maxShields(p.streak)}. Cada uno guarda tu ${nombres.racha} un día que no llegues a la meta; se usan solos.`}</Text>
       </Card>
-      <ReminderNote />
       {p.streak === 0 && p.repairable > 0 && <Repair days={p.repairable} />}
       <Card testID="streak-club">
         <Text variant="heading" accessibilityRole="header">{`Club ${nombres.club}`}</Text>

@@ -34,7 +34,7 @@ export const MESSAGES = [
 // La racha en juego, sin culpa: se dice lo que hay y se deja salir.
 export const RISK_MESSAGES = [
   { title: "Gaur ere?", body: (n: number) => `Tu ${nombres.racha} va por ${dias(n)}. Una lección corta y sigue; si hoy no puede ser, no pasa nada.` },
-  { title: "Bidea zain", body: (n: number) => `${dias(n)} seguidos. Cinco minutos de euskera y mañana suma uno más.` },
+  { title: "Bidea zain", body: (n: number) => `Tu ${nombres.racha}: ${dias(n)}. Cinco minutos de euskera y mañana suma uno más.` },
 ] as const;
 
 /** El aviso de la racha en juego no sale antes de esta hora: aún da tiempo a una lección. */
@@ -77,6 +77,7 @@ export function practiceOf(p: {
 /**
  * Los avisos de los próximos DAYS_AHEAD días, el primero estrictamente después de `now`, a la hora habitual (si la
  * hay) o a la elegida. Un día ya hecho no tiene aviso; uno con la racha en juego tiene el de la racha, no antes de RISK_AT.
+ * Una hora que cae en el salto de primavera la corrige `Date` (sale una hora después): se acepta.
  */
 export function planReminders(chosen: Reminder, now: Date, practice?: Practice): PlannedReminder[] {
   const time = practice?.usual ?? chosen;
@@ -86,15 +87,14 @@ export function planReminders(chosen: Reminder, now: Date, practice?: Practice):
     const day = new Date(y, m, d);
     const key = `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}` as LocalDay;
     if (practice?.done.includes(key)) continue;
-    const risk = practice?.risk.includes(key);
-    const { hour, minute } = risk && minutes(RISK_AT) > minutes(time) ? RISK_AT : time;
+    const risk = practice?.risk.includes(key) ? practice.streak : null;
+    const { hour, minute } = risk !== null && minutes(RISK_AT) > minutes(time) ? RISK_AT : time;
     const at = new Date(y, m, d, hour, minute);
     if (at <= now) continue;
     // El texto depende solo del día: reprogramar no lo cambia y dos días seguidos nunca repiten.
     const n = Math.round(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 86_400_000);
-    const msg = risk
-      ? { title: RISK_MESSAGES[n % RISK_MESSAGES.length].title, body: RISK_MESSAGES[n % RISK_MESSAGES.length].body(practice!.streak) }
-      : MESSAGES[n % MESSAGES.length];
+    const r = RISK_MESSAGES[n % RISK_MESSAGES.length];
+    const msg = risk !== null ? { title: r.title, body: r.body(risk) } : MESSAGES[n % MESSAGES.length];
     plan.push({ id: `${PREFIX}${key}`, at, ...msg });
   }
   return plan;
