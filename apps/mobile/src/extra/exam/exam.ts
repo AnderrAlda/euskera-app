@@ -1,6 +1,6 @@
 // Preparación de examen (P59): simulacros con la estructura pública de las pruebas de perfil lingüístico. Aquí solo lo
 // puro: las preguntas en el orden de la prueba y el resultado orientativo. La app prepara; nunca certifica.
-import type { Verdict } from "@euskera/core";
+import { shuffled, type Verdict } from "@euskera/core";
 import type { ExamPart, ExamSet, Exercise } from "@euskera/schema";
 
 export const PARTS: Record<ExamPart, { title: string; eu: string }> = {
@@ -18,10 +18,22 @@ export type ExamStep = { part: ExamPart; exercise: Exercise };
 
 /**
  * Las preguntas del simulacro, parte a parte. Lo que no se puede plantear (sin clip, sin reconocedor, o la escucha o
- * el habla desactivadas) se salta sin cambiarlo por la versión escrita: esa parte queda sin practicar.
+ * el habla desactivadas) se salta sin cambiarlo por la versión escrita: si se salta entera, esa parte queda sin
+ * practicar; si solo se salta alguna, la parte cuenta con las que quedan.
  */
 export function examSteps(exam: ExamSet, canAsk: (e: Exercise) => boolean): ExamStep[] {
-  return exam.sections.flatMap((s) => s.exercises.filter(canAsk).map((exercise) => ({ part: s.part, exercise })));
+  return exam.sections.flatMap((s, si) =>
+    s.exercises.flatMap((e, i) => (canAsk(e) ? [{ part: s.part, exercise: withShuffledOptions(e, `${exam.id}/${si}/${i}`) }] : [])),
+  );
+}
+
+/**
+ * El contenido pone la opción correcta la primera. En una lección da igual, pero en un simulacro «siempre la primera»
+ * daría el resultado hecho: se barajan, con una semilla estable para que el orden no cambie entre renders.
+ */
+function withShuffledOptions(e: Exercise, seed: string): Exercise {
+  if (!("options" in e) || !e.options) return e;
+  return { ...e, options: shuffled<unknown>(e.options, seed) } as Exercise;
 }
 
 /** «ready»: todas las partes al 70 % o más y ninguna sin practicar; «close»: la mitad o más bien; «keep»: menos. */

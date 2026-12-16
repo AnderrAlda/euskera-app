@@ -1,6 +1,6 @@
 # Simulacro A1 (P59): sigue la estructura pública de las pruebas de perfil lingüístico, con sus cinco partes en
 # orden: comprensión lectora, comprensión oral, estructuras, expresión escrita y expresión oral. Es preparación,
-# no un examen oficial. Solo usa frases de las unidades u01-u05; la opción correcta va la primera.
+# no un examen oficial. Solo usa frases y vocabulario de u01-u05. La opción correcta va la primera: la app las baraja.
 exams:
   - id: ex_a1_1
     target: A1
@@ -9,12 +9,12 @@ exams:
       - part: reading
         exercises:
           - kind: read_answer
-            text: { genre: notice, eu: "Azoka: larunbatean, goizean, plazan. Sagarrak eta tomateak." }
-            question: "¿Cuándo es el mercado?"
+            text: { genre: notice, eu: "Sagarrak eta tomateak: larunbatean, eguerdian, plazan." }
+            question: "¿Cuándo se venden las manzanas y los tomates?"
             options:
-              - { text: "El sábado por la mañana", correct: true }
-              - { text: "El sábado al mediodía", why: "Goizean es por la mañana; eguerdian sería al mediodía." }
-              - { text: "Hoy por la mañana", why: "Larunbatean es el sábado, no hoy (gaur)." }
+              - { text: "El sábado al mediodía", correct: true }
+              - { text: "Mañana al mediodía", why: "Larunbatean es el sábado; mañana sería bihar." }
+              - { text: "Hoy al mediodía", why: "Larunbatean es el sábado; hoy sería gaur." }
           - kind: read_answer
             text: { genre: message, eu: "Kaixo, Maddi! Gaur ezin dut, lana daukat. Bihar mendira goaz?" }
             question: "¿Qué propone para mañana?"
@@ -28,7 +28,7 @@ exams:
             sentence: s_zortzietan
             options:
               - { text: "Zortzietan han nago.", correct: true }
-              - { text: "Zazpietan han nago.", why: "Has oído zortzietan, a las ocho." }
+              - { text: "Zortzietan etxean nago.", why: "Has oído han (allí), no etxean (en casa)." }
           - kind: listen_choose
             sentence: s_gailurrera
             options:
@@ -41,7 +41,7 @@ exams:
             blank: 0
             options:
               - { text: Errenterian, correct: true }
-              - { text: Errenteriara, why: "-ra es a dónde vas; para dónde vives, -n." }
+              - { text: Errenteriara, why: "-ra es adónde vas; para dónde vives (dónde estás), -n." }
               - { text: Errenteria, why: "Falta el caso de lugar -n." }
           - kind: complete_dialogue
             turns: [s_zenbat_da, s_bi_euro]

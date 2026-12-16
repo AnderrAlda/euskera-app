@@ -18,6 +18,21 @@ describe("examSteps", () => {
     expect(examSteps(exam, () => true).map((s) => s.part)).toEqual(["reading", "reading", "listening", "speaking"]);
   });
 
+  it("baraja las opciones de forma estable: en un examen la correcta no puede ir siempre la primera", () => {
+    if (!bundled.ok) throw new Error(bundled.error);
+    const real = bundled.pack.exams[0];
+    const optionsOf = (e: Exercise): readonly unknown[] => ("options" in e && e.options ? e.options : []);
+    const firsts = (steps: ReturnType<typeof examSteps>) =>
+      steps.flatMap((s) => optionsOf(s.exercise).slice(0, 1).map((o) => (o as { correct?: boolean }).correct === true));
+    const once = examSteps(real, () => true);
+    expect(firsts(once).length).toBeGreaterThan(3);
+    expect(firsts(once).every(Boolean)).toBe(false);
+    expect(examSteps(real, () => true)).toEqual(once);
+    // El contenido no cambia: las mismas opciones, en otro orden.
+    const original = real.sections.flatMap((s) => s.exercises);
+    once.forEach((s, i) => expect(new Set(optionsOf(s.exercise))).toEqual(new Set(optionsOf(original[i]))));
+  });
+
   it("salta lo que no se puede plantear, sin cambiarlo por otra cosa", () => {
     expect(examSteps(exam, (e) => e.kind !== "speak").map((s) => s.exercise.kind)).toEqual(["read_answer", "read_answer", "listen_choose"]);
   });

@@ -1,5 +1,5 @@
 // Fase 2: ids únicos y toda referencia resuelve dentro del nivel. El error señala quien referencia.
-import type { Conversation, Exercise, Sentence } from "@euskera/schema";
+import { type Conversation, ExamPart, type Exercise, type Sentence } from "@euskera/schema";
 import type { Corpus, Issue, Located, Path } from "./types";
 
 /** Un solo punto de salida de errores y de búsqueda de ids para el nivel entero. */
@@ -112,6 +112,8 @@ function checkUnique<T>(items: Located<T>[], idOf: (v: T) => string, noun: strin
   }
 }
 
+const EXAM_ORDER = ExamPart.options;
+
 function checkCefr(items: Located<{ cefr: string }>[], level: Level) {
   for (const loc of items)
     if (loc.value.cefr !== level.corpus.level)
@@ -202,9 +204,16 @@ export function checkLevel(corpus: Corpus): Issue[] {
 
   for (const loc of c.grammar) loc.value.exercises.forEach((e, i) => checkExercise(e, ["exercises", i], lv.at(loc)));
   for (const loc of c.placement) checkExercise(loc.value.exercise, ["exercise"], lv.at(loc));
-  for (const loc of c.exams)
+  for (const loc of c.exams) {
     if (loc.value.target !== corpus.level)
       lv.at(loc).problem(["target"], `el simulacro es de ${loc.value.target} y está en la carpeta ${corpus.level}`);
+    // Cada parte una sola vez y en el orden de la prueba: el resultado se da por partes.
+    const order = loc.value.sections.map((s) => EXAM_ORDER.indexOf(s.part));
+    order.forEach((o, i) => {
+      if (i > 0 && o <= order[i - 1])
+        lv.at(loc).problem(["sections", i, "part"], `la parte «${loc.value.sections[i].part}» está repetida o fuera del orden de la prueba (${EXAM_ORDER.join(", ")})`);
+    });
+  }
   for (const loc of c.exams)
     loc.value.sections.forEach((sec, si) => sec.exercises.forEach((e, i) => checkExercise(e, ["sections", si, "exercises", i], lv.at(loc))));
 

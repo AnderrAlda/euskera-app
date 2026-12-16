@@ -81,7 +81,11 @@ function Mock({ pack, exam }: { pack: Pack; exam: ExamSet }) {
           {exam.sections.map((s) => (
             <Text key={s.part} testID={`exam-part-${s.part}`}>{`· ${PARTS[s.part].title} (${PARTS[s.part].eu})`}</Text>
           ))}
-          <Button testID="exam-start" label="Empezar el simulacro" disabled={steps.length === 0} onPress={() => setStarted(true)} />
+          {steps.length > 0 ? (
+            <Button testID="exam-start" label="Empezar el simulacro" onPress={() => setStarted(true)} />
+          ) : (
+            <Text testID="exam-empty">Ahora no se puede plantear ninguna pregunta. Revisa en los ajustes si tienes la escucha o el habla desactivadas.</Text>
+          )}
           <Button testID="exam-back" variant="secondary" label="Volver" onPress={back} />
         </ScrollView>
       </SafeAreaView>
@@ -134,7 +138,8 @@ function Mock({ pack, exam }: { pack: Pack; exam: ExamSet }) {
   return (
     <SafeAreaView style={styles.flex}>
       <View style={styles.top}>
-        <View style={styles.flex}>
+        {/* El cambio de parte y de pregunta se anuncia al lector de pantalla. */}
+        <View style={styles.flex} accessibilityLiveRegion="polite" aria-live="polite">
           <Text testID="exam-section" variant="heading" accessibilityRole="header">{`${part.title} · ${part.eu}`}</Text>
           <Text testID="exam-progress" color="textMuted">{`Pregunta ${at + 1} de ${steps.length}`}</Text>
         </View>

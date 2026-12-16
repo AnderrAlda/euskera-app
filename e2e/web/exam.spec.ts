@@ -5,8 +5,9 @@ import { skipOnboarding } from "./onboarded";
 
 const shooter = (page: Page) => (name: string) => page.screenshot({ path: `${process.env.OUT}/${name}.png`, fullPage: true });
 
-async function choose(page: Page, option: number) {
-  await page.getByTestId(`option-${option}`).click();
+// Las opciones van barajadas en el simulacro: se eligen por su texto.
+async function choose(page: Page, text: string) {
+  await page.locator('[data-testid^="option-"]').filter({ hasText: new RegExp(`^${text}$`) }).click();
   await page.getByTestId("check").click();
 }
 
@@ -22,6 +23,7 @@ test("un simulacro A1 completo da un resultado orientativo por partes, sin prese
   await page.goto("/practica");
   await expect(page.getByRole("heading", { name: "Preparación de examen" })).toBeVisible();
   await expect(page.getByTestId("exam-ex_a1_1")).toContainText("A1 · 5 partes");
+  await expect(page.getByText("no es un examen oficial")).toBeVisible();
   await page.getByTestId("open-exam-ex_a1_1").click();
 
   // La portada dice qué es y qué no, y las partes en el orden de la prueba.
@@ -36,18 +38,18 @@ test("un simulacro A1 completo da un resultado orientativo por partes, sin prese
     await expect(page.getByTestId("verdict")).toHaveText(verdict);
     await page.getByTestId("exam-next").click();
   };
-  await step(1, "Comprensión lectora · Irakurmena", () => choose(page, 0));
-  await step(2, "Comprensión lectora · Irakurmena", () => choose(page, 0));
-  await step(3, "Comprensión oral · Entzumena", () => choose(page, 0));
-  await step(4, "Comprensión oral · Entzumena", () => choose(page, 0));
+  await step(1, "Comprensión lectora · Irakurmena", () => choose(page, "El sábado al mediodía"));
+  await step(2, "Comprensión lectora · Irakurmena", () => choose(page, "Ir al monte"));
+  await step(3, "Comprensión oral · Entzumena", () => choose(page, "Zortzietan han nago."));
+  await step(4, "Comprensión oral · Entzumena", () => choose(page, "Gailurrera ordubete falta da."));
   // Un fallo en estructuras: da la respuesta y el porqué, sin cortar el simulacro.
   await expect(page.getByTestId("exam-progress")).toHaveText("Pregunta 5 de 8");
-  await choose(page, 1);
+  await choose(page, "Errenteriara");
   await expect(page.getByTestId("verdict")).toHaveText("No es correcto");
-  await expect(page.getByTestId("why")).toContainText("-ra es a dónde vas");
+  await expect(page.getByTestId("why")).toContainText("-ra es adónde vas");
   await shot("examen-fallo");
   await page.getByTestId("exam-next").click();
-  await step(6, "Estructuras y vocabulario · Egiturak", () => choose(page, 0));
+  await step(6, "Estructuras y vocabulario · Egiturak", () => choose(page, "Bi euro dira."));
   await step(7, "Expresión escrita · Idazmena", () => write(page, "Kafe bat nahi dut"));
   await expect(page.getByTestId("exam-next")).toHaveCount(0);
   await write(page, "Nekatuta nago");

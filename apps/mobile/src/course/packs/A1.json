@@ -1,5 +1,5 @@
 {
-  "version": "571107af4611",
+  "version": "02600f0a6cf7",
   "characters": [
     {
       "id": "ane",
@@ -4239,23 +4239,23 @@
               "kind": "read_answer",
               "text": {
                 "genre": "notice",
-                "eu": "Azoka: larunbatean, goizean, plazan. Sagarrak eta tomateak."
+                "eu": "Sagarrak eta tomateak: larunbatean, eguerdian, plazan."
               },
-              "question": "¿Cuándo es el mercado?",
+              "question": "¿Cuándo se venden las manzanas y los tomates?",
               "options": [
                 {
-                  "text": "El sábado por la mañana",
+                  "text": "El sábado al mediodía",
                   "correct": true
                 },
                 {
-                  "text": "El sábado al mediodía",
+                  "text": "Mañana al mediodía",
                   "correct": false,
-                  "why": "Goizean es por la mañana; eguerdian sería al mediodía."
+                  "why": "Larunbatean es el sábado; mañana sería bihar."
                 },
                 {
-                  "text": "Hoy por la mañana",
+                  "text": "Hoy al mediodía",
                   "correct": false,
-                  "why": "Larunbatean es el sábado, no hoy (gaur)."
+                  "why": "Larunbatean es el sábado; hoy sería gaur."
                 }
               ]
             },
@@ -4297,9 +4297,9 @@
                   "correct": true
                 },
                 {
-                  "text": "Zazpietan han nago.",
+                  "text": "Zortzietan etxean nago.",
                   "correct": false,
-                  "why": "Has oído zortzietan, a las ocho."
+                  "why": "Has oído han (allí), no etxean (en casa)."
                 }
               ]
             },
@@ -4335,7 +4335,7 @@
                 {
                   "text": "Errenteriara",
                   "correct": false,
-                  "why": "-ra es a dónde vas; para dónde vives, -n."
+                  "why": "-ra es adónde vas; para dónde vives (dónde estás), -n."
                 },
                 {
                   "text": "Errenteria",

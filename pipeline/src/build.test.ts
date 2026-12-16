@@ -170,6 +170,11 @@ describe("fase integridad", () => {
     expect(r.issues).toEqual([expect.objectContaining({ path: ["exams", 0, "target"] })]);
   });
 
+  it("un simulacro con una parte repetida o fuera de orden señala esa parte", () => {
+    const r = failure(mutate("azterketak/a1.yaml", (d) => (d.exams[0].sections[2].part = "reading")));
+    expect(r.issues).toEqual([expect.objectContaining({ path: ["exams", 0, "sections", 2, "part"] })]);
+  });
+
   it("un hueco fuera de la frase falla", () => {
     const r = failure(mutate("unidad.yaml", (d) => (d.units[0].lessons[0].exercises[5].blank = 9)));
     expect(r.issues[0]).toMatchObject({ file: unidad, path: ["units", 0, "lessons", 0, "exercises", 5, "blank"] });
