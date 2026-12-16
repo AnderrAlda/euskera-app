@@ -85,6 +85,28 @@ jobs:
 
   # Android no se verifica en local (solo iOS y web). Este job compila la app en Release, con el JS empaquetado,
   # la instala en un emulador y recorre los mismos flujos de Maestro que npm run verify (scripts/verify-android.sh).
+  # Compila la app de iOS con la extensión del widget (P65) para el simulador, sin firmar: comprueba que el
+  # proyecto nativo que genera prebuild (plugins incluidos) compila. No ejecuta nada; eso lo hace el operador.
+  ios:
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.app == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx expo prebuild --platform ios
+        working-directory: apps/mobile
+        env: { CI: 1 }
+      - run: |
+          xcodebuild build -workspace Urrats.xcworkspace -scheme Urrats -configuration Debug \
+            -sdk iphonesimulator -arch arm64 CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > build.log 2>&1 \
+            || { grep -E "error:" build.log | head -40; tail -60 build.log; exit 1; }
+          tail -5 build.log
+        working-directory: apps/mobile/ios
+
   # Solo corre en main y en los PR que tocan la app: un cambio de docs o del pipeline no la cambia.
   # Compila una sola ABI, la del emulador, y guarda ~/.gradle en caché.
   android:

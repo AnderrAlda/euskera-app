@@ -6,6 +6,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { packs } from "../course/updates";
 import { ReminderSync } from "../notify/ReminderSync";
+import { WidgetSync } from "../notify/widget/WidgetSync";
 import { ProgressProvider } from "../progress/ProgressProvider";
 import { fuentes } from "../ui/fonts";
 import { useTheme } from "../ui/theme";
@@ -23,6 +24,7 @@ export default function RootLayout() {
   return (
     <ProgressProvider>
       <ReminderSync />
+      <WidgetSync />
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
     </ProgressProvider>
