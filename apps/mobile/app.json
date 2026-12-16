@@ -63,7 +63,8 @@
           "recordAudioAndroid": true,
           "enableBackgroundPlayback": true
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,
