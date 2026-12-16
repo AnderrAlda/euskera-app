@@ -5,7 +5,12 @@
 // No se usa un disparador diario repetido porque repetiría siempre el mismo texto: se programan avisos de fecha
 // fija para los próximos DAYS_AHEAD días, cada uno con su texto, y se reprograman cada vez que se abre la app.
 // Si alguien deja la app más de DAYS_AHEAD días, los avisos se acaban solos: no insistimos a quien lo ha dejado.
+//
+// P62: la hora se mueve a la que suele practicar (`usualPracticeTime` del core), hoy no se avisa si ya cumplió la
+// meta y, el día en que la racha está en juego, el aviso de ese día es uno tranquilo sobre la racha.
+import { riskDays, usualPracticeTime, type Instant, type LocalDay, type ProgressEvent } from "@euskera/core";
 import { deviceStorage as device, type KeyValue } from "../device";
+import { nombres } from "../ui/nombres";
 
 export type Reminder = { hour: number; minute: number };
 
@@ -26,6 +31,15 @@ export const MESSAGES = [
   { title: "Aupa!", body: "¿Un rato de euskera? Si hoy no puede ser, mañana también existe." },
 ] as const;
 
+// La racha en juego, sin culpa: se dice lo que hay y se deja salir.
+export const RISK_MESSAGES = [
+  { title: "Gaur ere?", body: (n: number) => `Tu ${nombres.racha} va por ${dias(n)}. Una lección corta y sigue; si hoy no puede ser, no pasa nada.` },
+  { title: "Bidea zain", body: (n: number) => `${dias(n)} seguidos. Cinco minutos de euskera y mañana suma uno más.` },
+] as const;
+
+/** El aviso de la racha en juego no sale antes de esta hora: aún da tiempo a una lección. */
+export const RISK_AT: Reminder = { hour: 21, minute: 0 };
+
 export const DAYS_AHEAD = 14;
 const PREFIX = "recordatorio-";
 const KEY = "euskera.reminder.v1";
@@ -34,16 +48,54 @@ export type PlannedReminder = { id: string; at: Date; title: string; body: strin
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Los avisos de los próximos DAYS_AHEAD días a la hora local elegida, el primero estrictamente después de `now`. */
-export function planReminders({ hour, minute }: Reminder, now: Date): PlannedReminder[] {
+const dias = (n: number) => `${n} ${n === 1 ? "día" : "días"}`;
+const minutes = (t: Reminder) => t.hour * 60 + t.minute;
+
+/** Lo que el progreso cambia del plan (P62): la hora habitual, los días ya hechos y los días con la racha en juego. */
+export type Practice = { usual: Reminder | null; done: readonly LocalDay[]; risk: readonly LocalDay[]; streak: number };
+
+const minuteOf = (at: Instant) => {
+  const d = new Date(at);
+  return d.getHours() * 60 + d.getMinutes();
+};
+
+export function practiceOf(p: {
+  events: readonly ProgressEvent[];
+  today: LocalDay;
+  streak: number;
+  shields: number;
+  practicedDays: ReadonlySet<LocalDay>;
+}): Practice {
+  return {
+    usual: usualPracticeTime(p.events, p.today, minuteOf),
+    done: p.practicedDays.has(p.today) ? [p.today] : [],
+    risk: riskDays(p, p.today),
+    streak: p.streak,
+  };
+}
+
+/**
+ * Los avisos de los próximos DAYS_AHEAD días, el primero estrictamente después de `now`, a la hora habitual (si la
+ * hay) o a la elegida. Un día ya hecho no tiene aviso; uno con la racha en juego tiene el de la racha, no antes de RISK_AT.
+ */
+export function planReminders(chosen: Reminder, now: Date, practice?: Practice): PlannedReminder[] {
+  const time = practice?.usual ?? chosen;
   const plan: PlannedReminder[] = [];
   for (let i = 0; plan.length < DAYS_AHEAD; i++) {
-    const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, hour, minute);
+    const [y, m, d] = [now.getFullYear(), now.getMonth(), now.getDate() + i];
+    const day = new Date(y, m, d);
+    const key = `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}` as LocalDay;
+    if (practice?.done.includes(key)) continue;
+    const risk = practice?.risk.includes(key);
+    const { hour, minute } = risk && minutes(RISK_AT) > minutes(time) ? RISK_AT : time;
+    const at = new Date(y, m, d, hour, minute);
     if (at <= now) continue;
-    const [y, m, d] = [at.getFullYear(), at.getMonth(), at.getDate()];
     // El texto depende solo del día: reprogramar no lo cambia y dos días seguidos nunca repiten.
-    const msg = MESSAGES[Math.round(Date.UTC(y, m, d) / 86_400_000) % MESSAGES.length];
-    plan.push({ id: `${PREFIX}${y}-${pad(m + 1)}-${pad(d)}`, at, ...msg });
+    const n = Math.round(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 86_400_000);
+    const msg = risk
+      ? { title: RISK_MESSAGES[n % RISK_MESSAGES.length].title, body: RISK_MESSAGES[n % RISK_MESSAGES.length].body(practice!.streak) }
+      : MESSAGES[n % MESSAGES.length];
+    plan.push({ id: `${PREFIX}${key}`, at, ...msg });
   }
   return plan;
 }
@@ -56,9 +108,9 @@ export type Notifier = {
 };
 
 /** Sustituye los avisos propios programados por el plan de `reminder` (o ninguno). Devuelve cuántos programa. */
-export async function syncReminders(notifier: Notifier, reminder: Reminder | null, now: Date): Promise<number> {
+export async function syncReminders(notifier: Notifier, reminder: Reminder | null, now: Date, practice?: Practice): Promise<number> {
   for (const id of await notifier.scheduledIds()) if (id.startsWith(PREFIX)) await notifier.cancel(id);
-  const plan = reminder ? planReminders(reminder, now) : [];
+  const plan = reminder ? planReminders(reminder, now, practice) : [];
   for (const p of plan) await notifier.schedule(p);
   return plan.length;
 }

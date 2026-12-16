@@ -2,6 +2,7 @@ export { ACHIEVEMENTS, achievements, levelScore, type Achievement, type Achievem
 export { chestCoins, lessonChest, openChest, RULES_CHESTS, unitChest, type ChestStatus } from "./chests";
 export { derive } from "./derive";
 export { yearSummary, type YearSummary } from "./year";
+export { REMINDER_RULES, reminderTime, riskDays, usualPracticeTime, type ClockTime } from "./reminders";
 export { AVATAR_PIECES, avatar, buyPiece, DEFAULT_OUTFIT, wear, type AvatarPieceId, type AvatarSlot, type Outfit } from "./avatar";
 export { ELITE_TIER, LEAGUE_RULES, rankGroup, settleGroup, weeklyXp, weekOf, type Outcome, type Ranked, type Standing } from "./leagues";
 export {

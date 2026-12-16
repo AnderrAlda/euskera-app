@@ -10,7 +10,7 @@ import {
   setNotificationChannelAsync,
 } from "expo-notifications";
 import { Platform } from "react-native";
-import { loadReminder, saveReminder, syncReminders, type Notifier, type Reminder } from "./reminder";
+import { loadReminder, saveReminder, syncReminders, type Notifier, type Practice, type Reminder } from "./reminder";
 
 const CHANNEL = "recordatorio";
 
@@ -58,11 +58,14 @@ export async function enableReminder(reminder: Reminder): Promise<boolean> {
   });
 }
 
-/** Al abrir la app: rellena los próximos días con la hora guardada (si el usuario dio permiso). */
-export async function refreshReminders(): Promise<void> {
+/**
+ * Al abrir la app y cuando cambia el progreso (P62): rellena los próximos días con la hora guardada, ajustada a la
+ * habitual, sin aviso hoy si ya está hecho y con el de la racha cuando está en juego (si el usuario dio permiso).
+ */
+export async function refreshReminders(practice?: Practice): Promise<void> {
   return serial(async () => {
     try {
-      if ((await getPermissionsAsync()).granted) await syncReminders(notifier, loadReminder(), new Date());
+      if ((await getPermissionsAsync()).granted) await syncReminders(notifier, loadReminder(), new Date(), practice);
     } catch {
       // Sin avisos nuevos esta vez; los ya programados siguen.
     }

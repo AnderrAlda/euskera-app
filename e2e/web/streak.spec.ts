@@ -86,3 +86,31 @@ test("una racha cortada hace dos días se recupera desde /racha", async ({ page 
   for (const n of [2, 1]) await expect(page.getByTestId(`day-${localDay(n)}`)).toHaveAccessibleName(/día guardado/);
   await shot(page, "p34-racha-recuperada");
 });
+
+// P62: con el recordatorio a las 08:00 y una semana practicando a las 22:00, /racha dice que el aviso se movió.
+test("tras una semana practicando a las 22:00, el recordatorio se mueve a esa hora", async ({ page }) => {
+  const server = fakeProgressServer();
+  [6, 5, 4, 3, 2, 1, 0].map(localDay).forEach((day, i) =>
+    server.rows.push({
+      ...lessonRow(`night-${i}`, day, i),
+      // Las 22:00 locales; hoy, si aún no han llegado, ahora mismo (nada de eventos en el futuro).
+      at: new Date(Math.min(Date.parse(`${day}T22:00:00`), Date.now() - 1000)).toISOString(),
+    }),
+  );
+  await fakeAuth(page);
+  await server.attach(page);
+  await skipOnboarding(page);
+  await page.addInitScript(() => localStorage.setItem("euskera.reminder.v1", JSON.stringify({ hour: 8, minute: 0 })));
+
+  await page.goto("/racha");
+  await expect(page.getByTestId("streak-reminder")).toHaveText(
+    "Te avisamos a las 08:00, la hora que elegiste. Si practicas a otra hora varios días, el aviso se mueve con ella.",
+  );
+
+  await signIn(page);
+  await page.goto("/");
+  await page.getByTestId("open-streak").click();
+  await expect(page.getByTestId("streak-count")).toHaveText("7 días seguidos cumpliendo la meta");
+  await expect(page.getByTestId("streak-reminder")).toHaveText("Te avisamos a las 22:00, la hora a la que sueles practicar.");
+  await shot(page, "p62-recordatorio-22h");
+});

@@ -1,8 +1,12 @@
+import { eventId, instant, type LocalDay, type ProgressEvent } from "@euskera/core";
 import { describe, expect, it } from "vitest";
 import {
   DAYS_AHEAD,
   MESSAGES,
   REMINDER_TIMES,
+  RISK_AT,
+  RISK_MESSAGES,
+  practiceOf,
   loadReminder,
   parseReminder,
   planReminders,
@@ -123,5 +127,69 @@ describe("syncReminders", () => {
     const { scheduled, notifier } = fake(["recordatorio-2026-12-10", "otro-aviso"]);
     expect(await syncReminders(notifier, null, new Date(2026, 11, 9, 12))).toBe(0);
     expect([...scheduled.keys()]).toEqual(["otro-aviso"]);
+  });
+});
+
+describe("recordatorio inteligente (P62)", () => {
+  const at8 = { hour: 8, minute: 0 };
+  const day = (d: number) => `2026-12-${String(d).padStart(2, "0")}` as LocalDay;
+  const none = { usual: null, done: [], risk: [], streak: 0 };
+
+  it("tras una semana practicando a las 22:00, el plan se mueve a las 22:00", () => {
+    // Hora local del dispositivo: el instante sale de `new Date(año, mes, día, 22)`.
+    const log = Array.from({ length: 7 }, (_, i): ProgressEvent => ({
+      id: eventId(`l${i}`),
+      day: day(16 - i),
+      at: instant(new Date(2026, 11, 16 - i, 22, 0).getTime()),
+      type: "lesson_done",
+      lesson: "u_a1_01/l1",
+      xp: 10,
+      perfect: false,
+      combo: 0,
+    }));
+    const practice = practiceOf({ events: log, today: day(16), streak: 0, shields: 0, practicedDays: new Set() });
+    expect(practice.usual).toEqual({ hour: 22, minute: 0 });
+    const plan = planReminders(at8, new Date(2026, 11, 16, 23), practice);
+    expect(plan).toHaveLength(DAYS_AHEAD);
+    for (const p of plan) expect([p.at.getHours(), p.at.getMinutes()]).toEqual([22, 0]);
+  });
+
+  it("sin hora habitual se queda la elegida", () => {
+    expect(planReminders(at8, new Date(2026, 11, 16, 7), none)).toEqual(planReminders(at8, new Date(2026, 11, 16, 7)));
+  });
+
+  it("si hoy ya cumplió la meta, hoy no hay aviso", () => {
+    const plan = planReminders(at8, new Date(2026, 11, 16, 7), { ...none, done: [day(16)] });
+    expect(plan).toHaveLength(DAYS_AHEAD);
+    expect(plan[0].id).toBe("recordatorio-2026-12-17");
+  });
+
+  it("el día en juego, un único aviso de racha tranquilo, no antes de RISK_AT ni de la hora del aviso", () => {
+    const plan = planReminders(at8, new Date(2026, 11, 16, 7), { ...none, risk: [day(16)], streak: 5 });
+    expect(plan[0].id).toBe("recordatorio-2026-12-16");
+    expect(plan[0].at).toEqual(new Date(2026, 11, 16, RISK_AT.hour, RISK_AT.minute));
+    expect(plan[0].body).toContain("5 días");
+    expect(plan.filter((p) => p.id === plan[0].id)).toHaveLength(1);
+    expect(plan[1].at).toEqual(new Date(2026, 11, 17, 8, 0));
+    expect(MESSAGES.map((m) => m.body)).toContain(plan[1].body);
+    const late = planReminders({ hour: 23, minute: 15 }, new Date(2026, 11, 16, 7), { ...none, risk: [day(16)], streak: 5 });
+    expect(late[0].at).toEqual(new Date(2026, 11, 16, 23, 15));
+    for (const m of RISK_MESSAGES) expect(m.body(1)).not.toMatch(/!|perder|pierdes/i);
+  });
+
+  it("practiceOf: hoy hecho y racha en juego mañana", () => {
+    const p = practiceOf({ events: [], today: day(16), streak: 3, shields: 0, practicedDays: new Set([day(15), day(16)]) });
+    expect(p).toEqual({ usual: null, done: [day(16)], risk: [day(17)], streak: 3 });
+  });
+
+  it("syncReminders usa la hora habitual y el plan del progreso", async () => {
+    const scheduled = new Map<string, PlannedReminder>();
+    const notifier: Notifier = { scheduledIds: async () => [...scheduled.keys()], cancel: async (id) => void scheduled.delete(id), schedule: async (p) => void scheduled.set(p.id, p) };
+    const practice = { ...none, usual: { hour: 22, minute: 0 }, done: [day(16)] };
+    await syncReminders(notifier, at8, new Date(2026, 11, 16, 7), practice);
+    expect([...scheduled.values()]).toEqual(planReminders(at8, new Date(2026, 11, 16, 7), practice));
+    expect([...scheduled.values()][0].at).toEqual(new Date(2026, 11, 17, 22, 0));
+    // Sin recordatorio elegido, el progreso no programa nada.
+    expect(await syncReminders(notifier, null, new Date(2026, 11, 16, 7), practice)).toBe(0);
   });
 });

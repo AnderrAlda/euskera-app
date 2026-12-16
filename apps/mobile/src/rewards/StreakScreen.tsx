@@ -4,6 +4,7 @@ import { buy, maxShields, RULES, type LocalDay } from "@euskera/core";
 import { router } from "expo-router";
 import { useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
+import { loadReminder, practiceOf } from "../notify/reminder";
 import { useProgress } from "../progress/ProgressProvider";
 import { SocialFrame } from "../social/FriendsScreen";
 import { Button } from "../ui/Button";
@@ -35,6 +36,7 @@ export function StreakScreen() {
         <Text variant="heading" accessibilityRole="header">{nombres.protectorDeRacha}</Text>
         <Text>{`Tienes ${p.shields}; puedes llevar hasta ${maxShields(p.streak)}. Cada uno guarda tu ${nombres.racha} un día que no llegues a la meta; se usan solos.`}</Text>
       </Card>
+      <ReminderNote />
       {p.streak === 0 && p.repairable > 0 && <Repair days={p.repairable} />}
       <Card testID="streak-club">
         <Text variant="heading" accessibilityRole="header">{`Club ${nombres.club}`}</Text>
@@ -45,6 +47,23 @@ export function StreakScreen() {
         </Text>
       </Card>
     </SocialFrame>
+  );
+}
+
+/** A qué hora avisamos (P62): la habitual, si la hay; si no, la elegida. Sin recordatorio, nada. */
+function ReminderNote() {
+  const { events, today, streak, shields, practicedDays } = useProgress();
+  const chosen = useMemo(() => loadReminder(), []);
+  const usual = useMemo(() => practiceOf({ events, today, streak, shields, practicedDays }).usual, [events, today, streak, shields, practicedDays]);
+  if (!chosen) return null;
+  const { hour, minute } = usual ?? chosen;
+  const time = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+  return (
+    <Text testID="streak-reminder" color="textMuted">
+      {usual
+        ? `Te avisamos a las ${time}, la hora a la que sueles practicar.`
+        : `Te avisamos a las ${time}, la hora que elegiste. Si practicas a otra hora varios días, el aviso se mueve con ella.`}
+    </Text>
   );
 }
 
