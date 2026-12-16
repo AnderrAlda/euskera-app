@@ -42,6 +42,18 @@ describe("Pack", () => {
     rechazaEn(p, ["conversations", 0, "title"]);
   });
 
+  it("rechaza un simulacro de examen sin título", () => {
+    const p = base();
+    delete p.exams[0].title;
+    rechazaEn(p, ["exams", 0, "title"]);
+  });
+
+  it("rechaza una parte de examen que no existe en las pruebas", () => {
+    const p = base();
+    p.exams[0].sections[0].part = "dictation";
+    rechazaEn(p, ["exams", 0, "sections", 0, "part"]);
+  });
+
   it("rechaza dos opciones correctas", () => {
     const p = base();
     p.units[0].lessons[0].exercises[2].options[1].correct = true;

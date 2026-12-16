@@ -170,4 +170,4 @@ placement:
   - { cefr: A1, difficulty: 0.1, exercise: { kind: translate, sentence: s_zurito, to: es, input: type } }
   - { cefr: A2, difficulty: 0.4, exercise: { kind: translate, sentence: s_koadrila, to: eu, input: type } }
 exams:
-  - { id: ex_a2_1, target: A2, exercises: [{ kind: listen_type, sentence: s_merkatuan }] }
+  - { id: ex_a2_1, target: A2, title: "Simulacro A2", sections: [{ part: listening, exercises: [{ kind: listen_type, sentence: s_merkatuan }] }] }

@@ -113,7 +113,16 @@ export const WorldScene = z.object({
 
 export const GrammarModule = z.object({ tag: GrammarTag, cefr: Cefr, explain: z.string(), exercises: z.array(Exercise).min(1) });
 export const PlacementItem = z.object({ cefr: Cefr, difficulty: z.number().min(0).max(1), exercise: Exercise });
-export const ExamSet = z.object({ id: z.string(), target: Cefr, exercises: z.array(Exercise).min(1) });
+/**
+ * Partes de las pruebas públicas de perfil lingüístico: comprensión lectora (irakurmena), comprensión oral (entzumena),
+ * estructuras y vocabulario, expresión escrita (idazmena) y expresión oral (mintzamena).
+ */
+export const ExamPart = z.enum(["reading", "listening", "structures", "writing", "speaking"]);
+/** Simulacro de examen (P59): las partes en el orden de la prueba. Es preparación, nunca un certificado. */
+export const ExamSet = z.object({
+  id: z.string(), target: Cefr, title: z.string().min(1),
+  sections: z.array(z.object({ part: ExamPart, exercises: z.array(Exercise).min(1) })).min(1),
+});
 /** Personaje del elenco: adulto que vive en Euskal Herria. `speech` describe cómo habla dentro del batua. */
 export const Character = z.object({
   id: CharacterId, name: z.string().min(1), age: z.number().int().min(18), job: z.string().min(1), home: z.string().min(1),
@@ -180,5 +189,6 @@ export type WorldScene = z.infer<typeof WorldScene>;
 export type GrammarModule = z.infer<typeof GrammarModule>;
 export type PlacementItem = z.infer<typeof PlacementItem>;
 export type ExamSet = z.infer<typeof ExamSet>;
+export type ExamPart = z.infer<typeof ExamPart>;
 export type Character = z.infer<typeof Character>;
 export type Pack = z.infer<typeof Pack>;

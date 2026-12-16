@@ -1,0 +1,59 @@
+# Simulacro A1 (P59): sigue la estructura pública de las pruebas de perfil lingüístico, con sus cinco partes en
+# orden: comprensión lectora, comprensión oral, estructuras, expresión escrita y expresión oral. Es preparación,
+# no un examen oficial. Solo usa frases y vocabulario de u01-u05. La opción correcta va la primera: la app las baraja.
+exams:
+  - id: ex_a1_1
+    target: A1
+    title: "Simulacro A1"
+    sections:
+      - part: reading
+        exercises:
+          - kind: read_answer
+            text: { genre: notice, eu: "Sagarrak eta tomateak: larunbatean, eguerdian, plazan." }
+            question: "¿Cuándo se venden las manzanas y los tomates?"
+            options:
+              - { text: "El sábado al mediodía", correct: true }
+              - { text: "Mañana al mediodía", why: "Larunbatean es el sábado; mañana sería bihar." }
+              - { text: "Hoy al mediodía", why: "Larunbatean es el sábado; hoy sería gaur." }
+          - kind: read_answer
+            text: { genre: message, eu: "Kaixo, Maddi! Gaur ezin dut, lana daukat. Bihar mendira goaz?" }
+            question: "¿Qué propone para mañana?"
+            options:
+              - { text: "Ir al monte", correct: true }
+              - { text: "Cenar en el txoko", why: "Mendira es al monte." }
+              - { text: "Trabajar", why: "El trabajo es hoy: por eso hoy no puede." }
+      - part: listening
+        exercises:
+          - kind: listen_choose
+            sentence: s_zortzietan
+            options:
+              - { text: "Zortzietan han nago.", correct: true }
+              - { text: "Zortzietan etxean nago.", why: "Has oído han (allí), no etxean (en casa)." }
+          - kind: listen_choose
+            sentence: s_gailurrera
+            options:
+              - { text: "Gailurrera ordubete falta da.", correct: true }
+              - { text: "Gailurrean gaude!", why: "Todavía no están en la cima: falta una hora." }
+      - part: structures
+        exercises:
+          - kind: fill_blank
+            sentence: s_errenterian
+            blank: 0
+            options:
+              - { text: Errenterian, correct: true }
+              - { text: Errenteriara, why: "-ra es adónde vas; para dónde vives (dónde estás), -n." }
+              - { text: Errenteria, why: "Falta el caso de lugar -n." }
+          - kind: complete_dialogue
+            turns: [s_zenbat_da, s_bi_euro]
+            blankTurn: 1
+            options:
+              - { text: "Bi euro dira.", correct: true }
+              - { text: "Beste ezer?", why: "Te preguntan cuánto es: la respuesta es un precio." }
+              - { text: "Ez, eskerrik asko.", why: "Eso se dice cuando te preguntan si quieres algo más." }
+      - part: writing
+        exercises:
+          - { kind: translate, sentence: s_nik_kafea, to: eu, input: type }
+          - { kind: translate, sentence: s_nekatuta, to: eu, input: type }
+      - part: speaking
+        exercises:
+          - { kind: speak, sentence: s_kaixo_mikel }
