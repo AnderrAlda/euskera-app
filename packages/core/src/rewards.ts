@@ -68,8 +68,10 @@ export function settleCoins(events: readonly ProgressEvent[]) {
     if (e.type === "lesson_done") coins += RULES.LESSON_COINS + (e.perfect ? RULES.PERFECT_COINS : 0) + (lessonChest(e) ?? 0);
     else if (e.type === "quest_claim" || e.type === "chest_open") coins += e.coins;
     else if (e.type === "coin_purchase") {
-      if (!paid.has(e.transaction)) coins += e.coins;
-      paid.add(e.transaction);
+      // Sin transacción (un evento mal formado) la clave es el propio evento: no se funde con otros.
+      const key = e.transaction ? `t:${e.transaction}` : `id:${e.id}`;
+      if (!paid.has(key)) coins += e.coins;
+      paid.add(key);
     }
     else if (e.coins > coins) voided.push(e.id);
     else {
