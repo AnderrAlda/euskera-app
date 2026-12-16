@@ -16,7 +16,7 @@ export function WidgetSync() {
     void widgetMascot().then(setMascot);
   }, []);
   // Solo se recarga el widget cuando cambia lo que enseña, no en cada evento.
-  const tomorrow = useMemo(() => (Platform.OS === "ios" ? dayAfter(events, new Date()) : null), [events, today]);
+  const tomorrow = useMemo(() => (Platform.OS === "ios" ? dayAfter(events, today) : null), [events, today]);
   const key = mascot === undefined ? null : JSON.stringify({ today: { streak, todayXp, goal }, tomorrow, mascot });
   useEffect(() => {
     if (key === null || Platform.OS === "web") return;

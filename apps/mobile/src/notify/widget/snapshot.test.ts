@@ -50,12 +50,12 @@ describe("dayAfter (P65)", () => {
 
   it("con la meta de hoy cumplida, mañana empieza con la misma racha y sin XP", () => {
     const today = derive([lesson("a", 15, 10), lesson("b", 16, 10)], "2026-12-16" as LocalDay, instant(now.getTime()));
-    const next = dayAfter([lesson("a", 15, 10), lesson("b", 16, 10)], now);
+    const next = dayAfter([lesson("a", 15, 10), lesson("b", 16, 10)], "2026-12-16" as LocalDay);
     expect(next).toEqual({ streak: today.streak, todayXp: 0, goal: today.goal });
     expect(next.streak).toBeGreaterThan(0);
   });
 
   it("sin practicar hoy, mañana la racha ya no sigue", () => {
-    expect(dayAfter([lesson("a", 15, 10)], now)).toMatchObject({ streak: 0, todayXp: 0 });
+    expect(dayAfter([lesson("a", 15, 10)], "2026-12-16" as LocalDay)).toMatchObject({ streak: 0, todayXp: 0 });
   });
 });

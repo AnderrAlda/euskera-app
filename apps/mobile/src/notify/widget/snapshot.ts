@@ -43,8 +43,9 @@ const nextMidnight = (now: Date) => new Date(now.getFullYear(), now.getMonth(), 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Cómo estará el progreso al empezar mañana si hoy ya no pasa nada más (lo mismo que diría `derive` entonces). */
-export function dayAfter(events: readonly ProgressEvent[], now: Date): DayGoal {
-  const m = nextMidnight(now);
+export function dayAfter(events: readonly ProgressEvent[], today: LocalDay): DayGoal {
+  const [y, mo, d] = today.split("-").map(Number);
+  const m = new Date(y, mo - 1, d + 1);
   const day = `${m.getFullYear()}-${pad(m.getMonth() + 1)}-${pad(m.getDate())}` as LocalDay;
   const { streak, todayXp, goal } = derive(events, day, instant(m.getTime()));
   return { streak, todayXp, goal };
