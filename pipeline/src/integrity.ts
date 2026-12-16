@@ -202,7 +202,11 @@ export function checkLevel(corpus: Corpus): Issue[] {
 
   for (const loc of c.grammar) loc.value.exercises.forEach((e, i) => checkExercise(e, ["exercises", i], lv.at(loc)));
   for (const loc of c.placement) checkExercise(loc.value.exercise, ["exercise"], lv.at(loc));
-  for (const loc of c.exams) loc.value.exercises.forEach((e, i) => checkExercise(e, ["exercises", i], lv.at(loc)));
+  for (const loc of c.exams)
+    if (loc.value.target !== corpus.level)
+      lv.at(loc).problem(["target"], `el simulacro es de ${loc.value.target} y está en la carpeta ${corpus.level}`);
+  for (const loc of c.exams)
+    loc.value.sections.forEach((sec, si) => sec.exercises.forEach((e, i) => checkExercise(e, ["sections", si, "exercises", i], lv.at(loc))));
 
   return lv.issues;
 }

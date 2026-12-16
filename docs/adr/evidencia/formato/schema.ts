@@ -106,7 +106,7 @@ export const WorldScene = z.object({
 
 export const GrammarModule = z.object({ tag: GrammarTag, cefr: Cefr, explain: z.string(), exercises: z.array(Exercise).min(1) });
 export const PlacementItem = z.object({ cefr: Cefr, difficulty: z.number().min(0).max(1), exercise: Exercise });
-export const ExamSet = z.object({ id: z.string(), target: Cefr, exercises: z.array(Exercise).min(1) });
+export const ExamSet = z.object({ id: z.string(), target: Cefr, title: z.string(), sections: z.array(z.object({ part: z.enum(["reading", "listening", "structures", "writing", "speaking"]), exercises: z.array(Exercise).min(1) })).min(1) });
 export const Character = z.object({ id: CharacterId, name: z.string(), bio: z.string(), voice: z.string() });
 
 export const Pack = z.object({

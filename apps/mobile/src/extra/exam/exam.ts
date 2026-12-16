@@ -1,0 +1,51 @@
+// Preparación de examen (P59): simulacros con la estructura pública de las pruebas de perfil lingüístico. Aquí solo lo
+// puro: las preguntas en el orden de la prueba y el resultado orientativo. La app prepara; nunca certifica.
+import type { Verdict } from "@euskera/core";
+import type { ExamPart, ExamSet, Exercise } from "@euskera/schema";
+
+export const PARTS: Record<ExamPart, { title: string; eu: string }> = {
+  reading: { title: "Comprensión lectora", eu: "Irakurmena" },
+  listening: { title: "Comprensión oral", eu: "Entzumena" },
+  structures: { title: "Estructuras y vocabulario", eu: "Egiturak" },
+  writing: { title: "Expresión escrita", eu: "Idazmena" },
+  speaking: { title: "Expresión oral", eu: "Mintzamena" },
+};
+
+export type ExamStep = { part: ExamPart; exercise: Exercise };
+
+/**
+ * Las preguntas del simulacro, parte a parte. Lo que no se puede plantear (sin clip, sin reconocedor, o la escucha o
+ * el habla desactivadas) se salta sin cambiarlo por la versión escrita: esa parte queda sin practicar.
+ */
+export function examSteps(exam: ExamSet, canAsk: (e: Exercise) => boolean): ExamStep[] {
+  return exam.sections.flatMap((s) => s.exercises.filter(canAsk).map((exercise) => ({ part: s.part, exercise })));
+}
+
+/** «ready»: todas las partes al 70 % o más y ninguna sin practicar; «close»: la mitad o más bien; «keep»: menos. */
+export type ExamBand = "ready" | "close" | "keep";
+export type ExamResult = {
+  parts: { part: ExamPart; right: number; total: number }[];
+  skipped: ExamPart[];
+  right: number;
+  total: number;
+  band: ExamBand;
+};
+
+const READY = 0.7;
+const CLOSE = 0.5;
+
+/** El resultado orientativo. `verdicts[i]` es el de `steps[i]`; una mal resuelta cuenta como fallo. */
+export function examResult(exam: ExamSet, steps: ExamStep[], verdicts: readonly Verdict["kind"][]): ExamResult {
+  const parts = exam.sections
+    .map(({ part }) => {
+      const mine = steps.flatMap((s, i) => (s.part === part ? [verdicts[i]] : []));
+      return { part, right: mine.filter((v) => v === "correct" || v === "typo").length, total: mine.length };
+    })
+    .filter((p) => p.total > 0);
+  const skipped = exam.sections.map((s) => s.part).filter((part) => !parts.some((p) => p.part === part));
+  const right = parts.reduce((n, p) => n + p.right, 0);
+  const total = parts.reduce((n, p) => n + p.total, 0);
+  const ready = skipped.length === 0 && parts.every((p) => p.right >= READY * p.total);
+  const band: ExamBand = total > 0 && ready ? "ready" : total > 0 && right >= CLOSE * total ? "close" : "keep";
+  return { parts, skipped, right, total, band };
+}
