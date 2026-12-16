@@ -49,4 +49,19 @@ describe("la escena del mercado del paquete", () => {
       expect(conversations.find((c) => c.id === convId)?.nodes.some((n) => n.id === nodeId)).toBe(true);
     }
   });
+
+  it("con Mikel, la rama del «no puedo» termina sin cumplir su objetivo y la del «sí» lo cumple", () => {
+    if (!bundled.ok) throw new Error(bundled.error);
+    const { scenes, conversations, sentences: all } = bundled.pack;
+    const sentences = new Map(all.map((s) => [s.id as string, s]));
+    const azoka = scenes.find((x) => x.id === "sc_azoka")!;
+    const txokoa = conversations.find((c) => c.id === "c_txokoa")!;
+    const by = (eu: string) => txokoa.nodes[0].replies.findIndex((r) => sentences.get(r.sentence)?.eu === eu);
+    let no = reply(txokoa, openTalk(txokoa, sentences), by("Gaur ezin dut, lana daukat."), sentences);
+    no = reply(txokoa, no, 0, sentences);
+    expect(no.at).toBeNull();
+    expect(mission(azoka, new Set(reachedIn(txokoa, no))).goals[2].done).toBe(false);
+    const yes = reply(txokoa, openTalk(txokoa, sentences), by("Zortzietan han nago."), sentences);
+    expect(mission(azoka, new Set(reachedIn(txokoa, yes))).goals[2].done).toBe(true);
+  });
 });

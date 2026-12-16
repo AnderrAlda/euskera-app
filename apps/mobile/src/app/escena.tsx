@@ -61,7 +61,7 @@ function Place({ pack, scene }: { pack: Pack; scene: WorldScene }) {
           <View style={styles.list}>
             <Text variant="heading" accessibilityRole="header">Misión</Text>
             {state.goals.map((g, i) => (
-              <Text key={i} testID={`scene-goal-${i}`} accessibilityLabel={`${g.goal}: ${g.done ? "hecho" : "pendiente"}`} color={g.done ? "text" : "textMuted"}>
+              <Text key={i} testID={`scene-goal-${i}`} accessibilityRole="text" accessibilityLabel={`${g.goal}: ${g.done ? "hecho" : "pendiente"}`} color={g.done ? "text" : "textMuted"}>
                 {`${g.done ? "✓" : "○"}  ${g.goal}`}
               </Text>
             ))}
