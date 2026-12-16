@@ -12,6 +12,8 @@ export const nombres = {
   liga: "Gailurra",
   torneo: "Torneo de élite",
   duelo: "Duelo",
+  /** La racha compartida entre dos amigos (P51): «compañeros de camino». */
+  rachaCompartida: "Bidelagunak",
   /** El reto contrarreloj de emparejar (P30): «carrera». */
   reto: "Lasterketa",
   /** El club de racha larga (P34): «camino largo». */
