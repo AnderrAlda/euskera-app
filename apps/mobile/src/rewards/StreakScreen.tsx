@@ -165,7 +165,8 @@ function NavButton(p: { testID: string; label: string; text: string; onPress: ()
 
 const styles = StyleSheet.create({
   share: { gap: space.sm },
-  monthBar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  // Con letra grande, la flecha de «Mes siguiente» baja a otra línea en vez de salirse de la tarjeta.
+  monthBar: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" },
   month: { flexShrink: 1, textAlign: "center" },
   nav: { minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center" },
   week: { flexDirection: "row", gap: space.xs, marginTop: space.xs },
