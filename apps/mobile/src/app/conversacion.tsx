@@ -1,7 +1,7 @@
 // /conversacion?c=<id> (P57): conversación guiada con un personaje. Él dice su frase (con audio) y tú contestas en
 // euskera, escribiendo o hablando; según lo que digas, la conversación sigue por una rama u otra. Es práctica libre:
 // no registra eventos ni cuesta vidas.
-import { grade, gradeSpeech, shown } from "@euskera/core";
+import { grade, gradeSpeech, shown, type Verdict } from "@euskera/core";
 import type { Conversation, Pack, Sentence } from "@euskera/schema";
 import { router, useLocalSearchParams } from "expo-router";
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from "react";
@@ -57,7 +57,7 @@ function Chat({ pack, conv }: { pack: Pack; conv: Conversation }) {
   }, [last, audio]);
   useEffect(() => stopAudio, []);
 
-  const answer = (said: string, grader: (s: Sentence, a: string) => ReturnType<typeof grade>) => {
+  const answer = (said: string, grader: (s: Sentence, a: string) => Verdict) => {
     const hit = matchReply(replies, sentences, said, grader);
     if (!hit) {
       setMissed(true);
