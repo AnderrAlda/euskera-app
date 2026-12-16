@@ -83,8 +83,6 @@ jobs:
               - 'scripts/verify-android.sh'
               - '.github/workflows/ci.yml'
 
-  # Android no se verifica en local (solo iOS y web). Este job compila la app en Release, con el JS empaquetado,
-  # la instala en un emulador y recorre los mismos flujos de Maestro que npm run verify (scripts/verify-android.sh).
   # Compila la app de iOS con la extensión del widget (P65) para el simulador, sin firmar: comprueba que el
   # proyecto nativo que genera prebuild (plugins incluidos) compila. No ejecuta nada; eso lo hace el operador.
   ios:
@@ -107,6 +105,8 @@ jobs:
           tail -5 build.log
         working-directory: apps/mobile/ios
 
+  # Android no se verifica en local (solo iOS y web). Este job compila la app en Release, con el JS empaquetado,
+  # la instala en un emulador y recorre los mismos flujos de Maestro que npm run verify (scripts/verify-android.sh).
   # Solo corre en main y en los PR que tocan la app: un cambio de docs o del pipeline no la cambia.
   # Compila una sola ABI, la del emulador, y guarda ~/.gradle en caché.
   android:

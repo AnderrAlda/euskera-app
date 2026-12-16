@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { widgetProps, widgetTimeline } from "./snapshot";
+import { derive, eventId, instant, type LocalDay, type ProgressEvent } from "@euskera/core";
+import { dayAfter, widgetProps, widgetTimeline } from "./snapshot";
 
 describe("widgetProps (P65)", () => {
   it("dice la racha, la meta de hoy y lo que falta", () => {
@@ -31,5 +32,30 @@ describe("widgetTimeline (P65)", () => {
     expect(entries.map((e) => e.date)).toEqual([now, new Date(2026, 11, 17)]);
     expect(entries[0].props.done).toBe(true);
     expect(entries[1].props).toMatchObject({ goal: "0 / 20 urrats", done: false });
+  });
+});
+
+describe("dayAfter (P65)", () => {
+  const lesson = (id: string, d: number, xp: number): ProgressEvent => ({
+    id: eventId(id),
+    day: `2026-12-${String(d).padStart(2, "0")}` as LocalDay,
+    at: instant(new Date(2026, 11, d, 20).getTime()),
+    type: "lesson_done",
+    lesson: "u_a1_01/l1",
+    xp,
+    perfect: false,
+    combo: 0,
+  });
+  const now = new Date(2026, 11, 16, 21);
+
+  it("con la meta de hoy cumplida, mañana empieza con la misma racha y sin XP", () => {
+    const today = derive([lesson("a", 15, 10), lesson("b", 16, 10)], "2026-12-16" as LocalDay, instant(now.getTime()));
+    const next = dayAfter([lesson("a", 15, 10), lesson("b", 16, 10)], now);
+    expect(next).toEqual({ streak: today.streak, todayXp: 0, goal: today.goal });
+    expect(next.streak).toBeGreaterThan(0);
+  });
+
+  it("sin practicar hoy, mañana la racha ya no sigue", () => {
+    expect(dayAfter([lesson("a", 15, 10)], now)).toMatchObject({ streak: 0, todayXp: 0 });
   });
 });

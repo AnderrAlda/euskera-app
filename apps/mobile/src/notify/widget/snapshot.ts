@@ -1,6 +1,7 @@
 // Lo que enseña el widget de la pantalla de inicio (P65): la racha, la meta del día y Pottok. Lógica pura.
 // El widget no puede importar nada de la app (expo-widgets lo compila aparte), así que le llegan los textos hechos.
 // Los textos animan, no culpan, como la meta del día del camino (rewards/DailyGoal.tsx).
+import { derive, instant, type LocalDay, type ProgressEvent } from "@euskera/core";
 import { cuenta, nombres } from "../../ui/nombres";
 
 /** Lo que el widget necesita del progreso de un día. */
@@ -38,11 +39,21 @@ export function widgetProps({ streak, todayXp, goal }: DayGoal, mascot: string |
   };
 }
 
-/** En iOS el widget cambia solo a medianoche: hoy hasta entonces y, desde entonces, el día siguiente sin XP. */
+const nextMidnight = (now: Date) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Cómo estará el progreso al empezar mañana si hoy ya no pasa nada más (lo mismo que diría `derive` entonces). */
+export function dayAfter(events: readonly ProgressEvent[], now: Date): DayGoal {
+  const m = nextMidnight(now);
+  const day = `${m.getFullYear()}-${pad(m.getMonth() + 1)}-${pad(m.getDate())}` as LocalDay;
+  const { streak, todayXp, goal } = derive(events, day, instant(m.getTime()));
+  return { streak, todayXp, goal };
+}
+
+/** En iOS el widget cambia solo a medianoche: hoy hasta entonces y, desde entonces, el día siguiente (`dayAfter`). */
 export function widgetTimeline(now: Date, today: DayGoal, tomorrow: DayGoal, mascot: string | null) {
-  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   return [
     { date: now, props: widgetProps(today, mascot) },
-    { date: midnight, props: widgetProps(tomorrow, mascot) },
+    { date: nextMidnight(now), props: widgetProps(tomorrow, mascot) },
   ];
 }
