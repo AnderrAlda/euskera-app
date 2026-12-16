@@ -7,7 +7,8 @@ import { space } from "../../ui/tokens";
 export default function Misiones() {
   return (
     <SafeAreaView style={styles.flex} edges={["top"]}>
-      <ScrollView contentContainerStyle={styles.screen}>
+      {/* Sin botones dentro: en web, la zona con scroll tiene que poder recibir el foco para moverla con el teclado. */}
+      <ScrollView focusable contentContainerStyle={styles.screen}>
         <Text variant="title" accessibilityRole="header">Misiones</Text>
         <Quests />
       </ScrollView>

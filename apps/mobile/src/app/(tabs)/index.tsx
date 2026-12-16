@@ -95,7 +95,6 @@ function LessonRow({ label, status, testID, onPress }: { label: string; status: 
       testID={testID}
       accessible
       accessibilityRole={open ? "button" : undefined}
-      accessibilityLabel={`${label}, ${STATUS[status]}`}
       accessibilityHint={open ? "Empieza la lección" : undefined}
       accessibilityState={{ disabled: status === "locked" }}
       disabled={!open}
@@ -122,11 +121,12 @@ const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: "center", padding: space.xl, gap: space.md },
   screen: { padding: space.xl, gap: space.xl },
   section: { gap: space.md },
-  guide: { flexDirection: "row", marginTop: space.sm },
+  guide: { alignItems: "flex-start", marginTop: space.sm },
   lessons: { gap: space.sm, marginTop: space.md },
   lessonLabel: { flexShrink: 1 },
   lesson: {
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "space-between",
     alignItems: "center",
     gap: space.md,
